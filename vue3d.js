@@ -1,13 +1,15 @@
 /* Vue 3D du graphe (v0.66.0) — s'appuie sur 3d-force-graph (three.js), chargé à la première ouverture.
    Volume de chaque boule ∝ 1 + nombre de sous-ensembles contenus (même fermeture transitive que la vue 2D).
-   Aucun texte sur les boules, sauf : ensemble sélectionné, ou caméra assez proche pour lire tout le nom. */
+   Les noms ne sont pas écrits sur les boules : ce sont des étiquettes 2D posées sur l'écran, au-dessus des boules assez proches,
+   plus celle de l'ensemble sélectionné ou survolé. */
 (function () {
   var LIBS = window.VUE3D_LIBS || [
     "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
     "https://cdn.jsdelivr.net/npm/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"
   ];
   var REL = 3.4;              // rayon d'une feuille ; rayon = REL · (1 + sous-ensembles)^(1/3)  → volume proportionnel
-  var MIN_LABEL_PX = 130;     // largeur écran minimale du libellé pour qu'il soit affiché
+  var MIN_BALL_PX = 40;       // diamètre écran minimal d'une boule pour qu'elle reçoive une étiquette
+  var MAX_LABELS = 70;        // nombre maximal d'étiquettes affichées en même temps
   var EDGE_COL = { definition: "#d8dde6", theoreme: "#52c98f", equivalence: "#5aa9e6", partie: "#f29a4e",
     anti: "#ee5c85", conjecture: "#f2c14e", disjoint: "#d9487a", isomorphisme: "#b07cf0" };
   var G = null, active = false, loading = false, host, btn, hud, selId = null, keep = null, showNeg = true, hoverIds = {}, cSelId = null, cKeep = null;
@@ -59,47 +61,46 @@
     graphData = { nodes: nodes, links: links };
   }
 
-  // ---------- libellés (sprites créés à la demande) ----------
-  function makeLabel(n) {
-    var T = window.THREE, W = 300, fs = 30, lh = 36, pad = 10;
-    var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
-    ctx.font = "600 " + fs + "px Inter, system-ui, sans-serif";
-    var words = n.label.split(" "), lines = [], cur = "";
-    words.forEach(function (w) {
-      var t = cur ? cur + " " + w : w;
-      if (ctx.measureText(t).width > W - 2 * pad && cur) { lines.push(cur); cur = w; } else { cur = t; }
-    });
-    lines.push(cur);
-    cv.width = W; cv.height = lines.length * lh + 2 * pad;
-    ctx.font = "600 " + fs + "px Inter, system-ui, sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#1f2530";
-    lines.forEach(function (l, i) { ctx.fillText(l, W / 2, pad + lh * (i + 0.5)); });
-    var tex = new T.CanvasTexture(cv);
-    var sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true }));
-    var w = 1.55 * radius(n);
-    sp.scale.set(w, w * cv.height / cv.width, 1);
-    sp.visible = false;
-    sp.__w = w;
-    return sp;
+  // ---------- étiquettes 2D (HTML posé sur l'écran, au-dessus des boules) ----------
+  var lblLayer = null, LBL = {}, tmpV = null;
+  function lblEl(n) {
+    var el = LBL[n.id];
+    if (!el) {
+      el = document.createElement("div"); el.textContent = n.label;
+      el.style.cssText = "position:absolute;left:0;top:0;max-width:180px;padding:2px 8px;border-radius:8px;background:rgba(26,30,37,.93);" +
+        "border:1px solid #2a313b;color:#e6e9ee;font:600 11.5px/1.25 Inter,system-ui,sans-serif;text-align:center;pointer-events:none;display:none;will-change:transform";
+      lblLayer.appendChild(el); LBL[n.id] = el;
+    }
+    return el;
   }
-
   function updateLabels() {
-    if (!active || !G) { return; }
-    var cam = G.camera(), H = host.clientHeight || 800, tf = Math.tan(cam.fov * Math.PI / 360);
-    var cp = cam.position;
+    if (!active || !G || !lblLayer) { return; }
+    var cam = G.camera(), W = host.clientWidth || 1000, H = host.clientHeight || 800, tf = Math.tan(cam.fov * Math.PI / 360), cp = cam.position;
+    if (!tmpV) { tmpV = new THREE.Vector3(); }
+    var dir = cam.getWorldDirection(tmpV), cand = [];
     graphData.nodes.forEach(function (n) {
-      var grp = n.__lbl; if (!grp || n.x === undefined) { return; }
-      var dx = cp.x - n.x, dy = cp.y - n.y, dz = cp.z - n.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-      var w = 1.55 * radius(n);
-      var near = (w * H) / (2 * d * tf) >= MIN_LABEL_PX && d > radius(n);
-      var show = (near || n.id === selId || hoverIds[n.id]) && !(window.DOM_OFF && DOM_OFF[n.domain]) && (!keep || keep[n.id] || hoverIds[n.id]);
-      if (show && !grp.children.length) { grp.add(makeLabel(n)); }
-      var sp = grp.children[0];
-      if (sp) {
-        sp.visible = show;
-        if (show) { var k = radius(n) * 1.06 / d; sp.position.set(dx * k, dy * k, dz * k); }
-      }
+      if (n.x === undefined || (window.DOM_OFF && DOM_OFF[n.domain])) { return; }
+      var forced = n.id === selId || hoverIds[n.id];
+      if (keep && !keep[n.id] && !hoverIds[n.id]) { return; }
+      var depth = (n.x - cp.x) * dir.x + (n.y - cp.y) * dir.y + (n.z - cp.z) * dir.z;
+      if (depth <= radius(n)) { return; }
+      var px = radius(n) * H / (depth * tf);
+      if (!forced && px < MIN_BALL_PX) { return; }
+      cand.push({ n: n, px: px, forced: forced });
     });
+    cand.sort(function (a, b) { return (b.forced - a.forced) || (b.px - a.px); });
+    var shown = {};
+    cand.slice(0, MAX_LABELS).forEach(function (c) {
+      var n = c.n, p = G.graph2ScreenCoords(n.x, n.y, n.z);
+      if (!c.forced && (p.x < -60 || p.x > W + 60 || p.y < -30 || p.y > H + 30)) { return; }
+      var el = lblEl(n);
+      el.style.display = "block";
+      el.style.transform = "translate(" + Math.round(p.x) + "px," + Math.round(p.y - c.px / 2 - 5) + "px) translate(-50%,-100%)";
+      el.style.borderColor = c.forced ? "#ee5c85" : "#2a313b";
+      el.style.zIndex = c.forced ? 2 : 1;
+      shown[n.id] = true;
+    });
+    for (var id in LBL) { if (!shown[id]) { LBL[id].style.display = "none"; } }
   }
   function loop() { if (!active) { return; } updateLabels(); raf = requestAnimationFrame(loop); }
 
@@ -140,7 +141,7 @@
     if (window.markNav) { markNav("n", n.id); }
     refreshStyle();
     showPanel(nodeHtml(cy.getElementById(n.id).data()));
-    showFormulas(n.id);
+    hideFormulas();
     if (fly && n.x !== undefined) {
       var cp = G.camera().position, r = radius(n);
       var dx = cp.x - n.x, dy = cp.y - n.y, dz = cp.z - n.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
@@ -194,9 +195,7 @@
       .nodeRelSize(REL).nodeVal(function (n) { return 1 + n.sub; })
       .nodeResolution(12).nodeLabel(function () { return ""; })
       .nodeOpacity(1).showNavInfo(false)
-      .nodeThreeObject(function (n) { var g = new THREE.Group(); n.__lbl = g; return g; })
-      .nodeThreeObjectExtend(true)
-      .linkDirectionalArrowLength(3.5).linkDirectionalArrowRelPos(arrowPos)
+            .linkDirectionalArrowLength(3.5).linkDirectionalArrowRelPos(arrowPos)
       .linkDirectionalArrowColor(linkColor)
       .linkOpacity(1)
       .onNodeClick(function (n) { select(n, true); })
@@ -237,14 +236,14 @@
         loading = false;
         active = true;
         document.getElementById("cy").style.display = "none";
-        host.style.display = "block"; if (window.__zoom3d) { window.__zoom3d.box.style.display = "flex"; window.__zoom3d.rot.style.display = "flex"; }
+        host.style.display = "block"; lblLayer.style.display = "block"; if (window.__zoom3d) { window.__zoom3d.box.style.display = "flex"; window.__zoom3d.rot.style.display = "flex"; }
         btn.textContent = "2D"; btn.classList.add("on");
         if (!G) { create(); } else { rebuildData(); }
         resize(); loop();
       });
     } else {
       active = false; cancelAnimationFrame(raf);
-      host.style.display = "none"; if (window.__zoom3d) { window.__zoom3d.box.style.display = "none"; window.__zoom3d.rot.style.display = "none"; }
+      host.style.display = "none"; lblLayer.style.display = "none"; if (window.__zoom3d) { window.__zoom3d.box.style.display = "none"; window.__zoom3d.rot.style.display = "none"; }
       document.getElementById("cy").style.display = "";
       btn.textContent = "3D"; btn.classList.remove("on");
       if (cy) { cy.resize(); }
@@ -259,6 +258,9 @@
     host = document.createElement("div"); host.id = "g3d";
     host.style.cssText = "position:absolute;inset:0;display:none;background:#0f1216;z-index:1";
     wrap.insertBefore(host, wrap.firstChild);
+    lblLayer = document.createElement("div"); lblLayer.id = "lbl3d";
+    lblLayer.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none;z-index:2";
+    wrap.insertBefore(lblLayer, host.nextSibling);
     var hudEl = document.getElementById("hud"); if (hudEl) { hudEl.style.zIndex = 5; }
     btn = document.createElement("button");
     btn.id = "mode3d"; btn.textContent = "3D"; btn.title = "Basculer entre la vue 2D et la vue 3D";
