@@ -111,6 +111,21 @@
   aside li .th { color: #7b8492; }
   aside a.nlink { color: #c2335f; font-weight: 600; cursor: pointer; border-bottom: 1px dotted var(--pink); }
   aside a.nlink:hover { color: var(--pink); }
+  /* Onglets de la fiche (nœud ou arête) */
+  .ptabs { display: flex; gap: 2px; padding: 0 10px; background: #e9edf3; border-bottom: 1px solid #d3d9e2; position: sticky; top: 0; z-index: 4; overflow-x: auto; }
+  .ptab { padding: 10px 11px 9px; font-size: 12.5px; font-weight: 700; color: #5b6676; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; user-select: none; }
+  .ptab:hover { color: var(--pink); }
+  .ptab.on { color: var(--pink); border-bottom-color: var(--pink); }
+  .ptab .cnt { font-weight: 600; color: #8a93a2; margin-left: 4px; }
+  .ptabs::-webkit-scrollbar { height: 4px; }
+  .pempty { color: #7b8492; font-size: 13.5px; margin: 12px 0; }
+  .sub { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #7b8492; margin: 16px 0 4px; }
+  aside a.elink { color: #1f242c; font-weight: 600; cursor: pointer; }
+  aside a.elink:hover { color: var(--pink); text-decoration: underline; }
+  .crl { line-height: 1.7; overflow-wrap: anywhere; }
+  .crl .arr { color: #8a93a2; margin-right: 4px; }
+  .abox { background: #fff; border: 1px solid #dde2e9; border-radius: 14px; padding: 10px 14px; margin: 10px 0 14px; }
+  .abox h4 { margin: 0 0 4px; font-size: 15px; }
   #hud { position: absolute; top: 12px; right: 12px; z-index: 5; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; max-height: calc(100% - 24px); overflow-y: auto; }
   #hud details { background: rgba(26,30,37,.95); border: 1px solid var(--line); border-radius: 12px; font-size: 12px; color: var(--ink); min-width: 120px; max-width: 310px; }
   #hud summary { cursor: pointer; padding: 7px 12px; font-weight: 600; user-select: none; list-style: none; }
@@ -437,9 +452,9 @@ var COMMIT = { html: null, form: null, focus: null }, PREVIEWING = false, PREVIE
 function showPanel(html) {
   if (!PREVIEWING) { COMMIT.html = html; }
   var el = document.getElementById("panel");
-  var cm = /data-crumb='([^']*)'/.exec(html);
-  renderCrumbs(cm ? cm[1].replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&") : null);
+  renderCrumbs(null);
   el.innerHTML = html;
+  el.scrollTop = 0;
   mathify();
 }
 
@@ -489,70 +504,130 @@ function renderCrumbs(id) {
   });
   el.innerHTML = h.join(""); el.scrollTop = el.scrollHeight; el.classList.add("open");
 }
-function nodeHtml(n) {
+// ---------- Fiches à onglets ----------
+var PTAB = { n: "desc", e: "desc" };
+function tabsHtml(kind, tabs) {
+  var cur = PTAB[kind];
+  if (!tabs.some(function (t) { return t[0] === cur; })) { cur = tabs[0][0]; }
+  return "<div class='ptabs' data-k='" + kind + "'>" + tabs.map(function (t) {
+    return "<div class='ptab" + (t[0] === cur ? " on" : "") + "' data-tab='" + t[0] + "'>" + esc(t[1]) + (t[2] ? "<span class='cnt'>" + t[2] + "</span>" : "") + "</div>";
+  }).join("") + "</div>";
+}
+function activeTab(kind, tabs) {
+  var cur = PTAB[kind];
+  return tabs.some(function (t) { return t[0] === cur; }) ? cur : tabs[0][0];
+}
+function nodeKindLabel(n) { return n.nature === "classe" ? "Classe" : "Ensemble"; }
+function nodeDescHtml(n) {
   var h = [];
-  h.push(vig("Ensemble", "var(--blue)", n.label, n.domain, n.domain + (n.family ? " · " + famLabel(n.family) : "")));
-  h.push(crumbsHtml(n.id));
-  h.push("<div class='body'>");
-  h.push("<div class='statement'>" + esc(n.description) + "</div>");
+  h.push("<div class='statement'>" + esc(n.description || "") + "</div>");
   h.push("<div class='prop'>\\(" + n.property + "\\)</div>");
-  h.push("<div class='card'><b>Exemple type.</b> " + esc(n.example) + "</div>");
+  if (n.example) { h.push("<div class='card'><b>Exemple type.</b> " + esc(n.example) + "</div>"); }
   if (n.nature) { h.push("<div class='rel'><b>Nature.</b> " + (n.nature === "classe" ? "classe propre — collection trop grosse pour être un ensemble" : n.nature === "identité" ? "identité (nœud-formule)" : "ensemble") + "</div>"); }
   if (n.card) { h.push("<div class='rel'><b>Dénombrabilité.</b> " + cardLabelOf(n.card) + "</div>"); }
   if (n.notes) { h.push("<p class='note'>" + esc(n.notes) + "</p>"); }
-  function nl(id){ return "<a class='nlink' data-nid='" + esc(id) + "' title='Aller à cet ensemble'>" + esc(labelOf(id)) + "</a>"; }
-  var outs = [], ins = [], antis = [], parts = [];
+  return h.join("");
+}
+function nl(id) { return "<a class='nlink' data-nid='" + esc(id) + "' title='Aller à cet ensemble'>" + esc(labelOf(id)) + "</a>"; }
+function elink(e, cx) { return "<a class='elink' data-eid='" + esc(e.id) + "'" + (cx ? " data-cx='" + esc(cx) + "'" : "") + " title='Ouvrir la fiche du théorème'>" + esc(e.theorem || e.id) + "</a>"; }
+function activeContextsFor(ids) {
+  var save = ctxSel; ctxSel = ids;
+  try { return activeContexts(); } finally { ctxSel = save; }
+}
+function nodeThmHtml(n) {
+  var h = [], groups = [
+    ["out", "Théorèmes qui en partent", []], ["in", "Théorèmes qui y arrivent", []], ["eq", "Équivalences", []], ["iso", "Isomorphismes", []],
+    ["part", "Liens « partie de »", []], ["disj", "Ensembles disjoints", []], ["anti", "Contre-exemples (non-inclusions)", []], ["conj", "Conjectures", []]];
+  var G = {}; groups.forEach(function (g) { G[g[0]] = g[2]; });
   GRAPH.edges.forEach(function (e) {
-    if (e.kind === "inclusion") {
-      if (e.from === n.id) { outs.push(e); }
-      else if (e.to === n.id) { ins.push(e); }
-    } else if (e.kind === "anti") {
-      if (e.from === n.id || e.to === n.id) { antis.push(e); }
-    } else if (e.kind === "partie") {
-      if (e.from === n.id || e.to === n.id) { parts.push(e); }
-    }
+    if (e.from !== n.id && e.to !== n.id) { return; }
+    var out = e.from === n.id;
+    if (e.kind === "inclusion") { (out ? G.out : G.in).push(e); }
+    else if (e.kind === "equivalence") { G.eq.push(e); }
+    else if (e.kind === "isomorphisme") { G.iso.push(e); }
+    else if (e.kind === "partie") { G.part.push(e); }
+    else if (e.kind === "disjoint") { G.disj.push(e); }
+    else if (e.kind === "anti") { G.anti.push(e); }
+    else if (e.kind === "conjecture") { G.conj.push(e); }
   });
-  if (outs.length) {
-    h.push("<h3>Sont contenus dedans (" + outs.length + ")</h3><ul>");
-    outs.forEach(function (e) { h.push("<li>" + esc(labelOf(n.id)) + "<span class='op'>⊂</span>" + nl(e.to) + " <span class='th'>— " + esc(e.theorem) + "</span></li>"); });
-    h.push("</ul>");
-  }
-  if (ins.length) {
-    h.push("<h3>Le contiennent (" + ins.length + ")</h3><ul>");
-    ins.forEach(function (e) { h.push("<li>" + nl(e.from) + "<span class='op'>⊂</span>" + esc(labelOf(n.id)) + " <span class='th'>— " + esc(e.theorem) + "</span></li>"); });
-    h.push("</ul>");
-  }
-  if (antis.length) {
-    h.push("<h3>Non-inclusions voisines</h3><ul>");
-    antis.forEach(function (e) {
-      var first = e.from === n.id ? n.id : e.to;
-      var second = e.from === n.id ? e.to : n.id;
-      h.push("<li class='antiitem'>" + (first === n.id ? esc(labelOf(first)) : nl(first)) + "<span class='op'>⊄</span>" + (second === n.id ? esc(labelOf(second)) : nl(second)) + " <span class='th'>— " + esc(e.theorem) + "</span></li>");
+  var op = { out: "⊂", in: "⊂", eq: "=", iso: "≃", part: "· éléments ⊆ ·", disj: "∩ = ∅", anti: "⊄", conj: "⊆?" };
+  var any = false;
+  groups.forEach(function (g) {
+    var list = g[2]; if (!list.length) { return; }
+    any = true;
+    h.push("<div class='sub'>" + g[1] + " (" + list.length + ")</div><ul>");
+    list.forEach(function (e) {
+      h.push("<li" + (g[0] === "anti" || g[0] === "part" || g[0] === "conj" ? " class='antiitem'" : "") + ">" + (e.from === n.id ? esc(labelOf(e.from)) : nl(e.from)) +
+        "<span class='op'" + (g[0] === "conj" ? " style='color:#b8741a'" : "") + ">" + op[g[0]] + "</span>" + (e.to === n.id ? esc(labelOf(e.to)) : nl(e.to)) +
+        " <span class='th'>— </span>" + elink(e) + "</li>");
     });
     h.push("</ul>");
-  }
-  if (parts.length) {
-    h.push("<h3>Liens « partie de »</h3><ul>");
-    parts.forEach(function (e) {
-      h.push("<li class='antiitem'>" + esc(labelOf(e.from)) + "<span class='op'>· éléments ⊆ ·</span>" + esc(labelOf(e.to)) + " <span class='th'>— " + esc(e.theorem) + "</span></li>");
+  });
+  var act = activeContextsFor([n.id]);
+  act.forEach(function (a) {
+    var list = a.ctx.edges || [];
+    if (!list.length) { return; }
+    any = true;
+    h.push("<div class='sub'>Dans le contexte « " + esc(a.ctx.label) + " » (" + list.length + ")</div><ul>");
+    list.forEach(function (e) {
+      var o = e.kind === "anti" ? "⊄" : e.kind === "equivalence" ? "=" : e.kind === "disjoint" ? "∩ = ∅" : e.kind === "isomorphisme" ? "≃" : "⊂";
+      h.push("<li>" + esc(labelOf(e.from)) + "<span class='op'>" + o + "</span>" + esc(labelOf(e.to)) + " <span class='th'>— </span>" + elink(e, a.ctx.id) + "</li>");
     });
     h.push("</ul>");
-  }
-  var conj = [];
-  GRAPH.edges.forEach(function (e) { if (e.kind === "conjecture" && (e.from === n.id || e.to === n.id)) { conj.push(e); } });
-  if (conj.length) {
-    h.push("<h3>Conjectures voisines</h3><ul>");
-    conj.forEach(function (e) {
-      var first = e.from === n.id ? n.id : e.to;
-      var second = e.from === n.id ? e.to : n.id;
-      h.push("<li class='antiitem'>" + esc(labelOf(first)) + "<span class='op' style='color:#b8741a'>⊆?</span>" + esc(labelOf(second)) + " <span class='th'>— " + esc(e.theorem) + "</span></li>");
-    });
-    h.push("</ul>");
-  }
+  });
+  if (!any) { h.push("<p class='pempty'>Aucun théorème n'est relié à cet ensemble.</p>"); }
+  return h.join("");
+}
+function nodeFormHtml(n) {
+  var list = formulasFor(n.id);
+  if (!list.length) { return "<p class='pempty'>Aucune formule n'est rattachée à cet ensemble ni à ceux qui le contiennent.</p>"; }
+  return "<div style='margin:0 -14px'>" + fpanelHtml(n.label, n.id, list, true) + "</div>";
+}
+function nodeCrumbHtml(n) {
+  var path = crumbPath(n.id);
+  if (!path.length) { return "<p class='pempty'>Aucun chemin d'inclusions ne relie cet ensemble à « Ensembles ».</p>"; }
+  var h = ["<div class='sub' style='margin-top:4px'>Chemin vers « Ensembles »</div>"];
+  path.forEach(function (p, i) {
+    var last = i === path.length - 1;
+    h.push("<div class='crl' style='padding-left:" + Math.min(i, 10) * 14 + "px'>" + (i ? "<span class='arr'>↳</span>" : "") +
+      (last ? "<b>" + esc(labelOf(p)) + "</b>" : nl(p)) + "</div>");
+  });
+  return h.join("");
+}
+function nodeHtml(n) {
+  var nthm = 0;
+  GRAPH.edges.forEach(function (e) { if (e.from === n.id || e.to === n.id) { nthm++; } });
+  var nform = formulasFor(n.id).length;
+  var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
+  var cur = activeTab("n", tabs), h = [];
+  h.push(vig(nodeKindLabel(n), "var(--blue)", n.label, n.domain, n.domain + (n.family ? " · " + famLabel(n.family) : "")));
+  h.push("<span data-sel='n:" + esc(n.id) + "' hidden></span>");
+  h.push(tabsHtml("n", tabs));
+  h.push("<div class='body'>");
+  h.push(cur === "thm" ? nodeThmHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : nodeDescHtml(n));
   h.push("</div>");
   return h.join("");
 }
 
+function proofHtml(e) {
+  var h = [], any = false;
+  if (e.preuve) { any = true; h.push("<div class='statement'>" + esc(e.preuve) + "</div>"); }
+  if (e.kind === "anti" && e.counterexample) { any = true; h.push("<div class='ce'><b>Preuve de la non-inclusion.</b> Il suffit d'un contre-exemple : " + esc(e.counterexample) + "</div>"); }
+  if (e.strict && e.strictnessExample) { any = true; h.push("<div class='ce ok'><b>L'inclusion est stricte.</b> " + esc(e.strictnessExample) + "</div>"); }
+  if (e.depth === "définitoire") { any = true; h.push("<div class='card'>Inclusion définitoire : elle découle directement des définitions des deux ensembles, sans résultat supplémentaire.</div>"); }
+  var q = encodeURIComponent((e.theorem || "") + " démonstration");
+  var links = [];
+  if (e.preuveUrl) { links.push("<a class='chip mlink' href='" + esc(e.preuveUrl) + "' target='_blank' rel='noreferrer'>↗ Preuve</a>"); }
+  if (e.mathlib) { links.push("<a class='chip mlink' href='" + esc(e.mathlib) + "' target='_blank' rel='noreferrer'>↗ Mathlib (preuve formalisée)</a>"); }
+  if (e.kind !== "anti" && e.depth !== "définitoire") {
+    links.push("<a class='chip mlink' href='https://fr.wikipedia.org/w/index.php?search=" + encodeURIComponent(e.theorem || "") + "' target='_blank' rel='noreferrer'>↗ Wikipédia</a>");
+    links.push("<a class='chip mlink' href='https://www.google.com/search?q=" + q + "' target='_blank' rel='noreferrer'>↗ Chercher la preuve</a>");
+    if (!e.preuve && !e.preuveUrl && !e.mathlib) { h.push("<p class='pempty'>La preuve n'est pas rédigée dans ce graphe. Elle se trouve dans les références suivantes :</p>"); }
+  }
+  if (links.length) { any = true; h.push("<div class='chips'>" + links.join("") + "</div>"); }
+  if (!any) { h.push("<p class='pempty'>Pas de preuve rédigée pour cette arête.</p>"); }
+  return h.join("");
+}
 function edgeHtml(e) {
   var a = nodeById(e.from), b = nodeById(e.to);
   var KX = { inclusion: ["subseteq", "⊆", "Théorème", "var(--pink)"], conjecture: ["subseteq", "⊆", "Conjecture", "var(--accent)"], equivalence: ["equiv", "=", "Équivalence", "var(--green)"],
@@ -562,21 +637,30 @@ function edgeHtml(e) {
   var lat = kx[0], opTxt = kx[1], tag = kx[2], tagColor = kx[3];
   var tail = e.kind === "disjoint" ? " = \\varnothing" : "";
   var dom = e.domain || (a && a.domain) || (b && b.domain) || "";
-  var h = [];
+  var tabs = [["desc", "Description"], ["A", "Ensemble A"], ["B", "Ensemble B"], ["proof", "Preuve"]];
+  var cur = activeTab("e", tabs), h = [];
   h.push(vig(tag, tagColor, e.theorem || opTxt, dom));
+  h.push("<span data-sel='e:" + esc(e.id) + "' hidden></span>");
+  h.push(tabsHtml("e", tabs));
   h.push("<div class='body'>");
-  h.push("<div class='chips'>" + (e.mathlib ? "<a class='chip mlink' href='" + esc(e.mathlib) + "' target='_blank' rel='noreferrer'>↗ Mathlib</a>" : "") + "</div>");
-  h.push("<div class='statement'>" + esc(e.statement) + "</div>");
-  h.push("<div class='rel'>\\(" + ((a && a.property) || esc(labelOf(e.from))) + " \\" + lat + " " + ((b && b.property) || esc(labelOf(e.to))) + tail + "\\)</div>");
-  if (e.kind === "anti" && e.counterexample) {
-    h.push("<div class='ce'><b>Contre-exemple.</b> " + esc(e.counterexample) + "</div>");
+  if (cur === "A" || cur === "B") {
+    var n = cur === "A" ? a : b, id = cur === "A" ? e.from : e.to;
+    h.push("<div class='abox'><h4>" + (n ? esc(n.label) : esc(labelOf(id))) + "</h4><span class='note' style='margin:0'>Ensemble " + cur + " : " + (cur === "A" ? "le plus petit (point de départ de l'arête)" : "le plus grand (point d'arrivée de l'arête)") + ".</span> " + nl(id) + "</div>");
+    h.push(n ? nodeDescHtml(n) : "<p class='pempty'>Fiche introuvable.</p>");
+  } else if (cur === "proof") {
+    h.push(proofHtml(e));
+  } else {
+    h.push("<div class='statement'>" + esc(e.statement) + "</div>");
+    h.push("<div class='rel'>\\(" + ((a && a.property) || esc(labelOf(e.from))) + " \\" + lat + " " + ((b && b.property) || esc(labelOf(e.to))) + tail + "\\)</div>");
+    if (e.kind === "anti" && e.counterexample) {
+      h.push("<div class='ce'><b>Contre-exemple.</b> " + esc(e.counterexample) + "</div>");
+    }
+    if (e.strict && e.strictnessExample) {
+      h.push("<div class='ce ok'><b>Inclusion stricte.</b> " + esc(e.strictnessExample) + "</div>");
+    }
+    if (e.kind === "isomorphisme" && e.structure) { h.push("<div class='card'><b>Structure.</b> " + esc(e.structure) + "</div>"); }
+    if (e.notes) { h.push("<p class='note'>" + esc(e.notes) + "</p>"); }
   }
-  if (e.strict && e.strictnessExample) {
-    h.push("<div class='ce ok'><b>Inclusion stricte.</b> " + esc(e.strictnessExample) + "</div>");
-  }
-  if (e.kind === "isomorphisme" && e.structure) { h.push("<div class='card'><b>Structure.</b> " + esc(e.structure) + "</div>"); }
-  if (e.notes) { h.push("<p class='note'>" + esc(e.notes) + "</p>"); }
-  h.push("<p class='note'>" + esc(labelOf(e.from)) + " → " + esc(labelOf(e.to)) + "</p>");
   h.push("</div>");
   return h.join("");
 }
@@ -680,7 +764,7 @@ function goToNode2d(id) {
   if (!c || !c.length) { return; }
   markNav("n", id);
   if (c.hidden && c.hidden()) { return; }
-  showPanel(nodeHtml(c.data())); showFormulas(id);
+  showPanel(nodeHtml(c.data())); hideFormulas();
   if (!CTX_MODE) { focusSubsets(c); }
   cy.animate({ center: { eles: c }, duration: 400 });
 }
@@ -697,7 +781,31 @@ function goToEdge2d(id) {
   if (!CTX_MODE) { focusSubsets(c.source()); }
   cy.animate({ fit: { eles: c.source().union(c.target()), padding: 120 }, duration: 400 });
 }
-window.goToEdge = function (id) { goToEdge2d(id); };
+function ctxEdgeById(id) {
+  var r = null;
+  ((CONTEXTES && CONTEXTES.contexts) || []).forEach(function (c) { (c.edges || []).forEach(function (e) { if (e.id === id) { r = e; } }); });
+  return r;
+}
+window.goToEdge = function (id) {
+  if (cy && cy.getElementById(id).length) { goToEdge2d(id); return; }
+  var e = ctxEdgeById(id) || (GRAPH.edges.filter(function (x) { return x.id === id; })[0]);
+  if (e) { markNav("e", id); showPanel(edgeHtml(ctxEdgeData(e))); hideFormulas(); }
+};
+document.addEventListener("click", function (ev) {
+  var t = ev.target.closest && ev.target.closest("#panel .ptab");
+  if (t) {
+    var bar = t.parentNode, k = bar.getAttribute("data-k"), m = /^(n|e):(.*)$/.exec((document.querySelector("#panel [data-sel]") || { getAttribute: function () { return ""; } }).getAttribute("data-sel") || "");
+    PTAB[k] = t.getAttribute("data-tab");
+    if (!m) { return; }
+    var wasPrev = PREVIEWING; PREVIEWING = false;
+    if (m[1] === "n") { var n = nodeById(m[2]); if (n) { showPanel(nodeHtml(n)); } }
+    else { var e = ctxEdgeById(m[2]) || GRAPH.edges.filter(function (x) { return x.id === m[2]; })[0]; if (e) { showPanel(edgeHtml(ctxEdgeData(e))); } }
+    PREVIEWING = wasPrev;
+    return;
+  }
+  var l = ev.target.closest && ev.target.closest("a.elink");
+  if (l) { ev.preventDefault(); window.goToEdge(l.getAttribute("data-eid")); }
+});
 
 // ---- Fenêtre de recherche (à gauche) : étiquette + titre, clic = redirection ----
 function fold(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -804,7 +912,7 @@ function rebuild() {
     var n = ev.target;
     if (n.hasClass("ctxobj")) { showPanel(objHtml(n.data())); showFormulas(n.id()); return; }
     showPanel(nodeHtml(n.data()));
-    showFormulas(n.id());
+    hideFormulas();
     markNav("n", n.id());
     if (CTX_MODE) { toggleCtx(n.id()); } else { focusSubsets(n); }
   });
@@ -1093,10 +1201,10 @@ function formulasFor(id) {
   return res;
 }
 
-function fpanelHtml(label, id, list) {
+function fpanelHtml(label, id, list, noHead) {
   var qlab = {}, h = [];
   ((FORMULES && FORMULES.nodes) || []).forEach(function (n) { if (n.kind === "quantité") { qlab[n.id] = n.label; } });
-  h.push("<div class='fhead'><div><div class='ftag2'>Formules</div><div class='fsub'>" + esc(label) + " · " + list.length + (list.length > 1 ? " formules" : " formule") + "</div></div><button class='fclose' title='Fermer'>✕</button></div>");
+  if (!noHead) { h.push("<div class='fhead'><div><div class='ftag2'>Formules</div><div class='fsub'>" + esc(label) + " · " + list.length + (list.length > 1 ? " formules" : " formule") + "</div></div><button class='fclose' title='Fermer'>✕</button></div>"); }
   list.forEach(function (x) {
     var f = x.f, ds = domainStyle(f.domain), sym = DOMAIN_SYMBOL[f.domain] || "·";
     var termes = ((FORMULES.edges || [])).filter(function (e) { return e.to === f.id; }).map(function (e) { return qlab[e.from] || e.from; });
@@ -1179,7 +1287,7 @@ window.previewStart = function (kind, id) {
   PREVIEWING = true;
   try {
     if (kind === "n") {
-      showPanel(nodeHtml(c.data())); showFormulas(id);
+      showPanel(nodeHtml(c.data())); hideFormulas();
       if (is3d) { window.__hover3d.focus(id); } else { focusSubsets(c); }
     } else { showPanel(edgeHtml(c.data())); hideFormulas(); }
     PREVIEW_ON = true;
