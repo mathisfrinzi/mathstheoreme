@@ -1199,6 +1199,11 @@ window.previewEnd = function () {
     } finally { PREVIEWING = false; }
   }, 110);
 };
+// Quand la souris quitte la fenêtre ou le graphe sans passer par un autre élément, le mouseout du nœud ne part pas : on rend la fiche de base.
+document.documentElement.addEventListener("mouseleave", function () { window.previewEnd(); });
+document.addEventListener("mouseout", function (ev) { if (!ev.relatedTarget) { window.previewEnd(); } });
+window.addEventListener("blur", function () { window.previewEnd(); });
+document.getElementById("cywrap").addEventListener("mouseleave", function () { window.previewEnd(); });
 showPanel(defaultPanel());
 rebuild();
 setTimeout(applyHash, 900);
