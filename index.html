@@ -581,14 +581,81 @@ function nodeFormHtml(n) {
   if (!list.length) { return "<p class='pempty'>Aucune formule n'est rattachée à cet ensemble ni à ceux qui le contiennent.</p>"; }
   return "<div style='margin:0 -14px'>" + fpanelHtml(n.label, n.id, list, true) + "</div>";
 }
+// Classes d'une collection : en remontant les inclusions (et les équivalences,
+// qui relient des collections égales), on atteint les sommets de la hiérarchie.
+// Une collection appartient à toutes les classes qu'elle atteint : on affiche la
+// liste de ces classes, puis un chemin par classe. Des collections reliées par
+// des inclusions dans les deux sens ou par une équivalence forment un même
+// niveau (composante fortement connexe), fusionné pour définir les sommets.
+var CLASSDATA = { key: "", comp: null, sink: null, ups: null };
+function classData() {
+  var key = GRAPH.nodes.length + ":" + GRAPH.edges.length;
+  if (CLASSDATA.key === key) { return CLASSDATA; }
+  var ups = {};
+  GRAPH.edges.forEach(function (e) {
+    if (e.kind === "inclusion" || e.kind === "partie") { (ups[e.from] = ups[e.from] || []).push(e.to); }
+    else if (e.kind === "equivalence" || e.kind === "isomorphisme") {
+      (ups[e.from] = ups[e.from] || []).push(e.to); (ups[e.to] = ups[e.to] || []).push(e.from);
+    }
+  });
+  var idx = {}, low = {}, on = {}, st = [], comp = {}, cnt = 0;
+  GRAPH.nodes.forEach(function (nd) {
+    if (idx[nd.id] !== undefined) { return; }
+    var work = [[nd.id, 0]];
+    idx[nd.id] = low[nd.id] = cnt++; st.push(nd.id); on[nd.id] = 1;
+    while (work.length) {
+      var fr = work[work.length - 1][0], list = ups[fr] || [];
+      if (work[work.length - 1][1] < list.length) {
+        var w = list[work[work.length - 1][1]]; work[work.length - 1][1]++;
+        if (idx[w] === undefined) { idx[w] = low[w] = cnt++; st.push(w); on[w] = 1; work.push([w, 0]); }
+        else if (on[w]) { low[fr] = Math.min(low[fr], idx[w]); }
+      } else {
+        work.pop();
+        if (work.length) { var pv = work[work.length - 1][0]; low[pv] = Math.min(low[pv], low[fr]); }
+        if (low[fr] === idx[fr]) {
+          var x;
+          do { x = st.pop(); on[x] = 0; comp[x] = fr; } while (x !== fr);
+        }
+      }
+    }
+  });
+  var sink = {};
+  GRAPH.nodes.forEach(function (nd) { sink[comp[nd.id]] = true; });
+  GRAPH.edges.forEach(function (e) {
+    if ((e.kind === "inclusion" || e.kind === "partie") && comp[e.from] !== comp[e.to]) { sink[comp[e.from]] = false; }
+  });
+  CLASSDATA = { key: key, comp: comp, sink: sink, ups: ups };
+  return CLASSDATA;
+}
 function nodeCrumbHtml(n) {
-  var path = crumbPath(n.id);
-  if (!path.length) { return "<p class='pempty'>Aucun chemin d'inclusions ne relie cet ensemble à « Ensembles ».</p>"; }
-  var h = ["<div class='sub' style='margin-top:4px'>Chemin vers « Ensembles »</div>"];
-  path.forEach(function (p, i) {
-    var last = i === path.length - 1;
-    h.push("<div class='crl' style='padding-left:" + Math.min(i, 10) * 14 + "px'>" + (i ? "<span class='arr'>↳</span>" : "") +
-      (last ? "<b>" + esc(labelOf(p)) + "</b>" : nl(p)) + "</div>");
+  var cd = classData();
+  if (cd.sink[cd.comp[n.id]]) { return "<p class='pempty'>Cette collection est au sommet d'une hiérarchie : aucune classe ne la surplombe.</p>"; }
+  var dist = {}, par = {}, q = [n.id], reps = {};
+  dist[n.id] = 0;
+  for (var i = 0; i < q.length; i++) {
+    var list = cd.ups[q[i]] || [];
+    for (var j = 0; j < list.length; j++) {
+      var y = list[j];
+      if (dist[y] === undefined) {
+        dist[y] = dist[q[i]] + 1; par[y] = q[i]; q.push(y);
+        var c = cd.comp[y];
+        if (cd.sink[c] && reps[c] === undefined) { reps[c] = y; }
+      }
+    }
+  }
+  var classes = [];
+  for (var k in reps) { classes.push(reps[k]); }
+  classes.sort(function (a, b) { return labelOf(a) < labelOf(b) ? -1 : labelOf(a) > labelOf(b) ? 1 : 0; });
+  var h = ["<div class='sub' style='margin-top:4px'>Classes : " + classes.map(function (c2) { return nl(c2); }).join(" · ") + "</div>"];
+  classes.forEach(function (c3) {
+    var path = [c3], x = c3, g = 0;
+    while (x !== n.id && g++ < 200) { x = par[x]; path.push(x); }
+    h.push("<div class='sub' style='margin-top:10px'>Chemin vers « " + esc(labelOf(c3)) + " »</div>");
+    path.forEach(function (p, i) {
+      var last = i === path.length - 1;
+      h.push("<div class='crl' style='padding-left:" + Math.min(i, 10) * 14 + "px'>" + (i ? "<span class='arr'>↳</span>" : "") +
+        (last ? "<b>" + esc(labelOf(p)) + "</b>" : nl(p)) + "</div>");
+    });
   });
   return h.join("");
 }
