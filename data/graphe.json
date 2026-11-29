@@ -36505,6 +36505,250 @@
       "description": "Les fonctions de MacLane : leurs dérivées successives s'approchent, uniformément sur tout compact, de n'importe quelle fonction entière choisie à l'avance. L'existence de telles fonctions (MacLane 1952, via les familles normales de Montel) est l'un des deux théorèmes fondateurs de l'hypercyclicité, avec les translations de Birkhoff (1929).",
       "example": "Une fonction entière f telle que pour toute fonction entière g, une suite de dérivées f⁽ⁿᵏ⁾ converge vers g sur tout disque.",
       "notes": "Ce sont exactement les vecteurs hypercycliques de l'opérateur de dérivation complexe (ODC1). Elles forment une partie dense (Gδ) mais d'intérieur vide de H(ℂ) : dense car l'orbite d'une fonction de MacLane est encore faite de fonctions de MacLane ; d'intérieur vide car les polynômes, denses par Taylor, n'y appartiennent jamais."
+    },
+    {
+      "id": "MOTS",
+      "nature": "classe",
+      "card": "classe",
+      "label": "Mots sur un alphabet",
+      "family": "ensembles",
+      "domain": "théorie des langages",
+      "property": "\\{\\, w \\mid \\exists \\Sigma \\text{ alphabet},\\ w \\text{ suite finie d'éléments de } \\Sigma \\,\\}",
+      "description": "Tous les mots, sur tous les alphabets : les suites finies de lettres dont les langages sont faits, et dont les messages de la théorie de l'information sont composés.",
+      "example": "abbab, sur l'alphabet {a, b}.",
+      "notes": "Classe comme « Langages » : l'alphabet n'est pas borné. Ajouté avec le lot théorie de l'information, à la demande de Mathis."
+    },
+    {
+      "id": "TISRC",
+      "nature": "ensemble",
+      "card": "continu",
+      "label": "Lois de probabilité sur un alphabet fini",
+      "family": "probabilités",
+      "domain": "théorie de l'information",
+      "property": "\\{\\, p = (p_a)_{a \\in A},\\ A \\text{ alphabet fini} \\mid p_a \\ge 0,\\ \\sum_{a \\in A} p_a = 1 \\,\\}",
+      "description": "Les sources sans mémoire de Shannon : chaque lettre est tirée indépendamment selon la loi p. L'entropie H(p) = −Σ p_a log₂ p_a mesure l'information par lettre, et le théorème du codage de source (1948) dit qu'aucun code préfixe ne compresse en moyenne sous H(p) bits par lettre.",
+      "example": "(1/2, 1/4, 1/4) sur {a, b, c} : entropie 1,5 bit par lettre.",
+      "notes": "Premier maillon de la théorie de l'information dans le graphe, à la demande de Mathis."
+    },
+    {
+      "id": "TICAN",
+      "nature": "ensemble",
+      "card": "continu",
+      "label": "Canaux discrets sans mémoire",
+      "family": "probabilités",
+      "domain": "théorie de l'information",
+      "property": "\\{\\, W = (W(y \\mid x))_{x \\in \\mathcal{X},\\ y \\in \\mathcal{Y}},\\ \\mathcal{X}, \\mathcal{Y} \\text{ alphabets finis} \\mid W(y \\mid x) \\ge 0,\\ \\sum_{y} W(y \\mid x) = 1 \\,\\}",
+      "description": "Les canaux de Shannon : à chaque entrée x une loi de sortie W(·|x), indépendante du passé. Le second théorème de Shannon (1948) donne leur capacité C = max I(X ; Y) : transmission fiable possible sous C bits par usage, impossible au-delà.",
+      "example": "le canal binaire symétrique BSC(p) : chaque bit transmis est retourné avec la probabilité p."
+    },
+    {
+      "id": "TICOD",
+      "nature": "classe",
+      "card": "classe",
+      "label": "Codes préfixes",
+      "family": "ensembles",
+      "domain": "théorie de l'information",
+      "property": "\\{\\, C \\mid \\exists \\Sigma \\text{ alphabet},\\ C \\subseteq \\Sigma^{*} \\text{ fini},\\ \\forall u \\ne v \\in C,\\ u \\text{ n'est pas un préfixe de } v \\,\\}",
+      "description": "Les codes décodables instantanément : aucun mot du code n'est le début d'un autre, la fin d'un mot se lit dès qu'il est complet. L'inégalité de Kraft les relie aux suites de longueurs, et le théorème du codage de source montre qu'ils atteignent l'entropie de la source.",
+      "example": "{0, 10, 110, 111} : chaque mot se termine dès qu'il est complet."
+    },
+    {
+      "id": "TIPD",
+      "nature": "ensemble",
+      "card": "continu",
+      "label": "Problèmes de décision",
+      "family": "ensembles",
+      "domain": "théorie de la complexité",
+      "property": "\\{\\, L \\subseteq \\{0,1\\}^{*} \\mid L \\text{ est l'ensemble des instances à réponse oui d'une question de décision, codées en binaire} \\,\\}",
+      "description": "Les questions à réponse oui/non, codées en binaire : un problème de décision est un langage — c'est la convention qui fonde la théorie de la calculabilité et de la complexité.",
+      "example": "PRIMES : l'ensemble des nombres premiers, écrits en base 2."
+    },
+    {
+      "id": "TIP",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "label": "Problèmes de décision solubles en temps polynomial (P)",
+      "family": "ensembles",
+      "domain": "théorie de la complexité",
+      "property": "\\{\\, L \\subseteq \\{0,1\\}^{*} \\mid \\exists \\text{ machine de Turing } M, k \\ge 1 : M \\text{ décide } L \\text{ en temps } O(n^{k}) \\,\\}",
+      "description": "Les problèmes qu'un algorithme résout en temps polynomial dans la taille de l'entrée : la classe P. On conjecture que P ≠ NP — la question, ouverte depuis 1971, est l'un des sept problèmes du prix du millénaire.",
+      "example": "la connexité d'un graphe ; PRIMES (Agrawal–Kayal–Saxena, 2002)."
+    },
+    {
+      "id": "TINP",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "label": "Problèmes de décision vérifiables en temps polynomial (NP)",
+      "family": "ensembles",
+      "domain": "théorie de la complexité",
+      "property": "\\{\\, L \\subseteq \\{0,1\\}^{*} \\mid \\exists \\text{ machine } V, k \\ge 1 : x \\in L \\Leftrightarrow \\exists y, |y| \\le n^{k},\\ V \\text{ accepte } (x, y) \\text{ en temps } O(n^{k}) \\,\\}",
+      "description": "Les problèmes dont une preuve se vérifie en temps polynomial, même quand la solution est longue à trouver : la classe NP, cadre du problème P = NP.",
+      "example": "SAT : satisfaisabilité d'une formule booléenne (Cook–Levin, 1971)."
+    },
+    {
+      "id": "TINPC",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "label": "Problèmes NP-complets",
+      "family": "ensembles",
+      "domain": "théorie de la complexité",
+      "property": "\\{\\, L \\subseteq \\{0,1\\}^{*},\\ L \\in \\mathrm{NP} \\mid \\forall L' \\in \\mathrm{NP},\\ L' \\le_{p} L \\,\\}",
+      "description": "Les problèmes aussi durs que tout NP, au sens de la réduction polynomiale de Karp : si l'un d'eux est dans P, alors P = NP. Cook–Levin (1971) a montré que SAT en fait partie, ouvrant la liste des milliers de problèmes NP-complets connus.",
+      "example": "SAT, 3-SAT, le voyageur de commerce (version décision)."
+    },
+    {
+      "id": "MAR",
+      "label": "Martingales à temps discret",
+      "family": "suites aléatoires",
+      "domain": "théorie de la mesure",
+      "nature": "ensemble",
+      "card": "pot1",
+      "property": "{\\, (X_n)_{n \\ge 0} \\text{ suite de variables aléatoires réelles} \\mid \\forall n,\\ X_n \\text{ intégrable},\\ \\mathbb{E}[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n \\,}",
+      "description": "Les suites aléatoires équitables : la meilleure prédiction de demain au vu du passé est la valeur d'aujourd'hui.",
+      "example": "La fortune d'un joueur dans un jeu équitable : en espérance, sa mise ne lui fait rien gagner."
+    },
+    {
+      "id": "BRW",
+      "label": "Marches aléatoires centrées sur ℤ",
+      "family": "suites aléatoires",
+      "domain": "théorie de la mesure",
+      "nature": "ensemble",
+      "card": "continu",
+      "property": "{\\, (S_n)_{n \\ge 0} \\text{ suite} \\mid S_0 = 0,\\ S_n = X_1 + \\cdots + X_n,\\ (X_i) \\text{ indépendantes identiquement distribuées},\\ X_i \\in \\mathbb{Z},\\ \\mathbb{E}[X_i] = 0 \\,}",
+      "description": "Les sommes de pas indépendants centrés à valeurs entières : la discrétisation la plus simple du mouvement brownien.",
+      "example": "La marche simple symétrique : chaque pas vaut +1 ou −1 avec probabilité un demi."
+    },
+    {
+      "id": "BRWN",
+      "label": "Lois du mouvement brownien",
+      "family": "processus",
+      "domain": "théorie de la mesure",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "property": "{\\, \\mathbb{P} \\text{ loi de } (B_t)_{t \\ge 0} \\mid (B_t) \\text{ mouvement brownien standard de dimension } d,\\ d \\ge 1 \\,}",
+      "description": "Les lois de Wiener, une par dimension : le comportement limite universel des marches aléatoires centrées.",
+      "example": "La loi du brownien réel : accroissements gaussiens indépendants, nul en zéro."
+    },
+    {
+      "id": "MPF",
+      "label": "Mesures de probabilité à support fini",
+      "family": "probabilités",
+      "domain": "théorie de la mesure",
+      "nature": "ensemble",
+      "card": "continu",
+      "property": "{\\, \\mu = \\sum_{a \\in A} m_a\\, \\delta_a \\mid A \\text{ partie finie de } \\mathbb{R},\\ m_a > 0,\\ \\sum_{a \\in A} m_a = 1 \\,}",
+      "description": "Les lois qui chargent un nombre fini de points : les briques discrètes de la statistique.",
+      "example": "La loi équirépartie sur un ensemble fini : chaque point porte la même masse."
+    },
+    {
+      "id": "LEMP",
+      "label": "Lois empiriques",
+      "family": "probabilités",
+      "domain": "théorie de la mesure",
+      "nature": "ensemble",
+      "card": "continu",
+      "property": "{\\, \\mu_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta_{x_i} \\mid n \\ge 1,\\ x_1, \\ldots, x_n \\in \\mathbb{R} \\,}",
+      "description": "La loi d'un échantillon observé : chaque point tire la même masse, la statistique la plus simple d'un nuage de données.",
+      "example": "Pour l'échantillon (1, 1, 3) : deux tiers de la masse en 1, un tiers en 3."
+    },
+    {
+      "id": "PROP",
+      "label": "Formules propositionnelles",
+      "family": "ensembles",
+      "domain": "logique mathématique",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "property": "{\\, w \\text{ mot sur } \\{\\neg, \\wedge, \\vee, \\rightarrow, (, ), p_0, p_1, \\ldots\\} \\mid w \\text{ formule bien construite} \\,}",
+      "description": "Les formules du calcul propositionnel : des mots bien parenthésés construits sur des variables de vérité et des connecteurs.",
+      "example": "La formule (p₀ ∧ ¬p₁) : une conjonction et une négation."
+    },
+    {
+      "id": "SATF",
+      "label": "Formules satisfaisables",
+      "family": "ensembles",
+      "domain": "logique mathématique",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "property": "{\\, f \\text{ formule propositionnelle} \\mid \\text{il existe une valuation rendant } f \\text{ vraie} \\,}",
+      "description": "Les formules qu'au moins une distribution de vérités satisfait : le cœur algorithmique du problème SAT.",
+      "example": "La variable p₀ : satisfaite par la valuation qui la rend vraie."
+    },
+    {
+      "id": "TAUT",
+      "label": "Tautologies",
+      "family": "ensembles",
+      "domain": "logique mathématique",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "property": "{\\, f \\text{ formule propositionnelle} \\mid f \\text{ vraie sous toute valuation} \\,}",
+      "description": "Les formules toujours vraies, quelles que soient les valeurs attribuées aux variables.",
+      "example": "La loi du tiers exclu : p₀ ∨ ¬p₀."
+    },
+    {
+      "id": "F1RA",
+      "label": "Formules du premier ordre du langage de l'arithmétique",
+      "family": "ensembles",
+      "domain": "logique mathématique",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "property": "{\\, w \\text{ mot sur } \\{0, s, +, \\times, =, \\neg, \\wedge, \\vee, \\rightarrow, \\forall, \\exists, (, ), v_0, v_1, \\ldots\\} \\mid w \\text{ formule bien construite} \\,}",
+      "description": "Les formules du premier ordre sur le langage de l'arithmétique de Peano : la syntaxe dans laquelle s'écrivent les énoncés sur ℕ.",
+      "example": "La formule ∀v₀ ∃v₁ (v₁ = s(v₀)) : chaque entier a un successeur."
+    },
+    {
+      "id": "VRAI",
+      "label": "Énoncés vrais dans le modèle standard de l'arithmétique",
+      "family": "ensembles",
+      "domain": "logique mathématique",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "property": "{\\, \\sigma \\text{ formule close du langage arithmétique} \\mid \\mathbb{N} \\models \\sigma \\,}",
+      "description": "Les énoncés vrais dans ℕ : la vérité sémantique, définie par le modèle standard et indépendante de toute écriture.",
+      "example": "L'énoncé ∀v₀ (v₀ + 0 = v₀) : l'addition par zéro ne change rien."
+    },
+    {
+      "id": "THPA",
+      "label": "Théorèmes de l'arithmétique de Peano",
+      "family": "ensembles",
+      "domain": "logique mathématique",
+      "nature": "ensemble",
+      "card": "denombrable",
+      "property": "{\\, \\sigma \\text{ formule close du langage arithmétique} \\mid \\exists \\text{ une démonstration de } \\sigma \\text{ depuis les axiomes de Peano} \\,}",
+      "description": "Les énoncés démontrables dans le système de Peano : la vérité atteignable par le seul calcul, enchaînement fini d'axiomes et de règles.",
+      "example": "La commutativité de l'addition : ∀v₀ ∀v₁ (v₀ + v₁ = v₁ + v₀)."
+    },
+    {
+      "id": "CHAL",
+      "label": "Solutions de l'équation de la chaleur",
+      "family": "équation de la chaleur",
+      "domain": "analyse des équations différentielles",
+      "nature": "ensemble",
+      "card": "continu",
+      "property": "{\\, u : \\Omega \\times \\mathbb{R}_+^* \\to \\mathbb{R} \\mid n \\geq 1,\\ \\Omega \\subseteq \\mathbb{R}^n \\text{ ouvert},\\ u \\in C^{\\infty},\\ \\partial_t u = \\Delta_x u \\,}",
+      "description": "Les solutions de l'équation de la chaleur : la diffusion lisse instantanément, la régularité jaillit d'une donnée initiale même rugueuse.",
+      "example": "Le noyau de la chaleur en dimension 1 : u(x, t) = (4πt)^(−1/2) exp(−x²/4t)."
+    },
+    {
+      "id": "DIRI",
+      "label": "Solutions du problème de Dirichlet",
+      "family": "fonctions harmoniques",
+      "domain": "analyse des équations différentielles",
+      "nature": "ensemble",
+      "card": "continu",
+      "property": "{\\, u : \\overline{\\Omega} \\to \\mathbb{R} \\mid n \\geq 1,\\ \\Omega \\subseteq \\mathbb{R}^n \\text{ ouvert borné},\\ u \\text{ continue},\\ \\Delta u = 0 \\text{ sur } \\Omega \\,}",
+      "description": "Les fonctions harmoniques prolongeables continûment au bord d'un ouvert borné : la température d'équilibre d'un plateau dont on fixe le pourtour.",
+      "example": "Sur le disque unité, la solution de bord f est donnée par la formule de Poisson."
+    },
+    {
+      "id": "DIREG",
+      "label": "Ouverts réguliers au sens du problème de Dirichlet",
+      "family": "parties de ℝⁿ",
+      "domain": "analyse des équations différentielles",
+      "nature": "ensemble",
+      "card": "continu",
+      "property": "{\\, \\Omega \\subseteq \\mathbb{R}^n \\text{ ouvert} \\mid n \\geq 1,\\ \\forall f \\in C(\\partial \\Omega),\\ \\exists u \\text{ solution du problème de Dirichlet de bord } f \\,}",
+      "description": "Les domaines où le problème de Dirichlet est toujours résoluble : pour chaque donnée continue au bord, une solution harmonique existe.",
+      "example": "Toute boule est régulière : la formule de Poisson résout le problème pour tout bord continu."
     }
   ],
   "edges": [
@@ -94240,6 +94484,512 @@
       "statement": "Un polynôme a un seul anneau de coefficients : un polynôme unitaire irréductible sur un corps fini vit dans K[X] avec K de caractéristique p, un polynôme complexe dans ℂ[X] de caractéristique 0 ; aucun élément n'est dans les deux.",
       "depth": "immédiat",
       "domain": "théorie des corps"
+    },
+    {
+      "id": "e30235",
+      "from": "Y33DB",
+      "to": "D2",
+      "kind": "inclusion",
+      "theorem": "Lisses à dérivées bornées",
+      "statement": "Une fonction dont toutes les dérivées sont bornées est en particulier de classe C^∞ : l'inclusion est définitoire, les bornes uniformes étant une condition supplémentaire.",
+      "depth": "définitoire",
+      "domain": "analyse réelle"
+    },
+    {
+      "id": "e30236",
+      "from": "Y33C0C",
+      "to": "FC",
+      "kind": "inclusion",
+      "theorem": "Continues à valeurs complexes",
+      "statement": "Une fonction continue de ℝ dans ℂ est une fonction continue entre espaces vectoriels normés : une fonction vectorielle continue. La limite nulle à l'infini est une condition supplémentaire.",
+      "depth": "définitoire",
+      "domain": "analyse harmonique"
+    },
+    {
+      "id": "e30237",
+      "from": "Y33C0R3",
+      "to": "Y37C0",
+      "kind": "inclusion",
+      "theorem": "ℝ³ est un ouvert de ℝ³",
+      "statement": "Une fonction continue de ℝ³ dans ℝ est une fonction continue sur un ouvert de ℝⁿ (n = 3, Ω = ℝ³) ; la limite nulle à l'infini est une condition supplémentaire.",
+      "depth": "définitoire",
+      "domain": "analyse réelle"
+    },
+    {
+      "id": "e30238",
+      "from": "Y37HHN",
+      "to": "Y37HAR",
+      "kind": "inclusion",
+      "theorem": "Encadrement de Harnack",
+      "statement": "Le théorème de Harnack encadre les valeurs d'une fonction harmonique positive sur la boule unité par des multiples explicites de sa valeur au centre ; les fonctions vérifiant cet encadrement se rattachent aux fonctions harmoniques sur un ouvert de ℝⁿ.",
+      "depth": "classique",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30239",
+      "from": "Y33DAE2",
+      "to": "APP",
+      "kind": "inclusion",
+      "theorem": "Une fonction est une application",
+      "statement": "Une fonction de ℝ² dans ℝ différentiable presque partout est d'abord une application entre deux ensembles ; la différentiabilité presque partout est une condition supplémentaire.",
+      "depth": "définitoire",
+      "domain": "analyse réelle"
+    },
+    {
+      "id": "e30240",
+      "from": "Y33H34",
+      "to": "H12",
+      "kind": "inclusion",
+      "theorem": "Échelle des exposants höldériens",
+      "statement": "Sur ℝ, une fonction globalement höldérienne d'exposant 3/4 est höldérienne de tout exposant inférieur : pour |x − y| ≥ 1 le rapport |f(x) − f(y)| / |x − y|^{1/2} se majore par C |x − y|^{1/4}, et pour |x − y| < 1 on a |x − y|^{3/4} ≤ |x − y|^{1/2}. Maillon de la chaîne des exposants : 1, 3/4, 1/2, 1/3, 1/4, 1/5.",
+      "depth": "immédiat",
+      "domain": "analyse réelle"
+    },
+    {
+      "id": "e30241",
+      "from": "Y33LPF2",
+      "to": "FAMP",
+      "kind": "inclusion",
+      "theorem": "Une classe de fonctions est une famille de parties",
+      "statement": "Une classe de fonctions L^p sur ℝ² est un ensemble de fonctions, chacune partie de ℝ² × ℝ : une famille de parties d'un ensemble.",
+      "depth": "définitoire",
+      "domain": "théorie de la mesure"
+    },
+    {
+      "id": "e30242",
+      "from": "Y33L6R3",
+      "to": "FAMP",
+      "kind": "inclusion",
+      "theorem": "Une classe de fonctions est une famille de parties",
+      "statement": "Une classe de fonctions L⁶ sur ℝ³ est un ensemble de fonctions, chacune partie de ℝ³ × ℝ : une famille de parties d'un ensemble.",
+      "depth": "définitoire",
+      "domain": "théorie de la mesure"
+    },
+    {
+      "id": "e30243",
+      "from": "Y35A3",
+      "to": "Y35W",
+      "kind": "inclusion",
+      "theorem": "Les poids A₃ sont des poids",
+      "statement": "Un poids A₃ de Muckenhoupt est en particulier un poids sur ℝ : la condition A₃ — moyennes de w et de w^{-1/2} bornées sur tout intervalle — est une propriété supplémentaire du poids.",
+      "depth": "définitoire",
+      "domain": "analyse harmonique"
+    },
+    {
+      "id": "e30244",
+      "from": "Y30BL1",
+      "to": "APP",
+      "kind": "inclusion",
+      "theorem": "Une suite est une application",
+      "statement": "Une suite de fonctions L¹ est une application de ℕ vers l'ensemble des fonctions intégrables de l'espace de mesure considéré : une application entre ensembles.",
+      "depth": "définitoire",
+      "domain": "théorie de la mesure"
+    },
+    {
+      "id": "e30245",
+      "from": "Y36INST",
+      "to": "PCAU",
+      "kind": "inclusion",
+      "theorem": "Un équilibre définit un problème de Cauchy",
+      "statement": "Un équilibre (f, x₀) d'un champ C¹ détermine le problème de Cauchy x′ = f(x), x(0) = x₀, dont la solution est constante égale à x₀ ; le même raccord définitoire que pour les équilibres stables.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30246",
+      "from": "Y11D",
+      "to": "COUP",
+      "kind": "inclusion",
+      "theorem": "Polynôme sur un corps fini : un couple",
+      "statement": "Un élément de la collection est un couple (K, P) formé d'un corps fini K et d'un polynôme unitaire irréductible P à coefficients dans K : un couple d'ensembles.",
+      "depth": "définitoire",
+      "domain": "théorie des corps"
+    },
+    {
+      "id": "e30247",
+      "from": "Y09SLH",
+      "to": "FAMP",
+      "kind": "inclusion",
+      "theorem": "Une suite exacte courte est une famille",
+      "statement": "Une suite exacte courte de complexes est une famille finie de morphismes entre complexes, chaque morphisme étant lui-même un ensemble de couples : une famille de parties d'un ensemble.",
+      "depth": "définitoire",
+      "domain": "topologie algébrique"
+    },
+    {
+      "id": "e30248",
+      "from": "Y09CAT",
+      "to": "ZRM1",
+      "kind": "inclusion",
+      "theorem": "Inclusion dans la collection de tous les ensembles",
+      "statement": "Tout élément de « Catégories » est une structure d'objets, de flèches et d'applications (source, but, composition) : un ensemble dans l'encodage de la théorie. Le hub des catégories rejoint le cercle-père du graphe.",
+      "depth": "définitoire",
+      "domain": "théorie des ensembles"
+    },
+    {
+      "id": "e30249",
+      "from": "Y09CPXC",
+      "to": "ZRM1",
+      "kind": "inclusion",
+      "theorem": "Inclusion dans la collection de tous les ensembles",
+      "statement": "Tout élément de « Complexes de chaînes de modules » est une famille de modules et d'applications : un ensemble dans l'encodage de la théorie. Le hub homologique rejoint le cercle-père du graphe.",
+      "depth": "définitoire",
+      "domain": "théorie des ensembles"
+    },
+    {
+      "id": "e30250",
+      "from": "Y08MOD",
+      "to": "ZRM1",
+      "kind": "inclusion",
+      "theorem": "Inclusion dans la collection de tous les ensembles",
+      "statement": "Tout module est un ensemble muni d'une action de son anneau de base : « Modules (sur un anneau) » ⊆ Ensembles est une inclusion définitoire. Le hub des modules rejoint le cercle-père du graphe.",
+      "depth": "définitoire",
+      "domain": "théorie des ensembles"
+    },
+    {
+      "id": "e30251",
+      "from": "Y33DIST",
+      "to": "ZRM1",
+      "kind": "inclusion",
+      "theorem": "Inclusion dans la collection de tous les ensembles",
+      "statement": "Toute distribution sur ℝ est une forme linéaire continue sur les fonctions test, donc un ensemble (de couples) dans l'encodage de la théorie : « Distributions sur ℝ » ⊆ Ensembles est définitoire.",
+      "depth": "définitoire",
+      "domain": "théorie des ensembles"
+    },
+    {
+      "id": "e30252",
+      "from": "Y37C0",
+      "to": "ZRM1",
+      "kind": "inclusion",
+      "theorem": "Inclusion dans la collection de tous les ensembles",
+      "statement": "Toute fonction continue sur un ouvert de ℝⁿ est un ensemble de couples — son graphe — dans l'encodage de la théorie : « Fonctions continues sur un ouvert de ℝⁿ » ⊆ Ensembles est définitoire.",
+      "depth": "définitoire",
+      "domain": "théorie des ensembles"
+    },
+    {
+      "id": "e30253",
+      "from": "Y09CFLC",
+      "to": "Y09CAT",
+      "kind": "inclusion",
+      "theorem": "Limites finies : des catégories",
+      "statement": "Une catégorie possédant toutes les limites et colimites finies est en particulier une catégorie : l'inclusion est définitoire.",
+      "depth": "définitoire",
+      "domain": "algèbre générale"
+    },
+    {
+      "id": "e30254",
+      "from": "Y09CMIT",
+      "to": "Y09CAT",
+      "kind": "inclusion",
+      "theorem": "Plongement exact : des catégories",
+      "statement": "Une catégorie à plongement exact pleinement fidèle dans R-Mod est en particulier une catégorie : l'inclusion est définitoire.",
+      "depth": "définitoire",
+      "domain": "algèbre générale"
+    },
+    {
+      "id": "e30255",
+      "from": "Y09CBAL",
+      "to": "Y09CAT",
+      "kind": "inclusion",
+      "theorem": "Catégories équilibrées : des catégories",
+      "statement": "Une catégorie équilibrée — dont tout épimorphisme et monomorphisme simultané est un isomorphisme — est en particulier une catégorie : l'inclusion est définitoire.",
+      "depth": "définitoire",
+      "domain": "algèbre générale"
+    },
+    {
+      "id": "e30256",
+      "from": "Y20PC",
+      "to": "CMLX",
+      "kind": "partie",
+      "theorem": "Ensemble des parties",
+      "statement": "Tout élément de « Parties de ℂ » est une partie de ℂ : c'est le lien entre 𝒫(ℂ) et le plan complexe lui-même, dans l'esprit de l'arête orange qui relie « Parties de ℝ » à la droite réelle (kind partie : A ⊆ 𝒫(B)).",
+      "depth": "définitoire",
+      "domain": "théorie des ensembles"
+    },
+    {
+      "id": "e30257",
+      "from": "LANG",
+      "to": "MOTS",
+      "kind": "partie",
+      "theorem": "Un langage est un ensemble de mots",
+      "statement": "Tout langage est un ensemble de mots sur un alphabet : le lien entre « Langages » et les lettres dont ils sont faits.",
+      "depth": "définitoire",
+      "domain": "théorie des langages"
+    },
+    {
+      "id": "e30258",
+      "from": "TISRC",
+      "to": "PMES",
+      "kind": "inclusion",
+      "theorem": "Une loi sur un alphabet fini est une mesure de probabilité",
+      "statement": "Une loi de probabilité sur un alphabet fini est une mesure de probabilité : les sources sans mémoire de Shannon sont des mesures de masse 1 sur un ensemble fini de lettres.",
+      "depth": "définitoire",
+      "domain": "théorie de l'information"
+    },
+    {
+      "id": "e30259",
+      "from": "TICAN",
+      "to": "STOC",
+      "kind": "inclusion",
+      "theorem": "Un canal discret sans mémoire est une matrice stochastique",
+      "statement": "Un canal discret sans mémoire est une matrice stochastique : la ligne x donne la loi de sortie quand l'entrée est x, les colonnes étant les sorties possibles.",
+      "depth": "définitoire",
+      "domain": "théorie de l'information"
+    },
+    {
+      "id": "e30260",
+      "from": "TICOD",
+      "to": "LANG",
+      "kind": "inclusion",
+      "theorem": "Un code préfixe est un langage",
+      "statement": "Un code préfixe est un langage : chaînon vers « Langages ».",
+      "depth": "définitoire",
+      "domain": "théorie de l'information"
+    },
+    {
+      "id": "e30261",
+      "from": "LANG",
+      "to": "TICOD",
+      "kind": "anti",
+      "theorem": "Préfixes imbriqués",
+      "statement": "Un langage n'est pas toujours un code préfixe : rien n'interdit qu'un mot soit le début d'un autre.",
+      "depth": "immédiat",
+      "domain": "théorie de l'information",
+      "counterexample": "le langage {a, ab} : le mot a est le début du mot ab, le décodage instantané échoue."
+    },
+    {
+      "id": "e30262",
+      "from": "TIPD",
+      "to": "LANG",
+      "kind": "inclusion",
+      "theorem": "Un problème de décision est un langage",
+      "statement": "Un problème de décision, codé en binaire, est un langage : l'ensemble de ses instances à réponse oui. C'est la convention qui fait de la théorie de la complexité un chapitre de la théorie des langages.",
+      "depth": "définitoire",
+      "domain": "théorie de la complexité"
+    },
+    {
+      "id": "e30263",
+      "from": "TIP",
+      "to": "TINP",
+      "kind": "inclusion",
+      "theorem": "P ⊆ NP",
+      "statement": "Un algorithme qui décide en temps polynomial vérifie aussi en temps polynomial : le certificateur ignore le certificat et simule l'algorithme. La réciproque, P = NP, est le problème ouvert le plus célèbre de l'informatique.",
+      "depth": "immédiat",
+      "domain": "théorie de la complexité"
+    },
+    {
+      "id": "e30264",
+      "from": "TINP",
+      "to": "TIPD",
+      "kind": "inclusion",
+      "theorem": "NP est faite de problèmes de décision",
+      "statement": "Tout problème vérifiable en temps polynomial est un problème de décision : NP vit dans le monde binaire des langages.",
+      "depth": "définitoire",
+      "domain": "théorie de la complexité"
+    },
+    {
+      "id": "e30265",
+      "from": "TINPC",
+      "to": "TINP",
+      "kind": "inclusion",
+      "theorem": "Un problème NP-complet est dans NP",
+      "statement": "Un problème NP-complet est d'abord un problème de NP : c'en est même le représentant le plus dur, au sens de la réduction polynomiale.",
+      "depth": "définitoire",
+      "domain": "théorie de la complexité"
+    },
+    {
+      "id": "e30266",
+      "from": "MAR",
+      "to": "SFR",
+      "kind": "inclusion",
+      "theorem": "Une martingale est une suite de fonctions",
+      "statement": "Une martingale à temps discret est une suite de variables aléatoires réelles, donc de fonctions mesurables : chaque terme est une fonction réelle sur l'espace probabilisé.",
+      "depth": "définitoire",
+      "domain": "théorie de la mesure"
+    },
+    {
+      "id": "e30267",
+      "from": "BRW",
+      "to": "MAR",
+      "kind": "inclusion",
+      "theorem": "Une marche aléatoire centrée est une martingale",
+      "statement": "Pour une marche centrée, l'espérance du pas suivant sachant le passé est nulle : la somme cumulée est une martingale.",
+      "depth": "immédiat",
+      "domain": "théorie de la mesure"
+    },
+    {
+      "id": "e30268",
+      "from": "BRWN",
+      "to": "KEX2",
+      "kind": "inclusion",
+      "theorem": "La loi du brownien est une loi de processus",
+      "statement": "Le mouvement brownien est un processus à trajectoires dans (ℝᵈ)^(ℝ₊) : sa loi est une mesure de probabilité sur les trajectoires, la mesure de Wiener.",
+      "depth": "définitoire",
+      "domain": "théorie de la mesure"
+    },
+    {
+      "id": "e30269",
+      "from": "SFR",
+      "to": "MAR",
+      "kind": "anti",
+      "theorem": "Une suite de fonctions réelles n'est pas toujours une martingale",
+      "statement": "La propriété de martingale exige le retour à l'équilibre en espérance conditionnelle : la plupart des suites de fonctions n'ont aucune raison d'y satisfaire.",
+      "depth": "immédiat",
+      "domain": "théorie de la mesure",
+      "counterexample": "La suite des constantes X_n = n : l'espérance conditionnelle de X_{n+1} vaut n + 1, jamais X_n."
+    },
+    {
+      "id": "e30270",
+      "from": "MPF",
+      "to": "PMES",
+      "kind": "inclusion",
+      "theorem": "Une loi à support fini est une mesure de probabilité",
+      "statement": "Une combinaison convexe finie de masses de Dirac est une mesure de probabilité, de masse totale 1.",
+      "depth": "définitoire",
+      "domain": "théorie de la mesure"
+    },
+    {
+      "id": "e30271",
+      "from": "LEMP",
+      "to": "MPF",
+      "kind": "inclusion",
+      "theorem": "Une loi empirique est à support fini",
+      "statement": "La loi empirique d'un échantillon de taille n charge au plus n points, chacun avec une masse multiple de 1/n.",
+      "depth": "définitoire",
+      "domain": "théorie de la mesure"
+    },
+    {
+      "id": "e30272",
+      "from": "MPF",
+      "to": "LEMP",
+      "kind": "anti",
+      "theorem": "Une loi à support fini n'est pas toujours une loi empirique",
+      "statement": "Les lois empiriques n'ont que des masses rationnelles : la plupart des lois finies échappent à ce cadre.",
+      "depth": "immédiat",
+      "domain": "théorie de la mesure",
+      "counterexample": "La loi de masse 1/√2 en 0 et 1 − 1/√2 en 1 : ses masses sont irrationnelles, aucune loi empirique ne peut les porter."
+    },
+    {
+      "id": "e30273",
+      "from": "PROP",
+      "to": "MOTS",
+      "kind": "inclusion",
+      "theorem": "Une formule propositionnelle est un mot",
+      "statement": "Les formules propositionnelles sont certains mots bien construits sur l'alphabet des connecteurs et des variables de vérité.",
+      "depth": "définitoire",
+      "domain": "logique mathématique"
+    },
+    {
+      "id": "e30274",
+      "from": "SATF",
+      "to": "PROP",
+      "kind": "inclusion",
+      "theorem": "Une formule satisfaisable est une formule",
+      "statement": "Satisfaisable ou non, une formule du calcul propositionnel reste d'abord une formule.",
+      "depth": "définitoire",
+      "domain": "logique mathématique"
+    },
+    {
+      "id": "e30275",
+      "from": "TAUT",
+      "to": "SATF",
+      "kind": "inclusion",
+      "theorem": "Une tautologie est satisfaisable",
+      "statement": "Vraie sous toute valuation, une tautologie l'est en particulier sous au moins une : l'ensemble des valuations n'est jamais vide.",
+      "depth": "immédiat",
+      "domain": "logique mathématique"
+    },
+    {
+      "id": "e30276",
+      "from": "SATF",
+      "to": "TAUT",
+      "kind": "anti",
+      "theorem": "Une formule satisfaisable n'est pas toujours une tautologie",
+      "statement": "Satisfaisable exige une valuation qui rende la formule vraie, tautologie les exige toutes : le second est strictement plus fort.",
+      "depth": "immédiat",
+      "domain": "logique mathématique",
+      "counterexample": "La variable p₀ : vraie si p₀ vaut 1, fausse sinon."
+    },
+    {
+      "id": "e30277",
+      "from": "F1RA",
+      "to": "MOTS",
+      "kind": "inclusion",
+      "theorem": "Une formule arithmétique est un mot",
+      "statement": "Les formules du langage de l'arithmétique sont des mots bien construits sur l'alphabet du premier ordre.",
+      "depth": "définitoire",
+      "domain": "logique mathématique"
+    },
+    {
+      "id": "e30278",
+      "from": "VRAI",
+      "to": "F1RA",
+      "kind": "inclusion",
+      "theorem": "Un énoncé vrai est une formule",
+      "statement": "Un énoncé vrai dans ℕ est en particulier une formule close bien construite du langage arithmétique.",
+      "depth": "définitoire",
+      "domain": "logique mathématique"
+    },
+    {
+      "id": "e30279",
+      "from": "THPA",
+      "to": "VRAI",
+      "kind": "inclusion",
+      "theorem": "Peano ne démontre que du vrai",
+      "statement": "Les axiomes de Peano sont vrais dans ℕ et les règles de déduction du premier ordre préservent la vérité : tout théorème est vrai dans le modèle standard.",
+      "depth": "facile",
+      "domain": "logique mathématique"
+    },
+    {
+      "id": "e30280",
+      "from": "VRAI",
+      "to": "THPA",
+      "kind": "anti",
+      "theorem": "Premier théorème d'incomplétude de Gödel",
+      "statement": "Si Peano est cohérente, il existe un énoncé vrai dans ℕ mais indémontrable dans Peano : la vérité arithmétique dépasse toute démonstration mécanisable.",
+      "depth": "profond",
+      "domain": "logique mathématique",
+      "counterexample": "La formule de Gödel G, qui affirme sa propre indémontrabilité dans Peano : vraie dans ℕ si Peano est cohérente, mais portée par aucun arbre de démonstration."
+    },
+    {
+      "id": "e30281",
+      "from": "F1RA",
+      "to": "THPA",
+      "kind": "anti",
+      "theorem": "Une formule n'est pas toujours un théorème",
+      "statement": "Presque toutes les formules bien construites ne sont pas démontrables : la syntaxe est vaste, la démonstration est rare.",
+      "depth": "immédiat",
+      "domain": "logique mathématique",
+      "counterexample": "La formule close 0 = 1 : bien construite, mais indémontrable puisque Peano est cohérente."
+    },
+    {
+      "id": "e30282",
+      "from": "CHAL",
+      "to": "Y37CINF",
+      "kind": "inclusion",
+      "theorem": "L'effet régularisant de la chaleur",
+      "statement": "Toute solution de l'équation de la chaleur est de classe C infini sur son domaine Ω × ℝ₊*, qui est un ouvert de ℝ^(n+1) : la diffusion lisse instantanément toute donnée initiale, même rugueuse.",
+      "depth": "classique",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30283",
+      "from": "DIRI",
+      "to": "Y37HAR",
+      "kind": "inclusion",
+      "theorem": "Une solution de Dirichlet est harmonique",
+      "statement": "Le problème de Dirichlet demande une fonction à laplacien nul dans l'ouvert : toute solution est une fonction harmonique.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30284",
+      "from": "DIREG",
+      "to": "OUVR",
+      "kind": "inclusion",
+      "theorem": "Un ouvert régulier est un ouvert",
+      "statement": "Un domaine régulier au sens de Dirichlet est en particulier une partie ouverte d'un espace topologique, ici de ℝⁿ.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
     }
   ]
 }
