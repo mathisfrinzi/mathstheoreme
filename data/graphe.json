@@ -36445,6 +36445,66 @@
       "example": "x ↦ 0.",
       "card": "fini:1",
       "notes": ""
+    },
+    {
+      "id": "ODR1",
+      "label": "Opérateurs de dérivation réelle",
+      "family": "opérateurs de dérivation",
+      "domain": "calcul différentiel",
+      "property": "\\{\\, \\frac{d}{dx} : f \\mapsto f' \\ \\text{sur les fonctions réelles d'une variable} \\,\\}",
+      "description": "L'opérateur fondamental du calcul différentiel : à une fonction il associe sa dérivée, fonction à son tour. Linéaire, de graphe fermé, mais jamais continu pour les topologies usuelles — c'est lui qui montre que la complétude est indispensable dans le théorème du graphe fermé.",
+      "example": "d/dx (xⁿ) = n xⁿ⁻¹ ; d/dx (eˣ) = eˣ.",
+      "notes": "Son image est le nœud DER « Fonctions dérivées », son domaine le nœud D « Fonctions dérivables ». Graphe fermé de (C¹, ‖·‖∞) dans (C⁰, ‖·‖∞) mais non continu : C¹ muni de la norme sup n'est pas complet, le théorème de Banach ne s'applique pas."
+    },
+    {
+      "id": "ODC1",
+      "label": "Opérateurs de dérivation complexe",
+      "family": "opérateurs de dérivation",
+      "domain": "holomorphie",
+      "property": "\\{\\, D : f \\mapsto f' \\ \\text{dérivée au sens complexe, sur les fonctions holomorphes} \\,\\}",
+      "description": "La dérivation au sens complexe : la limite se prend dans le plan complexe, l'opérateur est bien plus exigeant que son cousin réel. C'est le miracle de l'analyse complexe : il préserve l'holomorphie (la dérivée d'une holomorphe est holomorphe), il est continu pour la convergence compacte — et pourtant hypercyclique (MacLane 1952).",
+      "example": "D(z²) = 2z ; D(e^z) = e^z ; D(sin) = cos.",
+      "notes": "Sur les fonctions holomorphes, D coïncide avec ∂/∂z (Wirtinger), et l'holomorphie se lit sur l'opérateur conjugué : f holomorphe ⟺ ∂f/∂z̄ = 0 (le nœud CR1)."
+    },
+    {
+      "id": "ODW1",
+      "label": "Opérateurs de Wirtinger",
+      "family": "opérateurs de dérivation",
+      "domain": "holomorphie",
+      "property": "\\{\\, \\tfrac{1}{2}(\\partial_x - i \\partial_y), \\ \\tfrac{1}{2}(\\partial_x + i \\partial_y) \\,\\}",
+      "description": "Les deux dérivées du plan complexe, notées ∂/∂z et ∂/∂z̄ : elles diagonalisent la différentielle réelle. Toute la théorie de Cauchy se réécrit avec : f holomorphe ⟺ ∂f/∂z̄ = 0, et alors f' = ∂f/∂z. Le premier est ℂ-linéaire, le second antilinéaire.",
+      "example": "∂/∂z̄ (z̄) = 1 et ∂/∂z (z̄) = 0 ; sur z ↦ z², on a ∂/∂z (f) = 2z.",
+      "notes": "Les équations de Cauchy-Riemann du nœud CR1 sont exactement la condition ∂f/∂z̄ = 0."
+    },
+    {
+      "id": "ODD1",
+      "label": "Opérateurs de dérivation des distributions",
+      "family": "opérateurs de dérivation",
+      "domain": "distributions",
+      "property": "\\{\\, T \\mapsto T' \\ \\text{définie par} \\ \\langle T', \\varphi \\rangle = -\\langle T, \\varphi' \\rangle \\,\\}",
+      "description": "La dérivation étendue à toutes les distributions — et elle est continue, elle. L'antisymétrie ⟨T', φ⟩ = −⟨T, φ'⟩ fait tout le travail : une intégration par parties sans terme de bord. Elle prolonge la dérivation classique et la rend universelle : tout est dérivable, indéfiniment, dans le monde des distributions.",
+      "example": "(δ₀)' : φ ↦ −φ'(0) ; la dérivée de la fonction de Heaviside est δ₀.",
+      "notes": "Prolonge la dérivation classique : si f est absolument continue, sa dérivée distributionnelle est sa dérivée presque partout (voir Y33ACD ≡ ACN)."
+    },
+    {
+      "id": "OPH1",
+      "label": "Opérateurs hypercycliques",
+      "family": "opérateurs",
+      "domain": "analyse fonctionnelle",
+      "property": "\\{\\, T : X \\to X \\ \\text{linéaire continue}, \\ X \\ \\text{espace vectoriel topologique}, \\ \\exists x \\in X : \\overline{\\{T^n x : n \\geq 0\\}} = X \\,\\}",
+      "description": "Les opérateurs linéaires possédant un vecteur à orbite dense : du chaos déterministe dans un cadre linéaire. Deux théorèmes fondateurs : Birkhoff (1929, la translation sur les fonctions entières) et MacLane (1952, la dérivation sur les fonctions entières). Un opérateur hypercyclique ne peut être ni nilpotent, ni un projecteur, ni l'opérateur nul.",
+      "example": "La translation f(z) ↦ f(z+1) sur H(ℂ) (Birkhoff) ; la dérivation D sur H(ℂ) (MacLane).",
+      "notes": "Seuls les espaces de dimension infinie hébergent des opérateurs hypercycliques."
+    },
+    {
+      "id": "MCL1",
+      "label": "Entières à dérivées successives denses",
+      "family": "fonctions",
+      "domain": "holomorphie",
+      "property": "\\{\\, f \\in H(\\mathbb{C}) \\mid \\overline{\\{f^{(n)} : n \\geq 0\\}} = H(\\mathbb{C}) \\ \\text{pour la convergence compacte} \\,\\}",
+      "description": "Les fonctions de MacLane : leurs dérivées successives s'approchent, uniformément sur tout compact, de n'importe quelle fonction entière choisie à l'avance. L'existence de telles fonctions (MacLane 1952, via les familles normales de Montel) est l'un des deux théorèmes fondateurs de l'hypercyclicité, avec les translations de Birkhoff (1929).",
+      "example": "Une fonction entière f telle que pour toute fonction entière g, une suite de dérivées f⁽ⁿᵏ⁾ converge vers g sur tout disque.",
+      "notes": "Ce sont exactement les vecteurs hypercycliques de l'opérateur de dérivation complexe (ODC1). Elles forment une partie dense (Gδ) mais d'intérieur vide de H(ℂ) : dense car l'orbite d'une fonction de MacLane est encore faite de fonctions de MacLane ; d'intérieur vide car les polynômes, denses par Taylor, n'y appartiennent jamais."
     }
   ],
   "edges": [
@@ -93923,6 +93983,263 @@
       "id": "e30209",
       "domain": "analyse de séries",
       "counterexample": "uₙ = 2^{−n} : à termes positifs mais convergente vers 0, donc pas équirépartie."
+    },
+    {
+      "id": "e30210",
+      "from": "ODR1",
+      "to": "ALIN",
+      "kind": "inclusion",
+      "theorem": "Linéarité de la dérivation",
+      "statement": "La dérivation réelle est une application linéaire : (f + λg)' = f' + λg'.",
+      "depth": "définitoire",
+      "domain": "calcul différentiel"
+    },
+    {
+      "id": "e30211",
+      "from": "ODR1",
+      "to": "LN1",
+      "kind": "anti",
+      "theorem": "La dérivation n'est pas continue",
+      "statement": "L'opérateur de dérivation réelle n'est pas toujours une application linéaire continue.",
+      "counterexample": "Sur [0,1], fₙ(x) = sin(n²x)/n : ‖fₙ‖∞ ≤ 1/n tend vers 0, mais f'ₙ(x) = n cos(n²x) et ‖f'ₙ‖∞ = n explose.",
+      "depth": "classique",
+      "domain": "calcul différentiel"
+    },
+    {
+      "id": "e30212",
+      "from": "ODC1",
+      "to": "ALIN",
+      "kind": "inclusion",
+      "theorem": "Linéarité complexe",
+      "statement": "La dérivation complexe est une application linéaire (ℂ-linéaire).",
+      "depth": "définitoire",
+      "domain": "holomorphie"
+    },
+    {
+      "id": "e30213",
+      "from": "ODC1",
+      "to": "ODR1",
+      "kind": "anti",
+      "theorem": "z̄ n'est pas holomorphe",
+      "statement": "La dérivation complexe n'est pas la dérivation réelle.",
+      "counterexample": "f(z) = z̄ est C^∞ au sens réel mais n'admet de dérivée complexe en aucun point : les deux opérateurs diffèrent dès leurs domaines.",
+      "depth": "facile",
+      "domain": "holomorphie"
+    },
+    {
+      "id": "e30214",
+      "from": "ODD1",
+      "to": "ALIN",
+      "kind": "inclusion",
+      "theorem": "Linéarité",
+      "statement": "La dérivation des distributions est une application linéaire.",
+      "depth": "définitoire",
+      "domain": "distributions"
+    },
+    {
+      "id": "e30215",
+      "from": "ODD1",
+      "to": "ODR1",
+      "kind": "anti",
+      "theorem": "Heaviside et Dirac",
+      "statement": "La dérivation des distributions n'est pas la dérivation réelle.",
+      "counterexample": "La dérivée distributionnelle de la fonction de Heaviside est δ₀, qui n'est la dérivée classique d'aucune fonction.",
+      "depth": "facile",
+      "domain": "distributions"
+    },
+    {
+      "id": "e30216",
+      "from": "ODW1",
+      "to": "APP",
+      "kind": "inclusion",
+      "theorem": "Applications",
+      "statement": "Les opérateurs de Wirtinger sont des applications, de fonctions dans des fonctions.",
+      "depth": "définitoire",
+      "domain": "holomorphie"
+    },
+    {
+      "id": "e30217",
+      "from": "ODW1",
+      "to": "ALIN",
+      "kind": "anti",
+      "theorem": "∂/∂z̄ est antilinéaire",
+      "statement": "Les opérateurs de Wirtinger ne sont pas tous des applications linéaires.",
+      "counterexample": "∂/∂z̄ (i f) = −i ∂f/∂z̄ : l'opérateur est antilinéaire, pas linéaire.",
+      "depth": "classique",
+      "domain": "holomorphie"
+    },
+    {
+      "id": "e30218",
+      "from": "OPH1",
+      "to": "APP",
+      "kind": "inclusion",
+      "theorem": "Applications",
+      "statement": "Un opérateur hypercyclique est une application, d'un espace dans lui-même.",
+      "depth": "définitoire",
+      "domain": "analyse fonctionnelle"
+    },
+    {
+      "id": "e30219",
+      "from": "ODC1",
+      "to": "OPH1",
+      "kind": "inclusion",
+      "theorem": "Théorème de MacLane (1952)",
+      "statement": "L'opérateur de dérivation est hypercyclique sur H(ℂ), l'espace des fonctions entières muni de la convergence compacte : il existe une fonction entière dont la suite des dérivées successives est dense dans toutes les fonctions entières. La preuve de MacLane passe par les familles normales de Montel : une suite de dérivées non normale fournit le vecteur hypercyclique.",
+      "depth": "classique",
+      "domain": "analyse fonctionnelle"
+    },
+    {
+      "id": "e30220",
+      "from": "MCL1",
+      "to": "X2",
+      "kind": "inclusion",
+      "theorem": "Fonctions de MacLane",
+      "statement": "Les fonctions à dérivées successives denses sont des fonctions entières.",
+      "depth": "définitoire",
+      "domain": "holomorphie"
+    },
+    {
+      "id": "e30221",
+      "from": "X2",
+      "to": "MCL1",
+      "kind": "anti",
+      "theorem": "e^z, orbite constante",
+      "statement": "Une fonction entière n'a pas toujours une orbite de dérivation dense.",
+      "counterexample": "e^z : toutes ses dérivées valent e^z, l'orbite est un point unique ; un polynôme finit à la dérivée nulle.",
+      "depth": "classique",
+      "domain": "holomorphie"
+    },
+    {
+      "id": "e30222",
+      "from": "Y31PRC",
+      "to": "OPH1",
+      "kind": "anti",
+      "theorem": "Orbites finies",
+      "statement": "Un projecteur n'est jamais hypercyclique.",
+      "counterexample": "P² = P : l'orbite de tout x est {x, Px}, au plus deux points, jamais dense.",
+      "depth": "facile",
+      "domain": "analyse fonctionnelle"
+    },
+    {
+      "id": "e30223",
+      "from": "Y32ZER",
+      "to": "OPH1",
+      "kind": "anti",
+      "theorem": "Orbite nulle",
+      "statement": "L'opérateur nul n'est jamais hypercyclique.",
+      "counterexample": "Sous l'opérateur nul, l'orbite de tout vecteur est {0} : un seul point.",
+      "depth": "immédiat",
+      "domain": "analyse fonctionnelle"
+    },
+    {
+      "id": "e30224",
+      "from": "X3",
+      "to": "MCL1",
+      "kind": "disjoint",
+      "theorem": "Fonctions de MacLane d'intérieur vide",
+      "statement": "Aucun polynôme n'est de MacLane : son orbite de dérivation {p, p', …, 0} est finie, donc jamais dense dans H(ℂ). Les polynômes étant denses dans les fonctions entières (développement de Taylor), l'ensemble de MacLane ne contient aucune boule : dense (Gδ) mais d'intérieur vide.",
+      "depth": "classique",
+      "domain": "holomorphie"
+    },
+    {
+      "id": "e30225",
+      "from": "Y33HM1",
+      "to": "SOB",
+      "kind": "inclusion",
+      "theorem": "Sobolev à exposant négatif",
+      "statement": "Les distributions H^{-1} sur ℝ forment un espace de Sobolev : la définition s'étend aux exposants négatifs par dualité, ici s = −1. Par l'échelle H^s et les inclusions existantes, toute l'échelle s'y raccroche : H^{-1/2}, L², H^{1/2}, H^{3/4}, H¹, H², H^∞ et W^{1,1}(ℝ) atteignent « Espaces de Sobolev » par transitivité.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30226",
+      "from": "H1S",
+      "to": "SOB",
+      "kind": "inclusion",
+      "theorem": "H¹ = W^{1,2} (segment)",
+      "statement": "Les fonctions H¹ sur le segment forment l'espace de Sobolev W^{1,2} d'un ouvert borné de ℝ : le cas k = 1, p = 2.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30227",
+      "from": "W11",
+      "to": "SOB",
+      "kind": "inclusion",
+      "theorem": "Définition",
+      "statement": "Les fonctions W^{1,1} sur le segment forment un espace de Sobolev : le cas k = 1, p = 1 d'un ouvert de ℝ. W^{1,3/2} et W^{1,5/4} du segment l'atteignent par transitivité (W^{1,3/2} ⊆ W^{1,5/4} ⊆ W^{1,2} ⊆ W^{1,1}).",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30228",
+      "from": "Y33W1IR",
+      "to": "SOB",
+      "kind": "inclusion",
+      "theorem": "Définition",
+      "statement": "Les fonctions W^{1,∞} sur ℝ forment un espace de Sobolev : le cas k = 1, p = ∞, Ω = ℝ.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30229",
+      "from": "Y33H1R3",
+      "to": "SOB",
+      "kind": "inclusion",
+      "theorem": "Définition",
+      "statement": "Les fonctions H¹ sur ℝ³ forment l'espace de Sobolev W^{1,2}(ℝ³) : le cadre des équations aux dérivées partielles en dimension 3.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30230",
+      "from": "Y33H1R2",
+      "to": "SOB",
+      "kind": "inclusion",
+      "theorem": "Définition",
+      "statement": "Les fonctions H¹ sur ℝ² forment l'espace de Sobolev W^{1,2}(ℝ²) : le cas critique p = n = 2 du plongement de Sobolev.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30231",
+      "from": "Y33W14R",
+      "to": "SOB",
+      "kind": "inclusion",
+      "theorem": "Définition",
+      "statement": "Les fonctions W^{1,4} sur ℝ forment l'espace de Sobolev W^{1,4}(ℝ) : le cas k = 1, p = 4, Ω = ℝ.",
+      "depth": "définitoire",
+      "domain": "analyse des équations différentielles"
+    },
+    {
+      "id": "e30232",
+      "from": "Y33LIP2",
+      "to": "FTOP",
+      "kind": "inclusion",
+      "theorem": "Définition",
+      "statement": "Une fonction lipschitzienne de ℝ² dans ℝ est une fonction entre espaces topologiques.",
+      "depth": "définitoire",
+      "domain": "topologie"
+    },
+    {
+      "id": "e30233",
+      "from": "Y33CSTD",
+      "to": "Y33DIST",
+      "kind": "inclusion",
+      "theorem": "Définition",
+      "statement": "Une distribution constante sur ℝ est une distribution sur ℝ : T = c·1 agit sur les fonctions tests.",
+      "depth": "définitoire",
+      "domain": "analyse harmonique"
+    },
+    {
+      "id": "e30234",
+      "from": "Y11D",
+      "to": "X3",
+      "kind": "disjoint",
+      "theorem": "Espèces disjointes",
+      "statement": "Un polynôme a un seul anneau de coefficients : un polynôme unitaire irréductible sur un corps fini vit dans K[X] avec K de caractéristique p, un polynôme complexe dans ℂ[X] de caractéristique 0 ; aucun élément n'est dans les deux.",
+      "depth": "immédiat",
+      "domain": "théorie des corps"
     }
   ]
 }
