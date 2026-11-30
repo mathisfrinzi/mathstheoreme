@@ -13,6 +13,7 @@
   var EDGE_COL = { definition: "#d8dde6", theoreme: "#52c98f", equivalence: "#5aa9e6", partie: "#f29a4e",
     anti: "#ee5c85", conjecture: "#f2c14e", disjoint: "#d9487a", isomorphisme: "#b07cf0" };
   var G = null, active = false, loading = false, host, btn, hud, selId = null, keep = null, showNeg = true, hoverIds = {}, cSelId = null, cKeep = null;
+  var SPACE = 1;   // facteur d'espacement entre les nœuds (barre « Espacement »)
   var nodesById = {}, graphData = null, raf = 0, preset = false;
 
   function edgeKeyOf(l) {
@@ -59,6 +60,7 @@
       nodes.forEach(function (n) { if (!n.__pos) { n.x = 0; n.y = 0; n.z = 0; } });
     }
     graphData = { nodes: nodes, links: links };
+    nodes.forEach(function (n) { n.bx = n.x; n.by = n.y; n.bz = n.z; n.x *= SPACE; n.y *= SPACE; n.z *= SPACE; });
   }
 
   // ---------- étiquettes 2D (HTML posé sur l'écran, au-dessus des boules) ----------
@@ -328,8 +330,36 @@
     re.addEventListener("input", function () { setOrient(+ra.value, +re.value); });
     window.__zoom3d = { box: zb, rot: rbx, sync: syncZoom };
     setInterval(function () { if (active && G) { if (document.activeElement !== zr) { syncZoom(); } if (document.activeElement !== ra && document.activeElement !== re) { syncRot(); } } }, 300);
+
+    // barre d'espacement : met à l'échelle toutes les distances entre nœuds (2D et 3D)
+    var eb = document.createElement("div");
+    eb.id = "espace";
+    eb.style.cssText = "display:flex;align-items:center;gap:6px;background:rgba(26,30,37,.95);border:1px solid #2a313b;border-radius:12px;padding:6px 10px;color:#e6e9ee;font:12px Inter,system-ui,sans-serif;margin-top:6px";
+    eb.innerHTML = "<span title='Écarter ou rapprocher tous les nœuds'>↔ espacement</span>" +
+      "<input id='esprange' type='range' min='20' max='400' step='1' value='100' style='width:110px;accent-color:#ee5c85'/>" +
+      "<span id='espval' style='min-width:36px;text-align:right'>100 %</span>";
+    if (hudEl) { hudEl.appendChild(eb); } else { wrap.appendChild(eb); }
+    var er = eb.querySelector("#esprange"), ev = eb.querySelector("#espval");
+    function appliquerEspace(k) {
+      SPACE = k; ev.textContent = Math.round(k * 100) + " %";
+      if (cy) {   // 2D
+        cy.batch(function () {
+          cy.nodes().forEach(function (n) {
+            var b = n.scratch("bpos"); if (!b) { b = { x: n.position("x") / (n.scratch("bk") || 1), y: n.position("y") / (n.scratch("bk") || 1) }; n.scratch("bpos", b); }
+            n.position({ x: b.x * k, y: b.y * k }); n.scratch("bk", k);
+          });
+        });
+      }
+      if (G && graphData) {   // 3D
+        graphData.nodes.forEach(function (n) { n.x = n.bx * k; n.y = n.by * k; n.z = n.bz * k; if (n.fx !== undefined && n.fx !== null) { n.fx = n.x; n.fy = n.y; n.fz = n.z; } });
+        G.refresh && G.refresh();
+      }
+    }
+    er.addEventListener("input", function () { appliquerEspace(er.value / 100); });
+    eb.addEventListener("dblclick", function () { er.value = 100; appliquerEspace(1); });
+    window.__espace = { reset: function () { SPACE = 1; er.value = 100; ev.textContent = "100 %"; if (cy) { cy.nodes().forEach(function (n) { n.removeScratch("bpos"); n.removeScratch("bk"); }); } } };
     var rb = window.rebuild;
-    window.rebuild = function () { rb.apply(this, arguments); if (active && G) { rebuildData(); } };
+    window.rebuild = function () { rb.apply(this, arguments); window.__espace.reset(); if (active && G) { rebuildData(); } };
   }
   window.__hover3d = { screen: function (id) { var n = nodesById[id], c = G && n && G.graph2ScreenCoords(n.x, n.y, n.z), r = host.getBoundingClientRect(); return c ? [r.left + c.x, r.top + c.y] : null; }, focus: function (id) { selId = id; keep = focusSet(id); refreshStyle(); }, unfocus: function () { selId = cSelId; keep = cKeep; refreshStyle(); }, active: function () { return active && !!G; }, set: function (ids) { hoverIds = {}; ids.forEach(function (i) { hoverIds[i] = true; }); refreshStyle(); } };
   var cs2d = window.clearSelection;
