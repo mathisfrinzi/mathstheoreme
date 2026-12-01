@@ -46,7 +46,7 @@
     var links = [];
     GRAPH.edges.forEach(function (e) {
       if (nodesById[e.from] && nodesById[e.to]) {
-        links.push({ id: e.id, source: e.from, target: e.to, kind: e.kind, depth: e.depth });
+        links.push({ id: e.id, source: e.from, target: e.to, kind: e.kind, depth: e.depth, annee: e.annee });
       }
     });
     if (preset) {   // ensembles absents du fichier de positions : placés près d'un voisin déjà positionné
@@ -128,6 +128,7 @@
   function idOf(x) { return typeof x === "object" ? x.id : x; }
   function linkColor(l) {
     var c = EDGE_COL[edgeKeyOf(l)] || "#888";
+    if (window.COLOR_MODE === "date" && window.dateColor) { c = window.dateColor(l.annee); }
     if (keep) { return endpointsKept(l) ? rgba(c, 0.95) : rgba(c, 0.03); }
     return rgba(c, 0.55);
   }
