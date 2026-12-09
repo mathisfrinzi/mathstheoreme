@@ -275,13 +275,11 @@
     if (window.console) { console.error(e); }
   }
   Promise.all([
-    json("data/graphe.json"), json("data/contextes.json"), json("data/formules.json"),
-    json("data/positions.json", true),  // facultatif : sans positions, la disposition est recalculée
-    json("data/aretes_engendrees.json", true)  // arêtes déduites des propriétés (proprietes.py)
+    json("data/graphe_engendre.json"), json("data/contextes.json"), json("data/formules.json"),
+    json("data/positions.json", true)   // facultatif : sans positions, la disposition est recalculée
   ]).then(function (d) {
     window.GRAPH = d[0]; window.CONTEXTES = d[1]; window.FORMULES = d[2]; window.POSITIONS = d[3];
-    if (d[4] && d[4].edges && GRAPH.edges) { GRAPH.edges = GRAPH.edges.concat(d[4].edges); }
-    if (!GRAPH.nodes || !GRAPH.edges) { throw new Error("data/graphe.json invalide (nodes/edges attendus)"); }
+    if (!GRAPH.nodes || !GRAPH.edges) { throw new Error("data/graphe_engendre.json invalide (nodes/edges attendus)"); }
     return script("app.js");
   }).then(function () { return script("vue3d.js"); })
     .then(function () { zone.remove(); })

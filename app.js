@@ -166,6 +166,13 @@ function nodeSize(label, dBase) {
   return { d: dMax, w: Math.round(dMax * 0.78), font: 7 };
 }
 
+// Tailles de cercle déjà mesurées (data/positions.json, clé t) : valables tant que libellé et diamètre de base sont inchangés.
+function tailleMemorisee(label, dBase) {
+  if (/[?&]notailles\b/.test(location.search) || !POSITIONS || !POSITIONS.t) { return null; }
+  var t = POSITIONS.t[arguments[2]];
+  return t && t[0] === label && t[1] === dBase ? { d: t[2], w: t[3], font: t[4] } : null;
+}
+
 function buildElements(g) {
   idToLabel = {};
   g.nodes.forEach(function (n) { idToLabel[n.id] = n.label; });
@@ -204,12 +211,12 @@ function buildElements(g) {
   g.nodes.forEach(function (n) {
     var ds = domainStyle(n.domain);
     var dBase = 46 + Math.round(124 * (subCount[n.id] || 0) / subMax);
-    var sz = nodeSize(n.label, dBase);
+    var sz = tailleMemorisee(n.label, dBase, n.id) || nodeSize(n.label, dBase);
     els.push({ data: {
       id: n.id, label: n.label, family: n.family, domain: n.domain,
       property: n.property, description: n.description, example: n.example,
       notes: n.notes || "", nature: n.nature || "ensemble", color: ds.bg, borderColor: ds.border, card: n.card || "",
-      size: sz.d, tw: sz.w, font: sz.font, inDeg: inDeg[n.id] || 0, subCount: subCount[n.id] || 0
+      size: sz.d, tw: sz.w, font: sz.font, dBase: dBase, inDeg: inDeg[n.id] || 0, subCount: subCount[n.id] || 0
     } });
   });
   var BIC = bicolorGroups(g.edges);
