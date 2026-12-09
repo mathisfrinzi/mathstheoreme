@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Graphe des théorèmes",
-    "version": "0.92.3",
+    "version": "0.93.0",
     "created": "2026-11-23",
     "language": "fr",
     "description": "Chaque nœud est une collection d'objets mathématiques — un ensemble, ou une classe propre quand la collection est trop grosse pour être un ensemble (champ nature) ; chaque arête est un théorème : inclusion (A ⊆ B) ou non-inclusion avec contre-exemple (A ⊄ B).",
@@ -44147,16 +44147,6 @@
       "id": "e153"
     },
     {
-      "from": "FMC",
-      "to": "TC",
-      "kind": "inclusion",
-      "theorem": "Définition",
-      "statement": "Une application continue entre espaces métriques est continue au sens topologique : les boules ouvertes forment une base de la topologie métrique.",
-      "depth": "définitoire",
-      "domain": "topologie métrique",
-      "id": "e154"
-    },
-    {
       "from": "BJ1",
       "to": "BJ2",
       "kind": "inclusion",
@@ -46407,26 +46397,6 @@
       "depth": "définitoire",
       "domain": "topologie vectorielle",
       "id": "e607"
-    },
-    {
-      "from": "FMC",
-      "to": "FMET",
-      "kind": "inclusion",
-      "theorem": "« Fonctions métriques continues » ⊆ « Fonctions entre espaces métriques »",
-      "statement": "Tout élément de « Fonctions métriques continues » est un élément de « Fonctions entre espaces métriques » : inclusion définitoire (v0.16.0).",
-      "depth": "définitoire",
-      "domain": "topologie métrique",
-      "id": "e608"
-    },
-    {
-      "from": "TC",
-      "to": "FTOP",
-      "kind": "inclusion",
-      "theorem": "« Fonctions topologiquement continues » ⊆ « Fonctions entre espaces topologiques »",
-      "statement": "Tout élément de « Fonctions topologiquement continues » est un élément de « Fonctions entre espaces topologiques » : inclusion définitoire (v0.16.0).",
-      "depth": "définitoire",
-      "domain": "topologie",
-      "id": "e609"
     },
     {
       "from": "DEC",
@@ -63753,37 +63723,6 @@
       "id": "e2308"
     },
     {
-      "from": "FLIP",
-      "to": "FHOE",
-      "kind": "inclusion",
-      "theorem": "Lipschitz = Hölder α = 1",
-      "statement": "Toute fonction lipschitzienne est höldérienne : c'est le cas α = 1 de la définition, avec C = k.",
-      "depth": "définitoire",
-      "domain": "topologie métrique",
-      "id": "e2309"
-    },
-    {
-      "from": "FHOE",
-      "to": "FUCM",
-      "kind": "inclusion",
-      "theorem": "Module sous-linéaire uniforme",
-      "statement": "Toute fonction höldérienne est uniformément continue : δ = (ε/C)^{1/α} convient en tout point.",
-      "depth": "facile",
-      "domain": "topologie métrique",
-      "id": "e2310",
-      "mathlib": "https://github.com/leanprover-community/mathlib4/blob/d0ebeb0a41dda8f70d1bca56c8a9d9d3fd848489/Mathlib/Topology/MetricSpace/Holder.lean#L270"
-    },
-    {
-      "from": "FUCM",
-      "to": "FMC",
-      "kind": "inclusion",
-      "theorem": "Définition",
-      "statement": "Une fonction uniformément continue est continue : le même δ travaille en chaque point.",
-      "depth": "immédiat",
-      "domain": "topologie métrique",
-      "id": "e2311"
-    },
-    {
       "from": "FHOME",
       "to": "FMC",
       "kind": "inclusion",
@@ -63814,16 +63753,6 @@
       "id": "e2314"
     },
     {
-      "from": "L",
-      "to": "FLIP",
-      "kind": "inclusion",
-      "theorem": "Définition",
-      "statement": "Une lipschitzienne réelle est une lipschitzienne entre espaces métriques : ℝ porte sa distance usuelle.",
-      "depth": "définitoire",
-      "domain": "topologie métrique",
-      "id": "e2315"
-    },
-    {
       "from": "VLP",
       "to": "FLIP",
       "kind": "inclusion",
@@ -63842,16 +63771,6 @@
       "depth": "définitoire",
       "domain": "topologie métrique",
       "id": "e2317"
-    },
-    {
-      "from": "UC",
-      "to": "FUCM",
-      "kind": "inclusion",
-      "theorem": "Définition",
-      "statement": "Une uniformément continue réelle est uniformément continue entre espaces métriques.",
-      "depth": "définitoire",
-      "domain": "topologie métrique",
-      "id": "e2318"
     },
     {
       "from": "FMC",

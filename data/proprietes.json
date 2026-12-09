@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "description": "Propriétés portées par les ensembles. Une propriété P a un domaine Dom(P) (un nœud du graphe) : elle est héritée par tout S ⊆ Dom(P). Un nœud dérivé n'est JAMAIS stocké : il est engendré par son code BASE#P1+P2 (propriétés en conjonction, ordre indifférent), à condition que chaque Pi soit héritée par BASE. Les théorèmes sont des égalités ou inclusions entre codes ; ils valent sur tout sous-ensemble de la base de leur membre gauche et en présence de propriétés supplémentaires. `alias` rattache un nœud existant du graphe à son code. Les arêtes qui s'en déduisent sont engendrées dans data/aretes_engendrees.json (python3 proprietes.py --ecrire).",
+    "notation": "BASE#P1+P2 ; ex. FTOP#CT, FMET#CM, FMET#CT+LIP."
+  },
+  "proprietes": [
+    {
+      "id": "CT",
+      "label": "continue au sens topologique",
+      "domaine": "FTOP",
+      "definition": "f^{-1}(O) \\in \\mathcal{T}_X \\ \\text{pour tout ouvert } O \\in \\mathcal{T}_Y"
+    },
+    {
+      "id": "CM",
+      "label": "continue au sens métrique",
+      "domaine": "FMET",
+      "definition": "\\forall \\varepsilon > 0, \\ \\exists \\delta > 0, \\ d_X(x, y) < \\delta \\Rightarrow d_Y(f(x), f(y)) < \\varepsilon"
+    },
+    {
+      "id": "LIP",
+      "label": "lipschitzienne",
+      "domaine": "FMET",
+      "definition": "\\exists k \\ge 0, \\ \\forall x, y : d_Y(f(x), f(y)) \\le k\\, d_X(x, y)"
+    },
+    {
+      "id": "HOE",
+      "label": "höldérienne",
+      "domaine": "FMET",
+      "definition": "\\exists \\alpha \\in (0, 1], \\ \\exists C : d_Y(f(x), f(y)) \\le C\\, d_X(x, y)^{\\alpha}"
+    },
+    {
+      "id": "UNI",
+      "label": "uniformément continue",
+      "domaine": "FMET",
+      "definition": "\\forall \\varepsilon > 0, \\ \\exists \\delta > 0, \\ \\forall x, y : d_X(x, y) < \\delta \\Rightarrow d_Y(f(x), f(y)) < \\varepsilon"
+    }
+  ],
+  "alias": {
+    "TC": "FTOP#CT",
+    "FMC": "FMET#CM",
+    "FLIP": "FMET#LIP",
+    "FHOE": "FMET#HOE",
+    "FUCM": "FMET#UNI",
+    "L": "F#LIP",
+    "UC": "F#UNI",
+    "C": "F#CM"
+  },
+  "theoremes": [
+    {
+      "id": "p1",
+      "gauche": "FMET#CT",
+      "droite": "FMET#CM",
+      "kind": "equivalence",
+      "theoreme": "Continuité métrique = continuité topologique",
+      "statement": "Sur les espaces métriques (topologie induite par la distance), FMET#CT = FMET#CM."
+    },
+    {
+      "id": "p2",
+      "gauche": "FMET#LIP",
+      "droite": "FMET#HOE",
+      "kind": "inclusion",
+      "theoreme": "Lipschitz = Hölder α = 1",
+      "statement": "Toute fonction lipschitzienne est höldérienne : c'est le cas α = 1 de la définition, avec C = k.",
+      "depth": "définitoire",
+      "origine": [
+        "e2309"
+      ]
+    },
+    {
+      "id": "p3",
+      "gauche": "FMET#HOE",
+      "droite": "FMET#UNI",
+      "kind": "inclusion",
+      "theoreme": "Module sous-linéaire uniforme",
+      "statement": "Toute fonction höldérienne est uniformément continue : δ = (ε/C)^{1/α} convient en tout point.",
+      "depth": "facile",
+      "origine": [
+        "e2310"
+      ],
+      "mathlib": "https://github.com/leanprover-community/mathlib4/blob/d0ebeb0a41dda8f70d1bca56c8a9d9d3fd848489/Mathlib/Topology/MetricSpace/Holder.lean#L270"
+    },
+    {
+      "id": "p4",
+      "gauche": "FMET#UNI",
+      "droite": "FMET#CM",
+      "kind": "inclusion",
+      "theoreme": "Définition",
+      "statement": "Une fonction uniformément continue est continue : le même δ travaille en chaque point.",
+      "depth": "immédiat",
+      "origine": [
+        "e2311"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "description": "Exemples : éléments concrets, décrits par les propriétés qu'ils vérifient ET celles qu'ils ne vérifient pas (même endroit : ce sont ces dernières qui font les contre-exemples). `base` = ensemble ambiant (un nœud du graphe) qui hérite de toutes les propriétés citées. On en déduit (exemples.py) les propriétés impliquées de part et d'autre (sous-propriétés et égalités du modèle), les ensembles auxquels l'exemple appartient et les non-inclusions A ⊄ B qu'il témoigne. `position` (facultative, [x, y]) fixe son point dans proprietes.html."
+  },
+  "exemples": [
+    {
+      "id": "identite",
+      "label": "x ↦ x sur ℝ",
+      "latex": "x \\mapsto x",
+      "base": "F",
+      "verifie": [
+        "LIP"
+      ],
+      "ne_verifie_pas": []
+    },
+    {
+      "id": "racine",
+      "label": "x ↦ √x sur [0, 1]",
+      "latex": "x \\mapsto \\sqrt{x} \\ \\text{sur } [0,1]",
+      "base": "FMET",
+      "verifie": [
+        "HOE"
+      ],
+      "ne_verifie_pas": [
+        "LIP"
+      ],
+      "explication": "höldérienne d'exposant 1/2 ; |√x − √y|/|x − y| = 1/(√x + √y) explose en 0."
+    },
+    {
+      "id": "racine_abs",
+      "label": "x ↦ √|x| sur ℝ",
+      "latex": "x \\mapsto \\sqrt{|x|}",
+      "base": "F",
+      "verifie": [
+        "HOE"
+      ],
+      "ne_verifie_pas": [
+        "LIP"
+      ],
+      "explication": "höldérienne d'exposant 1/2 (|√|x| − √|y|| ≤ √|x − y|), mais de pente infinie en 0."
+    },
+    {
+      "id": "carre",
+      "label": "x ↦ x² sur ℝ",
+      "latex": "x \\mapsto x^2",
+      "base": "F",
+      "verifie": [
+        "CM"
+      ],
+      "ne_verifie_pas": [
+        "UNI"
+      ],
+      "explication": "|x² − y²| = |x + y|·|x − y| devient grand à écart fixé quand x et y grandissent."
+    },
+    {
+      "id": "sinus_inverse",
+      "label": "x ↦ sin(1/x) sur ]0, 1]",
+      "latex": "x \\mapsto \\sin(1/x) \\ \\text{sur } ]0,1]",
+      "base": "FMET",
+      "verifie": [
+        "CM"
+      ],
+      "ne_verifie_pas": [
+        "UNI"
+      ],
+      "explication": "oscille de plus en plus vite près de 0 : pas de δ uniforme."
+    },
+    {
+      "id": "heaviside",
+      "label": "1_{x ≥ 0} sur ℝ",
+      "latex": "\\mathbf 1_{x \\ge 0}",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [
+        "CM"
+      ],
+      "explication": "discontinue en 0."
+    },
+    {
+      "id": "dirichlet",
+      "label": "indicatrice de ℚ sur ℝ",
+      "latex": "\\mathbf 1_{\\mathbb Q}",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [
+        "CT"
+      ],
+      "explication": "discontinue en tout point."
+    },
+    {
+      "id": "log_inverse",
+      "label": "x ↦ 1/ln(1/x) sur ]0, 1/2], prolongée par 0",
+      "latex": "x \\mapsto 1/\\ln(1/x)",
+      "base": "FMET",
+      "verifie": [
+        "UNI"
+      ],
+      "ne_verifie_pas": [
+        "HOE"
+      ],
+      "explication": "uniformément continue (prolongement continu sur un compact) mais plus lente que toute puissance de x en 0."
+    }
+  ]
+}
