@@ -122,8 +122,8 @@ function applyColorMode() {
     cy.edges().forEach(function (e) {
       if (COLOR_MODE === "date") {
         var c = dateColor(e.data("annee"));
-        e.style({ "line-color": c, "target-arrow-color": c, "source-arrow-color": c });
-      } else { e.removeStyle("line-color target-arrow-color source-arrow-color"); }
+        e.style({ "line-color": c, "target-arrow-color": c, "source-arrow-color": c, "line-gradient-stop-colors": c + " " + c + " " + c + " " + c });
+      } else { e.removeStyle("line-color target-arrow-color source-arrow-color line-gradient-stop-colors"); }
     });
   });
 }
@@ -212,16 +212,63 @@ function buildElements(g) {
       size: sz.d, tw: sz.w, font: sz.font, inDeg: inDeg[n.id] || 0, subCount: subCount[n.id] || 0
     } });
   });
+  var BIC = bicolorGroups(g.edges);
   g.edges.forEach(function (e) {
-    els.push({ data: {
+    var bi = BIC[e.id] || {};
+    els.push({ classes: bi.fusionnee ? "fusionnee" : "", data: Object.assign({
       id: e.id, source: e.from, target: e.to, from: e.from, to: e.to, kind: e.kind,
       domain: e.domain || "", mathlib: e.mathlib || "",
       theorem: e.theorem, statement: e.statement, depth: e.depth,
       counterexample: e.counterexample || "", strict: e.kind === "inclusion" && e.strict,
       strictnessExample: e.strictnessExample || "", notes: e.notes || "", annee: e.annee == null ? null : e.annee
-    } });
+    }, bi.data || { bic: 0 }) });
   });
   return els;
+}
+
+// ---------- Flèches bicolores : une arête par paire {A, B}, une moitié par sens ----------
+// Chaque moitié dit où en est « l'ensemble de l'autre bout ⊆ ce bout » : blanc = définition (propriété ajoutée),
+// vert = inclusion, jaune = conjecture, rouge = contre-exemple, bleu = on ne sait pas (l'autre sens n'est pas renseigné).
+var STATUT = {
+  def: { c: "#ffffff", sh: "triangle" }, inc: { c: "#52c98f", sh: "triangle" }, conj: { c: "#f2c14e", sh: "triangle" },
+  anti: { c: "#ee5c85", sh: "tee" }, unk: { c: "#5aa9e6", sh: "tee" }
+};
+var PRIO_STATUT = { inc: 3, def: 2, conj: 1, anti: 0 };
+var PRIO_REP = { equivalence: 0, inclusion: 1, conjecture: 2, anti: 3 };
+function bicolorGroups(edges) {
+  var groups = {}, out = {};
+  edges.forEach(function (e) {
+    if (!(e.kind === "inclusion" || e.kind === "equivalence" || e.kind === "conjecture" || e.kind === "anti")) { return; }
+    var k = e.from < e.to ? e.from + "\u0001" + e.to : e.to + "\u0001" + e.from;
+    (groups[k] = groups[k] || []).push(e);
+  });
+  function statut(e) {
+    return e.kind === "anti" ? "anti" : e.kind === "conjecture" ? "conj" : (e.kind === "inclusion" && e.depth === "définitoire") ? "def" : "inc";
+  }
+  Object.keys(groups).forEach(function (k) {
+    var es = groups[k].slice().sort(function (a, b) {
+      var pa = PRIO_REP[a.kind] + (a.kind === "inclusion" && a.depth === "définitoire" ? 0.5 : 0), pb = PRIO_REP[b.kind] + (b.kind === "inclusion" && b.depth === "définitoire" ? 0.5 : 0);
+      return pa - pb;
+    });
+    var rep = es[0], A = rep.from, B = rep.to;
+    var sAB = null, sBA = null;   // sAB : état de « A ⊆ B » ; sBA : état de « B ⊆ A »
+    es.forEach(function (e) {
+      var st = statut(e), fw = e.from === A;
+      if (e.kind === "equivalence") { sAB = "inc"; sBA = "inc"; return; }
+      if (fw) { if (sAB === null || PRIO_STATUT[st] > PRIO_STATUT[sAB]) { sAB = st; } }
+      else { if (sBA === null || PRIO_STATUT[st] > PRIO_STATUT[sBA]) { sBA = st; } }
+    });
+    if (sAB === null) { sAB = "unk"; }
+    if (sBA === null) { sBA = sAB === "def" ? "def" : "unk"; }   // une définition seule reste une flèche blanche entière
+    if (sAB === "unk" && sBA === "def") { sAB = "def"; }
+    var cT = STATUT[sAB].c, cS = STATUT[sBA].c;
+    out[rep.id] = { data: {
+      bic: 1, cT: cT, cS: cS, shT: STATUT[sAB].sh, shS: sBA === sAB && sAB === "def" ? "none" : STATUT[sBA].sh,
+      grad: cS + " " + cS + " " + cT + " " + cT, autres: es.slice(1).map(function (e) { return e.id; }), sAB: sAB, sBA: sBA
+    } };
+    es.slice(1).forEach(function (e) { out[e.id] = { fusionnee: true, data: { bic: 0, rep: rep.id } }; });
+  });
+  return out;
 }
 
 function styleSheet() {
@@ -248,11 +295,17 @@ function styleSheet() {
     { selector: 'edge[kind="equivalence"]', style: { "line-color": "#5aa9e6", "target-arrow-color": "#5aa9e6", "source-arrow-shape": "triangle", "source-arrow-color": "#5aa9e6" } },
     { selector: 'edge[kind="conjecture"]', style: { "line-style": "dashed", "line-color": "#f2c14e", "target-arrow-color": "#f2c14e", "opacity": 0.8 } },
     { selector: 'edge[kind="disjoint"]', style: { "line-color": "#d9487a", "target-arrow-color": "#d9487a", "source-arrow-shape": "tee", "target-arrow-shape": "tee", "source-arrow-color": "#d9487a", "opacity": 0.85 } },
-    { selector: 'edge[kind="isomorphisme"]', style: { "line-color": "#b07cf0", "target-arrow-color": "#b07cf0", "source-arrow-shape": "triangle", "source-arrow-color": "#b07cf0", "width": 1.6, "opacity": 0.95 } },
+    { selector: 'edge[kind="isomorphisme"]', style: { "line-style": "dotted", "line-color": "#b07cf0", "target-arrow-color": "#b07cf0", "source-arrow-shape": "triangle", "source-arrow-color": "#b07cf0", "width": 1.6, "opacity": 0.95 } },
     { selector: 'edge[kind="partie"]', style: { "line-color": "#f29a4e", "target-arrow-color": "#f29a4e", "opacity": 0.9 } },
     { selector: 'edge[kind="inclusion"][depth != "définitoire"]', style: { "line-color": "#52c98f", "target-arrow-color": "#52c98f" } },
+    { selector: "edge[bic = 1]", style: {
+      "line-fill": "linear-gradient", "line-gradient-stop-colors": "data(grad)", "line-gradient-stop-positions": "0% 50% 50% 100%",
+      "line-style": "solid", "width": 1.5, "opacity": 0.8,
+      "target-arrow-shape": "data(shT)", "target-arrow-color": "data(cT)", "source-arrow-shape": "data(shS)", "source-arrow-color": "data(cS)"
+    } },
     { selector: "edge:selected", style: { "line-color": "#f2c14e", "target-arrow-color": "#f2c14e", "width": 2.4, "opacity": 1 } },
     { selector: ".hiddenedge", style: { "display": "none" } },
+    { selector: ".fusionnee", style: { "display": "none", "events": "no" } },
     { selector: ".faded", style: { "opacity": 0.07 } },
     { selector: "edge.ehit", style: { "width": 3, "opacity": 1, "label": "data(theorem)", "font-size": 10, "color": "#ffffff", "text-background-color": "#11141a", "text-background-opacity": 0.88, "text-background-padding": 3, "text-rotation": "autorotate", "z-index": 20 } },
     { selector: ".filtered", style: { "opacity": 0.06, "events": "no" } },
@@ -558,6 +611,12 @@ function edgeHtml(e) {
   var cur = activeTab("e", tabs), h = [];
   h.push(vig(tag, tagColor, e.theorem || opTxt, dom));
   h.push("<span data-sel='e:" + esc(e.id) + "' hidden></span>");
+  if (e.autres && e.autres.length) {
+    h.push("<div class='card'><b>Même paire d'ensembles.</b> Cette flèche regroupe aussi : " + e.autres.map(function (id) {
+      var x = GRAPH.edges.filter(function (y) { return y.id === id; })[0];
+      return x ? elink(x) + " (" + esc(labelOf(x.from)) + (x.kind === "anti" ? " ⊄ " : x.kind === "equivalence" ? " = " : " ⊆ ") + esc(labelOf(x.to)) + ")" : "";
+    }).join(" · ") + "</div>");
+  }
   h.push(tabsHtml("e", tabs));
   h.push("<div class='body'>");
   if (cur === "A" || cur === "B") {
@@ -585,14 +644,17 @@ function edgeHtml(e) {
 
 function defaultPanel() {
   var h = [];
-  var kinds = [["#52c98f", "", "Théorème", "A ⊆ B, démontré"], ["#ffffff", "", "Définition", "inclusion qui découle des définitions"],
-    ["#5aa9e6", "", "Équivalence", "A = B"], ["#f29a4e", "", "Partie de", "tout élément de A est une partie de B"],
-    ["#d9487a", "", "Disjoints", "A ∩ B = ∅"], ["#b07cf0", "", "Isomorphisme", "A ≃ B"],
-    ["#ee5c85", "dashed", "Contre-exemple", "A ⊄ B, avec un exemple explicite"], ["#f2c14e", "dashed", "Conjecture", "A ⊆ B attendu, ni prouvé ni réfuté"]];
+  var kinds = [["#52c98f", "", "Inclusion", "moitié verte : A ⊆ B démontré (deux moitiés vertes = équivalence A = B)"],
+    ["#ffffff", "", "Définition", "flèche blanche : inclusion immédiate, propriété ajoutée (S#P ⊆ S)"],
+    ["#f2c14e", "", "Conjecture", "moitié jaune : A ⊆ B attendu, ni prouvé ni réfuté"],
+    ["#ee5c85", "", "Contre-exemple", "moitié rouge : A ⊄ B, avec un exemple explicite"],
+    ["#5aa9e6", "", "On ne sait pas", "moitié bleue : l'inclusion dans ce sens n'est pas renseignée"],
+    ["#f29a4e", "", "Partie de", "flèche orange : tout élément de A est une partie de B"],
+    ["#b07cf0", "dotted", "Isomorphisme", "pointillé violet : A ≃ B"], ["#d9487a", "", "Disjoints", "A ∩ B = ∅"]];
   h.push("<div class='home'><div class='hhead'><div class='hmark'>⊆</div><div><h2>Graphe des théorèmes</h2><div class='hsub'>Un cercle est un ensemble, une arête est un théorème.</div></div></div>");
   h.push("<div class='hgrid2'>");
   h.push("<div class='hcard'><div class='hct'>Cercle</div>Une collection nommée : un <b>ensemble</b>, ou une <b>classe propre</b> quand elle est trop grande pour en être un. Sa taille reflète le nombre de sous-ensembles qu'il contient.</div>");
-  h.push("<div class='hcard'><div class='hct'>Arête</div>Un théorème <b>A ⊆ B</b>. Chaque arête a sa fiche : énoncé, ensembles reliés, preuve, date de découverte et lien Mathlib quand il existe.</div>");
+  h.push("<div class='hcard'><div class='hct'>Arête</div>Un théorème <b>A ⊆ B</b>. Une flèche regroupe les deux sens d'une paire : une moitié par sens. Chaque arête a sa fiche : énoncé, ensembles reliés, preuve, date de découverte et lien Mathlib quand il existe.</div>");
   h.push("</div>");
   h.push("<h3>Types d'arêtes</h3><div class='hkinds'>");
   kinds.forEach(function (k) {
@@ -882,7 +944,10 @@ function applyEdgeVis() {
   cy.batch(function () {
     cy.edges().forEach(function (e) {
       if (e.hasClass("ctxedge")) { return; }
-      e.toggleClass("hiddenedge", EDGE_VIS[edgeKey(e.data())] === false);
+      if (e.hasClass("fusionnee")) { return; }
+      var d = e.data(), cache = EDGE_VIS[edgeKey(d)] === false;
+      (d.autres || []).forEach(function (id) { if (cache && EDGE_VIS[edgeKey(cy.getElementById(id).data())] !== false) { cache = false; } });
+      e.toggleClass("hiddenedge", cache);
     });
   });
 }
