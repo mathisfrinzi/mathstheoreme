@@ -1,0 +1,1262 @@
+/* Application principale du graphe des théorèmes (Cytoscape, vue 2D).
+   Démarrée par index.html APRÈS le chargement de data/*.json : les variables globales GRAPH, CONTEXTES,
+   FORMULES et POSITIONS (ou null) sont donc déjà définies ici. Aucune donnée n'est écrite dans ce fichier. */
+var DEPTH_LABEL = { "définitoire": "définitoires", "immédiat": "immédiats", "facile": "faciles", "classique": "classiques", "fondamental": "fondamentaux", "profond": "profonds" };
+var KIND_LABEL = { "inclusion": "inclusion", "equivalence": "équivalence", "anti": "contre-exemple (non-inclusion)", "conjecture": "conjecture (inclusion attendue)", "disjoint": "disjoint (intersection vide)", "isomorphisme": "isomorphisme" };
+var FAMILY_LABEL = { "univers": "Fonctions réelles", "continuité": "Continuité", "dérivabilité": "Dérivabilité", "intégrabilité": "Intégrabilité", "monotonie": "Monotonie / bornes", "valeurs": "Valeurs intermédiaires", "linéarité": "Algèbre linéaire", "espaces topologiques": "Espaces topologiques", "espaces de Hilbert": "Espaces de Hilbert", "groupes finis": "Groupes finis", "groupes de matrices": "Groupes de matrices", "matrices": "Matrices", "nombres réels": "Nombres réels", "holomorphie": "Holomorphie", "probabilités": "Probabilités", "polynômes": "Polynômes", "triangles": "Triangles", "cercles": "Cercles", "droites": "Droites", "équations de langages": "Équations de langages", "clôture": "Clôture algébrique", "ordres": "Ordres de corps", "espaces métriques": "Espaces métriques", "espaces de Baire": "Espaces de Baire", "équicontinuité": "Équicontinuité", "espaces de Banach": "Espaces de Banach", "équations polynomiales": "Équations polynomiales", "anneaux": "Anneaux", "bases": "Bases", "algèbres de Lie": "Algèbres de Lie", "séries": "Séries", "suites": "Suites", "fonctions usuelles": "Fonctions usuelles", "relations": "Relations", "parties d'un evn": "Parties d'un evn", "applications linéaires": "Applications linéaires", "bornes": "Bornes", "sphères": "Sphères", "champs de vecteurs": "Champs de vecteurs", "polygones": "Polygones", "graphes": "Graphes", "actions de groupes": "Actions de groupes", "applications": "Applications", "couples d'ensembles": "Couples d'ensembles", "tribus": "Algèbres et tribus", "convexité": "Convexité", "polyèdres": "Polyèdres", "séries entières": "Séries entières", "parties de ℝ": "Parties de ℝ", "équations différentielles": "Équations différentielles", "groupes": "Groupes", "galois": "Groupes de Galois", "familles d'ensembles": "Familles d'ensembles", "suites de compacts": "Suites de compacts", "corps": "Corps", "permutations modulaires": "Permutations modulaires", "découpages": "Découpages", "formes quadratiques": "Formes quadratiques", "tours de groupes": "Tours de groupes", "variétés": "Variétés", "analyse de Fourier": "Analyse de Fourier", "ensembles": "Ensembles", "nombres de Bernoulli": "Nombres de Bernoulli", "quadrilatères": "Quadrilatères", "groupes fondamentaux": "Groupes fondamentaux", "idéaux": "Idéaux", "nœuds": "Nœuds et tresses", "surfaces": "Surfaces", "surfaces de Riemann": "Surfaces de Riemann", "espaces de modules": "Espaces de modules", "flots": "Flots", "courbes algébriques": "Courbes algébriques", "plongements": "Plongements", "jeux": "Jeux", "algèbres": "Algèbres sur un corps" };
+var DOMAIN_STYLE = {
+  "analyse réelle": { bg: "#f8cbd8", border: "#e3a4b9" },
+  "arithmétique": { bg: "#fbd9a9", border: "#e6b873" },
+  "algèbre générale": { bg: "#f9dfa0", border: "#e0b45d" },
+  "algèbre linéaire": { bg: "#c4e8c8", border: "#8fc79e" },
+  "théorie des ensembles": { bg: "#b6dcf5", border: "#7fb4dd" },
+  "analyse complexe": { bg: "#dfc3ac", border: "#b5896a" },
+  "topologie": { bg: "#d8c6ee", border: "#ac86d9" },
+  "théorie algébrique des nombres": { bg: "#47aec3", border: "#17788a" },
+  "algèbre bilinéaire": { bg: "#43a067", border: "#1f6f3f" },
+  "théorie de la mesure": { bg: "#df8bd9", border: "#b336b0" },
+  "géométrie euclidienne": { bg: "#fcf1c1", border: "#d9bd63" },
+  "théorie des langages": { bg: "#bdeef5", border: "#57c3d8" },
+  "théorie des corps": { bg: "#f4e0ac", border: "#c2902a" },
+  "topologie métrique": { bg: "#e7e0f7", border: "#a78fd8" },
+  "topologie vectorielle": { bg: "#c9b3ec", border: "#7b53c7" },
+  "analyse des suites réelles": { bg: "#f8ceb9", border: "#e0896a" },
+  "topologie algébrique": { bg: "#aec3e9", border: "#2f4f9e" },
+  "topologie différentielle": { bg: "#bfeee8", border: "#52b7aa" },
+  "théorie des graphes": { bg: "#8fcfe8", border: "#2a93b8" },
+  "théorie des groupes": { bg: "#efe6cf", border: "#c9ab77" },
+  "théorie des ordres": { bg: "#8ba3cf", border: "#1e3a6e" },
+  "analyse des équations différentielles": { bg: "#f2b483", border: "#c77b3a" },
+  "analyse de séries": { bg: "#eccbd0", border: "#b06a76" },
+  "théorie de Galois": { bg: "#e6b78e", border: "#b5763f" },
+  "géométrie affine": { bg: "#cdd191", border: "#8f9337" },
+  "théorie des anneaux": { bg: "#cf9374", border: "#93422a" },
+  "analyse harmonique": { bg: "#f1a898", border: "#c05b45" },
+  "analyse vectorielle": { bg: "#a9e8d8", border: "#57c4a4" },
+  "géométrie complexe": { bg: "#d5c9f2", border: "#9a7ed4" },
+  "théorie ergodique": { bg: "#e2b1c2", border: "#a3556e" },
+  "géométrie combinatoire": { bg: "#f4c7c7", border: "#d98a8a" },
+  "théorie des jeux": { bg: "#cfe3d6", border: "#7ba98a" },
+  "théorie des nombres": { bg: "#fbe1b8", border: "#dcae6a" },
+  "logique mathématique": { bg: "#c9d3f5", border: "#8d9fe0" },
+  "théorie de la complexité": { bg: "#e6d4c0", border: "#b89572" },
+  "théorie de l'information": { bg: "#cfeee3", border: "#7cc5a8" },
+  "calcul différentiel": { bg: "#f5c9c0", border: "#e09184" },
+  "distributions": { bg: "#e8e0a8", border: "#c2b45a" },
+  "analyse fonctionnelle": { bg: "#b5d6e8", border: "#6fa6c6" },
+  "théorie des probabilités": { bg: "#f7d3b5", border: "#e0995a" },
+  "théorie des catégories": { bg: "#d6dcf0", border: "#98a4d4" },
+  "théorie des modèles": { bg: "#d3ecd8", border: "#86c096" },
+  "théorie de la calculabilité": { bg: "#e3d1ea", border: "#b48ac8" },
+  "géométrie algébrique": { bg: "#f2c9a8", border: "#d18f5a" },
+  "géométrie projective": { bg: "#d4eef0", border: "#74bfc7" },
+  "géométrie différentielle": { bg: "#e8c8d8", border: "#c78aa8" },
+  "théorie des nœuds": { bg: "#d9e6bf", border: "#a2bd6b" },
+  "calcul des variations": { bg: "#f3dede", border: "#d49c9c" },
+  "équations aux dérivées partielles": { bg: "#cbe0f7", border: "#85acd9" },
+  "analyse convexe et optimisation": { bg: "#e9f0b9", border: "#bccc5f" },
+  "analyse numérique": { bg: "#e1e1e1", border: "#aaaaaa" },
+  "théorie des codes": { bg: "#f0d0f2", border: "#c892cc" },
+  "théorie des représentations": { bg: "#cfe3d0", border: "#8ebd92" },
+  "combinatoire énumérative": { bg: "#fbe4c5", border: "#e0b778" },
+  "théorie des systèmes dynamiques": { bg: "#d0d6e8", border: "#8c97bf" }
+};
+function domainStyle(d) { return DOMAIN_STYLE[d] || { bg: "#cfd9e4", border: "#a9b6c6" }; }
+var COLOR_MODE = "domaine";
+// Mode couleur « dénombrabilité », piloté par le champ optionnel card du graphe :
+// vert : fini ; jaune : dénombrable ; rose : continu (cardinal de ℝ) ; rouge : 𝒫(ℝ) ; violet : 𝒫(𝒫(ℝ)) ; bleu : 𝒫(𝒫(𝒫(ℝ))) ;
+// turquoise : au-delà ; blanc : classe propre (pas de cardinal) ; gris : inconnu / non renseigné. (Anciennes valeurs aleph0, aleph1, pow2 acceptées comme synonymes.)
+var CARD_COLORS = {
+  fini: { bg: "#a6dfa2", border: "#3f9e4a" }, denombrable: { bg: "#f6e27d", border: "#c9a227" },
+  continu: { bg: "#f7b3d0", border: "#d2478a" }, pot1: { bg: "#ee7b7b", border: "#c02a2a" },
+  pot2: { bg: "#c9a8ec", border: "#7a4cc0" }, pot3: { bg: "#9cc0f2", border: "#3f6bc0" },
+  plus: { bg: "#8fe0dc", border: "#2a9d98" }, classe: { bg: "#ffffff", border: "#8a94a2" }
+};
+var CARD_ALIAS = { aleph0: "denombrable", aleph1: "continu", pow2: "pot1", aleph2: "pot2", aleph3: "pot3" };
+function cardKey(c) { return c ? (c.indexOf("fini:") === 0 ? "fini" : (CARD_ALIAS[c] || c)) : null; }
+function cardStyleOf(c) { return CARD_COLORS[cardKey(c)] || { bg: "#c3c9d2", border: "#8a94a2" }; }
+function cardLabelOf(c) {
+  if (c.indexOf("fini:") === 0) {
+    var n = parseInt(c.slice(5), 10) || 0;
+    return n === 0 ? "0 (l'ensemble vide)" : n + (n === 1 ? " élément (fini)" : " éléments (fini)");
+  }
+  var k = cardKey(c);
+  if (k === "denombrable") { return "dénombrable"; }
+  if (k === "continu") { return "le continu (cardinal de ℝ)"; }
+  if (k === "pot1") { return "cardinal de 𝒫(ℝ)"; }
+  if (k === "pot2") { return "cardinal de 𝒫(𝒫(ℝ))"; }
+  if (k === "pot3") { return "cardinal de 𝒫(𝒫(𝒫(ℝ)))"; }
+  if (k === "plus") { return "au-delà de 𝒫(𝒫(𝒫(ℝ)))"; }
+  if (k === "classe") { return "classe propre : trop grosse pour avoir un cardinal"; }
+  return "inconnue ou non renseignée";
+}
+// Mode couleur « date du théorème » : un siècle par couleur depuis 1500, un demi-millénaire avant.
+var DATE_BINS = [
+  { max: -1000, color: "#5e3c99", label: "avant −1000" }, { max: -500, color: "#3f51b5", label: "−1000 à −500" },
+  { max: 0, color: "#1e88e5", label: "−500 à 0" }, { max: 500, color: "#00acc1", label: "0 à 500" },
+  { max: 1000, color: "#00a67e", label: "500 à 1000" }, { max: 1500, color: "#43a047", label: "1000 à 1500" },
+  { max: 1600, color: "#9ccc3c", label: "XVIᵉ siècle (1500–1600)" }, { max: 1700, color: "#e0c01f", label: "XVIIᵉ siècle" },
+  { max: 1800, color: "#f5a000", label: "XVIIIᵉ siècle" }, { max: 1900, color: "#ef6c00", label: "XIXᵉ siècle" },
+  { max: 2000, color: "#e53935", label: "XXᵉ siècle" }, { max: 1e9, color: "#c2185b", label: "XXIᵉ siècle" }
+];
+var DATE_NONE = "#8a94a2";
+function dateColor(y) {
+  if (y === null || y === undefined || isNaN(y)) { return DATE_NONE; }
+  for (var i = 0; i < DATE_BINS.length; i++) { if (y < DATE_BINS[i].max) { return DATE_BINS[i].color; } }
+  return DATE_NONE;
+}
+function dateFmt(y) { return y < 0 ? (-y) + " av. J.-C." : String(y); }
+function applyColorMode() {
+  var cl = document.getElementById("cardleg");
+  if (cl) { cl.style.display = COLOR_MODE === "card" ? "block" : "none"; if (COLOR_MODE === "card") { document.getElementById("legend").open = true; } }
+  var dl = document.getElementById("dateleg");
+  if (dl) { dl.style.display = COLOR_MODE === "date" ? "block" : "none"; if (COLOR_MODE === "date") { document.getElementById("legend").open = true; } }
+  if (!cy) { return; }
+  cy.batch(function () {
+    cy.nodes().forEach(function (n) {
+      var nd = n.data();
+      var st = COLOR_MODE === "date" ? { bg: "#e9ecf1", border: "#8a94a2" } : COLOR_MODE === "card" ? cardStyleOf(nd.card) : domainStyle(nd.domain);
+      n.data("color", st.bg);
+      n.data("borderColor", st.border);
+    });
+    cy.edges().forEach(function (e) {
+      if (COLOR_MODE === "date") {
+        var c = dateColor(e.data("annee"));
+        e.style({ "line-color": c, "target-arrow-color": c, "source-arrow-color": c });
+      } else { e.removeStyle("line-color target-arrow-color source-arrow-color"); }
+    });
+  });
+}
+var DOMAIN_SYMBOL = { "analyse réelle": "∫", "arithmétique": "ℤ", "algèbre générale": "∘", "algèbre linéaire": "λ", "théorie des ensembles": "∈", "analyse complexe": "i", "topologie": "τ", "théorie algébrique des nombres": "√", "algèbre bilinéaire": "β", "théorie de la mesure": "μ", "géométrie euclidienne": "△", "théorie des langages": "Σ", "théorie des corps": "𝕂", "topologie métrique": "d", "topologie vectorielle": "‖", "analyse des suites réelles": "∑", "topologie algébrique": "π", "topologie différentielle": "∂", "théorie des graphes": "χ", "théorie des groupes": "𝔾", "théorie des ordres": "≤", "analyse des équations différentielles": "ẋ", "analyse de séries": "Σ", "théorie de Galois": "𝒢", "géométrie affine": "∥", "théorie des anneaux": "⊗", "analyse harmonique": "ω", "analyse vectorielle": "∇", "géométrie complexe": "ℂ", "théorie ergodique": "φ", "géométrie combinatoire": "▲", "théorie des jeux": "♟", "théorie des nombres": "ℕ", "logique mathématique": "⊢", "théorie de la complexité": "𝒪", "théorie de l'information": "ℋ", "calcul différentiel": "f′", "distributions": "𝒟", "analyse fonctionnelle": "ℬ", "théorie des probabilités": "𝔼", "théorie des catégories": "⟶", "théorie des modèles": "⊨", "théorie de la calculabilité": "ℛ", "géométrie algébrique": "𝒱", "géométrie projective": "ℙ", "géométrie différentielle": "κ", "théorie des nœuds": "∞", "calcul des variations": "δ", "équations aux dérivées partielles": "∂²", "analyse convexe et optimisation": "↓", "analyse numérique": "≈", "théorie des codes": "⊕", "théorie des représentations": "ρ", "combinatoire énumérative": "#", "théorie des systèmes dynamiques": "⟳" };
+
+var cy = null;
+var idToLabel = {};
+function labelOf(id) { return idToLabel[id] || id; }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+var NODE_FONT = 'Inter, system-ui, "Segoe UI", sans-serif';
+var _ctx = document.createElement("canvas").getContext("2d");
+function textW(t, fs) { _ctx.font = "600 " + fs + "px " + NODE_FONT; return _ctx.measureText(t).width; }
+function countLines(label, fs, w) {
+  var words = label.split(" "), n = 1, cur = "";
+  words.forEach(function (wd) {
+    if (cur === "") { cur = wd; }
+    else if (textW(cur + " " + wd, fs) <= w) { cur = cur + " " + wd; }
+    else { n++; cur = wd; }
+  });
+  return n;
+}
+function fits(label, fs, d) {
+  var w = d * 0.78;
+  var longest = 0;
+  label.split(" ").forEach(function (wd) { longest = Math.max(longest, textW(wd, fs)); });
+  return longest <= w && countLines(label, fs, w) * fs * 1.25 <= d * 0.74;
+}
+function nodeSize(label, dBase) {
+  // Diamètre de base proportionnel au nombre de sous-ensembles contenus (v0.16.5),
+  // fermeture transitive des inclusions, équivalences et liens orange « partie de » ; il n'est agrandi
+  // (jusqu'à ×1,8) que si le texte ne rentre pas, même à police réduite (≥ 8 px).
+  var dDeg = Math.min(170, dBase);
+  for (var d = dDeg; d <= Math.round(dDeg * 1.8); d += 2) {
+    for (var fs = 10.5; fs >= 8; fs -= 0.5) {
+      if (fits(label, fs, d)) { return { d: d, w: Math.round(d * 0.78), font: fs }; }
+    }
+  }
+  var dMax = Math.round(dDeg * 1.8);
+  return { d: dMax, w: Math.round(dMax * 0.78), font: 7 };
+}
+
+function buildElements(g) {
+  idToLabel = {};
+  g.nodes.forEach(function (n) { idToLabel[n.id] = n.label; });
+  var inDeg = {};
+  g.edges.forEach(function (e) { inDeg[e.to] = (inDeg[e.to] || 0) + 1; });
+  // v0.16.5 : sous-ensembles contenus par nœud — fermeture transitive des inclusions, équivalences et liens orange
+  // équivalences et liens orange « partie de » (la même règle que le halo du clic) ; une équivalence compte
+  // dans les deux sens.
+  var preds = {};
+  g.edges.forEach(function (e) {
+    if (e.kind !== "inclusion" && e.kind !== "equivalence" && e.kind !== "partie") { return; }
+    if (!preds[e.to]) { preds[e.to] = []; }
+    preds[e.to].push(e.from);
+    if (e.kind === "equivalence") {
+      if (!preds[e.from]) { preds[e.from] = []; }
+      preds[e.from].push(e.to);
+    }
+  });
+  var subCount = {};
+  g.nodes.forEach(function (n) {
+    var seen = {}, pile = [n.id];
+    seen[n.id] = true;
+    while (pile.length) {
+      var x = pile.pop();
+      (preds[x] || []).forEach(function (p) {
+        if (!seen[p]) { seen[p] = true; pile.push(p); }
+      });
+    }
+    var c = 0;
+    for (var k in seen) { if (k !== n.id) { c++; } }
+    subCount[n.id] = c;
+  });
+  var subMax = 1;
+  g.nodes.forEach(function (n) { if (subCount[n.id] > subMax) { subMax = subCount[n.id]; } });
+  var els = [];
+  g.nodes.forEach(function (n) {
+    var ds = domainStyle(n.domain);
+    var dBase = 46 + Math.round(124 * (subCount[n.id] || 0) / subMax);
+    var sz = nodeSize(n.label, dBase);
+    els.push({ data: {
+      id: n.id, label: n.label, family: n.family, domain: n.domain,
+      property: n.property, description: n.description, example: n.example,
+      notes: n.notes || "", nature: n.nature || "ensemble", color: ds.bg, borderColor: ds.border, card: n.card || "",
+      size: sz.d, tw: sz.w, font: sz.font, inDeg: inDeg[n.id] || 0, subCount: subCount[n.id] || 0
+    } });
+  });
+  g.edges.forEach(function (e) {
+    els.push({ data: {
+      id: e.id, source: e.from, target: e.to, from: e.from, to: e.to, kind: e.kind,
+      domain: e.domain || "", mathlib: e.mathlib || "",
+      theorem: e.theorem, statement: e.statement, depth: e.depth,
+      counterexample: e.counterexample || "", strict: e.kind === "inclusion" && e.strict,
+      strictnessExample: e.strictnessExample || "", notes: e.notes || "", annee: e.annee == null ? null : e.annee
+    } });
+  });
+  return els;
+}
+
+function styleSheet() {
+  return [
+    { selector: "node", style: {
+      "shape": "ellipse", "background-color": "data(color)",
+      "border-width": 1.5, "border-color": "data(borderColor)",
+      "width": "data(size)", "height": "data(size)",
+      "label": "data(label)", "color": "#2e2a33", "font-size": "data(font)", "font-family": NODE_FONT,
+      "font-weight": 600, "text-valign": "center", "text-halign": "center",
+      "text-wrap": "wrap", "text-max-width": "data(tw)"
+    } },
+    { selector: "node:selected", style: { "border-width": 3, "border-color": "#f2c14e" } },
+    { selector: "node.hl", style: { "border-width": 5, "border-color": "#ee5c85", "overlay-color": "#ee5c85", "overlay-opacity": 0.28, "overlay-padding": 9, "z-index": 999 } },
+    { selector: ".ctxobj", style: { "border-width": 2.5 } },
+    { selector: ".hasctx", style: { "border-style": "dashed", "border-width": 2.5 } },
+    { selector: ".ctxsel", style: { "shape": "rectangle", "border-style": "solid", "border-width": 3, "border-color": "#f2c14e" } },
+    { selector: "edge", style: {
+      "curve-style": "bezier", "control-point-step-size": 55,
+      "width": 0.9, "line-color": "#ffffff", "opacity": 0.65,
+      "target-arrow-shape": "triangle", "target-arrow-color": "#ffffff", "arrow-scale": 0.7
+    } },
+    { selector: 'edge[kind="anti"]', style: { "line-style": "dashed", "line-color": "#ee5c85", "target-arrow-color": "#ee5c85", "opacity": 0.55 } },
+    { selector: 'edge[kind="equivalence"]', style: { "line-color": "#5aa9e6", "target-arrow-color": "#5aa9e6", "source-arrow-shape": "triangle", "source-arrow-color": "#5aa9e6" } },
+    { selector: 'edge[kind="conjecture"]', style: { "line-style": "dashed", "line-color": "#f2c14e", "target-arrow-color": "#f2c14e", "opacity": 0.8 } },
+    { selector: 'edge[kind="disjoint"]', style: { "line-color": "#d9487a", "target-arrow-color": "#d9487a", "source-arrow-shape": "tee", "target-arrow-shape": "tee", "source-arrow-color": "#d9487a", "opacity": 0.85 } },
+    { selector: 'edge[kind="isomorphisme"]', style: { "line-color": "#b07cf0", "target-arrow-color": "#b07cf0", "source-arrow-shape": "triangle", "source-arrow-color": "#b07cf0", "width": 1.6, "opacity": 0.95 } },
+    { selector: 'edge[kind="partie"]', style: { "line-color": "#f29a4e", "target-arrow-color": "#f29a4e", "opacity": 0.9 } },
+    { selector: 'edge[kind="inclusion"][depth != "définitoire"]', style: { "line-color": "#52c98f", "target-arrow-color": "#52c98f" } },
+    { selector: "edge:selected", style: { "line-color": "#f2c14e", "target-arrow-color": "#f2c14e", "width": 2.4, "opacity": 1 } },
+    { selector: ".hiddenedge", style: { "display": "none" } },
+    { selector: ".faded", style: { "opacity": 0.07 } },
+    { selector: "edge.ehit", style: { "width": 3, "opacity": 1, "label": "data(theorem)", "font-size": 10, "color": "#ffffff", "text-background-color": "#11141a", "text-background-opacity": 0.88, "text-background-padding": 3, "text-rotation": "autorotate", "z-index": 20 } },
+    { selector: ".filtered", style: { "opacity": 0.06, "events": "no" } },
+    { selector: ".dim", style: { "opacity": 0.08 } }
+  ];
+}
+
+// Positions précalculées (data/positions.json, chargé par le démarrage de index.html) : évitent le calcul de la disposition au chargement.
+var POS2 = null;
+function posCoverage() {
+  if (!POSITIONS || !POSITIONS.p2 || /[?&]nopos\b/.test(location.search)) { return 0; }
+  var tot = 0, ok = 0;
+  GRAPH.nodes.forEach(function (n) { tot++; if (POSITIONS.p2[n.id]) { ok++; } });
+  return tot ? ok / tot : 0;
+}
+function initialLayout() {
+  if (posCoverage() < 0.9) { return getLayout(); }
+  var P = POSITIONS.p2, nb = {};
+  GRAPH.edges.forEach(function (e) { (nb[e.from] = nb[e.from] || []).push(e.to); (nb[e.to] = nb[e.to] || []).push(e.from); });
+  return { name: "preset", fit: true, padding: 30, positions: function (node) {
+    var id = node.id(), p = P[id];
+    if (!p) {
+      var ns = nb[id] || [];
+      for (var k = 0; k < ns.length && !p; k++) { p = P[ns[k]]; }
+      p = p ? [p[0] + (Math.random() - 0.5) * 40, p[1] + (Math.random() - 0.5) * 40] : [0, 0];
+    }
+    return { x: p[0], y: p[1] };
+  } };
+}
+function getLayout() {
+  return { name: "cose", animate: true, animationDuration: 500, idealEdgeLength: 110, nodeRepulsion: 12000, nodeOverlap: 26, componentSpacing: 40, padding: 30, randomize: true };
+}
+
+function mathifyEl(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el, { delimiters: [{ left: "\\(", right: "\\)", display: false }], throwOnError: false });
+  }
+}
+function mathify() { mathifyEl(document.getElementById("panel")); }
+// État « validé » (clic) de l'interface ; l'aperçu au survol le remplace le temps du survol puis le rétablit.
+var COMMIT = { html: null, form: null, focus: null }, PREVIEWING = false, PREVIEW_ON = false, PREV_TIMER = null;
+function showPanel(html) {
+  if (!PREVIEWING) { COMMIT.html = html; }
+  var el = document.getElementById("panel");
+  renderCrumbs(null);
+  el.innerHTML = html;
+  el.scrollTop = 0;
+  mathify();
+}
+
+function famLabel(f) { return FAMILY_LABEL[f] || (f ? f.charAt(0).toUpperCase() + f.slice(1) : ""); }
+
+function vig(tag, tagColor, title, domain, sub) {
+  var ds = domainStyle(domain);
+  var sym = DOMAIN_SYMBOL[domain] || "·";
+  return "<div class='vig'><div class='vsym' style='background:" + ds.bg + "'>" + sym + "</div>" +
+    "<div class='vtxt'><div class='vtag' style='color:" + tagColor + "'>" + esc(tag) + "</div>" +
+    "<h2>" + esc(title) + "</h2><div class='vdom'>" + esc(sub === undefined ? domain : sub) + "</div></div></div>";
+}
+
+// Fil d'Ariane : plus court chemin d'inclusions (ou d'équivalences) de l'ensemble jusqu'à « Ensembles » (ZRM1).
+var CRUMB = { key: "", next: {} };
+function crumbData() {
+  var key = GRAPH.nodes.length + ":" + GRAPH.edges.length;
+  if (CRUMB.key === key) { return CRUMB; }
+  var kids = {}, next = {}, dist = { ZRM1: 0 }, q = ["ZRM1"];
+  function add(p, c) { (kids[p] = kids[p] || []).push(c); }
+  GRAPH.edges.forEach(function (e) {
+    if (e.kind === "inclusion" || e.kind === "partie") { add(e.to, e.from); }
+    else if (e.kind === "equivalence" || e.kind === "isomorphisme") { add(e.to, e.from); add(e.from, e.to); }
+  });
+  for (var i = 0; i < q.length; i++) {
+    (kids[q[i]] || []).forEach(function (c) { if (dist[c] === undefined) { dist[c] = dist[q[i]] + 1; next[c] = q[i]; q.push(c); } });
+  }
+  CRUMB = { key: key, next: next };
+  return CRUMB;
+}
+function crumbPath(id) {
+  var nx = crumbData().next, path = [id], g = 0;
+  while (nx[path[path.length - 1]] && g++ < 60) { path.push(nx[path[path.length - 1]]); }
+  return path.length < 2 ? [] : path.reverse();
+}
+function crumbsHtml(id) { return "<span data-crumb='" + esc(id) + "' hidden></span>"; }
+// Petite fenêtre « Chemin vers Ensembles » : une ligne par étape, chaque étape décalée sous la précédente.
+function renderCrumbs(id) {
+  var el = document.getElementById("crumbwin"); if (!el) { return; }
+  var path = id ? crumbPath(id) : [];
+  if (!path.length) { el.classList.remove("open"); el.innerHTML = ""; return; }
+  var h = ["<div class='ct'>Chemin vers « Ensembles »</div>"];
+  path.forEach(function (p, i) {
+    var last = i === path.length - 1;
+    h.push("<div class='cl' style='padding-left:" + Math.min(i, 8) * 12 + "px'>" + (i ? "<span class='arr'>↳</span>" : "") +
+      (last ? "<b>" + esc(labelOf(p)) + "</b>" : "<a class='nlink' data-nid='" + esc(p) + "'>" + esc(labelOf(p)) + "</a>") + "</div>");
+  });
+  el.innerHTML = h.join(""); el.scrollTop = el.scrollHeight; el.classList.add("open");
+}
+// ---------- Fiches à onglets ----------
+var PTAB = { n: "desc", e: "desc" };
+function tabsHtml(kind, tabs) {
+  var cur = PTAB[kind];
+  if (!tabs.some(function (t) { return t[0] === cur; })) { cur = tabs[0][0]; }
+  return "<div class='ptabs' data-k='" + kind + "'>" + tabs.map(function (t) {
+    return "<div class='ptab" + (t[0] === cur ? " on" : "") + "' data-tab='" + t[0] + "'>" + esc(t[1]) + (t[2] ? "<span class='cnt'>" + t[2] + "</span>" : "") + "</div>";
+  }).join("") + "</div>";
+}
+function activeTab(kind, tabs) {
+  var cur = PTAB[kind];
+  return tabs.some(function (t) { return t[0] === cur; }) ? cur : tabs[0][0];
+}
+function nodeKindLabel(n) { return n.nature === "classe" ? "Classe" : "Ensemble"; }
+function nodeDescHtml(n) {
+  var h = [];
+  h.push("<div class='statement'>" + esc(n.description || "") + "</div>");
+  h.push("<div class='prop'>\\(" + n.property + "\\)</div>");
+  if (n.example) { h.push("<div class='card'><b>Exemple type.</b> " + esc(n.example) + "</div>"); }
+  if (n.notes) { h.push("<p class='note'>" + esc(n.notes) + "</p>"); }
+  return h.join("");
+}
+function nl(id) { return "<a class='nlink' data-nid='" + esc(id) + "' title='Aller à cet ensemble'>" + esc(labelOf(id)) + "</a>"; }
+function elink(e, cx) { return "<a class='elink' data-eid='" + esc(e.id) + "'" + (cx ? " data-cx='" + esc(cx) + "'" : "") + ">" + esc(e.theorem || e.id) + "</a>"; }
+function activeContextsFor(ids) {
+  var save = ctxSel; ctxSel = ids;
+  try { return activeContexts(); } finally { ctxSel = save; }
+}
+function nodeThmHtml(n) {
+  var h = [], groups = [
+    ["out", "Théorèmes qui en partent", []], ["in", "Théorèmes qui y arrivent", []], ["eq", "Équivalences", []], ["iso", "Isomorphismes", []],
+    ["part", "Liens « partie de »", []], ["disj", "Ensembles disjoints", []], ["anti", "Contre-exemples (non-inclusions)", []], ["conj", "Conjectures", []]];
+  var G = {}; groups.forEach(function (g) { G[g[0]] = g[2]; });
+  GRAPH.edges.forEach(function (e) {
+    if (e.from !== n.id && e.to !== n.id) { return; }
+    var out = e.from === n.id;
+    if (e.kind === "inclusion") { (out ? G.out : G.in).push(e); }
+    else if (e.kind === "equivalence") { G.eq.push(e); }
+    else if (e.kind === "isomorphisme") { G.iso.push(e); }
+    else if (e.kind === "partie") { G.part.push(e); }
+    else if (e.kind === "disjoint") { G.disj.push(e); }
+    else if (e.kind === "anti") { G.anti.push(e); }
+    else if (e.kind === "conjecture") { G.conj.push(e); }
+  });
+  var op = { out: "⊂", in: "⊂", eq: "=", iso: "≃", part: "· éléments ⊆ ·", disj: "∩ = ∅", anti: "⊄", conj: "⊆?" };
+  var any = false;
+  groups.forEach(function (g) {
+    var list = g[2]; if (!list.length) { return; }
+    any = true;
+    h.push("<div class='sub'>" + g[1] + " (" + list.length + ")</div><ul>");
+    list.forEach(function (e) {
+      h.push("<li" + (g[0] === "anti" || g[0] === "part" || g[0] === "conj" ? " class='antiitem'" : "") + ">" + (e.from === n.id ? esc(labelOf(e.from)) : nl(e.from)) +
+        "<span class='op'" + (g[0] === "conj" ? " style='color:#b8741a'" : "") + ">" + op[g[0]] + "</span>" + (e.to === n.id ? esc(labelOf(e.to)) : nl(e.to)) +
+        " " + elink(e) + "</li>");
+    });
+    h.push("</ul>");
+  });
+  var act = activeContextsFor([n.id]);
+  act.forEach(function (a) {
+    var list = a.ctx.edges || [];
+    if (!list.length) { return; }
+    any = true;
+    h.push("<div class='sub'>Dans le contexte « " + esc(a.ctx.label) + " » (" + list.length + ")</div><ul>");
+    list.forEach(function (e) {
+      var o = e.kind === "anti" ? "⊄" : e.kind === "equivalence" ? "=" : e.kind === "disjoint" ? "∩ = ∅" : e.kind === "isomorphisme" ? "≃" : "⊂";
+      h.push("<li>" + esc(labelOf(e.from)) + "<span class='op'>" + o + "</span>" + esc(labelOf(e.to)) + " " + elink(e, a.ctx.id) + "</li>");
+    });
+    h.push("</ul>");
+  });
+  if (!any) { h.push("<p class='pempty'>Aucun théorème n'est relié à cet ensemble.</p>"); }
+  return h.join("");
+}
+function nodeFormHtml(n) {
+  var list = formulasFor(n.id);
+  if (!list.length) { return "<p class='pempty'>Aucune formule n'est rattachée à cet ensemble ni à ceux qui le contiennent.</p>"; }
+  return "<div style='margin:0 -14px'>" + fpanelHtml(n.label, n.id, list, true) + "</div>";
+}
+function nodeCrumbHtml(n) {
+  var path = crumbPath(n.id);
+  if (!path.length) { return "<p class='pempty'>Aucun chemin d'inclusions ne relie cet ensemble à « Ensembles ».</p>"; }
+  var h = ["<div class='sub' style='margin-top:4px'>Chemin vers « Ensembles »</div>"];
+  path.forEach(function (p, i) {
+    var last = i === path.length - 1;
+    h.push("<div class='crl' style='padding-left:" + Math.min(i, 10) * 14 + "px'>" + (i ? "<span class='arr'>↳</span>" : "") +
+      (last ? "<b>" + esc(labelOf(p)) + "</b>" : nl(p)) + "</div>");
+  });
+  return h.join("");
+}
+function cardRank(c) {
+  if (!c) { return null; }
+  if (c.indexOf("fini:") === 0) { return (parseInt(c.slice(5), 10) || 0) / 1e6; }
+  var k = cardKey(c), R = { denombrable: 1, continu: 2, pot1: 3, pot2: 4, pot3: 5, plus: 6 };
+  return R.hasOwnProperty(k) ? R[k] : null;
+}
+function nodeCardHtml(n) {
+  var h = [], c = n.card, r = cardRank(c);
+  h.push("<div class='sub' style='margin-top:4px'>Dénombrabilité</div>");
+  h.push("<div class='statement'>" + (c ? esc(cardLabelOf(c)) : "Non renseignée pour cet ensemble.") + "</div>");
+  var eq = [], up = [], low = [];
+  GRAPH.edges.forEach(function (e) {
+    if (e.kind === "equivalence" || e.kind === "isomorphisme") {
+      if (e.from !== n.id && e.to !== n.id) { return; }
+      var o = nodeById(e.from === n.id ? e.to : e.from);
+      if (o && o.card && cardRank(o.card) !== null) { eq.push([o, e]); }
+    } else if (e.kind === "inclusion") {
+      if (e.from === n.id) { var b = nodeById(e.to); if (b && b.card && cardRank(b.card) !== null && r !== null && cardRank(b.card) === r) { up.push([b, e]); } }
+      else if (e.to === n.id) { var a = nodeById(e.from); if (a && a.card && cardRank(a.card) !== null && r !== null && cardRank(a.card) === r && e.depth !== "définitoire") { low.push([a, e]); } }
+    }
+  });
+  function lst(title, arr, txt) {
+    if (!arr.length) { return; }
+    h.push("<div class='sub'>" + title + " (" + arr.length + ")</div><ul>");
+    arr.slice(0, 12).forEach(function (p) {
+      h.push("<li>" + nl(p[0].id) + " <span class='th'>(" + txt(p[0]) + ")</span> " + elink(p[1]) + "</li>");
+    });
+    if (arr.length > 12) { h.push("<li class='pempty'>… et " + (arr.length - 12) + " autres (voir l'onglet Théorèmes)</li>"); }
+    h.push("</ul>");
+  }
+  lst("Même cardinal par un théorème (bijection, équivalence)", eq, function (o) { return esc(cardLabelOf(o.card)); });
+  lst("Contenu dans un ensemble de même cardinal (majoration)", up, function (o) { return "cardinal ≤ celui de cet ensemble"; });
+  lst("Contient un ensemble de même cardinal (minoration)", low, function (o) { return "cardinal ≥ celui de cet ensemble"; });
+  if (!eq.length && !up.length && !low.length) { h.push("<p class='pempty'>Aucun théorème du graphe ne justifie directement ce cardinal.</p>"); }
+  return h.join("");
+}
+function ctxTheorems() {
+  var out = [];
+  ((CONTEXTES && CONTEXTES.contexts) || []).forEach(function (c) {
+    (c.edges || []).forEach(function (e) {
+      if (e.depth === "définitoire") { return; }
+      out.push({ c: c, e: e, title: edgeTitle(e) });
+    });
+  });
+  return out;
+}
+function nodeCtxHtml(n) {
+  var h = [], all = ctxTheorems(), mine = {};
+  activeContextsFor([n.id]).forEach(function (a) { mine[a.ctx.id] = true; });
+  h.push("<input type='search' class='cxq' data-nid='" + esc(n.id) + "' placeholder='Chercher un théorème du contexte…' autocomplete='off'/>");
+  if (!all.length) { h.push("<p class='pempty'>Aucun contexte défini.</p>"); return h.join(""); }
+  var sorted = all.slice().sort(function (a, b) { return (mine[b.c.id] ? 1 : 0) - (mine[a.c.id] ? 1 : 0); });
+  h.push("<div class='cxlist'>");
+  sorted.forEach(function (r) {
+    var ds = domainStyle(r.e.domain || ""), sym = DOMAIN_SYMBOL[r.e.domain] || "·";
+    var inCtx = (r.c.requires || []).every(function (id) { return ctxSel.indexOf(id) >= 0; }) && CTX_MODE;
+    h.push("<div class='cxrow" + (mine[r.c.id] ? " dispo" : "") + (inCtx ? " in" : "") + "' data-cx='" + esc(r.c.id) + "' data-nid='" + esc(n.id) + "' data-f='" + esc(fold(r.title + " " + r.c.label)) + "'>" +
+      "<span class='cxsym' style='background:" + ds.bg + "'>" + sym + "</span><span class='cxtit'>" + esc(r.title) + "<span class='cxsub'>" + esc(r.c.label) + "</span></span>" +
+      (inCtx ? "<span class='cxstate'>dans le contexte</span>" : "") + "</div>");
+  });
+  h.push("</div>");
+  return h.join("");
+}
+window.addToContext = function (cxid, nid) {
+  var c = ((CONTEXTES && CONTEXTES.contexts) || []).filter(function (x) { return x.id === cxid; })[0];
+  if (!c || !cy) { return; }
+  if (!CTX_MODE) { CTX_MODE = true; document.getElementById("ctxmode").classList.add("active"); }
+  var ids = activeContextsFor([nid]).some(function (a) { return a.ctx.id === cxid; }) ? [nid] : (c.requires || []);
+  ids.forEach(function (id) { if (ctxSel.indexOf(id) < 0 && cy.getElementById(id).length) { ctxSel.push(id); } });
+  applyContext();
+  var n = nodeById(nid); if (n) { showPanel(nodeHtml(n)); }
+};
+function nodeHtml(n) {
+  var nthm = 0;
+  GRAPH.edges.forEach(function (e) { if (e.from === n.id || e.to === n.id) { nthm++; } });
+  var nform = formulasFor(n.id).length;
+  var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
+  if (n.nature !== "classe") { tabs.push(["card", "Dénombrabilité"]); }
+  tabs.push(["ctx", "Contexte"]);
+  var cur = activeTab("n", tabs), h = [];
+  h.push(vig(nodeKindLabel(n), "var(--blue)", n.label, n.domain, n.domain + (n.family ? " · " + famLabel(n.family) : "")));
+  h.push("<span data-sel='n:" + esc(n.id) + "' hidden></span>");
+  h.push(tabsHtml("n", tabs));
+  h.push("<div class='body'>");
+  h.push(cur === "thm" ? nodeThmHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
+  h.push("</div>");
+  return h.join("");
+}
+
+function proofHtml(e) {
+  var h = [], any = false;
+  if (e.preuve) { any = true; h.push("<div class='statement'>" + esc(e.preuve) + "</div>"); }
+  if (e.kind === "anti" && e.counterexample) { any = true; h.push("<div class='ce'><b>Preuve de la non-inclusion.</b> Il suffit d'un contre-exemple : " + esc(e.counterexample) + "</div>"); }
+  if (e.strict && e.strictnessExample) { any = true; h.push("<div class='ce ok'><b>L'inclusion est stricte.</b> " + esc(e.strictnessExample) + "</div>"); }
+  if (e.depth === "définitoire") { any = true; h.push("<div class='card'>Inclusion définitoire : elle découle directement des définitions des deux ensembles, sans résultat supplémentaire.</div>"); }
+  var q = encodeURIComponent((e.theorem || "") + " démonstration");
+  var links = [];
+  if (e.preuveUrl) { links.push("<a class='chip mlink' href='" + esc(e.preuveUrl) + "' target='_blank' rel='noreferrer'>↗ Preuve</a>"); }
+  if (e.mathlib) { links.push("<a class='chip mlink' href='" + esc(e.mathlib) + "' target='_blank' rel='noreferrer'>↗ Mathlib (preuve formalisée)</a>"); }
+  if (e.kind !== "anti" && e.depth !== "définitoire") {
+    links.push("<a class='chip mlink' href='https://fr.wikipedia.org/w/index.php?search=" + encodeURIComponent(e.theorem || "") + "' target='_blank' rel='noreferrer'>↗ Wikipédia</a>");
+    links.push("<a class='chip mlink' href='https://www.google.com/search?q=" + q + "' target='_blank' rel='noreferrer'>↗ Chercher la preuve</a>");
+    if (!e.preuve && !e.preuveUrl && !e.mathlib) { h.push("<p class='pempty'>La preuve n'est pas rédigée dans ce graphe. Elle se trouve dans les références suivantes :</p>"); }
+  }
+  if (links.length) { any = true; h.push("<div class='chips'>" + links.join("") + "</div>"); }
+  if (!any) { h.push("<p class='pempty'>Pas de preuve rédigée pour cette arête.</p>"); }
+  return h.join("");
+}
+function edgeHtml(e) {
+  var a = nodeById(e.from), b = nodeById(e.to);
+  var KX = { inclusion: ["subseteq", "⊆", "Théorème", "var(--pink)"], conjecture: ["subseteq", "⊆", "Conjecture", "var(--accent)"], equivalence: ["equiv", "=", "Équivalence", "var(--green)"],
+    partie: ["text{ : tout élément est une partie de }", "partie de", "Partie de", "var(--orange)"], anti: ["nsubseteq", "⊄", "Contre-exemple", "var(--orange)"],
+    disjoint: ["cap", "∩ = ∅", "Disjoint", "var(--pink)"], isomorphisme: ["simeq", "≃", "Isomorphisme", "#b07cf0"] };
+  var kx = KX[e.kind] || KX.inclusion;
+  var lat = kx[0], opTxt = kx[1], tag = kx[2], tagColor = kx[3];
+  var tail = e.kind === "disjoint" ? " = \\varnothing" : "";
+  var dom = e.domain || (a && a.domain) || (b && b.domain) || "";
+  var tabs = [["desc", "Description"], ["A", "Ensemble A"], ["B", "Ensemble B"], ["proof", "Preuve"]];
+  var cur = activeTab("e", tabs), h = [];
+  h.push(vig(tag, tagColor, e.theorem || opTxt, dom));
+  h.push("<span data-sel='e:" + esc(e.id) + "' hidden></span>");
+  h.push(tabsHtml("e", tabs));
+  h.push("<div class='body'>");
+  if (cur === "A" || cur === "B") {
+    var n = cur === "A" ? a : b, id = cur === "A" ? e.from : e.to;
+    h.push("<div class='abox'><h4>" + (n ? esc(n.label) : esc(labelOf(id))) + "</h4><span class='note' style='margin:0'>Ensemble " + cur + " : " + (cur === "A" ? "le plus petit (point de départ de l'arête)" : "le plus grand (point d'arrivée de l'arête)") + ".</span> " + nl(id) + "</div>");
+    h.push(n ? nodeDescHtml(n) : "<p class='pempty'>Fiche introuvable.</p>");
+  } else if (cur === "proof") {
+    h.push(proofHtml(e));
+  } else {
+    h.push("<div class='statement'>" + esc(e.statement) + "</div>");
+    if (e.annee !== null && e.annee !== undefined) { h.push("<p class='note'>Découverte vers " + dateFmt(e.annee) + " (estimation).</p>"); }
+    h.push("<div class='rel'>\\(" + ((a && a.property) || esc(labelOf(e.from))) + " \\" + lat + " " + ((b && b.property) || esc(labelOf(e.to))) + tail + "\\)</div>");
+    if (e.kind === "anti" && e.counterexample) {
+      h.push("<div class='ce'><b>Contre-exemple.</b> " + esc(e.counterexample) + "</div>");
+    }
+    if (e.strict && e.strictnessExample) {
+      h.push("<div class='ce ok'><b>Inclusion stricte.</b> " + esc(e.strictnessExample) + "</div>");
+    }
+    if (e.kind === "isomorphisme" && e.structure) { h.push("<div class='card'><b>Structure.</b> " + esc(e.structure) + "</div>"); }
+    if (e.notes) { h.push("<p class='note'>" + esc(e.notes) + "</p>"); }
+  }
+  h.push("</div>");
+  return h.join("");
+}
+
+function defaultPanel() {
+  var h = [];
+  var kinds = [["#52c98f", "", "Théorème", "A ⊆ B, démontré"], ["#ffffff", "", "Définition", "inclusion qui découle des définitions"],
+    ["#5aa9e6", "", "Équivalence", "A = B"], ["#f29a4e", "", "Partie de", "tout élément de A est une partie de B"],
+    ["#d9487a", "", "Disjoints", "A ∩ B = ∅"], ["#b07cf0", "", "Isomorphisme", "A ≃ B"],
+    ["#ee5c85", "dashed", "Contre-exemple", "A ⊄ B, avec un exemple explicite"], ["#f2c14e", "dashed", "Conjecture", "A ⊆ B attendu, ni prouvé ni réfuté"]];
+  h.push("<div class='home'><div class='hhead'><div class='hmark'>⊆</div><div><h2>Graphe des théorèmes</h2><div class='hsub'>Un cercle est un ensemble, une arête est un théorème.</div></div></div>");
+  h.push("<div class='hgrid2'>");
+  h.push("<div class='hcard'><div class='hct'>Cercle</div>Une collection nommée : un <b>ensemble</b>, ou une <b>classe propre</b> quand elle est trop grande pour en être un. Sa taille reflète le nombre de sous-ensembles qu'il contient.</div>");
+  h.push("<div class='hcard'><div class='hct'>Arête</div>Un théorème <b>A ⊆ B</b>. Chaque arête a sa fiche : énoncé, ensembles reliés, preuve, date de découverte et lien Mathlib quand il existe.</div>");
+  h.push("</div>");
+  h.push("<h3>Types d'arêtes</h3><div class='hkinds'>");
+  kinds.forEach(function (k) {
+    h.push("<div class='hk'><span class='hline' style='border-top-color:" + k[0] + ";border-top-style:" + (k[1] || "solid") + (k[0] === "#ffffff" ? ";box-shadow:0 0 0 1px #c9d0da" : "") + "'></span><span><b>" + k[2] + "</b><span class='hkd'>" + k[3] + "</span></span></div>");
+  });
+  h.push("</div>");
+  h.push("<h3>Couleur des cercles</h3><div class='hmodes'><span><b>Domaine</b> une couleur par thématique</span><span><b>Dénombrabilité</b> fini, dénombrable, continu, au-delà</span><span><b>Date du théorème</b> couleur des arêtes par siècle</span></div>");
+  h.push("<h3>Domaines</h3><div class='chips'>");
+  Object.keys(DOMAIN_STYLE).forEach(function (d) { var ds = DOMAIN_STYLE[d]; h.push("<span class='chip' style='background:" + ds.bg + "; border-color:" + ds.border + "; color:#2e2a33'>" + (DOMAIN_SYMBOL[d] || "·") + " " + esc(d) + "</span>"); });
+  h.push("</div>");
+  h.push("<h3>Pour commencer</h3><ul class='htips'><li>Cliquez sur un cercle ou une arête pour ouvrir sa fiche.</li><li>La recherche en haut trouve un ensemble ou un théorème par son nom.</li><li>Le bouton <b>Contexte</b> ajoute des objets (une matrice, un groupe fini…) et leurs théorèmes.</li><li>La légende et le filtre, à droite du graphe, choisissent les types d'arêtes et les domaines affichés.</li></ul>");
+  h.push("</div>");
+  return h.join("");
+}
+
+function applyVisibility() {
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  cy.batch(function () {
+    var hitE = {}, keepN = {};
+    if (q !== "") {
+      cy.edges().forEach(function (e) {
+        if (e.hasClass("ctxedge")) { return; }
+        var ed = e.data();
+        if (((ed.theorem || "") + " " + (ed.statement || "")).toLowerCase().indexOf(q) >= 0) {
+          hitE[e.id()] = true; keepN[e.source().id()] = true; keepN[e.target().id()] = true;
+        }
+      });
+    }
+    cy.nodes().forEach(function (n) {
+      if (n.hasClass("ctxobj")) { return; }
+      var nd = n.data();
+      var okQ = q === "" || keepN[n.id()] || ((nd.label + " " + nd.description + " " + (nd.notes || "") + " " + (nd.example || "")).toLowerCase().indexOf(q) >= 0);
+      n.toggleClass("faded", !okQ);
+    });
+    cy.edges().forEach(function (e) {
+      if (e.hasClass("ctxedge")) { return; }
+      var epVisible = (!e.source().hasClass("faded")) && (!e.target().hasClass("faded"));
+      e.toggleClass("faded", !epVisible && !hitE[e.id()]);
+      e.toggleClass("ehit", !!hitE[e.id()]);
+    });
+  });
+}
+
+function clearFocus() { if (!PREVIEWING) { COMMIT.focus = null; } cy.elements().removeClass("dim"); }
+
+// Clic sur un ensemble : lui-même et tous ses sous-ensembles (chemins d'inclusions, d'équivalences ou de liens orange « partie de »
+// arrivant sur lui) restent éclairés, tout le reste s'assombrit.
+function focusSubsets(node) {
+  if (!PREVIEWING) { COMMIT.focus = node.id(); }
+  var keep = {}, pile = [node];
+  keep[node.id()] = true;
+  while (pile.length) {
+    var x = pile.pop();
+    x.incomers("edge").forEach(function (e) {
+      var k = e.data("kind");
+      if (k !== "inclusion" && k !== "equivalence" && k !== "partie") { return; }
+      var s = e.source();
+      if (!keep[s.id()]) { keep[s.id()] = true; pile.push(s); }
+    });
+    x.outgoers("edge").forEach(function (e) {
+      if (e.data("kind") !== "equivalence") { return; }
+      var t = e.target();
+      if (!keep[t.id()]) { keep[t.id()] = true; pile.push(t); }
+    });
+  }
+  cy.batch(function () {
+    cy.nodes().forEach(function (n) { n.toggleClass("dim", !keep[n.id()]); });
+    cy.edges().forEach(function (e) {
+      var k = e.data("kind");
+      var on = keep[e.source().id()] && keep[e.target().id()] && (k === "inclusion" || k === "equivalence" || k === "partie");
+      e.toggleClass("dim", !on);
+    });
+  });
+}
+
+var NAV_SILENT = false;
+function markNav(k, id) {
+  if (NAV_SILENT) { return; }
+  var h = "#" + k + "=" + encodeURIComponent(id);
+  if (location.hash !== h) { try { history.pushState(null, "", h); } catch (e) {} }
+}
+function clearNav() { if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }
+function applyHash() {
+  var m = /^#([ne])=(.+)$/.exec(location.hash);
+  if (!m) { return false; }
+  var id = decodeURIComponent(m[2]);
+  NAV_SILENT = true;
+  try { if (m[1] === "n") { window.goToNode(id); } else { window.goToEdge(id); } } finally { NAV_SILENT = false; }
+  return true;
+}
+window.clearSelection = function () { showPanel(defaultPanel()); hideFormulas(); if (!CTX_MODE) { clearFocus(); } clearNav(); };
+window.addEventListener("popstate", function () {
+  if (!applyHash()) { NAV_SILENT = true; try { window.clearSelection(); } finally { NAV_SILENT = false; } }
+});
+function goToNode2d(id) {
+  var c = cy.getElementById(id);
+  if (!c || !c.length) { return; }
+  markNav("n", id);
+  if (c.hidden && c.hidden()) { return; }
+  showPanel(nodeHtml(c.data())); hideFormulas();
+  if (!CTX_MODE) { focusSubsets(c); }
+  cy.animate({ center: { eles: c }, duration: 400 });
+}
+window.goToNode = function (id) { goToNode2d(id); };
+document.addEventListener("click", function (ev) {
+  var a = ev.target.closest && ev.target.closest("a.nlink");
+  if (a) { ev.preventDefault(); window.goToNode(a.getAttribute("data-nid")); }
+});
+function goToEdge2d(id) {
+  var c = cy.getElementById(id);
+  if (!c || !c.length) { return; }
+  markNav("e", id);
+  showPanel(edgeHtml(c.data())); hideFormulas();
+  if (!CTX_MODE) { focusSubsets(c.source()); }
+  cy.animate({ fit: { eles: c.source().union(c.target()), padding: 120 }, duration: 400 });
+}
+function ctxEdgeById(id) {
+  var r = null;
+  ((CONTEXTES && CONTEXTES.contexts) || []).forEach(function (c) { (c.edges || []).forEach(function (e) { if (e.id === id) { r = e; } }); });
+  return r;
+}
+window.goToEdge = function (id) {
+  if (cy && cy.getElementById(id).length) { goToEdge2d(id); return; }
+  var e = ctxEdgeById(id) || (GRAPH.edges.filter(function (x) { return x.id === id; })[0]);
+  if (e) { markNav("e", id); showPanel(edgeHtml(ctxEdgeData(e))); hideFormulas(); }
+};
+document.addEventListener("click", function (ev) {
+  var t = ev.target.closest && ev.target.closest("#panel .ptab");
+  if (t) {
+    var bar = t.parentNode, k = bar.getAttribute("data-k"), m = /^(n|e):(.*)$/.exec((document.querySelector("#panel [data-sel]") || { getAttribute: function () { return ""; } }).getAttribute("data-sel") || "");
+    PTAB[k] = t.getAttribute("data-tab");
+    if (!m) { return; }
+    var wasPrev = PREVIEWING; PREVIEWING = false;
+    if (m[1] === "n") { var n = nodeById(m[2]); if (n) { showPanel(nodeHtml(n)); } }
+    else { var e = ctxEdgeById(m[2]) || GRAPH.edges.filter(function (x) { return x.id === m[2]; })[0]; if (e) { showPanel(edgeHtml(ctxEdgeData(e))); } }
+    PREVIEWING = wasPrev;
+    return;
+  }
+  var cr = ev.target.closest && ev.target.closest("#panel .cxrow");
+  if (cr) { window.addToContext(cr.getAttribute("data-cx"), cr.getAttribute("data-nid")); return; }
+  var l = ev.target.closest && ev.target.closest("a.elink");
+  if (l) { ev.preventDefault(); window.goToEdge(l.getAttribute("data-eid")); }
+});
+
+document.addEventListener("input", function (ev) {
+  var q = ev.target.closest && ev.target.closest("#panel .cxq"); if (!q) { return; }
+  var toks = fold(q.value).split(/\s+/).filter(Boolean);
+  document.querySelectorAll("#panel .cxrow").forEach(function (r) {
+    var f = r.getAttribute("data-f");
+    r.style.display = toks.every(function (t) { return f.indexOf(t) >= 0; }) ? "" : "none";
+  });
+});
+
+// ---- Fenêtre de recherche (à gauche) : étiquette + titre, clic = redirection ----
+function fold(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+var SEARCH_TAGS = { definition: ["DÉFINITION", "#6b7686"], theoreme: ["THÉORÈME", "#2f9a6a"], anti: ["CONTRE-EXEMPLE", "#d23d6c"], conjecture: ["CONJECTURE", "#b98a12"],
+  equivalence: ["ÉQUIVALENCE", "#2f7fc0"], partie: ["PARTIE DE", "#d9731a"], disjoint: ["DISJOINTS", "#a8325c"], isomorphisme: ["ISOMORPHISME", "#7a4cc0"], ensemble: ["ENSEMBLE", "#4a5565"] };
+function edgeTagKey(e) { return e.kind === "inclusion" ? (e.depth === "définitoire" ? "definition" : "theoreme") : e.kind; }
+function edgeTitle(e) {
+  var t = e.theorem || "";
+  if (e.depth === "définitoire" || !t || /^Définition/i.test(t) || t.length < 4) { return labelOf(e.from) + (e.kind === "anti" ? " ⊄ " : " ⊂ ") + labelOf(e.to); }
+  return t;
+}
+var SEARCH_HITS = [], SEARCH_SEL = 0;
+function searchHits(q) {
+  var toks = fold(q).split(/\s+/).filter(Boolean), out = [];
+  if (!toks.length) { return out; }
+  function all(txt) { for (var i = 0; i < toks.length; i++) { if (txt.indexOf(toks[i]) < 0) { return false; } } return true; }
+  GRAPH.nodes.forEach(function (n) {
+    var lab = fold(n.label);
+    if (all(lab)) { out.push({ t: "n", id: n.id, domain: n.domain, tag: "ensemble", title: n.label, score: (lab.indexOf(toks[0]) === 0 ? 0 : 1) + lab.length / 1000 }); }
+  });
+  GRAPH.edges.forEach(function (e) {
+    var title = edgeTitle(e), hay = fold((e.theorem || "") + " " + title);
+    if (all(hay)) { out.push({ t: "e", id: e.id, domain: e.domain, tag: edgeTagKey(e), title: title, score: 2 + (hay.indexOf(toks[0]) === 0 ? 0 : 1) + hay.length / 1000 }); }
+  });
+  out.sort(function (a, b) { return a.score - b.score; });
+  return out;
+}
+function closeSearch() { document.getElementById("spanel").classList.remove("open"); }
+function renderSearch() {
+  var q = document.getElementById("search").value.trim(), el = document.getElementById("spanel");
+  if (!q) { closeSearch(); SEARCH_HITS = []; return; }
+  var hits = searchHits(q); SEARCH_HITS = hits;
+  var shown = hits.slice(0, 80), h = ["<div class='sh'><span>" + hits.length + " résultat" + (hits.length > 1 ? "s" : "") + (hits.length > 80 ? " (80 premiers)" : "") + "</span><button type='button' id='sclose' title='Fermer'>✕</button></div>"];
+  if (!shown.length) { h.push("<div class='sempty'>Aucun résultat.</div>"); }
+  shown.forEach(function (r, i) {
+    var tg = SEARCH_TAGS[r.tag] || SEARCH_TAGS.ensemble, ds = domainStyle(r.domain), sym = DOMAIN_SYMBOL[r.domain] || "·";
+    h.push("<div class='sr" + (i === 0 ? " sel" : "") + "' data-i='" + i + "' title='" + tg[0] + "'><span class='ssym' style='background:" + ds.bg + "'>" + sym + "</span><span class='stit'>" + esc(r.title) + "</span></div>");
+  });
+  el.innerHTML = h.join(""); el.scrollTop = 0; el.classList.add("open"); SEARCH_SEL = 0;
+}
+function pickResult(i) {
+  var r = SEARCH_HITS[i]; if (!r) { return; }
+  closeSearch(); highlightIds([]);
+  var sb = document.getElementById("search"); sb.value = ""; sb.blur();
+  applyVisibility();
+  if (r.t === "n") { window.goToNode(r.id); } else { window.goToEdge(r.id); }
+}
+document.getElementById("spanel").addEventListener("click", function (ev) {
+  if (ev.target.closest("#sclose")) { closeSearch(); return; }
+  var row = ev.target.closest(".sr"); if (row) { pickResult(+row.getAttribute("data-i")); }
+});
+document.getElementById("search").addEventListener("input", renderSearch);
+document.getElementById("search").addEventListener("focus", function () { if (this.value.trim()) { renderSearch(); } });
+function setSel(i) {
+  var rows = document.querySelectorAll("#spanel .sr"); if (!rows.length) { return; }
+  SEARCH_SEL = Math.max(0, Math.min(rows.length - 1, i));
+  rows.forEach(function (r, k) { r.classList.toggle("sel", k === SEARCH_SEL); });
+  rows[SEARCH_SEL].scrollIntoView({ block: "nearest" });
+  hoverResult(SEARCH_SEL);
+}
+document.getElementById("search").addEventListener("keydown", function (ev) {
+  if (ev.key === "Enter") { ev.preventDefault(); pickResult(SEARCH_SEL); }
+  else if (ev.key === "ArrowDown") { ev.preventDefault(); setSel(SEARCH_SEL + 1); }
+  else if (ev.key === "ArrowUp") { ev.preventDefault(); setSel(SEARCH_SEL - 1); }
+});
+document.addEventListener("keydown", function (ev) {
+  var t = ev.target, typing = t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+  if (ev.key === "/" && !typing && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); var sb = document.getElementById("search"); sb.focus(); sb.select(); }
+  else if (ev.key === "Escape") {
+    var open = document.getElementById("spanel").classList.contains("open");
+    if (open) { closeSearch(); highlightIds([]); }
+    else if (typing) { t.blur(); }
+    else { window.clearSelection(); }
+  }
+});
+// ---- Mise en évidence au survol (liens de la fiche, résultats de recherche) ----
+function highlightIds(ids) {
+  if (window.__hover3d && window.__hover3d.active()) { window.__hover3d.set(ids); }
+  if (cy) { cy.batch(function () { cy.nodes(".hl").removeClass("hl"); ids.forEach(function (i) { var c = cy.getElementById(i); if (c.length) { c.addClass("hl"); } }); }); }
+}
+function idsOfResult(r) {
+  if (!r) { return []; }
+  if (r.t === "n") { return [r.id]; }
+  var e = cy.getElementById(r.id); return e.length ? [e.data("from"), e.data("to")] : [];
+}
+function hoverResult(i) { highlightIds(idsOfResult(SEARCH_HITS[i])); }
+document.addEventListener("mouseover", function (ev) {
+  var a = ev.target.closest && ev.target.closest("a.nlink"), r = ev.target.closest && ev.target.closest("#spanel .sr");
+  if (a) { highlightIds([a.getAttribute("data-nid")]); }
+  else if (r) { var rows = document.querySelectorAll("#spanel .sr"); rows.forEach(function (x) { x.classList.remove("sel"); }); r.classList.add("sel"); SEARCH_SEL = +r.getAttribute("data-i"); hoverResult(SEARCH_SEL); }
+});
+document.addEventListener("mouseout", function (ev) {
+  var a = ev.target.closest && ev.target.closest("a.nlink"), r = ev.target.closest && ev.target.closest("#spanel .sr");
+  if (a || r) { highlightIds([]); }
+});
+
+document.addEventListener("mousedown", function (ev) {
+  if (!ev.target.closest("#spanel, #search")) { closeSearch(); }
+});
+function rebuild() {
+  if (cy) { cy.destroy(); }
+  cy = cytoscape({ container: document.getElementById("cy"), elements: buildElements(GRAPH), style: styleSheet(), layout: initialLayout() });
+  cy.on("tap", "node", function (ev) {
+    var n = ev.target;
+    if (n.hasClass("ctxobj")) { showPanel(objHtml(n.data())); showFormulas(n.id()); return; }
+    showPanel(nodeHtml(n.data()));
+    hideFormulas();
+    markNav("n", n.id());
+    if (CTX_MODE) { toggleCtx(n.id()); } else { focusSubsets(n); }
+  });
+  cy.on("mouseover", "node", function (ev) { if (!(window.__hover3d && window.__hover3d.active())) { window.previewStart("n", ev.target.id()); } });
+  cy.on("mouseout", "node", function () { if (!(window.__hover3d && window.__hover3d.active())) { window.previewEnd(); } });
+  cy.on("mouseover", "edge", function (ev) { if (!(window.__hover3d && window.__hover3d.active())) { window.previewStart("e", ev.target.id()); } });
+  cy.on("mouseout", "edge", function () { if (!(window.__hover3d && window.__hover3d.active())) { window.previewEnd(); } });
+  cy.on("tap", "edge", function (ev) { showPanel(edgeHtml(ev.target.data())); hideFormulas(); markNav("e", ev.target.id()); });
+  cy.on("tap", function (ev) { if (ev.target === cy) { window.clearSelection(); } });
+  applyEdgeVis();
+  applyVisibility();
+  applyColorMode();
+  applyContext();
+  markCtxNodes();
+  hideFormulas();
+  buildFilterUI();
+  applyFilter(false);
+}
+
+// ---------- Légende : choix des types d'arêtes ----------
+var EDGE_VIS = {};
+function edgeKey(d) {
+  if (d.kind === "inclusion") { return d.depth === "définitoire" ? "definition" : "theoreme"; }
+  return d.kind;
+}
+function applyEdgeVis() {
+  if (!cy) { return; }
+  cy.batch(function () {
+    cy.edges().forEach(function (e) {
+      if (e.hasClass("ctxedge")) { return; }
+      e.toggleClass("hiddenedge", EDGE_VIS[edgeKey(e.data())] === false);
+    });
+  });
+}
+
+// ---------- Filtre par domaine : les domaines décochés s'assombrissent, le graphe se réorganise sans eux ----------
+var DOM_OFF = {};
+function buildFilterUI() {
+  var cnt = {}, el = document.getElementById("filterbody");
+  GRAPH.nodes.forEach(function (n) { cnt[n.domain] = (cnt[n.domain] || 0) + 1; });
+  var doms = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); });
+  var h = ["<div class='tools'><button id='fall'>Tout</button><button id='fnone'>Aucun</button></div>"];
+  doms.forEach(function (d) {
+    var ds = domainStyle(d);
+    h.push("<label><input type='checkbox' data-dom=\"" + esc(d) + "\"" + (DOM_OFF[d] ? "" : " checked") + "/><span class='dot' style='background:" + ds.bg + ";border:1px solid " + ds.border + "'></span> " + esc(d) + "<span class='cnt'>" + cnt[d] + "</span></label>");
+  });
+  el.innerHTML = h.join("");
+}
+function applyFilter(relayout) {
+  if (!cy) { return; }
+  cy.batch(function () {
+    cy.nodes().forEach(function (n) { if (!n.hasClass("ctxobj")) { n.toggleClass("filtered", !!DOM_OFF[n.data("domain")]); } });
+    cy.edges().forEach(function (e) {
+      if (e.hasClass("ctxedge")) { return; }
+      e.toggleClass("filtered", e.source().hasClass("filtered") || e.target().hasClass("filtered"));
+    });
+  });
+  if (relayout) { runLayout(); }
+}
+function runLayout() {
+  var vis = cy.elements().not(".filtered").not(".ctxobj").not(".ctxedge");
+  if (vis.nodes().length === 0) { return; }
+  var L = getLayout();
+  L.eles = vis; L.fit = false;
+  var lay = cy.layout(L);
+  lay.one("layoutstop", function () {
+    if (ctxSel.length) { layoutCtxObjects(activeContexts()); }
+    cy.animate({ fit: { eles: vis.nodes(), padding: 40 }, duration: 400 });
+  });
+  lay.run();
+}
+
+// ---------- Contexte (v0.35.0) ----------
+// Mode contexte : un clic sur un cercle le transforme en carré et le place dans le contexte ; tout le reste
+// s'assombrit. Pour chaque contexte de data/contextes.json dont les ensembles requis sont couverts (un ensemble du
+// contexte égal à l'ensemble requis, ou l'un de ses sous-ensembles), les objets contextuels et leurs arêtes
+// apparaissent. Effacer le contexte (ou quitter le mode) les fait disparaître. Les ensembles qui déclenchent un
+// contexte (l'ensemble requis et tous ses sous-ensembles) ont le contour en pointillé : il y a du contexte caché.
+var CTX_MODE = false;
+var ctxSel = [];
+
+function nodeById(id) {
+  var r = null;
+  GRAPH.nodes.forEach(function (n) { if (n.id === id) { r = n; } });
+  if (r) { return r; }
+  ((CONTEXTES && CONTEXTES.contexts) || []).forEach(function (c) {
+    c.objects.forEach(function (o) { if (o.id === id) { r = o; } });
+  });
+  return r;
+}
+
+// Ensembles contenant id (lui-même compris), par chaînes d'inclusions et d'équivalences.
+function supersetsOf(id, up) {
+  var seen = {}, pile = [id];
+  seen[id] = true;
+  while (pile.length) {
+    var x = pile.pop();
+    (up[x] || []).forEach(function (y) { if (!seen[y]) { seen[y] = true; pile.push(y); } });
+  }
+  return seen;
+}
+
+function upMap() {
+  var up = {};
+  GRAPH.edges.forEach(function (e) {
+    if (e.kind !== "inclusion" && e.kind !== "equivalence") { return; }
+    (up[e.from] = up[e.from] || []).push(e.to);
+    if (e.kind === "equivalence") { (up[e.to] = up[e.to] || []).push(e.from); }
+  });
+  return up;
+}
+
+// Pointillés : tout ensemble égal à un ensemble requis par un contexte, ou contenu dans l'un d'eux.
+function markCtxNodes() {
+  if (!cy) { return; }
+  var sub = {}, mark = {};
+  GRAPH.edges.forEach(function (e) {
+    if (e.kind !== "inclusion" && e.kind !== "equivalence") { return; }
+    (sub[e.to] = sub[e.to] || []).push(e.from);
+    if (e.kind === "equivalence") { (sub[e.from] = sub[e.from] || []).push(e.to); }
+  });
+  ((CONTEXTES && CONTEXTES.contexts) || []).forEach(function (c) {
+    (c.requires || []).forEach(function (slot) {
+      var pile = [slot];
+      mark[slot] = true;
+      while (pile.length) {
+        var x = pile.pop();
+        (sub[x] || []).forEach(function (y) { if (!mark[y]) { mark[y] = true; pile.push(y); } });
+      }
+    });
+  });
+  cy.batch(function () {
+    cy.nodes().forEach(function (n) { n.toggleClass("hasctx", !!mark[n.id()] && !n.hasClass("ctxobj")); });
+  });
+}
+
+function activeContexts() {
+  var up = upMap(), res = [];
+  ((CONTEXTES && CONTEXTES.contexts) || []).forEach(function (c) {
+    var anchor = null, allExact = true, ok = (c.requires || []).length > 0;
+    (c.requires || []).forEach(function (slot) {
+      var hit = ctxSel.indexOf(slot) >= 0 ? slot : null;
+      ctxSel.forEach(function (id) { if (!hit && supersetsOf(id, up)[slot]) { hit = id; } });
+      if (!hit) { ok = false; } else { if (!anchor) { anchor = hit; } if (hit !== slot) { allExact = false; } }
+    });
+    if (ok && anchor) { res.push({ ctx: c, anchor: anchor, exact: allExact }); }
+  });
+  return res;
+}
+
+function ctxEdgeData(e) {
+  return {
+    id: e.id, source: e.from, target: e.to, from: e.from, to: e.to, kind: e.kind,
+    domain: e.domain || "", mathlib: e.mathlib || "",
+    theorem: e.theorem, statement: e.statement, depth: e.depth,
+    counterexample: e.counterexample || "", strict: e.kind === "inclusion" && e.strict,
+    strictnessExample: e.strictnessExample || "", notes: e.notes || "", structure: e.structure || "", annee: e.annee == null ? null : e.annee
+  };
+}
+
+function toggleCtx(id) {
+  var i = ctxSel.indexOf(id);
+  if (i >= 0) { ctxSel.splice(i, 1); } else { ctxSel.push(id); }
+  applyContext();
+}
+
+// Les objets d'un contexte se rangent par paires (une ligne = un théorème), au-dessus du premier ensemble
+// du contexte ; les contextes actifs s'empilent les uns au-dessus des autres.
+function layoutCtxObjects(act) {
+  if (!act.length) { return; }
+  var base = cy.getElementById(act[0].anchor).position(), row = 0;
+  act.forEach(function (a) {
+    var objs = a.ctx.objects, rows = Math.ceil(objs.length / 2);
+    objs.forEach(function (o, i) {
+      var r = Math.floor(i / 2), col = i % 2, inRow = Math.min(2, objs.length - r * 2);
+      var n = cy.getElementById(o.id);
+      if (n.length) { n.position({ x: base.x + (col - (inRow - 1) / 2) * 200, y: base.y - 170 - (row + r) * 150 }); }
+    });
+    row += rows + 0.5;
+  });
+}
+
+function applyContext() {
+  if (!cy) { return; }
+  var clr = document.getElementById("ctxclear");
+  if (!CTX_MODE) { ctxSel = []; }
+  ctxSel = ctxSel.filter(function (id) { return cy.getElementById(id).length > 0; });
+  clr.style.display = CTX_MODE ? "" : "none";
+  clr.disabled = ctxSel.length === 0;
+  var act = CTX_MODE ? activeContexts() : [];
+  var wantN = {}, wantE = {}, added = [], removed = 0;
+  act.forEach(function (a) {
+    a.ctx.objects.forEach(function (o) { wantN[o.id] = o; });
+    a.ctx.edges.forEach(function (e) { if (e.kind === "anti" && !a.exact) { return; } wantE[e.id] = e; });
+  });
+  cy.batch(function () {
+    cy.nodes(".ctxobj").forEach(function (n) { if (!wantN[n.id()]) { n.remove(); removed++; } });
+    cy.edges(".ctxedge").forEach(function (e) { if (!wantE[e.id()]) { e.remove(); } });
+    Object.keys(wantN).forEach(function (id) {
+      if (cy.getElementById(id).length) { return; }
+      var o = wantN[id], ds = domainStyle(o.domain), sz = nodeSize(o.label, 78);
+      idToLabel[id] = o.label;
+      cy.add({ group: "nodes", classes: "ctxobj", position: { x: 0, y: 0 },
+        data: { id: id, label: o.label, family: "", domain: o.domain, property: o.property, description: o.description,
+          example: o.example, notes: o.notes || "", card: o.card || "", color: ds.bg, borderColor: ds.border,
+          size: sz.d, tw: sz.w, font: sz.font, inDeg: 0, subCount: 0 } });
+      added.push(id);
+    });
+    Object.keys(wantE).forEach(function (id) {
+      var e = wantE[id];
+      if (cy.getElementById(id).length) { return; }
+      if (!cy.getElementById(e.from).length || !cy.getElementById(e.to).length) { return; }
+      cy.add({ group: "edges", classes: "ctxedge", data: ctxEdgeData(e) });
+    });
+    var on = ctxSel.length > 0;
+    cy.nodes().forEach(function (n) {
+      var inSel = ctxSel.indexOf(n.id()) >= 0;
+      n.toggleClass("ctxsel", inSel);
+      n.toggleClass("dim", on && !inSel && !n.hasClass("ctxobj"));
+    });
+    cy.edges().forEach(function (e) { e.toggleClass("dim", on && !e.hasClass("ctxedge")); });
+  });
+  if (added.length || removed) { layoutCtxObjects(act); }
+  if (added.length) {
+    applyColorMode();
+    var eles = cy.collection();
+    ctxSel.concat(added).forEach(function (id) { eles = eles.union(cy.getElementById(id)); });
+    cy.animate({ fit: { eles: eles, padding: 140 }, duration: 400 });
+  }
+}
+
+function objHtml(o) {
+  var h = [], cx = null;
+  ((CONTEXTES && CONTEXTES.contexts) || []).forEach(function (c) {
+    c.objects.forEach(function (x) { if (x.id === o.id) { cx = c; } });
+  });
+  h.push(vig("Objet du contexte", "var(--accent)", o.label, o.domain, o.domain + " · dépend de l'objet du contexte"));
+  h.push("<div class='body'>");
+  if (cx) {
+    var vnames = (cx.variables || []).map(function (v) { return v.nom; }).join(", ");
+    h.push("<div class='chips'><span class='chip'>Contexte : " + esc(cx.label) + (vnames ? " (" + esc(vnames) + ")" : "") + "</span></div>");
+    if ((cx.variables || []).length) {
+      h.push("<div class='card'><b>Variables quelconques.</b> " + cx.variables.map(function (v) { return esc(v.nom) + " : " + esc(v.domaine); }).join(" · ") + ". L'énoncé vaut pour toutes leurs valeurs.</div>");
+    }
+  }
+  h.push("<div class='statement'>" + esc(o.description) + "</div>");
+  h.push("<div class='prop'>\\(" + o.property + "\\)</div>");
+  h.push("<div class='card'><b>Exemple.</b> " + esc(o.example) + "</div>");
+  if (o.notes) { h.push("<p class='note'>" + esc(o.notes) + "</p>"); }
+  var rel = [];
+  ((CONTEXTES && CONTEXTES.contexts) || []).forEach(function (c) {
+    c.edges.forEach(function (e) { if ((e.from === o.id || e.to === o.id) && cy && cy.getElementById(e.id).length) { rel.push(e); } });
+  });
+  if (rel.length) {
+    h.push("<h3>Dans ce contexte</h3><ul>");
+    rel.forEach(function (e) {
+      var op = e.kind === "anti" ? "⊄" : (e.kind === "equivalence" ? "=" : (e.kind === "disjoint" ? "∩ = ∅" : (e.kind === "isomorphisme" ? "≃" : "⊂")));
+      h.push("<li>" + esc(labelOf(e.from)) + "<span class='op'>" + op + "</span>" + esc(labelOf(e.to)) + " <span class='th'>(" + esc(e.theorem) + ")</span></li>");
+    });
+    h.push("</ul>");
+  }
+  h.push("</div>");
+  return h.join("");
+}
+
+function ctxGuide() {
+  return "<div class='vig'><div class='vsym' style='background:#f2c14e'>▢</div><div class='vtxt'><div class='vtag' style='color:var(--accent)'>Mode contexte</div><h2>Contexte</h2><div class='vdom'>cliquer pour ajouter ou retirer</div></div></div>" +
+    "<div class='body'><div class='statement'>Cliquez sur un ensemble : il devient un <b>carré</b> et entre dans le contexte, tout le reste s'assombrit. " +
+    "Si le contexte contient un ensemble connu (ou l'un de ses sous-ensembles), des <b>objets contextuels</b> apparaissent, avec leurs théorèmes. Les variables d'un contexte sont quelconques : un énoncé vaut pour toutes leurs valeurs. Un contre-exemple (⊄) ne s'affiche que si l'ensemble choisi est exactement l'ensemble requis.</div>" +
+    "<div class='card'>Les ensembles au <b>contour en pointillé</b> déclenchent du contexte : essayez « Matrices carrées complexes », « Groupes », « Espaces probabilistes », « Triangles du plan »…</div>" +
+    "<p class='note'>« Effacer le contexte » ou un nouveau clic sur « Contexte » ramène le graphe normal.</p></div>";
+}
+
+// ---------- Formules (fenêtre de gauche) ----------
+// Chaque formule de data/formules.json porte un champ objets : les ensembles du graphe auxquels elle se rattache.
+// Un clic sur l'un d'eux, ou sur un de ses sous-ensembles, ouvre à gauche la liste de ses formules.
+function formulasFor(id) {
+  var sup = supersetsOf(id, upMap()), res = [];
+  ((FORMULES && FORMULES.nodes) || []).forEach(function (f) {
+    if (f.kind !== "formule") { return; }
+    var via = null;
+    (f.objets || []).forEach(function (o) { if (sup[o] && (via === null || o === id)) { via = o; } });
+    if (via !== null) { res.push({ f: f, via: via }); }
+  });
+  res.sort(function (a, b) { return (a.via !== id ? 1 : 0) - (b.via !== id ? 1 : 0); });
+  return res;
+}
+
+function fpanelHtml(label, id, list, noHead) {
+  var qlab = {}, h = [];
+  ((FORMULES && FORMULES.nodes) || []).forEach(function (n) { if (n.kind === "quantité") { qlab[n.id] = n.label; } });
+  if (!noHead) { h.push("<div class='fhead'><div><div class='ftag2'>Formules</div><div class='fsub'>" + esc(label) + " · " + list.length + (list.length > 1 ? " formules" : " formule") + "</div></div><button class='fclose' title='Fermer'>✕</button></div>"); }
+  list.forEach(function (x) {
+    var f = x.f, ds = domainStyle(f.domain), sym = DOMAIN_SYMBOL[f.domain] || "·";
+    var termes = ((FORMULES.edges || [])).filter(function (e) { return e.to === f.id; }).map(function (e) { return qlab[e.from] || e.from; });
+    h.push("<div class='fcard'>");
+    h.push("<div class='fcv'><div class='fsym' style='background:" + ds.bg + "'>" + sym + "</div><div class='fvt'><h4>" + esc(f.label) + "</h4><div class='fdom'>" + esc(f.domain) + "</div></div></div>");
+    h.push("<div class='fbody'><div class='fstat'>" + esc(f.statement) + "</div>");
+    if (f.notes) { h.push("<p class='note'>" + esc(f.notes) + "</p>"); }
+    if (x.via !== id) { h.push("<p class='note'>Vaut pour tout ensemble contenu dans « " + esc(labelOf(x.via)) + " ».</p>"); }
+    if (f.source) { h.push("<a class='chip mlink' href='" + esc(f.source) + "' target='_blank' rel='noreferrer'>↗ MathWorld</a>"); }
+    h.push("</div></div>");
+  });
+  return h.join("");
+}
+
+function showFormulas(id) {
+  var el = document.getElementById("fpanel"), list = formulasFor(id);
+  if (!list.length) { hideFormulas(); return; }
+  var n = nodeById(id);
+  el.innerHTML = fpanelHtml(n ? n.label : id, id, list);
+  el.className = "open";
+  el.scrollTop = 0;
+  mathifyEl(el);
+}
+
+function hideFormulas() {
+  var el = document.getElementById("fpanel");
+  if (el) { el.className = ""; el.innerHTML = ""; }
+}
+
+document.getElementById("fpanel").addEventListener("click", function (ev) {
+  if (ev.target.closest && ev.target.closest(".fclose")) { hideFormulas(); }
+});
+document.getElementById("ctxmode").addEventListener("click", function () {
+  CTX_MODE = !CTX_MODE;
+  this.classList.toggle("active", CTX_MODE);
+  if (cy) { clearFocus(); }
+  applyContext();
+  showPanel(CTX_MODE ? ctxGuide() : defaultPanel());
+});
+document.getElementById("ctxclear").addEventListener("click", function () { ctxSel = []; applyContext(); });
+
+document.querySelectorAll("#legend input[data-ek]").forEach(function (i) {
+  i.addEventListener("change", function () { EDGE_VIS[i.getAttribute("data-ek")] = i.checked; applyEdgeVis(); });
+});
+document.getElementById("filterbody").addEventListener("change", function (ev) {
+  var d = ev.target.getAttribute("data-dom");
+  if (d === null) { return; }
+  if (ev.target.checked) { delete DOM_OFF[d]; } else { DOM_OFF[d] = true; }
+  applyFilter(true);
+});
+document.getElementById("filterbody").addEventListener("click", function (ev) {
+  if (ev.target.id !== "fall" && ev.target.id !== "fnone") { return; }
+  DOM_OFF = {};
+  if (ev.target.id === "fnone") { GRAPH.nodes.forEach(function (n) { DOM_OFF[n.domain] = true; }); }
+  buildFilterUI();
+  applyFilter(ev.target.id === "fall");
+});
+function setSide(open) {
+  document.getElementById("side").classList.toggle("closed", !open);
+  document.getElementById("sopen").style.display = open ? "none" : "block";
+  setTimeout(function () { if (cy) { cy.resize(); } }, 30);
+}
+document.getElementById("pclose").addEventListener("click", function () { setSide(false); });
+document.getElementById("sopen").addEventListener("click", function () { setSide(true); });
+document.getElementById("search").addEventListener("input", applyVisibility);
+document.getElementById("colormode").addEventListener("change", function () { COLOR_MODE = this.value; applyColorMode(); showPanel(defaultPanel()); });
+
+(function () {
+  var sf = showFormulas, hf = hideFormulas;
+  showFormulas = function (id) { if (!PREVIEWING) { COMMIT.form = id; } return sf(id); };
+  hideFormulas = function () { if (!PREVIEWING) { COMMIT.form = null; } return hf(); };
+})();
+// Aperçu au survol d'un ensemble ou d'une arête : comme un clic provisoire ; la fiche précédente revient quand la souris part.
+window.previewStart = function (kind, id) {
+  if (CTX_MODE || !cy) { return; }
+  var c = cy.getElementById(id), is3d = window.__hover3d && window.__hover3d.active();
+  if (!c.length || c.hasClass("ctxobj") || c.hasClass("ctxedge")) { return; }
+  clearTimeout(PREV_TIMER);
+  PREVIEWING = true;
+  try {
+    if (kind === "n") {
+      showPanel(nodeHtml(c.data())); hideFormulas();
+      if (is3d) { window.__hover3d.focus(id); } else { focusSubsets(c); }
+    } else { showPanel(edgeHtml(c.data())); hideFormulas(); }
+    PREVIEW_ON = true;
+  } finally { PREVIEWING = false; }
+};
+window.previewEnd = function () {
+  clearTimeout(PREV_TIMER);
+  PREV_TIMER = setTimeout(function () {
+    if (!PREVIEW_ON) { return; }
+    PREVIEW_ON = false; PREVIEWING = true;
+    try {
+      showPanel(COMMIT.html || defaultPanel());
+      if (COMMIT.form) { showFormulas(COMMIT.form); } else { hideFormulas(); }
+      if (window.__hover3d && window.__hover3d.active()) { window.__hover3d.unfocus(); }
+      else if (COMMIT.focus && cy.getElementById(COMMIT.focus).length) { focusSubsets(cy.getElementById(COMMIT.focus)); }
+      else { clearFocus(); }
+    } finally { PREVIEWING = false; }
+  }, 110);
+};
+// Quand la souris quitte la fenêtre ou le graphe sans passer par un autre élément, le mouseout du nœud ne part pas : on rend la fiche de base.
+document.documentElement.addEventListener("mouseleave", function () { window.previewEnd(); });
+document.addEventListener("mouseout", function (ev) { if (!ev.relatedTarget) { window.previewEnd(); } });
+window.addEventListener("blur", function () { window.previewEnd(); });
+document.getElementById("cywrap").addEventListener("mouseleave", function () { window.previewEnd(); });
+showPanel(defaultPanel());
+rebuild();
+setTimeout(applyHash, 900);
+
+function updateBadge() {
+  var el = document.getElementById("tcount");
+  var e = GRAPH && GRAPH.edges ? GRAPH.edges.length : 0;
+  el.textContent = e + " théorèmes";
+}
+updateBadge();

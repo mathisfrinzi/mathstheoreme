@@ -38,7 +38,7 @@
       if (c.hasClass("ctxobj") || c.data("subCount") === undefined) { return; }
       var n = { id: c.id(), label: c.data("label"), domain: c.data("domain"), sub: c.data("subCount") || 0,
         color: c.style("background-color") };
-      var P3 = window.POSITIONS_EMBEDDED && POSITIONS_EMBEDDED.p3 && !/[?&]nopos\b/.test(location.search) ? POSITIONS_EMBEDDED.p3[n.id] : null;
+      var P3 = window.POSITIONS && POSITIONS.p3 && !/[?&]nopos\b/.test(location.search) ? POSITIONS.p3[n.id] : null;
       if (P3) { n.x = P3[0]; n.y = P3[1]; n.z = P3[2]; n.__pos = true; }
       nodesById[n.id] = n; nodes.push(n);
     });
