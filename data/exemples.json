@@ -9,9 +9,14 @@
       "latex": "x \\mapsto x",
       "base": "F",
       "verifie": [
-        "LIP"
+        "LIP",
+        "LIN",
+        "MON"
       ],
-      "ne_verifie_pas": []
+      "ne_verifie_pas": [
+        "BOR",
+        "COE"
+      ]
     },
     {
       "id": "racine",
@@ -32,10 +37,12 @@
       "latex": "x \\mapsto \\sqrt{|x|}",
       "base": "F",
       "verifie": [
-        "HOE"
+        "HOE:0.5",
+        "COE"
       ],
       "ne_verifie_pas": [
-        "LIP"
+        "LIP",
+        "DRV"
       ],
       "explication": "höldérienne d'exposant 1/2 (|√|x| − √|y|| ≤ √|x − y|), mais de pente infinie en 0."
     },
@@ -45,10 +52,18 @@
       "latex": "x \\mapsto x^2",
       "base": "F",
       "verifie": [
-        "CM"
+        "CM",
+        "DRV",
+        "CVX",
+        "COE",
+        "ANA",
+        "DER(LR)"
       ],
       "ne_verifie_pas": [
-        "UNI"
+        "UNI",
+        "MON",
+        "BOR",
+        "AFP"
       ],
       "explication": "|x² − y²| = |x + y|·|x − y| devient grand à écart fixé quand x et y grandissent."
     },
@@ -70,9 +85,13 @@
       "label": "1_{x ≥ 0} sur ℝ",
       "latex": "\\mathbf 1_{x \\ge 0}",
       "base": "F",
-      "verifie": [],
+      "verifie": [
+        "MON",
+        "BOR"
+      ],
       "ne_verifie_pas": [
-        "CM"
+        "CM",
+        "DAR"
       ],
       "explication": "discontinue en 0."
     },
@@ -99,6 +118,124 @@
         "HOE"
       ],
       "explication": "uniformément continue (prolongement continu sur un compact) mais plus lente que toute puissance de x en 0."
+    },
+    {
+      "id": "valeur_absolue",
+      "label": "x ↦ |x| sur ℝ",
+      "latex": "x \\mapsto |x|",
+      "base": "F",
+      "verifie": [
+        "LIP",
+        "CVX",
+        "COE"
+      ],
+      "ne_verifie_pas": [
+        "DRV",
+        "MON",
+        "BOR"
+      ],
+      "explication": "1-lipschitzienne et convexe, mais d'une pente qui saute de −1 à 1 en 0."
+    },
+    {
+      "id": "cube",
+      "label": "x ↦ x³ sur ℝ",
+      "latex": "x \\mapsto x^3",
+      "base": "F",
+      "verifie": [
+        "ANA",
+        "MON"
+      ],
+      "ne_verifie_pas": [
+        "BOR",
+        "CVX",
+        "COE",
+        "LR"
+      ],
+      "explication": "analytique et croissante, non bornée, concave sur ℝ₋ donc non convexe ; x³ → −∞ en −∞ donc non coercive."
+    },
+    {
+      "id": "sinus",
+      "label": "x ↦ sin x sur ℝ",
+      "latex": "x \\mapsto \\sin x",
+      "base": "F",
+      "verifie": [
+        "ANA",
+        "BOR",
+        "LIP"
+      ],
+      "ne_verifie_pas": [
+        "CVX",
+        "MON",
+        "COE"
+      ],
+      "explication": "analytique, bornée et 1-lipschitzienne ; oscille donc ni monotone ni convexe."
+    },
+    {
+      "id": "sinus_inverse_prolonge",
+      "label": "x ↦ sin(1/x) si x ≠ 0, 0 en 0",
+      "latex": "x \\mapsto \\sin(1/x)\\ (x \\neq 0),\\ 0 \\mapsto 0",
+      "base": "F",
+      "verifie": [
+        "DAR",
+        "BOR"
+      ],
+      "ne_verifie_pas": [
+        "CR"
+      ],
+      "explication": "l'image de tout intervalle contenant 0 est [−1, 1] : propriété des valeurs intermédiaires vérifiée, mais f n'est pas continue en 0."
+    },
+    {
+      "id": "additive_pathologique",
+      "label": "fonction additive non linéaire (base de Hamel)",
+      "latex": "f(x+y) = f(x) + f(y),\\ f \\text{ non linéaire}",
+      "base": "F",
+      "verifie": [
+        "MCV"
+      ],
+      "ne_verifie_pas": [
+        "CR"
+      ],
+      "explication": "additive donc mi-convexe (égalité dans l'inégalité du milieu) ; discontinue (son graphe est dense) — existence par l'axiome du choix."
+    },
+    {
+      "id": "x_abs_x",
+      "label": "x ↦ x|x| sur ℝ",
+      "latex": "x \\mapsto x|x|",
+      "base": "F",
+      "verifie": [
+        "DER(LR)"
+      ],
+      "ne_verifie_pas": [
+        "ANA"
+      ],
+      "explication": "dérivable, de dérivée x ↦ 2|x| (2-lipschitzienne), mais f' n'est pas dérivable en 0 : f n'est pas analytique."
+    },
+    {
+      "id": "puissance_3_2",
+      "label": "x ↦ |x|^{3/2} sur ℝ",
+      "latex": "x \\mapsto |x|^{3/2}",
+      "base": "F",
+      "verifie": [
+        "C1P"
+      ],
+      "ne_verifie_pas": [
+        "DER(LR)"
+      ],
+      "explication": "de classe C¹, de dérivée (3/2)·sgn(x)·√|x| : höldérienne d'exposant 1/2 mais de pente infinie en 0, donc non lipschitzienne."
+    },
+    {
+      "id": "x2_sin_inverse",
+      "label": "x ↦ x² sin(1/x) (0 en 0) sur ℝ",
+      "latex": "x \\mapsto x^2 \\sin(1/x),\\ 0 \\mapsto 0",
+      "base": "F",
+      "verifie": [
+        "DRV",
+        "LR"
+      ],
+      "ne_verifie_pas": [
+        "C1P"
+      ],
+      "explication": "dérivable de dérivée bornée (donc lipschitzienne), mais f' = 2x sin(1/x) − cos(1/x) n'est pas continue en 0."
     }
   ]
 }

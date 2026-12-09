@@ -276,9 +276,10 @@
   }
   Promise.all([
     json("data/graphe_engendre.json"), json("data/contextes.json"), json("data/formules.json"),
-    json("data/positions.json", true)   // facultatif : sans positions, la disposition est recalculée
+    json("data/positions.json", true),   // facultatif : sans positions, la disposition est recalculée
+    json("data/etiquettes.json", true)   // facultatif : sans lui, pas d'onglet « Propriétés » dans les fiches
   ]).then(function (d) {
-    window.GRAPH = d[0]; window.CONTEXTES = d[1]; window.FORMULES = d[2]; window.POSITIONS = d[3];
+    window.GRAPH = d[0]; window.CONTEXTES = d[1]; window.FORMULES = d[2]; window.POSITIONS = d[3]; window.ETIQUETTES = d[4];
     if (!GRAPH.nodes || !GRAPH.edges) { throw new Error("data/graphe_engendre.json invalide (nodes/edges attendus)"); }
     return script("app.js");
   }).then(function () { return script("vue3d.js"); })

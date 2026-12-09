@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Propriétés portées par les ensembles. Une propriété P a un domaine Dom(P) (un nœud du graphe) : elle est héritée par tout S ⊆ Dom(P). Un nœud dérivé n'est JAMAIS stocké : il est engendré par son code BASE#P1+P2 (propriétés en conjonction, ordre indifférent), à condition que chaque Pi soit héritée par BASE. Les théorèmes sont des égalités ou inclusions entre codes ; ils valent sur tout sous-ensemble de la base de leur membre gauche et en présence de propriétés supplémentaires. `alias` rattache un nœud existant du graphe à son code. Les arêtes qui s'en déduisent sont engendrées dans data/aretes_engendrees.json (python3 proprietes.py --ecrire).",
+    "description": "Propriétés portées par les ensembles. Une propriété P a un domaine Dom(P) (un nœud du graphe) : elle est héritée par tout S ⊆ Dom(P). Un nœud dérivé n'est JAMAIS stocké : il est engendré par son code BASE#P1+P2 (propriétés en conjonction, ordre indifférent), à condition que chaque Pi soit héritée par BASE. Les théorèmes sont des égalités ou inclusions entre codes ; ils valent sur tout sous-ensemble de la base de leur membre gauche et en présence de propriétés supplémentaires. `alias` rattache un nœud existant du graphe à son code. Les arêtes qui s'en déduisent sont engendrées dans data/aretes_engendrees.json (python3 proprietes.py --ecrire). Une propriété « réelle » (CR, UR, LR) a pour domaine F : « continue » sous-entend « continue au sens des fonctions réelles » ; son égalité avec la notion métrique est un théorème sur F.",
     "notation": "BASE#P1+P2 ; ex. FTOP#CT, FMET#CM, FMET#CT+LIP."
   },
   "proprietes": [
@@ -26,13 +26,116 @@
       "id": "HOE",
       "label": "höldérienne",
       "domaine": "FMET",
-      "definition": "\\exists \\alpha \\in (0, 1], \\ \\exists C : d_Y(f(x), f(y)) \\le C\\, d_X(x, y)^{\\alpha}"
+      "definition": "\\exists \\alpha \\in (0, 1], \\ \\exists C : d_Y(f(x), f(y)) \\le C\\, d_X(x, y)^{\\alpha}",
+      "parametre": {
+        "symbole": "\\alpha",
+        "nom": "exposant α",
+        "domaine": "(0, 1]",
+        "definition": "\\exists C : d_Y(f(x), f(y)) \\le C\\, d_X(x, y)^{\\alpha}"
+      }
     },
     {
       "id": "UNI",
       "label": "uniformément continue",
       "domaine": "FMET",
       "definition": "\\forall \\varepsilon > 0, \\ \\exists \\delta > 0, \\ \\forall x, y : d_X(x, y) < \\delta \\Rightarrow d_Y(f(x), f(y)) < \\varepsilon"
+    },
+    {
+      "id": "CR",
+      "label": "continue (fonctions réelles)",
+      "domaine": "F",
+      "definition": "f \\text{ continue en tout point de } \\mathbb{R}"
+    },
+    {
+      "id": "UR",
+      "label": "uniformément continue (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x, y,\\ |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon"
+    },
+    {
+      "id": "LR",
+      "label": "lipschitzienne (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\exists k \\ge 0,\\ \\forall x, y,\\ |f(x) - f(y)| \\le k\\,|x - y|"
+    },
+    {
+      "id": "BOR",
+      "label": "bornée (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\exists M,\\ \\forall x \\in \\mathbb{R},\\ |f(x)| \\le M"
+    },
+    {
+      "id": "MON",
+      "label": "monotone (fonctions réelles)",
+      "domaine": "F",
+      "definition": "f \\text{ croissante sur } \\mathbb{R} \\text{ ou décroissante sur } \\mathbb{R}"
+    },
+    {
+      "id": "DAR",
+      "label": "de Darboux (fonctions réelles)",
+      "domaine": "F",
+      "definition": "f(I) \\text{ est un intervalle pour tout intervalle } I"
+    },
+    {
+      "id": "CVX",
+      "label": "convexe (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\forall x, y,\\ \\forall t \\in [0,1],\\ f(tx + (1-t)y) \\le t f(x) + (1-t) f(y)"
+    },
+    {
+      "id": "MCV",
+      "label": "mi-convexe (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\forall x, y,\\ f\\!\\left(\\tfrac{x+y}{2}\\right) \\le \\tfrac{f(x)+f(y)}{2}"
+    },
+    {
+      "id": "AFP",
+      "label": "affine (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\exists a, b \\in \\mathbb{R},\\ \\forall x,\\ f(x) = ax + b"
+    },
+    {
+      "id": "LIN",
+      "label": "linéaire (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\exists a \\in \\mathbb{R},\\ \\forall x,\\ f(x) = a x"
+    },
+    {
+      "id": "C1P",
+      "label": "de classe C¹ (fonctions réelles)",
+      "domaine": "F",
+      "definition": "f \\text{ dérivable, de dérivée continue}",
+      "renomme": "DER(CR)"
+    },
+    {
+      "id": "DRV",
+      "label": "dérivable (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\forall a \\in \\mathbb{R},\\ f'(a) = \\lim_{x \\to a} \\tfrac{f(x) - f(a)}{x - a} \\text{ existe}"
+    },
+    {
+      "id": "ANA",
+      "label": "analytique (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\forall a \\in \\mathbb{R},\\ \\exists r > 0,\\ \\exists (a_n),\\ f(x) = \\sum_{n \\ge 0} a_n (x-a)^n \\text{ pour } |x-a| < r"
+    },
+    {
+      "id": "COE",
+      "label": "coercive (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\lim_{|x| \\to +\\infty} f(x) = +\\infty"
+    },
+    {
+      "id": "DER",
+      "label": "dont la dérivée vérifie…",
+      "domaine": "F",
+      "definition": "f \\text{ dérivable et } f' \\text{ vérifie : } §",
+      "operateur": {
+        "image": "F",
+        "dom": "DRV",
+        "modele": "dérivable, de dérivée « § »",
+        "definition": "f \\text{ dérivable et } §"
+      }
     }
   ],
   "alias": {
@@ -41,9 +144,23 @@
     "FLIP": "FMET#LIP",
     "FHOE": "FMET#HOE",
     "FUCM": "FMET#UNI",
-    "L": "F#LIP",
-    "UC": "F#UNI",
-    "C": "F#CM"
+    "L": "F#LR",
+    "UC": "F#UR",
+    "C": "F#CR",
+    "B": "F#BOR",
+    "M": "F#MON",
+    "IVP": "F#DAR",
+    "CNV": "F#CVX",
+    "AFF": "F#AFP",
+    "C1": "F#C1P",
+    "D": "F#DRV",
+    "D3": "F#ANA",
+    "Y28MC": "F#MCV",
+    "Y28LIN": "F#LIN",
+    "Y28COE": "F#COE+CR",
+    "Y28CMC": "F#CR+MCV",
+    "Y28LD": "F#DRV+LR",
+    "Y28C11": "F#DER(LR)"
   },
   "theoremes": [
     {
@@ -57,10 +174,10 @@
     {
       "id": "p2",
       "gauche": "FMET#LIP",
-      "droite": "FMET#HOE",
+      "droite": "FMET#HOE:1",
       "kind": "inclusion",
       "theoreme": "Lipschitz = Hölder α = 1",
-      "statement": "Toute fonction lipschitzienne est höldérienne : c'est le cas α = 1 de la définition, avec C = k.",
+      "statement": "Toute fonction lipschitzienne est höldérienne d'exposant α = 1, avec C = k.",
       "depth": "définitoire",
       "origine": [
         "e2309"
@@ -90,6 +207,150 @@
       "origine": [
         "e2311"
       ]
+    },
+    {
+      "id": "r1",
+      "gauche": "F#CR",
+      "droite": "F#CM",
+      "kind": "equivalence",
+      "theoreme": "Continuité réelle = continuité métrique",
+      "statement": "ℝ muni de la valeur absolue (une norme) est un espace métrique : sur les fonctions réelles, la notion « réelle » coïncide avec la notion métrique.",
+      "depth": "définitoire"
+    },
+    {
+      "id": "r2",
+      "gauche": "F#UR",
+      "droite": "F#UNI",
+      "kind": "equivalence",
+      "theoreme": "Uniforme continuité réelle = uniforme continuité métrique",
+      "statement": "ℝ muni de la valeur absolue (une norme) est un espace métrique : sur les fonctions réelles, la notion « réelle » coïncide avec la notion métrique.",
+      "depth": "définitoire"
+    },
+    {
+      "id": "r3",
+      "gauche": "F#LR",
+      "droite": "F#LIP",
+      "kind": "equivalence",
+      "theoreme": "Lipschitz réel = lipschitz métrique",
+      "statement": "ℝ muni de la valeur absolue (une norme) est un espace métrique : sur les fonctions réelles, la notion « réelle » coïncide avec la notion métrique.",
+      "depth": "définitoire"
+    },
+    {
+      "id": "p5",
+      "gauche": "FMET#HOE:1",
+      "droite": "FMET#LIP",
+      "kind": "inclusion",
+      "theoreme": "Hölder d'exposant 1 = Lipschitz",
+      "statement": "Une fonction höldérienne d'exposant 1 est lipschitzienne (C = k) : les deux notions coïncident.",
+      "depth": "définitoire"
+    },
+    {
+      "id": "f1",
+      "gauche": "F#LIN",
+      "droite": "F#AFP",
+      "kind": "inclusion",
+      "theoreme": "Linéaire ⇒ affine",
+      "statement": "x ↦ ax est affine (b = 0).",
+      "depth": "définitoire"
+    },
+    {
+      "id": "f2",
+      "gauche": "F#AFP",
+      "droite": "F#CVX",
+      "kind": "inclusion",
+      "theoreme": "Affine ⇒ convexe",
+      "statement": "Pour une fonction affine, l'inégalité de convexité est une égalité.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "f3",
+      "gauche": "F#CVX",
+      "droite": "F#MCV",
+      "kind": "inclusion",
+      "theoreme": "Convexe ⇒ mi-convexe",
+      "statement": "Cas t = 1/2 de la définition.",
+      "depth": "définitoire"
+    },
+    {
+      "id": "f4",
+      "gauche": "F#CVX",
+      "droite": "F#CR",
+      "kind": "inclusion",
+      "theoreme": "Une fonction convexe sur ℝ est continue",
+      "statement": "Une fonction convexe sur un ouvert est localement lipschitzienne, donc continue.",
+      "depth": "facile"
+    },
+    {
+      "id": "f5",
+      "gauche": "F#MCV+CR",
+      "droite": "F#CVX",
+      "kind": "equivalence",
+      "theoreme": "Jensen",
+      "statement": "Une fonction mi-convexe continue est convexe (inégalité de Jensen, densité des dyadiques).",
+      "depth": "classique"
+    },
+    {
+      "id": "f6",
+      "gauche": "F#C1P",
+      "droite": "F#DRV",
+      "kind": "inclusion",
+      "theoreme": "C¹ ⇒ dérivable",
+      "statement": "Par définition : une fonction C¹ est dérivable.",
+      "depth": "définitoire"
+    },
+    {
+      "id": "f7",
+      "gauche": "F#DRV",
+      "droite": "F#CR",
+      "kind": "inclusion",
+      "theoreme": "Dérivable ⇒ continue",
+      "statement": "Une fonction dérivable en a est continue en a.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "f8",
+      "gauche": "F#ANA",
+      "droite": "F#C1P",
+      "kind": "inclusion",
+      "theoreme": "Analytique ⇒ C¹",
+      "statement": "Une série entière est indéfiniment dérivable terme à terme.",
+      "depth": "classique"
+    },
+    {
+      "id": "f9",
+      "gauche": "F#AFP",
+      "droite": "F#ANA",
+      "kind": "inclusion",
+      "theoreme": "Affine ⇒ analytique",
+      "statement": "Un polynôme est sa propre série entière.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "f10",
+      "gauche": "F#CR",
+      "droite": "F#DAR",
+      "kind": "inclusion",
+      "theoreme": "Valeurs intermédiaires",
+      "statement": "Théorème des valeurs intermédiaires : l'image d'un intervalle par une fonction continue est un intervalle.",
+      "depth": "classique"
+    },
+    {
+      "id": "f11",
+      "gauche": "F#DAR+MON",
+      "droite": "F#CR",
+      "kind": "inclusion",
+      "theoreme": "Darboux monotone ⇒ continue",
+      "statement": "Une fonction monotone n'a que des sauts ; la propriété des valeurs intermédiaires les interdit.",
+      "depth": "classique"
+    },
+    {
+      "id": "f12",
+      "gauche": "F#COE",
+      "droite": "F#~BOR",
+      "kind": "inclusion",
+      "theoreme": "Coercive ⇒ non bornée",
+      "statement": "|f(x)| → +∞ à l'infini : f n'est pas bornée.",
+      "depth": "immédiat"
     }
   ]
 }

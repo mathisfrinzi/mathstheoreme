@@ -431,6 +431,45 @@ function nodeDescHtml(n) {
   if (n.notes) { h.push("<p class='note'>" + esc(n.notes) + "</p>"); }
   return h.join("");
 }
+// Onglet « Propriétés » : le code du nœud (base#propriétés), l'étiquette et la définition de chaque propriété, et celles qu'il hérite.
+function nodePropsInfo(n) { return window.ETIQUETTES && ETIQUETTES.noeuds ? ETIQUETTES.noeuds[n.id] : null; }
+function nodePropsHtml(n) {
+  var I = nodePropsInfo(n), P = ETIQUETTES.proprietes, h = [];
+  var lab = function (id) { return P[id] ? esc(P[id].label) : esc(id); };
+  if (I.code) {
+    h.push("<div class='sub'>Ce nœud est défini par ses propriétés</div>");
+    var i = I.code.indexOf("#"), base = i < 0 ? I.code : I.code.slice(0, i);
+    h.push("<p>Code <code>" + esc(I.code) + "</code> : les éléments de " + nl(base) + (I.jetons.length ? " qui vérifient" : "") + "</p><ul>");
+    I.jetons.forEach(function (t) {
+      var renom = null;
+      Object.keys(P).forEach(function (k) { if (P[k].renomme && t.label === P[k].label) { renom = k; } });
+      h.push("<li><b>" + esc(t.label) + "</b> <code>" + esc(t.jeton) + "</code>" + (renom ? " <span class='note'>(nom spécial de " + esc(P[renom].renomme) + ")</span>" : "") +
+        "<div class='prop'>\\(" + t.definition + "\\)</div></li>");
+    });
+    h.push("</ul>");
+  }
+  if (I.heritees && I.heritees.length) {
+    var simples = I.heritees.filter(function (k) { return !P[k].operateur; }), ops = I.heritees.filter(function (k) { return P[k].operateur; });
+    h.push("<div class='sub'>Propriétés que cet ensemble hérite (" + simples.length + ")</div>");
+    h.push("<p class='note'>Toute propriété définie sur un ensemble qui contient celui-ci s'applique à lui, et chaque propriété ci-dessous donne une propriété « non » : le code <code>~P</code>.</p><ul>");
+    simples.forEach(function (k) {
+      var p = P[k];
+      h.push("<li><b>" + lab(k) + "</b> <code>" + esc(k) + "</code>" + (p.renomme ? " <span class='note'>= " + esc(p.renomme) + "</span>" : "") +
+        (p.parametre ? " <span class='note'>paramétrée : <code>" + esc(k) + ":" + esc(p.parametre.nom.replace(/^exposant /, "").replace(/ .*$/, "")) + "</code></span>" : "") +
+        "<div class='prop'>\\(" + p.definition + "\\)</div></li>");
+    });
+    h.push("</ul>");
+    if (ops.length) {
+      h.push("<div class='sub'>Propriétés imbriquées possibles</div><ul>");
+      ops.forEach(function (k) {
+        h.push("<li><code>" + esc(k) + "(P)</code> : " + esc(P[k].operateur.modele.replace("§", "P")) + "</li>");
+      });
+      h.push("</ul>");
+    }
+  }
+  h.push("<p class='note'>Notation : <code>~P</code> = non P ; <code>P:valeur</code> = P avec un paramètre fixé (ex. <code>HOE:0.5</code>) ; <code>OP(P)</code> = propriété P appliquée à l'image par l'opérateur OP (ex. <code>DER(LR)</code>) ; <code>BASE#P1+P2</code> = les éléments de BASE qui vérifient P1 et P2.</p>");
+  return h.join("");
+}
 function nl(id) { return "<a class='nlink' data-nid='" + esc(id) + "' title='Aller à cet ensemble'>" + esc(labelOf(id)) + "</a>"; }
 function elink(e, cx) { return "<a class='elink' data-eid='" + esc(e.id) + "'" + (cx ? " data-cx='" + esc(cx) + "'" : "") + ">" + esc(e.theorem || e.id) + "</a>"; }
 function activeContextsFor(ids) {
@@ -576,12 +615,13 @@ function nodeHtml(n) {
   var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
   if (n.nature !== "classe") { tabs.push(["card", "Dénombrabilité"]); }
   tabs.push(["ctx", "Contexte"]);
+  if (nodePropsInfo(n)) { tabs.splice(1, 0, ["props", "Propriétés", (nodePropsInfo(n).heritees || []).length || (nodePropsInfo(n).jetons || []).length || ""]); }
   var cur = activeTab("n", tabs), h = [];
   h.push(vig(nodeKindLabel(n), "var(--blue)", n.label, n.domain, n.domain + (n.family ? " · " + famLabel(n.family) : "")));
   h.push("<span data-sel='n:" + esc(n.id) + "' hidden></span>");
   h.push(tabsHtml("n", tabs));
   h.push("<div class='body'>");
-  h.push(cur === "thm" ? nodeThmHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
+  h.push(cur === "props" ? nodePropsHtml(n) : cur === "thm" ? nodeThmHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
   h.push("</div>");
   return h.join("");
 }
