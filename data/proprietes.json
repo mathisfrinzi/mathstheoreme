@@ -42,86 +42,86 @@
     },
     {
       "id": "CR",
-      "label": "continue (fonctions réelles)",
+      "label": "continue",
       "domaine": "F",
       "definition": "f \\text{ continue en tout point de } \\mathbb{R}"
     },
     {
       "id": "UR",
-      "label": "uniformément continue (fonctions réelles)",
+      "label": "uniformément continue",
       "domaine": "F",
       "definition": "\\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x, y,\\ |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon"
     },
     {
       "id": "LR",
-      "label": "lipschitzienne (fonctions réelles)",
+      "label": "lipschitzienne",
       "domaine": "F",
       "definition": "\\exists k \\ge 0,\\ \\forall x, y,\\ |f(x) - f(y)| \\le k\\,|x - y|"
     },
     {
       "id": "BOR",
-      "label": "bornée (fonctions réelles)",
+      "label": "bornée",
       "domaine": "F",
       "definition": "\\exists M,\\ \\forall x \\in \\mathbb{R},\\ |f(x)| \\le M"
     },
     {
       "id": "MON",
-      "label": "monotone (fonctions réelles)",
+      "label": "monotone",
       "domaine": "F",
       "definition": "f \\text{ croissante sur } \\mathbb{R} \\text{ ou décroissante sur } \\mathbb{R}"
     },
     {
       "id": "DAR",
-      "label": "de Darboux (fonctions réelles)",
+      "label": "de Darboux",
       "domaine": "F",
       "definition": "f(I) \\text{ est un intervalle pour tout intervalle } I"
     },
     {
       "id": "CVX",
-      "label": "convexe (fonctions réelles)",
+      "label": "convexe",
       "domaine": "F",
       "definition": "\\forall x, y,\\ \\forall t \\in [0,1],\\ f(tx + (1-t)y) \\le t f(x) + (1-t) f(y)"
     },
     {
       "id": "MCV",
-      "label": "mi-convexe (fonctions réelles)",
+      "label": "mi-convexe",
       "domaine": "F",
       "definition": "\\forall x, y,\\ f\\!\\left(\\tfrac{x+y}{2}\\right) \\le \\tfrac{f(x)+f(y)}{2}"
     },
     {
       "id": "AFP",
-      "label": "affine (fonctions réelles)",
+      "label": "affine",
       "domaine": "F",
       "definition": "\\exists a, b \\in \\mathbb{R},\\ \\forall x,\\ f(x) = ax + b"
     },
     {
       "id": "LIN",
-      "label": "linéaire (fonctions réelles)",
+      "label": "linéaire",
       "domaine": "F",
       "definition": "\\exists a \\in \\mathbb{R},\\ \\forall x,\\ f(x) = a x"
     },
     {
       "id": "C1P",
-      "label": "de classe C¹ (fonctions réelles)",
+      "label": "de classe C¹",
       "domaine": "F",
       "definition": "f \\text{ dérivable, de dérivée continue}",
       "renomme": "DER(CR)"
     },
     {
       "id": "DRV",
-      "label": "dérivable (fonctions réelles)",
+      "label": "dérivable",
       "domaine": "F",
       "definition": "\\forall a \\in \\mathbb{R},\\ f'(a) = \\lim_{x \\to a} \\tfrac{f(x) - f(a)}{x - a} \\text{ existe}"
     },
     {
       "id": "ANA",
-      "label": "analytique (fonctions réelles)",
+      "label": "analytique",
       "domaine": "F",
       "definition": "\\forall a \\in \\mathbb{R},\\ \\exists r > 0,\\ \\exists (a_n),\\ f(x) = \\sum_{n \\ge 0} a_n (x-a)^n \\text{ pour } |x-a| < r"
     },
     {
       "id": "COE",
-      "label": "coercive (fonctions réelles)",
+      "label": "coercive",
       "domaine": "F",
       "definition": "\\lim_{|x| \\to +\\infty} f(x) = +\\infty"
     },
@@ -139,9 +139,334 @@
     },
     {
       "id": "SCR",
-      "label": "strictement croissante (fonctions réelles)",
+      "label": "strictement croissante",
       "domaine": "F",
       "definition": "\\forall x, y,\\ x < y \\Rightarrow f(x) < f(y)"
+    },
+    {
+      "id": "CRS",
+      "label": "croissante",
+      "domaine": "F",
+      "definition": "\\forall x \\le y,\\ f(x) \\le f(y)"
+    },
+    {
+      "id": "POS",
+      "label": "positive",
+      "domaine": "F",
+      "definition": "\\forall x,\\ f(x) \\ge 0"
+    },
+    {
+      "id": "PSP",
+      "label": "strictement positive",
+      "domaine": "F",
+      "definition": "\\forall x,\\ f(x) > 0"
+    },
+    {
+      "id": "NUL",
+      "label": "nulle",
+      "domaine": "F",
+      "definition": "\\forall x,\\ f(x) = 0"
+    },
+    {
+      "id": "CST",
+      "label": "constante",
+      "domaine": "F",
+      "definition": "\\exists c,\\ \\forall x,\\ f(x) = c"
+    },
+    {
+      "id": "NZR",
+      "label": "sans zéro",
+      "domaine": "F",
+      "definition": "\\forall x,\\ f(x) \\neq 0"
+    },
+    {
+      "id": "PRM",
+      "label": "admettant une primitive",
+      "domaine": "F",
+      "definition": "\\exists G \\text{ dérivable},\\ G' = f"
+    },
+    {
+      "id": "POL",
+      "label": "polynomiale",
+      "domaine": "F",
+      "definition": "f(x) = a_n x^n + \\cdots + a_1 x + a_0"
+    },
+    {
+      "id": "LIM",
+      "label": "à limites finies en ±∞",
+      "domaine": "F",
+      "definition": "\\lim_{x \\to +\\infty} f(x) \\text{ et } \\lim_{x \\to -\\infty} f(x) \\text{ existent et sont finies}"
+    },
+    {
+      "id": "PER",
+      "label": "périodique",
+      "domaine": "F",
+      "definition": "\\exists T > 0,\\ \\forall x,\\ f(x+T) = f(x)"
+    },
+    {
+      "id": "MIN",
+      "label": "atteignant son minimum global",
+      "domaine": "F",
+      "definition": "\\exists x_0,\\ \\forall x,\\ f(x_0) \\le f(x)"
+    },
+    {
+      "id": "ADD",
+      "label": "additive",
+      "domaine": "F",
+      "definition": "\\forall x, y,\\ f(x+y) = f(x) + f(y)"
+    },
+    {
+      "id": "SLG",
+      "label": "à croissance au plus affine",
+      "domaine": "F",
+      "definition": "\\exists a, b \\ge 0,\\ \\forall x,\\ |f(x)| \\le a|x| + b"
+    },
+    {
+      "id": "DPP",
+      "label": "dérivable presque partout",
+      "domaine": "F",
+      "definition": "\\{ x \\mid f \\text{ non dérivable en } x \\} \\text{ est de mesure de Lebesgue nulle}"
+    },
+    {
+      "id": "DEC",
+      "label": "dérivable sauf sur un ensemble dénombrable",
+      "domaine": "F",
+      "definition": "\\{ x \\mid f \\text{ non dérivable en } x \\} \\text{ est au plus dénombrable}"
+    },
+    {
+      "id": "CAR",
+      "label": "à discontinuités dénombrables",
+      "domaine": "F",
+      "definition": "\\{ x \\mid f \\text{ discontinue en } x \\} \\text{ est au plus dénombrable}"
+    },
+    {
+      "id": "PCM",
+      "label": "continue par morceaux",
+      "domaine": "F",
+      "definition": "\\text{sur chaque segment, un nombre fini de discontinuités de première espèce}"
+    },
+    {
+      "id": "RIE",
+      "label": "Riemann-intégrable sur tout segment",
+      "domaine": "F",
+      "definition": "\\forall [a,b],\\ f \\text{ Riemann-intégrable sur } [a,b]"
+    },
+    {
+      "id": "REG",
+      "label": "réglée",
+      "domaine": "F",
+      "definition": "\\forall [a,b],\\ \\exists (e_n) \\text{ en escalier},\\ e_n \\to f \\text{ uniformément sur } [a,b]"
+    },
+    {
+      "id": "ATJ",
+      "label": "atteignant ses bornes sur tout segment",
+      "domaine": "F",
+      "definition": "\\forall [a,b],\\ \\exists x_m, x_M \\in [a,b],\\ f(x_m) = \\inf_{[a,b]} f,\\ f(x_M) = \\sup_{[a,b]} f"
+    },
+    {
+      "id": "ABI",
+      "label": "atteignant sa borne inférieure sur tout segment",
+      "domaine": "F",
+      "definition": "\\forall [a,b],\\ \\exists x_m \\in [a,b],\\ f(x_m) = \\inf_{[a,b]} f"
+    },
+    {
+      "id": "SCI",
+      "label": "semi-continue inférieurement",
+      "domaine": "F",
+      "definition": "\\forall x,\\ \\liminf_{y \\to x} f(y) \\ge f(x)"
+    },
+    {
+      "id": "SCS",
+      "label": "semi-continue supérieurement",
+      "domaine": "F",
+      "definition": "\\forall x,\\ \\limsup_{y \\to x} f(y) \\le f(x)"
+    },
+    {
+      "id": "UCS",
+      "label": "uniformément continue sur tout segment",
+      "domaine": "F",
+      "definition": "\\forall [a,b],\\ f|_{[a,b]} \\text{ uniformément continue}"
+    },
+    {
+      "id": "LLH",
+      "label": "localement lipschitzienne",
+      "domaine": "F",
+      "definition": "\\forall x,\\ \\exists r, k,\\ |f(y) - f(z)| \\le k|y - z| \\text{ sur } ]x - r, x + r["
+    },
+    {
+      "id": "CTR",
+      "label": "contractante",
+      "domaine": "F",
+      "definition": "\\exists k < 1,\\ \\forall x, y,\\ |f(x) - f(y)| \\le k|x - y|"
+    },
+    {
+      "id": "CIN",
+      "label": "de classe C^∞",
+      "domaine": "F",
+      "definition": "f \\text{ admet des dérivées de tout ordre sur } \\mathbb{R}"
+    },
+    {
+      "id": "C2P",
+      "label": "de classe C²",
+      "domaine": "F",
+      "definition": "f \\text{ dérivable deux fois, } f'' \\text{ continue}",
+      "renomme": "DER(C1P)"
+    },
+    {
+      "id": "SYM",
+      "label": "à dérivée symétrique finie",
+      "domaine": "F",
+      "definition": "\\forall x,\\ \\lim_{h \\to 0} \\frac{f(x+h) - f(x-h)}{2h} \\text{ existe}"
+    },
+    {
+      "id": "DLR",
+      "label": "à dérivées latérales partout",
+      "domaine": "F",
+      "definition": "\\forall x,\\ f'_g(x) \\text{ et } f'_d(x) \\text{ existent}"
+    },
+    {
+      "id": "NDV",
+      "label": "dérivable en au moins un point",
+      "domaine": "F",
+      "definition": "\\exists x,\\ f'(x) \\text{ existe}"
+    },
+    {
+      "id": "CGD",
+      "label": "continue en chaque point d'un G_δ dense",
+      "domaine": "F",
+      "definition": "\\{ x \\mid f \\text{ continue en } x \\} \\supseteq \\text{ un } G_\\delta \\text{ dense}"
+    },
+    {
+      "id": "BA1",
+      "label": "de classe de Baire 1",
+      "domaine": "F",
+      "definition": "\\exists (f_n) \\text{ continues},\\ f_n \\to f \\text{ simplement}"
+    },
+    {
+      "id": "CCH",
+      "label": "Cauchy-continue",
+      "domaine": "F",
+      "definition": "\\text{toute suite de Cauchy } (x_n) \\text{ est envoyée sur une suite de Cauchy } (f(x_n))"
+    },
+    {
+      "id": "LCV",
+      "label": "log-convexe",
+      "domaine": "F",
+      "definition": "f > 0 \\text{ et } \\ln f \\text{ convexe}"
+    },
+    {
+      "id": "SCV",
+      "label": "strictement convexe",
+      "domaine": "F",
+      "definition": "\\forall x \\neq y,\\ \\forall t \\in ]0,1[,\\ f(tx + (1-t)y) < t f(x) + (1-t) f(y)"
+    },
+    {
+      "id": "MAJ",
+      "label": "majorée",
+      "domaine": "F",
+      "definition": "\\exists M,\\ \\forall x,\\ f(x) \\le M"
+    },
+    {
+      "id": "AU1",
+      "label": "ayant au plus un minimiseur global",
+      "domaine": "F",
+      "definition": "\\forall x, y,\\ \\bigl(f(x) = \\inf f \\text{ et } f(y) = \\inf f\\bigr) \\Rightarrow x = y"
+    },
+    {
+      "id": "VBS",
+      "label": "à variation bornée sur tout segment",
+      "domaine": "F",
+      "definition": "\\forall [a,b],\\ V(f,[a,b]) < \\infty"
+    },
+    {
+      "id": "ESC",
+      "label": "en escalier sur tout segment",
+      "domaine": "F",
+      "definition": "\\forall [a,b],\\ \\exists a_0 < \\dots < a_n,\\ f \\text{ constante sur chaque } ]a_i, a_{i+1}["
+    },
+    {
+      "id": "ACN",
+      "label": "absolument continue sur tout segment",
+      "domaine": "F",
+      "definition": "\\forall [a,b],\\ f \\text{ absolument continue sur } [a,b]"
+    },
+    {
+      "id": "LLR",
+      "label": "admettant des limites à gauche et à droite",
+      "domaine": "F",
+      "definition": "\\forall x,\\ \\lim_{y \\to x^-} f(y) \\text{ et } \\lim_{y \\to x^+} f(y) \\text{ existent dans } \\mathbb{R}"
+    },
+    {
+      "id": "APM",
+      "label": "affine par morceaux (finiment)",
+      "domaine": "F",
+      "definition": "f \\text{ affine sur chacun des morceaux d'une subdivision finie de } \\mathbb{R}"
+    },
+    {
+      "id": "MXA",
+      "label": "maximum fini de fonctions affines",
+      "domaine": "F",
+      "definition": "\\exists n \\ge 1,\\ \\exists \\ell_1, \\dots, \\ell_n \\text{ affines},\\ f = \\max(\\ell_1, \\dots, \\ell_n)"
+    },
+    {
+      "id": "BIJ",
+      "label": "bijective",
+      "domaine": "F",
+      "definition": "f \\text{ bijective de } \\mathbb{R} \\text{ sur } \\mathbb{R}"
+    },
+    {
+      "id": "RC1",
+      "label": "de réciproque de classe C¹",
+      "domaine": "F",
+      "definition": "f \\text{ bijective et } f^{-1} \\text{ de classe } C^1"
+    },
+    {
+      "id": "IPE",
+      "label": "à deux périodes incommensurables",
+      "domaine": "F",
+      "definition": "\\exists T, T' > 0,\\ T/T' \\notin \\mathbb{Q},\\ f \\text{ est } T\\text{-périodique et } T'\\text{-périodique}"
+    },
+    {
+      "id": "FX1",
+      "label": "ayant exactement un point fixe",
+      "domaine": "F",
+      "definition": "\\exists ! x,\\ f(x) = x"
+    },
+    {
+      "id": "DL2",
+      "label": "admettant un développement limité d'ordre 2 en tout point",
+      "domaine": "F",
+      "definition": "\\forall a,\\ \\exists \\alpha, \\beta, \\gamma,\\ f(a+h) = \\alpha + \\beta h + \\gamma h^2 + o(h^2)"
+    },
+    {
+      "id": "ZNI",
+      "label": "à zéros non isolés",
+      "domaine": "F",
+      "definition": "\\{ x \\mid f(x) = 0 \\} \\text{ admet un point d'accumulation dans } \\mathbb{R}"
+    },
+    {
+      "id": "SCP",
+      "label": "à support compact",
+      "domaine": "F",
+      "definition": "\\operatorname{supp} f \\text{ compact}"
+    },
+    {
+      "id": "DN0",
+      "label": "dont une dérivée est nulle",
+      "domaine": "F",
+      "definition": "\\exists n,\\ f^{(n)} = 0"
+    },
+    {
+      "id": "DNX",
+      "label": "dont en tout point une dérivée s'annule",
+      "domaine": "F",
+      "definition": "\\forall x,\\ \\exists n,\\ f^{(n)}(x) = 0"
+    },
+    {
+      "id": "SGI",
+      "label": "de signe non constant à l'infini",
+      "domaine": "F",
+      "definition": "\\forall X,\\ \\exists x, y > X,\\ f(x) > 0 > f(y)"
     }
   ],
   "alias": {
@@ -168,7 +493,87 @@
     "Y28LD": "F#DRV+LR",
     "Y28C11": "F#DER(LR)",
     "Y28DSC": "F#DRV+SCR",
-    "P014L": "F#LIN+SCR"
+    "P014L": "F#LIN+SCR",
+    "DBR": "F#DER(BOR)",
+    "DEC": "F#DEC",
+    "DER": "F#PRM",
+    "P": "F#POL",
+    "MB": "F#BOR+MON",
+    "LIM": "F#LIM",
+    "CARDE": "F#CAR",
+    "PC": "F#PCM",
+    "RSEG": "F#RIE",
+    "D1": "F#C2P",
+    "D2": "F#CIN",
+    "D4": "F#CVX+DRV",
+    "D5": "F#DER(PSP)",
+    "D6": "F#SCR",
+    "D7": "F#CST",
+    "KOL": "F#BOR+C2P+DER(DER(BOR))",
+    "UCT": "F#UCS",
+    "ATJ": "F#ATJ",
+    "REG": "F#REG",
+    "SCI": "F#SCI",
+    "ABI": "F#ABI",
+    "CCH": "F#CCH",
+    "DERO": "F#PRM+BOR",
+    "DNC": "F#DER(NUL)",
+    "SYM": "F#SYM",
+    "DCX": "F#DER(CRS)",
+    "DLR": "F#DLR",
+    "LLH": "F#LLH",
+    "LCV": "F#LCV",
+    "VAR1": "F#VBS",
+    "H12": "F#HOE:1/2",
+    "H14": "F#HOE:1/4",
+    "H13": "F#HOE:1/3",
+    "H15": "F#HOE:1/5",
+    "H11": "F#HOE:1",
+    "C1A": "F#DER(HOE:1/2)",
+    "BAF1": "F#BA1",
+    "CGD": "F#CGD",
+    "NDV": "F#NDV",
+    "ESC": "F#ESC",
+    "ACN": "F#ACN",
+    "Y28CNVB": "F#CVX+MAJ",
+    "Y28DD": "F#DER(DRV)",
+    "Y28D2P": "F#DER(DER(POS))",
+    "Y28CDD": "F#CVX+DER(DRV)",
+    "Y28CLIM": "F#CR+LIM",
+    "Y28CP": "F#CR+PER",
+    "Y28MIN": "F#MIN",
+    "Y28ADD": "F#ADD",
+    "Y28ADC": "F#ADD+CR",
+    "Y28ADM": "F#ADD+MON",
+    "Y28MD": "F#DAR+MON",
+    "Y28CMON": "F#CR+MON",
+    "Y28SLG": "F#SLG",
+    "Y28DPP": "F#DPP",
+    "Y28DCR": "F#DRV+CRS",
+    "Y28DP": "F#DER(POS)",
+    "Y28DL2": "F#DL2",
+    "Y28Z0": "F#NUL",
+    "Y28AZ": "F#ANA+ZNI",
+    "Y28ACS": "F#ANA+SCP",
+    "Y28PN": "F#CIN+DN0",
+    "Y28PX": "F#CIN+DNX",
+    "Y28DK": "F#DER(CST)",
+    "Y28DD0": "F#DER(DER(NUL))",
+    "Y28CBV": "F#CR+VBS",
+    "Y28LLR": "F#LLR",
+    "Y28SCB": "F#SCI+SCS",
+    "Y28PLF": "F#CR+APM",
+    "Y28CPL": "F#CVX+CR+APM",
+    "Y28MAXA": "F#MXA",
+    "Y28DDB": "F#DER(DER(BOR))",
+    "Y28BD": "F#BIJ+C1P+DER(NZR)",
+    "Y28DFF": "F#BIJ+C1P+RC1",
+    "Y28CTR": "F#CTR",
+    "Y28FIX": "F#FX1",
+    "Y28CPI": "F#CR+IPE",
+    "Y28SCV": "F#SCV",
+    "Y28AU1": "F#AU1",
+    "Y20SGN": "F#SGI"
   },
   "theoremes": [
     {
@@ -368,6 +773,852 @@
       "theoreme": "Strictement croissante ⇒ monotone",
       "statement": "Une fonction strictement croissante est croissante, donc monotone.",
       "depth": "définitoire"
+    },
+    {
+      "id": "a1",
+      "gauche": "F#CRS",
+      "droite": "F#MON",
+      "kind": "inclusion",
+      "theoreme": "CRS ⊆ MON",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a2",
+      "gauche": "F#LR",
+      "droite": "F#LLH",
+      "kind": "inclusion",
+      "theoreme": "LR ⊆ LLH",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a3",
+      "gauche": "F#LLH",
+      "droite": "F#CR",
+      "kind": "inclusion",
+      "theoreme": "LLH ⊆ CR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a4",
+      "gauche": "F#CTR",
+      "droite": "F#LR",
+      "kind": "inclusion",
+      "theoreme": "CTR ⊆ LR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a5",
+      "gauche": "F#DRV",
+      "droite": "F#DEC",
+      "kind": "inclusion",
+      "theoreme": "DRV ⊆ DEC",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a6",
+      "gauche": "F#DEC",
+      "droite": "F#DPP",
+      "kind": "inclusion",
+      "theoreme": "DEC ⊆ DPP",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a7",
+      "gauche": "F#CR",
+      "droite": "F#CAR",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ CAR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a8",
+      "gauche": "F#CR",
+      "droite": "F#PCM",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ PCM",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a9",
+      "gauche": "F#PCM",
+      "droite": "F#RIE",
+      "kind": "inclusion",
+      "theoreme": "PCM ⊆ RIE",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a10",
+      "gauche": "F#PCM",
+      "droite": "F#CAR",
+      "kind": "inclusion",
+      "theoreme": "PCM ⊆ CAR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a11",
+      "gauche": "F#MON",
+      "droite": "F#RIE",
+      "kind": "inclusion",
+      "theoreme": "MON ⊆ RIE",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a12",
+      "gauche": "F#CVX",
+      "droite": "F#LLH",
+      "kind": "inclusion",
+      "theoreme": "CVX ⊆ LLH",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a13",
+      "gauche": "F#ANA",
+      "droite": "F#CIN",
+      "kind": "inclusion",
+      "theoreme": "ANA ⊆ CIN",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a14",
+      "gauche": "F#CIN",
+      "droite": "F#C2P",
+      "kind": "inclusion",
+      "theoreme": "CIN ⊆ C2P",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a15",
+      "gauche": "F#POL",
+      "droite": "F#ANA",
+      "kind": "inclusion",
+      "theoreme": "POL ⊆ ANA",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a16",
+      "gauche": "F#AFP",
+      "droite": "F#POL",
+      "kind": "inclusion",
+      "theoreme": "AFP ⊆ POL",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a17",
+      "gauche": "F#CST",
+      "droite": "F#AFP",
+      "kind": "inclusion",
+      "theoreme": "CST ⊆ AFP",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a18",
+      "gauche": "F#NUL",
+      "droite": "F#CST",
+      "kind": "inclusion",
+      "theoreme": "NUL ⊆ CST",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a19",
+      "gauche": "F#NUL",
+      "droite": "F#LIN",
+      "kind": "inclusion",
+      "theoreme": "NUL ⊆ LIN",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a20",
+      "gauche": "F#CR+LIM",
+      "droite": "F#BOR",
+      "kind": "inclusion",
+      "theoreme": "CR+LIM ⊆ BOR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a21",
+      "gauche": "F#MON+BOR",
+      "droite": "F#LIM",
+      "kind": "inclusion",
+      "theoreme": "MON+BOR ⊆ LIM",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a22",
+      "gauche": "F#LIN",
+      "droite": "F#ADD",
+      "kind": "inclusion",
+      "theoreme": "LIN ⊆ ADD",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a23",
+      "gauche": "F#ADD+CR",
+      "droite": "F#LIN",
+      "kind": "inclusion",
+      "theoreme": "ADD+CR ⊆ LIN",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a24",
+      "gauche": "F#ADD+MON",
+      "droite": "F#LIN",
+      "kind": "inclusion",
+      "theoreme": "ADD+MON ⊆ LIN",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a25",
+      "gauche": "F#DRV",
+      "droite": "F#SYM",
+      "kind": "inclusion",
+      "theoreme": "DRV ⊆ SYM",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a26",
+      "gauche": "F#DRV",
+      "droite": "F#DLR",
+      "kind": "inclusion",
+      "theoreme": "DRV ⊆ DLR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a27",
+      "gauche": "F#DRV",
+      "droite": "F#NDV",
+      "kind": "inclusion",
+      "theoreme": "DRV ⊆ NDV",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a28",
+      "gauche": "F#CR",
+      "droite": "F#CGD",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ CGD",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a29",
+      "gauche": "F#CR",
+      "droite": "F#BA1",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ BA1",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a30",
+      "gauche": "F#UR",
+      "droite": "F#CCH",
+      "kind": "inclusion",
+      "theoreme": "UR ⊆ CCH",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a31",
+      "gauche": "F#CCH",
+      "droite": "F#CR",
+      "kind": "inclusion",
+      "theoreme": "CCH ⊆ CR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a32",
+      "gauche": "F#CR",
+      "droite": "F#SCI",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ SCI",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a33",
+      "gauche": "F#CR",
+      "droite": "F#SCS",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ SCS",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a34",
+      "gauche": "F#SCI+SCS",
+      "droite": "F#CR",
+      "kind": "inclusion",
+      "theoreme": "SCI+SCS ⊆ CR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a35",
+      "gauche": "F#CR",
+      "droite": "F#ATJ",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ ATJ",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a36",
+      "gauche": "F#ATJ",
+      "droite": "F#ABI",
+      "kind": "inclusion",
+      "theoreme": "ATJ ⊆ ABI",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a37",
+      "gauche": "F#CR",
+      "droite": "F#UCS",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ UCS",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a38",
+      "gauche": "F#UCS",
+      "droite": "F#CR",
+      "kind": "inclusion",
+      "theoreme": "UCS ⊆ CR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a39",
+      "gauche": "F#UR",
+      "droite": "F#UCS",
+      "kind": "inclusion",
+      "theoreme": "UR ⊆ UCS",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a40",
+      "gauche": "F#CR",
+      "droite": "F#LLR",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ LLR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a41",
+      "gauche": "F#MON",
+      "droite": "F#LLR",
+      "kind": "inclusion",
+      "theoreme": "MON ⊆ LLR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a42",
+      "gauche": "F#REG",
+      "droite": "F#LLR",
+      "kind": "inclusion",
+      "theoreme": "REG ⊆ LLR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a43",
+      "gauche": "F#CR",
+      "droite": "F#REG",
+      "kind": "inclusion",
+      "theoreme": "CR ⊆ REG",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a44",
+      "gauche": "F#MON",
+      "droite": "F#REG",
+      "kind": "inclusion",
+      "theoreme": "MON ⊆ REG",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a45",
+      "gauche": "F#REG",
+      "droite": "F#RIE",
+      "kind": "inclusion",
+      "theoreme": "REG ⊆ RIE",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a46",
+      "gauche": "F#ESC",
+      "droite": "F#REG",
+      "kind": "inclusion",
+      "theoreme": "ESC ⊆ REG",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a47",
+      "gauche": "F#ESC",
+      "droite": "F#PCM",
+      "kind": "inclusion",
+      "theoreme": "ESC ⊆ PCM",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a48",
+      "gauche": "F#VBS",
+      "droite": "F#LLR",
+      "kind": "inclusion",
+      "theoreme": "VBS ⊆ LLR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a49",
+      "gauche": "F#MON",
+      "droite": "F#VBS",
+      "kind": "inclusion",
+      "theoreme": "MON ⊆ VBS",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a50",
+      "gauche": "F#VBS",
+      "droite": "F#RIE",
+      "kind": "inclusion",
+      "theoreme": "VBS ⊆ RIE",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a51",
+      "gauche": "F#LLH",
+      "droite": "F#VBS",
+      "kind": "inclusion",
+      "theoreme": "LLH ⊆ VBS",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a52",
+      "gauche": "F#ACN",
+      "droite": "F#VBS",
+      "kind": "inclusion",
+      "theoreme": "ACN ⊆ VBS",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a53",
+      "gauche": "F#ACN",
+      "droite": "F#CR",
+      "kind": "inclusion",
+      "theoreme": "ACN ⊆ CR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a54",
+      "gauche": "F#LLH",
+      "droite": "F#ACN",
+      "kind": "inclusion",
+      "theoreme": "LLH ⊆ ACN",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a55",
+      "gauche": "F#C1P",
+      "droite": "F#LLH",
+      "kind": "inclusion",
+      "theoreme": "C1P ⊆ LLH",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a56",
+      "gauche": "F#SCV",
+      "droite": "F#CVX",
+      "kind": "inclusion",
+      "theoreme": "SCV ⊆ CVX",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a57",
+      "gauche": "F#SCV",
+      "droite": "F#AU1",
+      "kind": "inclusion",
+      "theoreme": "SCV ⊆ AU1",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a58",
+      "gauche": "F#CR+PER",
+      "droite": "F#BOR",
+      "kind": "inclusion",
+      "theoreme": "CR+PER ⊆ BOR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a59",
+      "gauche": "F#CR+PER",
+      "droite": "F#MIN",
+      "kind": "inclusion",
+      "theoreme": "CR+PER ⊆ MIN",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a60",
+      "gauche": "F#CR+PER",
+      "droite": "F#UR",
+      "kind": "inclusion",
+      "theoreme": "CR+PER ⊆ UR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a61",
+      "gauche": "F#CR+LIM",
+      "droite": "F#UR",
+      "kind": "inclusion",
+      "theoreme": "CR+LIM ⊆ UR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a62",
+      "gauche": "F#CR+APM",
+      "droite": "F#LR",
+      "kind": "inclusion",
+      "theoreme": "CR+APM ⊆ LR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a63",
+      "gauche": "F#MXA",
+      "droite": "F#CVX",
+      "kind": "inclusion",
+      "theoreme": "MXA ⊆ CVX",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a64",
+      "gauche": "F#MXA",
+      "droite": "F#APM",
+      "kind": "inclusion",
+      "theoreme": "MXA ⊆ APM",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a65",
+      "gauche": "F#CVX+CR+APM",
+      "droite": "F#MXA",
+      "kind": "inclusion",
+      "theoreme": "CVX+CR+APM ⊆ MXA",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a66",
+      "gauche": "F#DER(BOR)",
+      "droite": "F#LR",
+      "kind": "inclusion",
+      "theoreme": "DER(BOR) ⊆ LR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a67",
+      "gauche": "F#DRV+LR",
+      "droite": "F#DER(BOR)",
+      "kind": "inclusion",
+      "theoreme": "DRV+LR ⊆ DER(BOR)",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a68",
+      "gauche": "F#DER(CST)",
+      "droite": "F#AFP",
+      "kind": "inclusion",
+      "theoreme": "DER(CST) ⊆ AFP",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a69",
+      "gauche": "F#AFP",
+      "droite": "F#DER(CST)",
+      "kind": "inclusion",
+      "theoreme": "AFP ⊆ DER(CST)",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a70",
+      "gauche": "F#DER(NUL)",
+      "droite": "F#CST",
+      "kind": "inclusion",
+      "theoreme": "DER(NUL) ⊆ CST",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a71",
+      "gauche": "F#CST",
+      "droite": "F#DER(NUL)",
+      "kind": "inclusion",
+      "theoreme": "CST ⊆ DER(NUL)",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a72",
+      "gauche": "F#DER(DER(NUL))",
+      "droite": "F#AFP",
+      "kind": "inclusion",
+      "theoreme": "DER(DER(NUL)) ⊆ AFP",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a73",
+      "gauche": "F#AFP",
+      "droite": "F#DER(DER(NUL))",
+      "kind": "inclusion",
+      "theoreme": "AFP ⊆ DER(DER(NUL))",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a74",
+      "gauche": "F#DER(DER(POS))",
+      "droite": "F#CVX",
+      "kind": "inclusion",
+      "theoreme": "DER(DER(POS)) ⊆ CVX",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a75",
+      "gauche": "F#CVX+DER(DRV)",
+      "droite": "F#DER(DER(POS))",
+      "kind": "inclusion",
+      "theoreme": "CVX+DER(DRV) ⊆ DER(DER(POS))",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a76",
+      "gauche": "F#DER(POS)",
+      "droite": "F#CRS",
+      "kind": "inclusion",
+      "theoreme": "DER(POS) ⊆ CRS",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a77",
+      "gauche": "F#CRS+DRV",
+      "droite": "F#DER(POS)",
+      "kind": "inclusion",
+      "theoreme": "CRS+DRV ⊆ DER(POS)",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a78",
+      "gauche": "F#DER(PSP)",
+      "droite": "F#SCR",
+      "kind": "inclusion",
+      "theoreme": "DER(PSP) ⊆ SCR",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a79",
+      "gauche": "F#CVX+DRV",
+      "droite": "F#C1P",
+      "kind": "inclusion",
+      "theoreme": "CVX+DRV ⊆ C1P",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a80",
+      "gauche": "F#DER(CRS)",
+      "droite": "F#CVX",
+      "kind": "inclusion",
+      "theoreme": "DER(CRS) ⊆ CVX",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a81",
+      "gauche": "F#CVX+DRV",
+      "droite": "F#DER(CRS)",
+      "kind": "inclusion",
+      "theoreme": "CVX+DRV ⊆ DER(CRS)",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a82",
+      "gauche": "F#CTR",
+      "droite": "F#FX1",
+      "kind": "inclusion",
+      "theoreme": "CTR ⊆ FX1",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a83",
+      "gauche": "F#ANA+ZNI",
+      "droite": "F#NUL",
+      "kind": "inclusion",
+      "theoreme": "ANA+ZNI ⊆ NUL",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a84",
+      "gauche": "F#NUL",
+      "droite": "F#ANA",
+      "kind": "inclusion",
+      "theoreme": "NUL ⊆ ANA",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a85",
+      "gauche": "F#NUL",
+      "droite": "F#ZNI",
+      "kind": "inclusion",
+      "theoreme": "NUL ⊆ ZNI",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a86",
+      "gauche": "F#ANA+SCP",
+      "droite": "F#NUL",
+      "kind": "inclusion",
+      "theoreme": "ANA+SCP ⊆ NUL",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a87",
+      "gauche": "F#NUL",
+      "droite": "F#SCP",
+      "kind": "inclusion",
+      "theoreme": "NUL ⊆ SCP",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a88",
+      "gauche": "F#CR+IPE",
+      "droite": "F#CST",
+      "kind": "inclusion",
+      "theoreme": "CR+IPE ⊆ CST",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a89",
+      "gauche": "F#CST",
+      "droite": "F#IPE",
+      "kind": "inclusion",
+      "theoreme": "CST ⊆ IPE",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a90",
+      "gauche": "F#CST",
+      "droite": "F#PER",
+      "kind": "inclusion",
+      "theoreme": "CST ⊆ PER",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a91",
+      "gauche": "F#DN0",
+      "droite": "F#POL",
+      "kind": "inclusion",
+      "theoreme": "DN0 ⊆ POL",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a92",
+      "gauche": "F#POL",
+      "droite": "F#DN0",
+      "kind": "inclusion",
+      "theoreme": "POL ⊆ DN0",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a93",
+      "gauche": "F#BIJ+C1P+DER(NZR)",
+      "droite": "F#RC1",
+      "kind": "inclusion",
+      "theoreme": "BIJ+C1P+DER(NZR) ⊆ RC1",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
+    },
+    {
+      "id": "a94",
+      "gauche": "F#BIJ+RC1+C1P",
+      "droite": "F#DER(NZR)",
+      "kind": "inclusion",
+      "theoreme": "BIJ+RC1+C1P ⊆ DER(NZR)",
+      "statement": "Inclusion classique entre propriétés de fonctions réelles.",
+      "depth": "facile"
     }
   ]
 }
