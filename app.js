@@ -437,9 +437,9 @@ function nodePropsHtml(n) {
   var I = nodePropsInfo(n), P = ETIQUETTES.proprietes, h = [];
   var lab = function (id) { return P[id] ? esc(P[id].label) : esc(id); };
   if (I.code) {
-    h.push("<div class='sub'>Ce nœud est défini par ses propriétés</div>");
     var i = I.code.indexOf("#"), base = i < 0 ? I.code : I.code.slice(0, i);
-    h.push("<p>Code <code>" + esc(I.code) + "</code> : les éléments de " + nl(base) + (I.jetons.length ? " qui vérifient" : "") + "</p><ul>");
+    h.push("<div class='sub'>Défini par ses propriétés</div>");
+    h.push("<p>Code <code>" + esc(I.code) + "</code> : les éléments de " + nl(base) + (I.jetons.length ? " qui vérifient <b>toutes</b> les propriétés suivantes" : "") + ".</p><ul>");
     I.jetons.forEach(function (t) {
       var renom = null;
       Object.keys(P).forEach(function (k) { if (P[k].renomme && t.label === P[k].label) { renom = k; } });
@@ -447,11 +447,21 @@ function nodePropsHtml(n) {
         "<div class='prop'>\\(" + t.definition + "\\)</div></li>");
     });
     h.push("</ul>");
+  } else {
+    h.push("<p class='note'>Ce nœud n'est pas encore défini par un code de propriétés : ses propriétés exactes ne sont pas encodées. Ci-dessous, seulement ce qui se déduit de ses inclusions.</p>");
+  }
+  var v = (I.verifiees || []).filter(function (t) { return !I.code || I.jetons.every(function (j) { return j.jeton !== t.jeton; }); });
+  if (v.length) {
+    h.push("<div class='sub'>" + (I.code ? "Propriétés qui s'en déduisent" : "Propriétés vérifiées par tous les éléments") + " (" + v.length + ")</div><ul>");
+    v.forEach(function (t) { h.push("<li>" + esc(t.label) + " <code>" + esc(t.jeton) + "</code></li>"); });
+    h.push("</ul>");
+  } else if (!I.code) {
+    h.push("<p>Aucune propriété déduite pour l'instant.</p>");
   }
   if (I.heritees && I.heritees.length) {
     var simples = I.heritees.filter(function (k) { return !P[k].operateur; }), ops = I.heritees.filter(function (k) { return P[k].operateur; });
-    h.push("<div class='sub'>Propriétés que cet ensemble hérite (" + simples.length + ")</div>");
-    h.push("<p class='note'>Toute propriété définie sur un ensemble qui contient celui-ci s'applique à lui, et chaque propriété ci-dessous donne une propriété « non » : le code <code>~P</code>.</p><ul>");
+    h.push("<details><summary><b>Propriétés qu'on peut imposer à ses éléments (" + simples.length + ")</b></summary>");
+    h.push("<p class='note'>Attention : ce ne sont PAS des propriétés que ses éléments vérifient, seulement celles qui ont un sens pour eux (elles sont définies sur un ensemble qui le contient). On peut les ajouter au code, par exemple <code>" + esc(n.id) + "#" + esc(simples[0]) + "</code>, ou leur négation <code>~" + esc(simples[0]) + "</code>.</p><ul>");
     simples.forEach(function (k) {
       var p = P[k];
       h.push("<li><b>" + lab(k) + "</b> <code>" + esc(k) + "</code>" + (p.renomme ? " <span class='note'>= " + esc(p.renomme) + "</span>" : "") +
@@ -460,14 +470,13 @@ function nodePropsHtml(n) {
     });
     h.push("</ul>");
     if (ops.length) {
-      h.push("<div class='sub'>Propriétés imbriquées possibles</div><ul>");
-      ops.forEach(function (k) {
-        h.push("<li><code>" + esc(k) + "(P)</code> : " + esc(P[k].operateur.modele.replace("§", "P")) + "</li>");
-      });
+      h.push("<p><b>Propriétés imbriquées possibles :</b></p><ul>");
+      ops.forEach(function (k) { h.push("<li><code>" + esc(k) + "(P)</code> : " + esc(P[k].operateur.modele.replace("§", "P")) + "</li>"); });
       h.push("</ul>");
     }
+    h.push("</details>");
   }
-  h.push("<p class='note'>Notation : <code>~P</code> = non P ; <code>P:valeur</code> = P avec un paramètre fixé (ex. <code>HOE:0.5</code>) ; <code>OP(P)</code> = propriété P appliquée à l'image par l'opérateur OP (ex. <code>DER(LR)</code>) ; <code>BASE#P1+P2</code> = les éléments de BASE qui vérifient P1 et P2.</p>");
+  h.push("<p class='note'>Notation : <code>~P</code> = non P ; <code>P:valeur</code> = P avec un paramètre fixé (ex. <code>HOE:0.5</code>) ; <code>OP(P)</code> = P appliquée à l'image par l'opérateur OP (ex. <code>DER(LR)</code>) ; <code>BASE#P1+P2</code> = les éléments de BASE qui vérifient P1 et P2.</p>");
   return h.join("");
 }
 function nl(id) { return "<a class='nlink' data-nid='" + esc(id) + "' title='Aller à cet ensemble'>" + esc(labelOf(id)) + "</a>"; }
@@ -615,7 +624,7 @@ function nodeHtml(n) {
   var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
   if (n.nature !== "classe") { tabs.push(["card", "Dénombrabilité"]); }
   tabs.push(["ctx", "Contexte"]);
-  if (nodePropsInfo(n)) { tabs.splice(1, 0, ["props", "Propriétés", (nodePropsInfo(n).heritees || []).length || (nodePropsInfo(n).jetons || []).length || ""]); }
+  if (nodePropsInfo(n)) { tabs.splice(1, 0, ["props", "Propriétés", (nodePropsInfo(n).verifiees || []).length || (nodePropsInfo(n).jetons || []).length || ""]); }
   var cur = activeTab("n", tabs), h = [];
   h.push(vig(nodeKindLabel(n), "var(--blue)", n.label, n.domain, n.domain + (n.family ? " · " + famLabel(n.family) : "")));
   h.push("<span data-sel='n:" + esc(n.id) + "' hidden></span>");

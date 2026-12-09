@@ -136,6 +136,12 @@
         "modele": "dérivable, de dérivée « § »",
         "definition": "f \\text{ dérivable et } §"
       }
+    },
+    {
+      "id": "SCR",
+      "label": "strictement croissante (fonctions réelles)",
+      "domaine": "F",
+      "definition": "\\forall x, y,\\ x < y \\Rightarrow f(x) < f(y)"
     }
   ],
   "alias": {
@@ -160,7 +166,9 @@
     "Y28COE": "F#COE+CR",
     "Y28CMC": "F#CR+MCV",
     "Y28LD": "F#DRV+LR",
-    "Y28C11": "F#DER(LR)"
+    "Y28C11": "F#DER(LR)",
+    "Y28DSC": "F#DRV+SCR",
+    "P014L": "F#LIN+SCR"
   },
   "theoremes": [
     {
@@ -351,6 +359,15 @@
       "theoreme": "Coercive ⇒ non bornée",
       "statement": "|f(x)| → +∞ à l'infini : f n'est pas bornée.",
       "depth": "immédiat"
+    },
+    {
+      "id": "f14",
+      "gauche": "F#SCR",
+      "droite": "F#MON",
+      "kind": "inclusion",
+      "theoreme": "Strictement croissante ⇒ monotone",
+      "statement": "Une fonction strictement croissante est croissante, donc monotone.",
+      "depth": "définitoire"
     }
   ]
 }
