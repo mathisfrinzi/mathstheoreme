@@ -750,7 +750,7 @@
           "card": "aleph1"
         },
         {
-          "id": "PMP1",
+          "id": "CX13_PMP1",
           "label": "Triplets des distances aux trois sommets",
           "domain": "géométrie euclidienne",
           "property": "\\{\\, (PA, PB, PC) \\mid P \\in \\mathbb{R}^2 \\,\\}",
@@ -793,7 +793,7 @@
         },
         {
           "id": "e1219",
-          "from": "PMP1",
+          "from": "CX13_PMP1",
           "to": "PMP2",
           "kind": "inclusion",
           "strict": true,
