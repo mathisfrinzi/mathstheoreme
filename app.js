@@ -574,11 +574,13 @@ function activeContextsFor(ids) {
   var save = ctxSel; ctxSel = ids;
   try { return activeContexts(); } finally { ctxSel = save; }
 }
-function nodeThmHtml(n) {
+// Onglets « Théorèmes » (defs = false) et « Définitions » (defs = true : arêtes de profondeur « définitoire »).
+function nodeThmHtml(n, defs) {
   var order = ["out", "in", "eq", "iso", "part", "disj", "anti", "conj"], G = {};
   order.forEach(function (k) { G[k] = []; });
   GRAPH.edges.forEach(function (e) {
     if (e.from !== n.id && e.to !== n.id) { return; }
+    if ((e.depth === "définitoire") !== !!defs) { return; }
     var out = e.from === n.id;
     if (e.kind === "inclusion") { G[out ? "out" : "in"].push(e); }
     else if (e.kind === "equivalence") { G.eq.push(e); }
@@ -598,10 +600,11 @@ function nodeThmHtml(n) {
       items.push(listeItem(e.domain || (nodeById(e.from) || {}).domain, esc(t), o + " " + esc(labelOf(other)), ["e", e.id], { f: t + " " + labelOf(other) }));
     });
   });
-  exRelsOf(n.id).forEach(function (o) {
+  if (!defs) exRelsOf(n.id).forEach(function (o) {
     items.push(listeItem((nodeById(n.id) || {}).domain, esc(o.r.theorem || EX_REL[o.r.kind].verb), esc(o.x.label) + " " + esc(EX_REL[o.r.kind].verb) + " ce nœud", ["e", o.r.id], { f: (o.r.theorem || "") + " " + o.x.label }));
   });
-  return listeHtml(items, { vide: "Aucun théorème n'est relié à cet ensemble.", placeholder: "Chercher un théorème…", nid: n.id });
+  return listeHtml(items, defs ? { vide: "Aucune définition ne relie cet ensemble à un autre.", placeholder: "Chercher une définition…", nid: n.id }
+                               : { vide: "Aucun théorème n'est relié à cet ensemble.", placeholder: "Chercher un théorème…", nid: n.id });
 }
 // Première formule « = » du texte d'une formule (courte), pour le sous-libellé de la liste.
 function formuleCourte(f) {
@@ -711,12 +714,12 @@ window.addToContext = function (cxid, nid) {
   var n = nodeById(nid); if (n) { showPanel(nodeHtml(n)); }
 };
 function nodeHtml(n) {
-  var nthm = 0;
-  GRAPH.edges.forEach(function (e) { if (e.from === n.id || e.to === n.id) { nthm++; } });
+  var nthm = 0, ndef = 0;
+  GRAPH.edges.forEach(function (e) { if (e.from === n.id || e.to === n.id) { if (e.depth === "définitoire") { ndef++; } else { nthm++; } } });
   nthm += exRelsOf(n.id).length;
   var nex = (EX.byNode[n.id] || []).length;
   var nform = formulasFor(n.id).length;
-  var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["ex", "Exemples", nex || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
+  var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["def", "Définitions", ndef || ""], ["ex", "Exemples", nex || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
   if (n.nature !== "classe") { tabs.push(["card", "Dénombrabilité"]); }
   tabs.push(["ctx", "Contexte"]);
   if (nodePropsInfo(n)) { tabs.splice(1, 0, ["props", "Propriétés", (nodePropsInfo(n).verifiees || []).length || (nodePropsInfo(n).jetons || []).length || ""]); }
@@ -725,7 +728,7 @@ function nodeHtml(n) {
   h.push("<span data-sel='n:" + esc(n.id) + "' hidden></span>");
   h.push(tabsHtml("n", tabs));
   h.push("<div class='body'>");
-  h.push(cur === "props" ? nodePropsHtml(n) : cur === "thm" ? nodeThmHtml(n) : cur === "ex" ? nodeExHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
+  h.push(cur === "props" ? nodePropsHtml(n) : cur === "thm" ? nodeThmHtml(n, false) : cur === "def" ? nodeThmHtml(n, true) : cur === "ex" ? nodeExHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
   h.push("</div>");
   return h.join("");
 }
