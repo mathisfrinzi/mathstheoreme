@@ -230,7 +230,7 @@ function buildElements(g) {
       strictnessExample: e.strictnessExample || "", notes: e.notes || "", annee: e.annee == null ? null : e.annee
     }, bi.data || { bic: 0 }) });
   });
-  return els;
+  return els.concat(exElements(g));
 }
 
 // ---------- Flèches bicolores : une arête par paire {A, B}, une moitié par sens ----------
@@ -311,6 +311,16 @@ function styleSheet() {
       "target-arrow-shape": "data(shT)", "target-arrow-color": "data(cT)", "source-arrow-shape": "data(shS)", "source-arrow-color": "data(cS)"
     } },
     { selector: "edge:selected", style: { "line-color": "#f2c14e", "target-arrow-color": "#f2c14e", "width": 2.4, "opacity": 1 } },
+    { selector: "node.exemple", style: { "width": "data(size)", "height": "data(size)", "label": "", "border-width": 1.6, "border-color": "#ffffff", "z-index": 50, "min-zoomed-font-size": 0 } },
+    { selector: "node.exemple.exlab, node.exemple.exhov", style: { "label": "data(label)", "font-size": 10, "font-weight": 600, "text-valign": "top", "text-margin-y": -3, "text-wrap": "none",
+      "color": "#ffffff", "text-background-color": "#11141a", "text-background-opacity": 0.88, "text-background-padding": 2, "z-index": 60 } },
+    { selector: "edge.exedge", style: { "curve-style": "bezier", "control-point-step-size": 14, "width": 0.8, "line-style": "solid", "line-color": "#52c98f", "opacity": 0.8,
+      "target-arrow-shape": "none", "source-arrow-shape": "none", "z-index": 5 } },
+    { selector: "edge.exe-deduit", style: { "opacity": 0.5, "width": 0.6 } },
+    { selector: "edge.exe-n_appartient_pas, edge.exe-non_unique, edge.exe-different_de", style: { "line-color": "#ee5c85", "line-style": "dashed", "opacity": 0.85 } },
+    { selector: "edge.exe-unique", style: { "line-color": "#5aa9e6", "width": 1.4, "opacity": 0.95 } },
+    { selector: "edge.exe-conjecture, edge.exe-egal_conjecture", style: { "line-color": "#f2c14e", "line-style": "dashed", "opacity": 0.9 } },
+    { selector: ".exhidden", style: { "display": "none" } },
     { selector: ".hiddenedge", style: { "display": "none" } },
     { selector: ".fusionnee", style: { "display": "none", "events": "no" } },
     { selector: ".faded", style: { "opacity": 0.07 } },
@@ -330,10 +340,11 @@ function posCoverage() {
 }
 function initialLayout() {
   if (posCoverage() < 0.9) { return getLayout(); }
-  var P = POSITIONS.p2, nb = {};
+  var P = POSITIONS.p2, nb = {}, PX = exPositions(function (id) { return P[id]; });
   GRAPH.edges.forEach(function (e) { (nb[e.from] = nb[e.from] || []).push(e.to); (nb[e.to] = nb[e.to] || []).push(e.from); });
   return { name: "preset", fit: true, padding: 30, positions: function (node) {
     var id = node.id(), p = P[id];
+    if (PX[id]) { return PX[id]; }
     if (!p) {
       var ns = nb[id] || [];
       for (var k = 0; k < ns.length && !p; k++) { p = P[ns[k]]; }
@@ -514,6 +525,16 @@ function nodeThmHtml(n) {
     });
     h.push("</ul>");
   });
+  var rx = exRelsOf(n.id);
+  if (rx.length) {
+    any = true;
+    h.push("<div class='sub'>Relations d'exemples : éléments connus (" + rx.length + ")</div><ul>");
+    rx.forEach(function (o) {
+      var K = EX_REL[o.r.kind];
+      h.push("<li" + (o.r.kind === "appartient" || o.r.kind === "unique" ? "" : " class='antiitem'") + ">" + nl(o.x.id) + "<span class='op'>" + esc(K.verb) + "</span>" + esc(labelOf(n.id)) + " " + elink(o.r) + "</li>");
+    });
+    h.push("</ul>");
+  }
   var act = activeContextsFor([n.id]);
   act.forEach(function (a) {
     var list = a.ctx.edges || [];
@@ -620,8 +641,10 @@ window.addToContext = function (cxid, nid) {
 function nodeHtml(n) {
   var nthm = 0;
   GRAPH.edges.forEach(function (e) { if (e.from === n.id || e.to === n.id) { nthm++; } });
+  nthm += exRelsOf(n.id).length;
+  var nex = (EX.byNode[n.id] || []).length;
   var nform = formulasFor(n.id).length;
-  var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
+  var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["ex", "Exemples", nex || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
   if (n.nature !== "classe") { tabs.push(["card", "Dénombrabilité"]); }
   tabs.push(["ctx", "Contexte"]);
   if (nodePropsInfo(n)) { tabs.splice(1, 0, ["props", "Propriétés", (nodePropsInfo(n).verifiees || []).length || (nodePropsInfo(n).jetons || []).length || ""]); }
@@ -630,7 +653,7 @@ function nodeHtml(n) {
   h.push("<span data-sel='n:" + esc(n.id) + "' hidden></span>");
   h.push(tabsHtml("n", tabs));
   h.push("<div class='body'>");
-  h.push(cur === "props" ? nodePropsHtml(n) : cur === "thm" ? nodeThmHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
+  h.push(cur === "props" ? nodePropsHtml(n) : cur === "thm" ? nodeThmHtml(n) : cur === "ex" ? nodeExHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
   h.push("</div>");
   return h.join("");
 }
@@ -654,45 +677,187 @@ function proofHtml(e) {
   if (!any) { h.push("<p class='pempty'>Pas de preuve rédigée pour cette arête.</p>"); }
   return h.join("");
 }
-function edgeHtml(e) {
-  var a = nodeById(e.from), b = nodeById(e.to);
-  var KX = { inclusion: ["subseteq", "⊆", "Théorème", "var(--pink)"], conjecture: ["subseteq", "⊆", "Conjecture", "var(--accent)"], equivalence: ["equiv", "=", "Équivalence", "var(--green)"],
-    partie: ["text{ : tout élément est une partie de }", "partie de", "Partie de", "var(--orange)"], anti: ["nsubseteq", "⊄", "Contre-exemple", "var(--orange)"],
-    disjoint: ["cap", "∩ = ∅", "Disjoint", "var(--pink)"], isomorphisme: ["simeq", "≃", "Isomorphisme", "#b07cf0"] };
-  var kx = KX[e.kind] || KX.inclusion;
-  var lat = kx[0], opTxt = kx[1], tag = kx[2], tagColor = kx[3];
-  var tail = e.kind === "disjoint" ? " = \\varnothing" : "";
-  var dom = e.domain || (a && a.domain) || (b && b.domain) || "";
-  var tabs = [["desc", "Description"], ["A", "Ensemble A"], ["B", "Ensemble B"], ["proof", "Preuve"]];
-  var cur = activeTab("e", tabs), h = [];
-  h.push(vig(tag, tagColor, e.theorem || opTxt, dom));
-  h.push("<span data-sel='e:" + esc(e.id) + "' hidden></span>");
-  if (e.autres && e.autres.length) {
-    h.push("<div class='card'><b>Même paire d'ensembles.</b> Cette flèche regroupe aussi : " + e.autres.map(function (id) {
-      var x = GRAPH.edges.filter(function (y) { return y.id === id; })[0];
-      return x ? elink(x) + " (" + esc(labelOf(x.from)) + (x.kind === "anti" ? " ⊄ " : x.kind === "equivalence" ? " = " : " ⊆ ") + esc(labelOf(x.to)) + ")" : "";
-    }).join(" · ") + "</div>");
+// ---------- Fiche d'une arête : une fiche par paire d'ensembles {A, B}, un onglet par sens ----------
+var EDGE_KX = { inclusion: ["subseteq", "⊆", "Théorème", "#52c98f"], conjecture: ["subseteq", "⊆", "Conjecture", "#f2c14e"], equivalence: ["equiv", "=", "Équivalence", "#52c98f"],
+  partie: ["text{ : tout élément est une partie de }", "partie de", "Partie de", "#f29a4a"], anti: ["nsubseteq", "⊄", "Contre-exemple", "#ee5c85"],
+  disjoint: ["cap", "∩ = ∅", "Disjoint", "#ee5c85"], isomorphisme: ["simeq", "≃", "Isomorphisme", "#b07cf0"] };
+var STATUT_LAB = { def: "définition", inc: "démontré", conj: "conjecture", anti: "contre-exemple", unk: "on ne sait pas" };
+var PAIRX = { key: "", byId: {}, bic: {}, repByPair: {}, simple: {}, succ: {}, pred: {}, antis: [] };
+function pairKey(a, b) { return a < b ? a + "\u0001" + b : b + "\u0001" + a; }
+function pairData() {
+  var key = GRAPH.nodes.length + ":" + GRAPH.edges.length;
+  if (PAIRX.key === key) { return PAIRX; }
+  var P = { key: key, byId: {}, bic: bicolorGroups(GRAPH.edges), repByPair: {}, simple: {}, succ: {}, pred: {}, antis: [] };
+  GRAPH.edges.forEach(function (e) {
+    P.byId[e.id] = e;
+    var b = P.bic[e.id];
+    if (b && b.data && b.data.bic === 1) { P.repByPair[pairKey(e.from, e.to)] = e.id; }
+    else if (!b) { (P.simple[pairKey(e.from, e.to)] = P.simple[pairKey(e.from, e.to)] || []).push(e); }
+    if (e.kind === "inclusion" || e.kind === "equivalence") {
+      (P.succ[e.from] = P.succ[e.from] || []).push({ n: e.to, e: e }); (P.pred[e.to] = P.pred[e.to] || []).push({ n: e.from, e: e });
+      if (e.kind === "equivalence") { (P.succ[e.to] = P.succ[e.to] || []).push({ n: e.from, e: e }); (P.pred[e.from] = P.pred[e.from] || []).push({ n: e.to, e: e }); }
+    } else if (e.kind === "anti") { P.antis.push(e); }
+  });
+  PAIRX = P;
+  return P;
+}
+// Tout ce que le graphe dit de la paire de l'arête e : { A, B, edges (bicolores), simple, sAB, sBA }.
+function pairOf(e) {
+  var P = pairData(), full = P.byId[e.id];
+  if (!full) {
+    var bo = bicolorGroups([e])[e.id], bd = bo && bo.data && bo.data.bic === 1 ? bo.data : null;
+    return { A: e.from, B: e.to, edges: bd ? [e] : [], simple: bd ? [] : [e], sAB: bd ? bd.sAB : "unk", sBA: bd ? bd.sBA : "unk" };
   }
+  var k = pairKey(full.from, full.to), repId = P.repByPair[k];
+  var simple = P.simple[k] || [];
+  if (repId) {
+    var rd = P.bic[repId].data, rep = P.byId[repId];
+    return { A: rep.from, B: rep.to, edges: [rep].concat(rd.autres.map(function (id) { return P.byId[id]; })), simple: simple, sAB: rd.sAB, sBA: rd.sBA };
+  }
+  return { A: simple[0].from, B: simple[0].to, edges: [], simple: simple, sAB: "unk", sBA: "unk" };
+}
+// Onglet (sens) qui contient l'arête x : "ab" (A → B) ou "ba" (B → A).
+function edgeTabOf(x, pr) {
+  if (x.kind === "equivalence" || x.kind === "disjoint" || x.kind === "isomorphisme") { return "ab"; }
+  return x.from === pr.A ? "ab" : "ba";
+}
+// Arêtes de la paire qui disent quelque chose de « de ⊆ vers », triées : démontrées, conjectures, contre-exemples, autres relations.
+function dirEdges(pr, de) {
+  var out = [];
+  pr.edges.forEach(function (x) {
+    if (x.kind === "equivalence" || x.from === de) { out.push(x); }
+  });
+  pr.simple.forEach(function (x) { if (x.kind !== "partie" || x.from === de) { out.push(x); } });
+  var rank = function (x) {
+    return x.kind === "inclusion" ? (x.depth === "définitoire" ? 0.5 : 0) : x.kind === "equivalence" ? 0 : x.kind === "conjecture" ? 1 : x.kind === "anti" ? 2 : 3;
+  };
+  return out.map(function (x, i) { return [rank(x), i, x]; }).sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; }).map(function (p) { return p[2]; });
+}
+function regleLabel(r) {
+  var m = /^theoreme:(.+)$/.exec(r || "");
+  if (m) { return "théorème « " + m[1] + " » du modèle de propriétés"; }
+  return { projection: "projection (propriété ajoutée à l'ensemble)", exemple: "exemple témoin", composee: "composition d'inclusions", monotonie: "monotonie" }[r] || r;
+}
+function chipPill(txt, color) { return "<span class='chip' style='background:" + color + ";color:#1f242c;border-color:rgba(0,0,0,.18)'>" + esc(txt) + "</span>"; }
+function thmCardHtml(x, hit) {
+  var a = nodeById(x.from), b = nodeById(x.to), kx = EDGE_KX[x.kind] || EDGE_KX.inclusion, h = [];
+  var def = x.kind === "inclusion" && x.depth === "définitoire";
+  h.push("<div class='card thm" + (hit ? " hit" : "") + "' data-eid='" + esc(x.id) + "'>");
+  h.push("<div class='chips' style='margin:0 0 6px'>" + chipPill(def ? "Définition" : kx[2], def ? "#ffffff" : kx[3]) +
+    (x.engendree ? "<span class='chip'>Engendrée · règle : " + esc(regleLabel(x.regle)) + "</span>" : "<span class='chip'>Stockée dans le graphe</span>") + "</div>");
+  h.push("<div class='statement' style='margin:0 0 6px'><b>" + esc(x.theorem || kx[1]) + "</b></div>");
+  h.push("<p class='note' style='font-size:14px;margin:0 0 6px'>" + nl(x.from) + " <span class='op'>" + esc(kx[1]) + "</span> " + nl(x.to) + "</p>");
+  if (x.statement) { h.push("<div class='statement'>" + esc(x.statement) + "</div>"); }
+  var tail = x.kind === "disjoint" ? " = \\varnothing" : "";
+  h.push("<div class='rel'>\\(" + ((a && a.property) || esc(labelOf(x.from))) + " \\" + kx[0] + " " + ((b && b.property) || esc(labelOf(x.to))) + tail + "\\)</div>");
+  if (x.kind === "anti" && x.counterexample) { h.push("<div class='ce'><b>Contre-exemple.</b> " + esc(x.counterexample) + "</div>"); }
+  if (x.strict && x.strictnessExample) { h.push("<div class='ce ok'><b>Inclusion stricte.</b> " + esc(x.strictnessExample) + "</div>"); }
+  if (x.kind === "isomorphisme" && x.structure) { h.push("<div class='card'><b>Structure.</b> " + esc(x.structure) + "</div>"); }
+  if (x.notes) { h.push("<p class='note'>" + esc(x.notes) + "</p>"); }
+  var meta = [];
+  if (x.annee !== null && x.annee !== undefined) { meta.push("découvert vers " + dateFmt(x.annee) + " (estimation)"); }
+  if (x.depth) { meta.push("profondeur : " + esc(x.depth)); }
+  if (x.engendree) { meta.push("engendrée par le modèle de propriétés, règle : " + esc(regleLabel(x.regle))); }
+  if (meta.length) { h.push("<p class='note'>" + meta.join(" · ") + "</p>"); }
+  h.push("<details class='preuve'><summary><b>Preuve</b></summary>" + proofHtml(x) + "</details>");
+  h.push("</div>");
+  return h.join("");
+}
+// Plus court chemin d'inclusions/équivalences : { n: noeud atteint -> [noeud précédent, arête] } depuis « from » (adj = succ ou pred).
+function bfsInc(from, adj) {
+  var par = {}, seen = {}, q = [from], i;
+  seen[from] = true;
+  for (i = 0; i < q.length; i++) {
+    (adj[q[i]] || []).forEach(function (s) { if (!seen[s.n]) { seen[s.n] = true; par[s.n] = [q[i], s.e]; q.push(s.n); } });
+  }
+  return par;
+}
+function chainHtml(nodes, edges) {
+  var h = [nl(nodes[0])];
+  for (var i = 0; i < edges.length; i++) {
+    h.push("<span class='op'>⊆</span>" + nl(nodes[i + 1]) + " <span class='note' style='display:inline'>(" + elink(edges[i]) + ")</span>");
+  }
+  return h.join(" ");
+}
+// Chemin from → … → to (liste de noeuds et d'arêtes) dans le sens des inclusions, ou null.
+function incChain(from, to, P) {
+  if (from === to) { return null; }
+  var par = bfsInc(from, P.succ), ns = [to], es = [], c = to;
+  if (!par[to]) { return null; }
+  while (c !== from) { es.unshift(par[c][1]); c = par[c][0]; ns.unshift(c); }
+  return { nodes: ns, edges: es };
+}
+// Contre-exemple déduit de « de ⊄ vers » : X ⊄ Y avec X ⊆ … ⊆ de et vers ⊆ … ⊆ Y.
+function antiDeduit(de, vers, P) {
+  var pre = bfsInc(de, P.pred), suc = bfsInc(vers, P.succ), best = null, bd = 1e9;
+  var dist = function (par, n, root) { var d = 0; while (n !== root) { n = par[n][0]; d++; } return d; };
+  P.antis.forEach(function (x) {
+    if ((x.from !== de && !pre[x.from]) || (x.to !== vers && !suc[x.to])) { return; }
+    var d = (x.from === de ? 0 : dist(pre, x.from, de)) + (x.to === vers ? 0 : dist(suc, x.to, vers));
+    if (d < bd) { bd = d; best = x; }
+  });
+  if (!best) { return null; }
+  var left = [], right = [], lN = [best.from], rN = [best.to], c = best.from;
+  while (c !== de) { left.push(pre[c][1]); c = pre[c][0]; lN.push(c); }
+  c = best.to;
+  while (c !== vers) { right.unshift(suc[c][1]); c = suc[c][0]; rN.unshift(c); }
+  // lN : best.from, …, de (de la source vers « de ») ; rN : vers, …, best.to
+  return { anti: best, left: { nodes: lN, edges: left }, right: { nodes: rN, edges: right } };
+}
+function dirTabHtml(pr, de, vers, hitId) {
+  var list = dirEdges(pr, de), h = [], P = pairData(), st = de === pr.A ? pr.sAB : pr.sBA;
+  h.push("<p class='note' style='font-size:14px;margin:0 0 8px'>Tout ce que le graphe dit de « " + nl(de) + " <span class='op'>⊆</span> " + nl(vers) + " ».</p>");
+  list.forEach(function (x) { h.push(thmCardHtml(x, x.id === hitId)); });
+  var direct = list.some(function (x) { return x.kind === "inclusion" || x.kind === "equivalence" || x.kind === "anti"; });
+  if (!list.length) {
+    h.push("<div class='card' style='border-color:#b6d6f2;background:#eef6fd'><b style='color:#2f7fc4'>On ne sait pas :</b> aucune information sur « " + esc(labelOf(de)) + " ⊆ " + esc(labelOf(vers)) + " » dans le graphe.</div>");
+  }
+  if (!direct) {
+    var ch = incChain(de, vers, P);
+    if (ch) {
+      h.push("<div class='card ded'><b>Déduit par transitivité : " + esc(labelOf(de)) + " ⊆ " + esc(labelOf(vers)) + ".</b><div class='crl'>" + chainHtml(ch.nodes, ch.edges) + "</div></div>");
+    } else {
+      var ad = antiDeduit(de, vers, P);
+      if (ad) {
+        var an = ad.anti;
+        h.push("<div class='card ded'><b>Contre-exemple déduit : " + esc(labelOf(de)) + " ⊄ " + esc(labelOf(vers)) + ".</b>" +
+          "<div class='crl'>" + nl(an.from) + " <span class='op'>⊄</span> " + nl(an.to) + " <span class='note' style='display:inline'>(" + elink(an) + ")</span>" +
+          (ad.left.edges.length ? "<br>avec " + chainHtml(ad.left.nodes, ad.left.edges) : "") +
+          (ad.right.edges.length ? "<br>et " + chainHtml(ad.right.nodes, ad.right.edges) : "") +
+          "<br><span class='note' style='display:inline'>Si " + esc(labelOf(de)) + " ⊆ " + esc(labelOf(vers)) + ", alors " + esc(labelOf(an.from)) + " ⊆ " + esc(labelOf(an.to)) + ", ce qui est faux.</span></div></div>");
+      }
+    }
+  }
+  return h.join("");
+}
+function dirSummary(pr, de, vers, st) {
+  var n = dirEdges(pr, de), nthm = n.filter(function (x) { return ["inclusion", "equivalence", "conjecture", "anti"].indexOf(x.kind) >= 0; }).length, other = n.length - nthm;
+  if (st === "def" && !n.length) { st = "unk"; }
+  var lab = STATUT_LAB[st] + (nthm ? " (" + nthm + " théorème" + (nthm > 1 ? "s" : "") + ")" : "") + (other ? (nthm ? " · " : " (") + other + " autre" + (other > 1 ? "s" : "") + " relation" + (other > 1 ? "s" : "") + (nthm ? "" : ")") : "");
+  return "<span class='dot' style='background:" + STATUT[st].c + ";border:1px solid rgba(0,0,0,.25)'></span> <b>" + esc(labelOf(de)) + " → " + esc(labelOf(vers)) + "</b> : " + esc(lab);
+}
+function edgeHtml(e, keep) {
+  var pr = pairOf(e), A = pr.A, B = pr.B, a = nodeById(A), b = nodeById(B);
+  if (!keep) { PTAB.e = edgeTabOf(e, pr); }
+  var dom = e.domain || (a && a.domain) || (b && b.domain) || "";
+  var kx = EDGE_KX[e.kind] || EDGE_KX.inclusion;
+  var nab = dirEdges(pr, A).length, nba = dirEdges(pr, B).length;
+  var tabs = [["ab", "A → B", nab || ""], ["ba", "B → A", nba || ""], ["dA", "Description A"], ["dB", "Description B"]];
+  var cur = activeTab("e", tabs), h = [];
+  h.push(vig(kx[2], kx[3], labelOf(A) + " / " + labelOf(B), dom, dom));
+  h.push("<span data-sel='e:" + esc(e.id) + "' hidden></span>");
+  h.push("<div class='card pairhead'><div><b>A</b> = " + nl(A) + " · <b>B</b> = " + nl(B) + "</div>" +
+    "<div class='pairsum'>" + dirSummary(pr, A, B, pr.sAB) + "</div><div class='pairsum'>" + dirSummary(pr, B, A, pr.sBA) + "</div></div>");
   h.push(tabsHtml("e", tabs));
   h.push("<div class='body'>");
-  if (cur === "A" || cur === "B") {
-    var n = cur === "A" ? a : b, id = cur === "A" ? e.from : e.to;
-    h.push("<div class='abox'><h4>" + (n ? esc(n.label) : esc(labelOf(id))) + "</h4><span class='note' style='margin:0'>Ensemble " + cur + " : " + (cur === "A" ? "le plus petit (point de départ de l'arête)" : "le plus grand (point d'arrivée de l'arête)") + ".</span> " + nl(id) + "</div>");
+  if (cur === "dA" || cur === "dB") {
+    var n = cur === "dA" ? a : b, id = cur === "dA" ? A : B;
+    h.push("<div class='abox'><h4>" + esc(labelOf(id)) + "</h4><span class='note' style='margin:0'>Ensemble " + (cur === "dA" ? "A" : "B") + ".</span> " + nl(id) + "</div>");
     h.push(n ? nodeDescHtml(n) : "<p class='pempty'>Fiche introuvable.</p>");
-  } else if (cur === "proof") {
-    h.push(proofHtml(e));
+  } else if (cur === "ba") {
+    h.push(dirTabHtml(pr, B, A, e.id));
   } else {
-    h.push("<div class='statement'>" + esc(e.statement) + "</div>");
-    if (e.annee !== null && e.annee !== undefined) { h.push("<p class='note'>Découverte vers " + dateFmt(e.annee) + " (estimation).</p>"); }
-    h.push("<div class='rel'>\\(" + ((a && a.property) || esc(labelOf(e.from))) + " \\" + lat + " " + ((b && b.property) || esc(labelOf(e.to))) + tail + "\\)</div>");
-    if (e.kind === "anti" && e.counterexample) {
-      h.push("<div class='ce'><b>Contre-exemple.</b> " + esc(e.counterexample) + "</div>");
-    }
-    if (e.strict && e.strictnessExample) {
-      h.push("<div class='ce ok'><b>Inclusion stricte.</b> " + esc(e.strictnessExample) + "</div>");
-    }
-    if (e.kind === "isomorphisme" && e.structure) { h.push("<div class='card'><b>Structure.</b> " + esc(e.structure) + "</div>"); }
-    if (e.notes) { h.push("<p class='note'>" + esc(e.notes) + "</p>"); }
+    h.push(dirTabHtml(pr, A, B, e.id));
   }
   h.push("</div>");
   return h.join("");
@@ -711,6 +876,7 @@ function defaultPanel() {
   h.push("<div class='hgrid2'>");
   h.push("<div class='hcard'><div class='hct'>Cercle</div>Une collection nommée : un <b>ensemble</b>, ou une <b>classe propre</b> quand elle est trop grande pour en être un. Sa taille reflète le nombre de sous-ensembles qu'il contient.</div>");
   h.push("<div class='hcard'><div class='hct'>Arête</div>Un théorème <b>A ⊆ B</b>. Une flèche regroupe les deux sens d'une paire : une moitié par sens. Chaque arête a sa fiche : énoncé, ensembles reliés, preuve, date de découverte et lien Mathlib quand il existe.</div>");
+  h.push("<div class='hcard'><div class='hct'>Point</div>Un <b>exemple</b> : un élément (un objet précis, comme Γ ou π), pas un ensemble. Il est placé près des plus petits ensembles qui le contiennent, auxquels des liens fins le relient (vert : appartient, rouge pointillé : n'appartient pas, bleu : unique élément, jaune pointillé : conjecturé).</div>");
   h.push("</div>");
   h.push("<h3>Types d'arêtes</h3><div class='hkinds'>");
   kinds.forEach(function (k) {
@@ -721,7 +887,7 @@ function defaultPanel() {
   h.push("<h3>Domaines</h3><div class='chips'>");
   Object.keys(DOMAIN_STYLE).forEach(function (d) { var ds = DOMAIN_STYLE[d]; h.push("<span class='chip' style='background:" + ds.bg + "; border-color:" + ds.border + "; color:#2e2a33'>" + (DOMAIN_SYMBOL[d] || "·") + " " + esc(d) + "</span>"); });
   h.push("</div>");
-  h.push("<h3>Pour commencer</h3><ul class='htips'><li>Cliquez sur un cercle ou une arête pour ouvrir sa fiche.</li><li>La recherche en haut trouve un ensemble ou un théorème par son nom.</li><li>Le bouton <b>Contexte</b> ajoute des objets (une matrice, un groupe fini…) et leurs théorèmes.</li><li>La légende et le filtre, à droite du graphe, choisissent les types d'arêtes et les domaines affichés.</li></ul>");
+  h.push("<h3>Pour commencer</h3><ul class='htips'><li>Cliquez sur un cercle ou une arête pour ouvrir sa fiche.</li><li>La recherche en haut trouve un ensemble ou un théorème par son nom.</li><li>Le bouton <b>Contexte</b> ajoute des objets (une matrice, un groupe fini…) et leurs théorèmes.</li><li>La légende, à droite du graphe, explique les flèches bicolores et choisit les types d'arêtes affichés ; le filtre choisit les domaines ; la case <b>Exemples</b>, en haut, masque ou affiche les points.</li></ul>");
   h.push("</div>");
   return h.join("");
 }
@@ -759,6 +925,7 @@ function clearFocus() { if (!PREVIEWING) { COMMIT.focus = null; } cy.elements().
 // Clic sur un ensemble : lui-même et tous ses sous-ensembles (chemins d'inclusions, d'équivalences ou de liens orange « partie de »
 // arrivant sur lui) restent éclairés, tout le reste s'assombrit.
 function focusSubsets(node) {
+  if (node.hasClass("exemple")) { focusExemple(node); return; }
   if (!PREVIEWING) { COMMIT.focus = node.id(); }
   var keep = {}, pile = [node];
   keep[node.id()] = true;
@@ -777,10 +944,15 @@ function focusSubsets(node) {
     });
   }
   cy.batch(function () {
-    cy.nodes().forEach(function (n) { n.toggleClass("dim", !keep[n.id()]); });
+    cy.nodes().forEach(function (n) {
+      // un exemple reste éclairé quand l'un des ensembles qu'il relie l'est
+      var on = keep[n.id()] || (n.hasClass("exemple") && n.neighborhood("node").some(function (m) { return keep[m.id()]; }));
+      n.toggleClass("dim", !on);
+    });
     cy.edges().forEach(function (e) {
       var k = e.data("kind");
       var on = keep[e.source().id()] && keep[e.target().id()] && (k === "inclusion" || k === "equivalence" || k === "partie");
+      if (e.hasClass("exedge")) { on = !e.source().hasClass("dim") && keep[e.target().id()] !== undefined; }
       e.toggleClass("dim", !on);
     });
   });
@@ -809,6 +981,12 @@ function goToNode2d(id) {
   var c = cy.getElementById(id);
   if (!c || !c.length) { return; }
   markNav("n", id);
+  if (c.hasClass("exemple")) {
+    if (!EX.on) { setExemplesOn(true); }
+    showExemple(c);
+    cy.animate({ center: { eles: c }, zoom: Math.max(cy.zoom(), 1.2), duration: 400 });
+    return;
+  }
   if (c.hidden && c.hidden()) { return; }
   showPanel(nodeHtml(c.data())); hideFormulas();
   if (!CTX_MODE) { focusSubsets(c); }
@@ -823,7 +1001,8 @@ function goToEdge2d(id) {
   var c = cy.getElementById(id);
   if (!c || !c.length) { return; }
   markNav("e", id);
-  showPanel(edgeHtml(c.data())); hideFormulas();
+  if (c.hasClass("exedge") && !EX.on) { setExemplesOn(true); }
+  showPanel(c.hasClass("exedge") ? relHtml(c.data()) : edgeHtml(c.data())); hideFormulas();
   if (!CTX_MODE) { focusSubsets(c.source()); }
   cy.animate({ fit: { eles: c.source().union(c.target()), padding: 120 }, duration: 400 });
 }
@@ -840,12 +1019,14 @@ window.goToEdge = function (id) {
 document.addEventListener("click", function (ev) {
   var t = ev.target.closest && ev.target.closest("#panel .ptab");
   if (t) {
-    var bar = t.parentNode, k = bar.getAttribute("data-k"), m = /^(n|e):(.*)$/.exec((document.querySelector("#panel [data-sel]") || { getAttribute: function () { return ""; } }).getAttribute("data-sel") || "");
+    var bar = t.parentNode, k = bar.getAttribute("data-k"), m = /^(n|e|r|x):(.*)$/.exec((document.querySelector("#panel [data-sel]") || { getAttribute: function () { return ""; } }).getAttribute("data-sel") || "");
     PTAB[k] = t.getAttribute("data-tab");
     if (!m) { return; }
     var wasPrev = PREVIEWING; PREVIEWING = false;
     if (m[1] === "n") { var n = nodeById(m[2]); if (n) { showPanel(nodeHtml(n)); } }
-    else { var e = ctxEdgeById(m[2]) || GRAPH.edges.filter(function (x) { return x.id === m[2]; })[0]; if (e) { showPanel(edgeHtml(ctxEdgeData(e))); } }
+    else if (m[1] === "r") { var rc = cy.getElementById(m[2]); if (rc.length) { showPanel(relHtml(rc.data())); } }
+    else if (m[1] === "x") { showPanel(exempleHtml(m[2])); }
+    else { var e = ctxEdgeById(m[2]) || GRAPH.edges.filter(function (x) { return x.id === m[2]; })[0]; if (e) { showPanel(edgeHtml(ctxEdgeData(e), true)); } }
     PREVIEWING = wasPrev;
     return;
   }
@@ -867,7 +1048,7 @@ document.addEventListener("input", function (ev) {
 // ---- Fenêtre de recherche (à gauche) : étiquette + titre, clic = redirection ----
 function fold(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 var SEARCH_TAGS = { definition: ["DÉFINITION", "#6b7686"], theoreme: ["THÉORÈME", "#2f9a6a"], anti: ["CONTRE-EXEMPLE", "#d23d6c"], conjecture: ["CONJECTURE", "#b98a12"],
-  equivalence: ["ÉQUIVALENCE", "#2f7fc0"], partie: ["PARTIE DE", "#d9731a"], disjoint: ["DISJOINTS", "#a8325c"], isomorphisme: ["ISOMORPHISME", "#7a4cc0"], ensemble: ["ENSEMBLE", "#4a5565"] };
+  exemple: ["EXEMPLE", "#2f9a6a"], equivalence: ["ÉQUIVALENCE", "#2f7fc0"], partie: ["PARTIE DE", "#d9731a"], disjoint: ["DISJOINTS", "#a8325c"], isomorphisme: ["ISOMORPHISME", "#7a4cc0"], ensemble: ["ENSEMBLE", "#4a5565"] };
 function edgeTagKey(e) { return e.kind === "inclusion" ? (e.depth === "définitoire" ? "definition" : "theoreme") : e.kind; }
 function edgeTitle(e) {
   var t = e.theorem || "";
@@ -883,6 +1064,12 @@ function searchHits(q) {
     var lab = fold(n.label);
     if (all(lab)) { out.push({ t: "n", id: n.id, domain: n.domain, tag: "ensemble", title: n.label, score: (lab.indexOf(toks[0]) === 0 ? 0 : 1) + lab.length / 1000 }); }
   });
+  if (EX.on) {
+    EX.list.forEach(function (x) {
+      var lab = fold(x.label + " " + (x.anciens_ids || []).join(" "));
+      if (all(lab)) { out.push({ t: "x", id: x.id, domain: (nodeById(x.base) || {}).domain, tag: "exemple", title: x.label, score: (lab.indexOf(toks[0]) === 0 ? 0 : 1) + lab.length / 1000 }); }
+    });
+  }
   GRAPH.edges.forEach(function (e) {
     var title = edgeTitle(e), hay = fold((e.theorem || "") + " " + title);
     if (all(hay)) { out.push({ t: "e", id: e.id, domain: e.domain, tag: edgeTagKey(e), title: title, score: 2 + (hay.indexOf(toks[0]) === 0 ? 0 : 1) + hay.length / 1000 }); }
@@ -908,7 +1095,7 @@ function pickResult(i) {
   closeSearch(); highlightIds([]);
   var sb = document.getElementById("search"); sb.value = ""; sb.blur();
   applyVisibility();
-  if (r.t === "n") { window.goToNode(r.id); } else { window.goToEdge(r.id); }
+  if (r.t === "n" || r.t === "x") { window.goToNode(r.id); } else { window.goToEdge(r.id); }
 }
 document.getElementById("spanel").addEventListener("click", function (ev) {
   if (ev.target.closest("#sclose")) { closeSearch(); return; }
@@ -945,7 +1132,7 @@ function highlightIds(ids) {
 }
 function idsOfResult(r) {
   if (!r) { return []; }
-  if (r.t === "n") { return [r.id]; }
+  if (r.t === "n" || r.t === "x") { return [r.id]; }
   var e = cy.getElementById(r.id); return e.length ? [e.data("from"), e.data("to")] : [];
 }
 function hoverResult(i) { highlightIds(idsOfResult(SEARCH_HITS[i])); }
@@ -962,11 +1149,238 @@ document.addEventListener("mouseout", function (ev) {
 document.addEventListener("mousedown", function (ev) {
   if (!ev.target.closest("#spanel, #search")) { closeSearch(); }
 });
+// ---------- Exemples : des éléments (pas des ensembles), un point chacun ----------
+// data/exemples.json (définitions + relations stockées qui portent un théorème) et data/exemples_deduits.json
+// (appartenances déduites : tous les ensembles qui contiennent l'élément, et les plus petits d'entre eux, « minimaux »).
+// Un exemple est un nœud Cytoscape de classe « exemple » (petit point, sans texte) ; ses liens fins vont vers ses nœuds
+// d'appartenance MINIMAUX (déduits) et vers les nœuds visés par ses relations stockées. Ils ne sont pas dans GRAPH.edges :
+// les comptes de nœuds et de théorèmes des nœuds restent ceux du graphe, les exemples sont comptés à part.
+var EX = { on: true, list: [], byId: {}, rel: {}, byNode: {} };
+var EX_REL = {
+  appartient: { tag: "Appartenance", color: "var(--green)", verb: "appartient à", latex: "\\in" },
+  n_appartient_pas: { tag: "Non-appartenance", color: "var(--pink)", verb: "n'appartient pas à", latex: "\\notin" },
+  unique: { tag: "Unicité", color: "var(--blue)", verb: "est l'unique élément de", latex: "=" },
+  non_unique: { tag: "Non-unicité", color: "var(--pink)", verb: "n'est pas l'unique élément de", latex: "\\neq" },
+  conjecture: { tag: "Conjecture", color: "var(--accent)", verb: "appartient peut-être à", latex: "\\overset{?}{\\in}" },
+  egal_conjecture: { tag: "Conjecture d'égalité", color: "var(--accent)", verb: "est peut-être égal à", latex: "\\overset{?}{=}" },
+  different_de: { tag: "Distinction", color: "var(--pink)", verb: "est différent de", latex: "\\neq" },
+  deduit: { tag: "Appartenance déduite", color: "var(--green)", verb: "appartient à", latex: "\\in" }
+};
+function exDed(id) { return (window.EXEMPLES_DEDUITS && EXEMPLES_DEDUITS.exemples && EXEMPLES_DEDUITS.exemples[id]) || null; }
+function exMinimaux(x) {
+  var d = exDed(x.id);
+  if (d && d.minimaux && d.minimaux.length) { return d.minimaux; }
+  var m = [];
+  (x.relations || []).forEach(function (r) { if (r.kind === "appartient" || r.kind === "unique") { m.push(r.vers); } });
+  return m.length ? m : [x.base];
+}
+function exInit() {
+  EX.list = (window.EXEMPLES && EXEMPLES.exemples) || [];
+  EX.byId = {}; EX.rel = {}; EX.byNode = {};
+  EX.list.forEach(function (x) {
+    EX.byId[x.id] = x;
+    (x.relations || []).forEach(function (r) { EX.rel[r.id] = { r: r, x: x }; });
+  });
+  EX.list.forEach(function (x) {
+    var d = exDed(x.id), stored = {};
+    (x.relations || []).forEach(function (r) { if (r.kind === "appartient" || r.kind === "unique") { stored[r.vers] = r.id; } });
+    var dans = d && d.appartient ? d.appartient : Object.keys(stored).concat([x.base]);
+    dans.forEach(function (nid) { (EX.byNode[nid] = EX.byNode[nid] || []).push({ x: x, rel: stored[nid] || null }); });
+  });
+}
+function exElements(g) {
+  exInit();
+  var out = [], N = {};
+  g.nodes.forEach(function (n) { N[n.id] = n; });
+  EX.list.forEach(function (x) {
+    var b = N[x.base] || {}, ds = domainStyle(b.domain);
+    idToLabel[x.id] = x.label;
+    out.push({ classes: "exemple", data: { id: x.id, label: x.label, domain: b.domain, color: ds.bg, borderColor: ds.border, card: b.card || "",
+      size: 9, ex: 1, description: x.explication || "", notes: "", example: "" } });
+  });
+  EX.list.forEach(function (x) {
+    var dom = (N[x.base] || {}).domain || "", vus = {};
+    (x.relations || []).forEach(function (r) {
+      var cible = (r.kind === "egal_conjecture" || r.kind === "different_de") ? EX.byId[r.vers] : N[r.vers];
+      if (!cible) { return; }
+      vus[r.vers] = true;
+      out.push({ classes: "exedge exe-" + r.kind, data: { id: r.id, source: x.id, target: r.vers, from: x.id, to: r.vers, kind: "exlien", rkind: r.kind,
+        theorem: r.theorem, statement: r.statement, depth: r.depth, domain: r.domain || dom, mathlib: r.mathlib || "",
+        counterexample: r.counterexample || "", strictnessExample: r.strictnessExample || "", notes: r.notes || "", annee: r.annee == null ? null : r.annee } });
+    });
+    exMinimaux(x).forEach(function (nid) {
+      if (vus[nid] || !N[nid]) { return; }
+      out.push({ classes: "exedge exe-deduit", data: { id: "xd:" + x.id + ":" + nid, source: x.id, target: nid, from: x.id, to: nid, kind: "exlien", rkind: "deduit",
+        theorem: "Appartenance déduite", depth: "facile", domain: dom, annee: null, mathlib: "",
+        statement: "« " + x.label + " » appartient à « " + N[nid].label + " » : c'est l'un des plus petits ensembles du graphe qui le contiennent (déduit des relations stockées et des inclusions)." } });
+    });
+  });
+  return out;
+}
+// Position d'un point : barycentre des nœuds d'appartenance minimaux + décalage déterministe (spirale, par grappe de
+// points ayant les mêmes nœuds minimaux) ; `position_carte` : [x, y] explicite.
+function exPositions(P) {
+  var grappes = {}, pos = {};
+  EX.list.forEach(function (x) {
+    if (x.position_carte) { pos[x.id] = { x: x.position_carte[0], y: x.position_carte[1] }; return; }
+    var mins = exMinimaux(x), pts = [];
+    mins.forEach(function (m) { var p = P(m); if (p) { pts.push(p); } });
+    if (!pts.length) { var pb = P(x.base); if (pb) { pts.push(pb); } }
+    if (!pts.length) { return; }
+    var cx = 0, cy_ = 0;
+    pts.forEach(function (p) { cx += p[0]; cy_ += p[1]; });
+    var k = mins.slice().sort().join("|"), i = grappes[k] = (grappes[k] === undefined ? 0 : grappes[k] + 1);
+    var a = i * 2.39996 + 0.7, r = 30 + 11 * Math.sqrt(i);
+    pos[x.id] = { x: cx / pts.length + r * Math.cos(a), y: cy_ / pts.length + r * Math.sin(a) };
+  });
+  return pos;
+}
+function exTokLabel(t) {
+  var neg = t.charAt(0) === "~", core = neg ? t.slice(1) : t, id = core.replace(/[:(].*$/, "");
+  var p = window.ETIQUETTES && ETIQUETTES.proprietes ? ETIQUETTES.proprietes[id] : null, lab = p ? p.label : core;
+  if (core.indexOf("(") >= 0) { lab = core; }
+  else if (core.indexOf(":") > 0) { lab += " (" + core.split(":")[1] + ")"; }
+  return (neg ? "non " : "") + lab;
+}
+function exLine(x, rel) { return nl(x.id) + (rel ? " <span class='note' style='display:inline'>relation stockée : " + elink({ id: rel.id, theorem: rel.theorem }) + "</span>" : ""); }
+function exempleHtml(id) {
+  var x = EX.byId[id];
+  if (!x) { return "<p class='pempty'>Exemple introuvable.</p>"; }
+  var d = exDed(id), b = nodeById(x.base), h = [], dom = b ? b.domain : "";
+  h.push(vig("Exemple · un élément", "var(--green)", x.label, dom, dom + " · dans « " + labelOf(x.base) + " »"));
+  h.push("<span data-sel='x:" + esc(id) + "' hidden></span>");
+  h.push("<div class='body'>");
+  if (x.explication) { h.push("<div class='statement'>" + esc(x.explication) + "</div>"); }
+  if (x.latex) { h.push("<div class='prop'>\\(" + x.latex + "\\)</div>"); }
+  h.push("<p class='note'>Un exemple est un <b>élément</b> (un objet), pas un ensemble. Ensemble ambiant : " + nl(x.base) + ".</p>");
+  var rels = (x.relations || []).filter(function (r) { return EX_REL[r.kind]; }), stored = {};
+  if (rels.length) {
+    h.push("<div class='sub'>Relations stockées (chacune porte un théorème)</div><ul>");
+    rels.forEach(function (r) {
+      var K = EX_REL[r.kind], cible = (r.kind === "egal_conjecture" || r.kind === "different_de") ? nl(r.vers) : nl(r.vers);
+      if (r.kind === "appartient" || r.kind === "unique") { stored[r.vers] = true; }
+      h.push("<li" + (r.kind === "n_appartient_pas" || r.kind === "non_unique" || r.kind === "different_de" || r.kind === "conjecture" || r.kind === "egal_conjecture" ? " class='antiitem'" : "") + ">" + esc(K.verb) + " " + cible + " — " + elink(r) + "</li>");
+    });
+    h.push("</ul>");
+  }
+  var vr = d ? d.verifie : x.verifie, fx = d ? d.ne_verifie_pas : x.ne_verifie_pas;
+  if ((vr && vr.length) || (fx && fx.length)) {
+    h.push("<div class='sub'>Propriétés</div>");
+    if (vr && vr.length) { h.push("<details><summary><b>Vérifie</b> (" + vr.length + ")</summary><ul>" + vr.map(function (t) { return "<li>" + esc(exTokLabel(t)) + "</li>"; }).join("") + "</ul></details>"); }
+    if (fx && fx.length) { h.push("<details><summary><b>Ne vérifie pas</b> (" + fx.length + ")</summary><ul>" + fx.map(function (t) { return "<li>" + esc(exTokLabel(t)) + "</li>"; }).join("") + "</ul></details>"); }
+  }
+  var mins = exMinimaux(x), dans = d && d.appartient ? d.appartient : [];
+  h.push("<div class='sub'>Appartient aux plus petits ensembles du graphe (déduit)</div><ul>");
+  mins.forEach(function (m) { h.push("<li>" + nl(m) + (stored[m] ? " <span class='note' style='display:inline'>aussi par relation stockée</span>" : "") + "</li>"); });
+  h.push("</ul>");
+  if (dans.length > mins.length) {
+    var autres = dans.filter(function (n) { return mins.indexOf(n) < 0; });
+    h.push("<details><summary>et de ce fait à " + autres.length + " autre" + (autres.length > 1 ? "s" : "") + " ensemble" + (autres.length > 1 ? "s" : "") + " qui les contiennent</summary><ul>" +
+      autres.map(function (n) { return "<li>" + nl(n) + (stored[n] ? " <span class='note' style='display:inline'>relation stockée</span>" : " <span class='note' style='display:inline'>déduit par inclusion</span>") + "</li>"; }).join("") + "</ul></details>");
+  }
+  if (d && d.temoigne && d.temoigne.length) {
+    h.push("<details><summary>Témoigne de " + d.temoigne.length + " non-inclusion" + (d.temoigne.length > 1 ? "s" : "") + " (A ⊄ B)</summary><ul>" +
+      d.temoigne.map(function (p) { return "<li>" + nl(p[0]) + "<span class='op'>⊄</span>" + nl(p[1]) + "</li>"; }).join("") + "</ul></details>");
+  }
+  h.push("</div>");
+  return h.join("");
+}
+function relHtml(d) {
+  var x = EX.byId[d.from], K = EX_REL[d.rkind] || EX_REL.deduit, rec = EX.rel[d.id], r = rec ? rec.r : null;
+  var tabs = [["desc", "Description"], ["proof", "Preuve"]], cur = activeTab("e", tabs), h = [];
+  var b = d.to && nodeById(d.to), cible = EX.byId[d.to];
+  h.push(vig(K.tag, K.color, d.theorem || K.tag, d.domain || (b && b.domain) || ""));
+  h.push("<span data-sel='r:" + esc(d.id) + "' hidden></span>");
+  h.push(tabsHtml("e", tabs));
+  h.push("<div class='body'>");
+  if (cur === "proof") {
+    h.push(proofHtml({ id: d.id, kind: r && r.origine === "anti" ? "anti" : "inclusion", theorem: d.theorem, depth: d.depth, mathlib: d.mathlib, counterexample: d.counterexample,
+      strict: false, strictnessExample: "", preuve: r && r.preuve, preuveUrl: r && r.preuveUrl }));
+  } else {
+    h.push("<div class='statement'>" + esc(d.statement) + "</div>");
+    if (d.annee !== null && d.annee !== undefined) { h.push("<p class='note'>Découverte vers " + dateFmt(d.annee) + " (estimation).</p>"); }
+    h.push("<p class='note' style='font-size:14px'>" + nl(d.from) + " " + esc(K.verb) + " " + nl(d.to) + ".</p>");
+    var xl = x ? x.latex : "", bl = cible ? cible.latex : ((b && b.property) || esc(labelOf(d.to)));
+    var rel = d.rkind === "unique" ? (b && b.property || "") + " = \\{" + xl + "\\}" : d.rkind === "non_unique" ? (b && b.property || "") + " \\neq \\{" + xl + "\\}" :
+      xl + " " + K.latex + " " + ((cible ? cible.latex : (b && b.property)) || "");
+    if (rel.replace(/\s/g, "")) { h.push("<div class='rel'>\\(" + rel + "\\)</div>"); }
+    if (d.counterexample) { h.push("<div class='ce'><b>Contre-exemple.</b> " + esc(d.counterexample) + "</div>"); }
+    if (d.strictnessExample) { h.push("<div class='ce ok'><b>Inclusion stricte.</b> " + esc(d.strictnessExample) + "</div>"); }
+    if (d.notes) { h.push("<p class='note'>" + esc(d.notes) + "</p>"); }
+    if (r && r.origine) { h.push("<p class='note'>Ancienne arête « " + esc(r.origine) + " » du graphe, devenue relation de l'exemple (même identifiant " + esc(r.id) + ").</p>"); }
+  }
+  h.push("</div>");
+  return h.join("");
+}
+function nodeExHtml(n) {
+  var list = (EX.byNode[n.id] || []).slice(), h = [];
+  var hors = [];
+  EX.list.forEach(function (x) { (x.relations || []).forEach(function (r) { if (r.kind === "n_appartient_pas" && r.vers === n.id) { hors.push({ x: x, r: r }); } }); });
+  if (!list.length && !hors.length) { return "<p class='pempty'>Aucun exemple (élément) connu pour cet ensemble.</p>"; }
+  list.sort(function (a, b) { return (a.rel ? 0 : 1) - (b.rel ? 0 : 1) || (a.x.label < b.x.label ? -1 : 1); });
+  if (list.length) {
+    h.push("<div class='sub'>Éléments connus (" + list.length + ")</div><ul>");
+    list.forEach(function (e) {
+      var rr = e.rel && EX.rel[e.rel] ? EX.rel[e.rel].r : null;
+      h.push("<li>" + exLine(e.x, rr) + (rr ? "" : " <span class='note' style='display:inline'>déduit</span>") + "</li>");
+    });
+    h.push("</ul>");
+  }
+  if (hors.length) {
+    h.push("<div class='sub'>Éléments qui n'y appartiennent pas (" + hors.length + ")</div><ul>");
+    hors.forEach(function (e) { h.push("<li class='antiitem'>" + exLine(e.x, e.r) + "</li>"); });
+    h.push("</ul>");
+  }
+  return h.join("");
+}
+// Relations stockées des exemples visant ce nœud : ce sont aussi des théorèmes du nœud.
+function exRelsOf(id) {
+  var out = [];
+  EX.list.forEach(function (x) { (x.relations || []).forEach(function (r) { if (r.vers === id && EX_REL[r.kind]) { out.push({ x: x, r: r }); } }); });
+  return out;
+}
+function focusExemple(n) {
+  if (!PREVIEWING) { COMMIT.focus = n.id(); }
+  var keep = {};
+  keep[n.id()] = true;
+  n.neighborhood("node").forEach(function (m) { keep[m.id()] = true; });
+  cy.batch(function () {
+    cy.nodes().forEach(function (m) { m.toggleClass("dim", !keep[m.id()]); });
+    cy.edges().forEach(function (e) { e.toggleClass("dim", !(keep[e.source().id()] && keep[e.target().id()] && (e.source().id() === n.id() || e.target().id() === n.id()))); });
+  });
+}
+function showExemple(n) {
+  showPanel(exempleHtml(n.id()));
+  showFormulas(n.id());
+  markNav("n", n.id());
+  focusExemple(n);
+}
+function exSize() {
+  if (!cy) { return; }
+  var z = cy.zoom(), s = Math.max(9, Math.min(34, 9 / z)), lab = z > 1.5;
+  cy.batch(function () {
+    cy.nodes(".exemple").forEach(function (n) { if (n.data("size") !== s) { n.data("size", s); } n.toggleClass("exlab", lab); });
+  });
+}
+function applyExemples() {
+  if (!cy) { return; }
+  cy.batch(function () { cy.elements(".exemple, .exedge").toggleClass("exhidden", !EX.on); });
+  exSize();
+}
+function setExemplesOn(on) {
+  EX.on = !!on;
+  ["optExemples", "legExemples"].forEach(function (i) { var c = document.getElementById(i); if (c) { c.checked = EX.on; } });
+  applyExemples();
+}
+document.getElementById("optExemples").addEventListener("change", function () { setExemplesOn(this.checked); });
+document.getElementById("legExemples").addEventListener("change", function () { setExemplesOn(this.checked); });
+
 function rebuild() {
   if (cy) { cy.destroy(); }
   cy = cytoscape({ container: document.getElementById("cy"), elements: buildElements(GRAPH), style: styleSheet(), layout: initialLayout() });
   cy.on("tap", "node", function (ev) {
     var n = ev.target;
+    if (n.hasClass("exemple")) { showExemple(n); return; }
     if (n.hasClass("ctxobj")) { showPanel(objHtml(n.data())); showFormulas(n.id()); return; }
     showPanel(nodeHtml(n.data()));
     hideFormulas();
@@ -977,9 +1391,13 @@ function rebuild() {
   cy.on("mouseout", "node", function () { if (!(window.__hover3d && window.__hover3d.active())) { window.previewEnd(); } });
   cy.on("mouseover", "edge", function (ev) { if (!(window.__hover3d && window.__hover3d.active())) { window.previewStart("e", ev.target.id()); } });
   cy.on("mouseout", "edge", function () { if (!(window.__hover3d && window.__hover3d.active())) { window.previewEnd(); } });
-  cy.on("tap", "edge", function (ev) { showPanel(edgeHtml(ev.target.data())); hideFormulas(); markNav("e", ev.target.id()); });
+  cy.on("tap", "edge", function (ev) { showPanel(ev.target.hasClass("exedge") ? relHtml(ev.target.data()) : edgeHtml(ev.target.data())); hideFormulas(); markNav("e", ev.target.id()); });
+  cy.on("mouseover", "node.exemple", function (ev) { ev.target.addClass("exhov"); });
+  cy.on("mouseout", "node.exemple", function (ev) { ev.target.removeClass("exhov"); });
+  cy.on("zoom", exSize);
   cy.on("tap", function (ev) { if (ev.target === cy) { window.clearSelection(); } });
   applyEdgeVis();
+  applyExemples();
   applyVisibility();
   applyColorMode();
   applyContext();
@@ -1000,7 +1418,7 @@ function applyEdgeVis() {
   cy.batch(function () {
     cy.edges().forEach(function (e) {
       if (e.hasClass("ctxedge")) { return; }
-      if (e.hasClass("fusionnee")) { return; }
+      if (e.hasClass("fusionnee") || e.hasClass("exedge")) { return; }
       var d = e.data(), cache = EDGE_VIS[edgeKey(d)] === false;
       (d.autres || []).forEach(function (id) { if (cache && EDGE_VIS[edgeKey(cy.getElementById(id).data())] !== false) { cache = false; } });
       e.toggleClass("hiddenedge", cache);
@@ -1033,7 +1451,7 @@ function applyFilter(relayout) {
   if (relayout) { runLayout(); }
 }
 function runLayout() {
-  var vis = cy.elements().not(".filtered").not(".ctxobj").not(".ctxedge");
+  var vis = cy.elements().not(".filtered").not(".ctxobj").not(".ctxedge").not(".exhidden");
   if (vis.nodes().length === 0) { return; }
   var L = getLayout();
   L.eles = vis; L.fit = false;
@@ -1081,6 +1499,11 @@ function upMap() {
     if (e.kind !== "inclusion" && e.kind !== "equivalence") { return; }
     (up[e.from] = up[e.from] || []).push(e.to);
     if (e.kind === "equivalence") { (up[e.to] = up[e.to] || []).push(e.from); }
+  });
+  // un exemple x : x ∈ B pour ses ensembles minimaux ; un ensemble A = {x} (relation « unique ») est contenu dans {x}
+  EX.list.forEach(function (x) {
+    up[x.id] = (up[x.id] || []).concat(exMinimaux(x));
+    (x.relations || []).forEach(function (r) { if (r.kind === "unique") { (up[r.vers] = up[r.vers] || []).push(x.id); } });
   });
   return up;
 }
@@ -1282,8 +1705,7 @@ function fpanelHtml(label, id, list, noHead) {
 function showFormulas(id) {
   var el = document.getElementById("fpanel"), list = formulasFor(id);
   if (!list.length) { hideFormulas(); return; }
-  var n = nodeById(id);
-  el.innerHTML = fpanelHtml(n ? n.label : id, id, list);
+  el.innerHTML = fpanelHtml(labelOf(id), id, list);
   el.className = "open";
   el.scrollTop = 0;
   mathifyEl(el);
@@ -1345,10 +1767,13 @@ window.previewStart = function (kind, id) {
   clearTimeout(PREV_TIMER);
   PREVIEWING = true;
   try {
-    if (kind === "n") {
+    if (kind === "n" && c.hasClass("exemple")) {
+      showPanel(exempleHtml(id)); hideFormulas();
+      if (!is3d) { focusExemple(c); }
+    } else if (kind === "n") {
       showPanel(nodeHtml(c.data())); hideFormulas();
       if (is3d) { window.__hover3d.focus(id); } else { focusSubsets(c); }
-    } else { showPanel(edgeHtml(c.data())); hideFormulas(); }
+    } else { showPanel(c.hasClass("exedge") ? relHtml(c.data()) : edgeHtml(c.data())); hideFormulas(); }
     PREVIEW_ON = true;
   } finally { PREVIEWING = false; }
 };
@@ -1378,6 +1803,6 @@ setTimeout(applyHash, 900);
 function updateBadge() {
   var el = document.getElementById("tcount");
   var e = GRAPH && GRAPH.edges ? GRAPH.edges.length : 0;
-  el.textContent = e + " théorèmes";
+  el.textContent = e + " théorèmes" + (EX.list.length ? " · " + EX.list.length + " exemples" : "");
 }
 updateBadge();

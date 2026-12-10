@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Exemples : éléments concrets, décrits par les propriétés qu'ils vérifient ET celles qu'ils ne vérifient pas (même endroit : ce sont ces dernières qui font les contre-exemples). `base` = ensemble ambiant (un nœud du graphe) qui hérite de toutes les propriétés citées. On en déduit (exemples.py) les propriétés impliquées de part et d'autre (sous-propriétés et égalités du modèle), les ensembles auxquels l'exemple appartient et les non-inclusions A ⊄ B qu'il témoigne. `position` (facultative, [x, y]) fixe son point dans proprietes.html."
+    "description": "Exemples : des ÉLÉMENTS (un objet précis : la fonction Γ, le nombre π, le graphe de Petersen…), pas des ensembles. Tout singleton du graphe vit ici : un nœud « objet précis » (ex. « Fonction Gamma d'Euler ») est devenu un exemple ; un nœud défini par une propriété dont le caractère de singleton est un théorème (ex. « Fonctions gamma-like log-convexes » = {Γ}, Bohr–Mollerup) reste dans graphe.json, et son exemple lui est relié par une relation « unique ». Champs : `id`, `label` (l'objet, au singulier), `latex`, `base` (nœud ambiant du graphe, qui hérite de toutes les propriétés citées), `verifie` / `ne_verifie_pas` (propriétés de data/proprietes.json ; listes vides si aucune propriété du modèle ne s'applique encore), `explication`, `anciens_ids` (facultatif : ids de nœuds fusionnés dans cet exemple), `position` (facultative, [x, y] : point dans proprietes.html), `position_carte` (facultative, [x, y] : point sur la carte de index.html ; sinon barycentre des nœuds d'appartenance minimaux + décalage déterministe), `relations` : relations stockées entre l'exemple et un nœud du graphe, qui portent un théorème comme une arête : {`id`, `vers`, `kind`, `theorem`, `statement`, `depth`, + facultatifs `mathlib`, `notes`, `annee`, `domain`, `counterexample`, `strict`, `strictnessExample`, `origine`}. `kind` : `appartient` (e ∈ nœud), `n_appartient_pas` (e ∉ nœud), `unique` (le nœud est réduit à {e} : e est son unique élément), `non_unique` (le nœud contient un autre élément que e), `conjecture` (e ∈ nœud conjecturé), et, entre deux exemples (`vers` = id d'exemple), `egal_conjecture` (e = e' conjecturé) et `different_de` (e ≠ e'). Les ids de relations sont ceux des anciennes arêtes migrées (eNNN) : data/mathlib.json, data/dates.json et les liens #e=… continuent de les désigner ; `origine` rappelle le genre de l'ancienne arête. exemples.py déduit : les propriétés impliquées de part et d'autre, les ensembles qui contiennent l'exemple (tout sur-ensemble de la base ou d'un nœud visé par `appartient`/`unique`, propagé par les inclusions et équivalences), leurs plus petits éléments (`minimaux`, reliés par un lien fin sur la carte), les non-inclusions A ⊄ B qu'il témoigne (e ∈ A et e ∉ B, `n_appartient_pas` stocké compris : arêtes « anti » engendrées), et les inclusions/équivalences qu'impose une relation `unique` (A = {e} et e ∈ B ⇒ A ⊆ B ; deux ensembles réduits à e sont égaux : arêtes engendrées)."
   },
   "exemples": [
     {
@@ -16,7 +16,8 @@
       "ne_verifie_pas": [
         "BOR",
         "COE"
-      ]
+      ],
+      "relations": []
     },
     {
       "id": "racine",
@@ -29,7 +30,8 @@
       "ne_verifie_pas": [
         "LIP"
       ],
-      "explication": "höldérienne d'exposant 1/2 ; |√x − √y|/|x − y| = 1/(√x + √y) explose en 0."
+      "explication": "höldérienne d'exposant 1/2 ; |√x − √y|/|x − y| = 1/(√x + √y) explose en 0.",
+      "relations": []
     },
     {
       "id": "racine_abs",
@@ -44,7 +46,8 @@
         "LIP",
         "DRV"
       ],
-      "explication": "höldérienne d'exposant 1/2 (|√|x| − √|y|| ≤ √|x − y|), mais de pente infinie en 0."
+      "explication": "höldérienne d'exposant 1/2 (|√|x| − √|y|| ≤ √|x − y|), mais de pente infinie en 0.",
+      "relations": []
     },
     {
       "id": "carre",
@@ -65,7 +68,8 @@
         "BOR",
         "AFP"
       ],
-      "explication": "|x² − y²| = |x + y|·|x − y| devient grand à écart fixé quand x et y grandissent."
+      "explication": "|x² − y²| = |x + y|·|x − y| devient grand à écart fixé quand x et y grandissent.",
+      "relations": []
     },
     {
       "id": "sinus_inverse",
@@ -78,7 +82,8 @@
       "ne_verifie_pas": [
         "UNI"
       ],
-      "explication": "oscille de plus en plus vite près de 0 : pas de δ uniforme."
+      "explication": "oscille de plus en plus vite près de 0 : pas de δ uniforme.",
+      "relations": []
     },
     {
       "id": "heaviside",
@@ -93,7 +98,8 @@
         "CM",
         "DAR"
       ],
-      "explication": "discontinue en 0."
+      "explication": "discontinue en 0.",
+      "relations": []
     },
     {
       "id": "dirichlet",
@@ -104,7 +110,8 @@
       "ne_verifie_pas": [
         "CT"
       ],
-      "explication": "discontinue en tout point."
+      "explication": "discontinue en tout point.",
+      "relations": []
     },
     {
       "id": "log_inverse",
@@ -117,7 +124,8 @@
       "ne_verifie_pas": [
         "HOE"
       ],
-      "explication": "uniformément continue (prolongement continu sur un compact) mais plus lente que toute puissance de x en 0."
+      "explication": "uniformément continue (prolongement continu sur un compact) mais plus lente que toute puissance de x en 0.",
+      "relations": []
     },
     {
       "id": "valeur_absolue",
@@ -134,7 +142,8 @@
         "MON",
         "BOR"
       ],
-      "explication": "1-lipschitzienne et convexe, mais d'une pente qui saute de −1 à 1 en 0."
+      "explication": "1-lipschitzienne et convexe, mais d'une pente qui saute de −1 à 1 en 0.",
+      "relations": []
     },
     {
       "id": "cube",
@@ -151,7 +160,8 @@
         "COE",
         "LR"
       ],
-      "explication": "analytique et croissante, non bornée, concave sur ℝ₋ donc non convexe ; x³ → −∞ en −∞ donc non coercive."
+      "explication": "analytique et croissante, non bornée, concave sur ℝ₋ donc non convexe ; x³ → −∞ en −∞ donc non coercive.",
+      "relations": []
     },
     {
       "id": "sinus",
@@ -168,7 +178,8 @@
         "MON",
         "COE"
       ],
-      "explication": "analytique, bornée et 1-lipschitzienne ; oscille donc ni monotone ni convexe."
+      "explication": "analytique, bornée et 1-lipschitzienne ; oscille donc ni monotone ni convexe.",
+      "relations": []
     },
     {
       "id": "sinus_inverse_prolonge",
@@ -182,7 +193,8 @@
       "ne_verifie_pas": [
         "CR"
       ],
-      "explication": "l'image de tout intervalle contenant 0 est [−1, 1] : propriété des valeurs intermédiaires vérifiée, mais f n'est pas continue en 0."
+      "explication": "l'image de tout intervalle contenant 0 est [−1, 1] : propriété des valeurs intermédiaires vérifiée, mais f n'est pas continue en 0.",
+      "relations": []
     },
     {
       "id": "additive_pathologique",
@@ -195,7 +207,8 @@
       "ne_verifie_pas": [
         "CR"
       ],
-      "explication": "additive donc mi-convexe (égalité dans l'inégalité du milieu) ; discontinue (son graphe est dense) — existence par l'axiome du choix."
+      "explication": "additive donc mi-convexe (égalité dans l'inégalité du milieu) ; discontinue (son graphe est dense) — existence par l'axiome du choix.",
+      "relations": []
     },
     {
       "id": "x_abs_x",
@@ -208,7 +221,8 @@
       "ne_verifie_pas": [
         "ANA"
       ],
-      "explication": "dérivable, de dérivée x ↦ 2|x| (2-lipschitzienne), mais f' n'est pas dérivable en 0 : f n'est pas analytique."
+      "explication": "dérivable, de dérivée x ↦ 2|x| (2-lipschitzienne), mais f' n'est pas dérivable en 0 : f n'est pas analytique.",
+      "relations": []
     },
     {
       "id": "puissance_3_2",
@@ -221,7 +235,8 @@
       "ne_verifie_pas": [
         "DER(LR)"
       ],
-      "explication": "de classe C¹, de dérivée (3/2)·sgn(x)·√|x| : höldérienne d'exposant 1/2 mais de pente infinie en 0, donc non lipschitzienne."
+      "explication": "de classe C¹, de dérivée (3/2)·sgn(x)·√|x| : höldérienne d'exposant 1/2 mais de pente infinie en 0, donc non lipschitzienne.",
+      "relations": []
     },
     {
       "id": "x2_sin_inverse",
@@ -235,7 +250,2468 @@
       "ne_verifie_pas": [
         "C1P"
       ],
-      "explication": "dérivable de dérivée bornée (donc lipschitzienne), mais f' = 2x sin(1/x) − cos(1/x) n'est pas continue en 0."
+      "explication": "dérivable de dérivée bornée (donc lipschitzienne), mais f' = 2x sin(1/x) − cos(1/x) n'est pas continue en 0.",
+      "relations": []
+    },
+    {
+      "id": "GAM2",
+      "label": "Fonction Gamma d'Euler",
+      "latex": "\\Gamma",
+      "base": "C",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le singleton formé de la fonction Gamma d'Euler : le prolongement log-convexe de la factorielle aux réels positifs.",
+      "relations": [
+        {
+          "id": "e161",
+          "vers": "GAM1",
+          "kind": "unique",
+          "theorem": "Théorème de Bohr–Mollerup (1922)",
+          "statement": "Parmi les fonctions positives qui vérifient \\( f(1) = 1 \\) et \\( f(x+1) = x f(x) \\), la fonction Gamma d'Euler est la seule à être log-convexe : toute fonction gamma-like log-convexe est la fonction Gamma.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1922,
+          "domain": "analyse réelle"
+        },
+        {
+          "id": "e162",
+          "vers": "GAM3",
+          "kind": "non_unique",
+          "theorem": "Une gamma-like qui n'est pas Gamma",
+          "statement": "L'équation fonctionnelle de Gamma et la normalisation \\( f(1) = 1 \\) ne caractérisent pas Gamma sans la log-convexité : d'autres fonctions positives les vérifient.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "analyse réelle",
+          "counterexample": "\\( f(x) = \\Gamma(x)\\left(1 + \\tfrac{1}{2}\\sin(2\\pi x)\\right) \\) : positive, vérifie \\( f(1) = 1 \\) et \\( f(x+1) = x f(x) \\), mais vaut \\( \\tfrac{3}{2}\\,\\Gamma(1/4) \\) en \\( 1/4 \\) : ce n'est pas Gamma."
+        },
+        {
+          "id": "e509",
+          "vers": "C",
+          "kind": "appartient",
+          "theorem": "« Fonction Gamma d'Euler » : toujours une fonction réelle continue",
+          "statement": "La fonction Gamma d'Euler, définie sur les réels strictement positifs par \\( \\Gamma(x) = \\int_0^{+\\infty} t^{x-1}e^{-t} \\, dt \\), y est continue, même analytique : l'intégrale converge localement uniformément et la convergence dominée transporte la continuité. Sa place est parmi les fonctions réelles continues, pas dans le fourre-tout « Applications »",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "mathlib": "https://github.com/leanprover-community/mathlib4/blob/d0ebeb0a41dda8f70d1bca56c8a9d9d3fd848489/Mathlib/Analysis/SpecialFunctions/Gamma/Deriv.lean#L78",
+          "notes": "Correction demandée par Mathis (v0.34.1) : le lot J rangeait ce singleton sous « Applications », information trop pauvre pour une fonction usuelle. Ses cousines GAM3 (l'équation fonctionnelle seule, sans log-convexité) restent sous « Applications » : toutes ne sont pas continues.",
+          "domain": "analyse réelle"
+        },
+        {
+          "id": "e90414",
+          "vers": "C",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : x ↦ x² non Gamma",
+          "statement": "Une fonction réelle continue n'est pas forcément la fonction Gamma d'Euler.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "analyse réelle",
+          "counterexample": "f(x) = x² : continue sur ℝ, mais elle n'est pas définie par l'intégrale de la fonction Gamma sur ]0, +∞[ (elle n'a pas ce domaine ni cette formule)."
+        }
+      ]
+    },
+    {
+      "id": "BRN1",
+      "label": "Série des inverses des premiers jumeaux",
+      "latex": "\\sum_{p,\\ p+2\\ \\text{premiers}}\\Big(\\frac1p+\\frac1{p+2}\\Big)",
+      "base": "SRC",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La série des inverses des couples de premiers jumeaux (p, p+2).",
+      "relations": [
+        {
+          "id": "e179",
+          "vers": "SRC",
+          "kind": "appartient",
+          "theorem": "Théorème de Brun (1919)",
+          "statement": "La série des inverses des couples de premiers jumeaux converge : la constante de Brun vaut environ 1,902. C'est un résultat de crible ; il laisse ouverte l'existence d'une infinité de premiers jumeaux, mais montre qu'ils sont assez rares pour que \\( \\sum (1/p + 1/(p+2)) \\) converge, alors que la série des inverses de tous les premiers diverge (Euler).",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1919,
+          "domain": "théorie algébrique des nombres"
+        }
+      ]
+    },
+    {
+      "id": "ORD2",
+      "label": "L'ordre usuel de ℚ",
+      "latex": "(\\mathbb{Q},<)",
+      "base": "ORDR",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Les ordres linéaires isomorphes à (ℚ, ≤).",
+      "relations": [
+        {
+          "id": "e183",
+          "vers": "ORD1",
+          "kind": "unique",
+          "theorem": "Théorème de Cantor sur les ordres (1895)",
+          "statement": "Tout ordre linéaire dense dénombrable sans extrémités est isomorphe à \\( (\\mathbb{Q}, \\le) \\) : l'isomorphisme se construit par va-et-vient (back-and-forth), en envoyant les éléments l'un après l'autre. \\( (\\mathbb{Q}, \\le) \\) est ainsi l'unique modèle dénombrable des ordres denses sans extrémités ; les variantes avec extrémités donnent quatre modèles dénombrables au total.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1895,
+          "domain": "théorie des ordres"
+        },
+        {
+          "id": "e581",
+          "vers": "ORDR",
+          "kind": "appartient",
+          "theorem": "« Ordres isomorphes à celui des rationnels » : toujours un ensemble ordonné",
+          "statement": "« Ordres isomorphes à celui des rationnels » est habité par des objets qui sont un ensemble ordonné : chaînon du lot J, qui remplace le fourre-tout « Ensembles » par une hiérarchie lisible.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "théorie des ordres"
+        }
+      ]
+    },
+    {
+      "id": "VIT1",
+      "label": "Suite des produits partiels de Viète",
+      "latex": "\\Big(\\prod_{k=1}^{n}\\cos\\frac{\\pi}{2^{k+1}}\\Big)_{n\\ge 1}",
+      "base": "CSO1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Les produits partiels de la formule de Viète : chaque facteur apporte une racine carrée imbriquée de plus.",
+      "relations": [
+        {
+          "id": "e252",
+          "vers": "CSO1",
+          "kind": "appartient",
+          "theorem": "Formule de Viète",
+          "statement": "Les produits partiels de Viète convergent vers \\( 2/\\pi \\) : \\( \\frac{2}{\\pi} = \\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{2+\\sqrt{2}}}{2} \\cdot \\frac{\\sqrt{2+\\sqrt{2+\\sqrt{2}}}}{2} \\cdots \\) (Viète, 1593). Première formule infinie exacte de l'histoire : chaque facteur est le cosinus d'un demi-angle, l'air de la dichotomie des polygones d'Archimède. Une suite explicite convergeant vers une constante transcendant, près de trois siècles avant la preuve de la transcendance de \\( \\pi \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1593,
+          "domain": "analyse des suites réelles"
+        }
+      ]
+    },
+    {
+      "id": "CNU2",
+      "label": "Série à coefficients tous nuls",
+      "latex": "\\sum_{n\\in\\mathbb{Z}} 0\\cdot e^{inx}",
+      "base": "SERI",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Les séries trigonométriques à coefficients tous nuls : la seule qui soit nulle coefficient par coefficient.",
+      "relations": [
+        {
+          "id": "e257",
+          "vers": "CNU1",
+          "kind": "unique",
+          "theorem": "Théorème d'unicité de Cantor",
+          "statement": "Si une série trigonométrique \\( \\sum (a_n \\cos nx + b_n \\sin nx) \\) converge vers 0 en tout point, alors \\( a_n = b_n = 0 \\) pour tout \\( n \\) (Cantor, 1870) : quand une fonction est représentable par une série trigonométrique partout convergente, la représentation est unique, il n'existe pas de symphonie silencieuse. Cantor a relâché l'hypothèse d'abord à un nombre fini d'exceptions (1871), puis à des ensembles d'exception dispersés (1872), forgeant pour cela les ensembles dérivés : la théorie des ensembles naît de l'unicité des séries trigonométriques.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1870,
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e401",
+          "vers": "SERI",
+          "kind": "appartient",
+          "theorem": "Les séries à coefficients tous nuls sont des séries",
+          "statement": "La symphonie silencieuse de Cantor : tous les coefficients nuls, toujours une série, de la plus simple qui soit.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "analyse de séries"
+        }
+      ]
+    },
+    {
+      "id": "THO",
+      "label": "Fonction de Thomae",
+      "latex": "f(p/q)=\\tfrac1q\\ \\text{(fraction irréductible)},\\quad f(x)=0\\ \\text{si } x\\notin\\mathbb{Q}",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction pop-corn : nulle aux irrationnels, petite aux rationnels.",
+      "relations": [
+        {
+          "id": "e744",
+          "vers": "RSEG",
+          "kind": "appartient",
+          "theorem": "Le pop-corn est intégrable",
+          "statement": "La fonction de Thomae est Riemann-intégrable sur tout segment.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1875,
+          "domain": "théorie de la mesure"
+        },
+        {
+          "id": "e745",
+          "vers": "CARDE",
+          "kind": "appartient",
+          "theorem": "Discontinuités du pop-corn",
+          "statement": "La fonction de Thomae est discontinue exactement aux rationnels, ensemble dénombrable.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "annee": 1875,
+          "domain": "théorie de la mesure"
+        }
+      ]
+    },
+    {
+      "id": "EMI1",
+      "label": "Suite des écarts d(n+1) − d(n) du nombre de diviseurs",
+      "latex": "n\\mapsto d(n+1)-d(n)",
+      "base": "ARFN",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction qui mesure l'écart du nombre de diviseurs entre un entier et son successeur ; Heath-Brown (1984) a montré qu'elle s'annule infiniment souvent, conclusion conjecturée par Erdős et Mirsky (1952).",
+      "relations": [
+        {
+          "id": "e1517",
+          "vers": "EMI2",
+          "kind": "appartient",
+          "theorem": "Conjecture d'Erdős-Mirsky, prouvée (Heath-Brown 1984)",
+          "statement": "L'écart d(n+1) − d(n) du nombre de diviseurs entre deux entiers consécutifs s'annule une infinité de fois : d(n) = d(n + 1) pour une infinité de n (d(2) = d(3) = 2, d(14) = d(15) = 4). Heath-Brown (1984) ; problème 946 de la collection d'Erdős. La version décalée d(n) = d(n + k) pour k ≥ 2 fixé reste ouverte.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "notes": "Fiche Erdos-Mirsky (lettre E du panier conjecture).",
+          "annee": 1984,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "ENS1",
+      "label": "Suite des comptages d'ensembles admissibles dans {1, …, N}",
+      "latex": "N\\mapsto \\#\\{\\text{ensembles admissibles de } \\{1,\\dots,N\\}\\}",
+      "base": "SUIT",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "a(N) compte les ensembles admissibles non vides contenus dans {1, …, N} : ceux dont deux sous-ensembles de somme égale ont toujours le même cardinal ; le comptage est distinct du problème, également posé, de la taille maximale d'un tel ensemble.",
+      "relations": [
+        {
+          "id": "e1518",
+          "vers": "ENS2",
+          "kind": "appartient",
+          "theorem": "Conjecture d'Erdős-Nicolas-Sárközy, prouvée (Wang et Yang 2026)",
+          "statement": "Le nombre a(N) d'ensembles admissibles non vides contenus dans {1, …, N}, ceux dont deux sous-ensembles de somme égale ont le même cardinal, vérifie a(N) = exp(Θ(√N)) : il existe des constantes absolues c, C > 0 avec exp(c√N) ≤ a(N) ≤ exp(C√N) pour tout N ≥ 4 (Wang et Yang 2026, mêmes bornes pour le comptage b(N) des admissibles de maximum exactement N). L'asymptotique fine conjecturée, ln a(N) ~ ln b(N) ~ π√(2N/3), calquée sur la fonction de partition, b(N) ~ p(N), reste non prouvée.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "notes": "Fiche Erdos-Nicolas-Sarkozy (lettre E du panier conjecture) ; le comptage est distinct du problème de la taille maximale d'un ensemble admissible.",
+          "annee": 2026,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "EBH1",
+      "label": "Suite des rangs des exposants premiers de Mersenne",
+      "latex": "(k)\\ \\text{tels que } 2^{p_k}-1 \\text{ est premier}",
+      "base": "NATL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La suite des exposants p donnant un nombre de Mersenne premier : 2, 3, 5, 7, 13, 17, 19, 31… ; Eberhart conjecturait sa croissance géométrique de raison 3/2, Wagstaff (1983) propose la base 2^{e^{−γ}}.",
+      "relations": [
+        {
+          "id": "e1530",
+          "vers": "EBH2",
+          "kind": "conjecture",
+          "theorem": "Conjecture d'Eberhart, ouverte",
+          "statement": "Si q_n est le n-ième nombre premier p tel que 2^p − 1 est premier, alors q_n ~ (3/2)^n. Amendée par Wagstaff (1983) : q_n ~ (2^{e^{−γ}})^n, base ≈ 1,78, les données numériques penchent pour Wagstaff, la conjecture d'Eberhart reste ouverte telle quelle.",
+          "depth": "profond",
+          "origine": "conjecture",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e1771",
+          "vers": "NATL",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "Un élément de « Rangs des exposants premiers de Mersenne » est un entier naturel : chaînon vers le hub « Entiers naturels ℕ ».",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "EIV1",
+      "label": "Fonction de partition d'Euler",
+      "latex": "p(n)",
+      "base": "ARFN",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction de partition P(n) : 1, 1, 2, 3, 5, 7, 11, 15, 22… ; la conjecture d'Erdős et Ivić demande qu'une infinité de nombres premiers divisent au moins l'une de ses valeurs.",
+      "relations": [
+        {
+          "id": "e1541",
+          "vers": "EIV2",
+          "kind": "conjecture",
+          "theorem": "Conjecture d'Erdős-Ivić, ouverte",
+          "statement": "Une infinité de nombres premiers divisent au moins une valeur de la fonction de partition P : l'ensemble {p premier : ∃ n, p | P(n)} est infini (Erdős et Ivić). Ouverte ; les petites valeurs n'offrent que des indices, 2 divise P(2) = 2, 5 divise P(7) = 15, 7 divise P(5) = 7.",
+          "depth": "profond",
+          "origine": "conjecture",
+          "notes": "Fiche Erdos-Ivic (lettre E du panier conjecture) ; la cible regroupe les fonctions à valeurs rencontrant une infinité de premiers, dont la fonction 2^n est un membre trivial : chaque premier impair p divise 2^{p−1} − 1, jamais une puissance de 2.",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e1778",
+          "vers": "ARFN",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "Un élément de « Fonctions de partition d'Euler » est une fonction arithmétique : chaînon vers le hub « Fonctions arithmétiques ».",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "EUW1",
+      "label": "Nombres de Waring g(k)",
+      "latex": "(g(k))_{k\\ge 2}",
+      "base": "NATL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction de Waring : le plus petit s tel que tout entier positif est somme d'au plus s k-ièmes puissances positives ; g(2) = 4 (Lagrange), g(3) = 9, g(4) = 19.",
+      "relations": [
+        {
+          "id": "e1551",
+          "vers": "EUW2",
+          "kind": "egal_conjecture",
+          "theorem": "Conjecture d'Euler dans le problème de Waring, ouverte",
+          "statement": "Pour tout k ≥ 2, g(k) = 2^k + ⌊(3/2)^k⌋ − 2, où g(k) est le plus petit s tel que tout entier positif est somme d'au plus s k-ièmes puissances positives. J. A. Euler, fils de Leonhard, a établi la borne inférieure correspondante (Waldschmidt 2015) ; Delmer et Deshouillers (1990, p. 886) suggèrent qu'il attendait l'égalité, nommée conjecture d'Euler. Le problème de Mahler montre qu'au plus un nombre fini de k peut y déroger ; ouverte en général.",
+          "depth": "profond",
+          "origine": "conjecture",
+          "notes": "Fiche Eulers Conjecture (lettre E du panier conjecture) ; à ne pas confondre avec les trois autres conjectures d'Euler de la lettre (quaternaire e1527, gréco-latins e1528, somme des puissances e1529).",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e1792",
+          "vers": "NATL",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "Un élément de « Nombres de Waring g(k) » est un entier naturel : chaînon vers le hub « Entiers naturels ℕ ».",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "EUW2",
+      "label": "Suites 2^k + ⌊(3/2)^k⌋ − 2",
+      "latex": "k\\mapsto 2^k+\\lfloor(3/2)^k\\rfloor-2",
+      "base": "SUIT",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La suite d'Euler : la valeur conjecturée de g(k), établie comme borne inférieure par J. A. Euler, fils de Leonhard (Waldschmidt 2015) ; Delmer et Deshouillers (1990) suggèrent qu'il attendait l'égalité, le problème de Mahler montre qu'au plus un nombre fini d'exceptions peut l'en dispenser.",
+      "relations": [
+        {
+          "id": "e1793",
+          "vers": "SUIT",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "Un élément de « Suites 2^k + ⌊(3/2)^k⌋ − 2 » est une suite : chaînon vers le hub « Suites ».",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "XGD1",
+      "label": "Nombre de représentations de Goldbach R(n)",
+      "latex": "R(n)=\\#\\{(p,q)\\ \\text{premiers} : p+q=n\\}",
+      "base": "NATL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le nombre de représentations ordonnées d'un entier pair n comme somme de deux nombres premiers ; la conjecture étendue de Goldbach (Hardy et Littlewood 1923) en donne l'asymptotique, impliquant Goldbach pour tout pair assez grand.",
+      "relations": [
+        {
+          "id": "e1553",
+          "vers": "XGD2",
+          "kind": "conjecture",
+          "theorem": "Conjecture de Goldbach étendue (Hardy-Littlewood), ouverte",
+          "statement": "Le nombre R(n) de représentations ordonnées d'un grand entier pair n comme somme de deux nombres premiers vérifie R(n) ~ 2Π₂ ∏_{p | n, p > 2} (p−1)/(p−2) ∫₂ⁿ dx/(ln x)², où Π₂ ≈ 0,66016 est la constante des premiers jumeaux et le produit porte sur les premiers impairs divisant n (Hardy et Littlewood 1923 ; Halberstam et Richert 1974). La conjecture prédit non seulement l'existence des décompositions mais leur abondance asymptotique : elle implique Goldbach pour tout entier pair assez grand.",
+          "depth": "profond",
+          "origine": "conjecture",
+          "notes": "Fiche Extended Goldbach (lettre E du panier conjecture), dite conjecture étendue de Hardy-Littlewood.",
+          "annee": 1923,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e1799",
+          "vers": "NATL",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "Un élément de « Nombres de représentations de Goldbach R(n) » est un entier naturel : chaînon vers le hub « Entiers naturels ℕ ».",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y21QS",
+      "label": "Le corps ℚ",
+      "latex": "\\mathbb{Q}",
+      "base": "CNOM",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Ensemble réduit au corps des rationnels.",
+      "relations": [
+        {
+          "id": "e14249",
+          "vers": "Y21CD1",
+          "kind": "unique",
+          "theorem": "Théorème de Minkowski sur le discriminant",
+          "statement": "Si K ≠ ℚ est un corps de nombres, alors |d_K| > 1 (conséquence de la borne de Minkowski) ; ainsi ℚ est le seul corps de nombres de discriminant ±1, c'est-à-dire non ramifié en tout premier fini.",
+          "depth": "fondamental",
+          "origine": "equivalence",
+          "annee": 1890,
+          "domain": "théorie algébrique des nombres"
+        },
+        {
+          "id": "e14251",
+          "vers": "CNOM",
+          "kind": "appartient",
+          "theorem": "ℚ est un corps de nombres",
+          "statement": "ℚ est de degré 1 sur lui-même.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "théorie algébrique des nombres"
+        }
+      ]
+    },
+    {
+      "id": "Y06QZ",
+      "label": "Le groupe ℚ/ℤ",
+      "latex": "\\mathbb{Q}/\\mathbb{Z}",
+      "base": "ABG1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Quotient du groupe additif des rationnels par les entiers, isomorphe au groupe des racines de l'unité complexes.",
+      "relations": [
+        {
+          "id": "e11260",
+          "vers": "Y06DTP",
+          "kind": "appartient",
+          "theorem": "ℚ/ℤ ≅ ⊕_p ℤ(p^∞)",
+          "statement": "On a \\(\\mathbb{Q}/\\mathbb{Z}\\cong\\bigoplus_{p}\\mathbb{Z}(p^\\infty)\\), somme directe sur tous les nombres premiers.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        }
+      ]
+    },
+    {
+      "id": "Y06QG",
+      "label": "Le groupe additif ℚ",
+      "latex": "(\\mathbb{Q},+)",
+      "base": "ABG1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Groupe additif des nombres rationnels.",
+      "relations": [
+        {
+          "id": "e11253",
+          "vers": "Y06QSD",
+          "kind": "appartient",
+          "theorem": "ℚ = ℚ^(1)",
+          "statement": "Le groupe additif ℚ est somme directe d'une copie de ℚ.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        }
+      ]
+    },
+    {
+      "id": "Y20PS",
+      "label": "L'ensemble des nombres premiers",
+      "latex": "\\mathbb{P}\\subset\\mathbb{N}^*",
+      "base": "PDR",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La partie de ℕ* formée des nombres premiers, considérée comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14000",
+          "vers": "Y20INF",
+          "kind": "appartient",
+          "theorem": "Théorème d'Euclide sur l'infinité des nombres premiers",
+          "statement": "Il existe une infinité de nombres premiers : l'ensemble des nombres premiers est une partie infinie de \\( \\mathbb{N}^{*} \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": -300,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e14001",
+          "vers": "Y20DIV",
+          "kind": "appartient",
+          "theorem": "Divergence de la série des inverses des premiers (Euler, 1737)",
+          "statement": "La série \\( \\sum_{p \\text{ premier}} 1/p \\) diverge.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1737,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e14002",
+          "vers": "Y20D0",
+          "kind": "appartient",
+          "theorem": "Les premiers sont de densité naturelle nulle (Tchebychev)",
+          "statement": "On a \\( \\pi(N)/N \\to 0 \\) : l'ensemble des nombres premiers est de densité naturelle nulle (conséquence de l'encadrement de Tchebychev \\( \\pi(N) = O(N/\\ln N) \\)).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1848,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e90813",
+          "vers": "Y20INF",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : entiers pairs",
+          "statement": "Une partie infinie de \\(\\mathbb{N}^*\\) n'est pas forcément l'ensemble des nombres premiers.",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "L'ensemble des entiers pairs \\(\\{2, 4, 6, \\dots\\}\\) : infini, mais contient \\(4\\), non premier."
+        }
+      ]
+    },
+    {
+      "id": "Y20SFS",
+      "label": "L'ensemble des entiers sans facteur carré",
+      "latex": "\\{n\\ge1 : \\mu(n)\\ne 0\\}",
+      "base": "PDR",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La partie de ℕ* formée des entiers non divisibles par un carré de premier, considérée comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14008",
+          "vers": "Y20D6",
+          "kind": "appartient",
+          "theorem": "Densité des entiers sans facteur carré",
+          "statement": "Le nombre d'entiers sans facteur carré dans \\( [1,N] \\) est \\( \\tfrac{6}{\\pi^{2}} N + O(\\sqrt{N}) \\) : l'ensemble des entiers sans facteur carré a pour densité naturelle \\( 6/\\pi^{2} = 1/\\zeta(2) \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e91311",
+          "vers": "Y20D6",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : autre partie de même densité",
+          "statement": "Une partie de \\(\\mathbb{N}^*\\) de densité \\(6/\\pi^2\\) n'est pas forcément l'ensemble des entiers sans facteur carré.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "L'ensemble des entiers sans facteur carré privé de \\(1\\) : il diffère d'un ensemble fini, donc a la même densité \\(6/\\pi^2\\), mais il est différent."
+        }
+      ]
+    },
+    {
+      "id": "Y20GAP",
+      "label": "La suite des écarts entre premiers consécutifs",
+      "latex": "(p_{n+1}-p_n)_{n\\ge 1}",
+      "base": "BR1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La suite (g_n) des différences p_{n+1} − p_n entre nombres premiers consécutifs, considérée comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14011",
+          "vers": "Y20LI",
+          "kind": "appartient",
+          "theorem": "Écarts bornés infiniment souvent entre premiers (Zhang 2013, Maynard, Polymath 8)",
+          "statement": "Il existe un entier \\( H \\) tel que \\( p_{n+1} - p_n \\le H \\) pour une infinité de n : \\( \\liminf (p_{n+1} - p_n) < +\\infty \\) (Zhang : \\( H \\le 7 \\cdot 10^{7} \\) ; Maynard, Polymath 8b : \\( H \\le 246 \\)).",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 2013,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e14012",
+          "vers": "Y20UNB",
+          "kind": "appartient",
+          "theorem": "Les écarts entre premiers sont non bornés",
+          "statement": "Pour tout \\( m \\ge 2 \\), les entiers \\( m!+2, \\dots, m!+m \\) sont composés : il existe donc des écarts \\( p_{n+1} - p_n \\ge m-1 \\) arbitrairement grands.",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e91018",
+          "vers": "Y20UNB",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : suite non écart",
+          "statement": "Une suite réelle non bornée n'est pas forcément la suite des écarts entre premiers.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "aₙ = n : les écarts valent 1, 2, 2, 4, …, le troisième vaut 2 ≠ 3."
+        }
+      ]
+    },
+    {
+      "id": "Y20PN",
+      "label": "La suite des nombres premiers",
+      "latex": "(p_n)_{n\\ge1}",
+      "base": "BR1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La suite croissante (p_n) de tous les nombres premiers, considérée comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14015",
+          "vers": "Y20EQN",
+          "kind": "appartient",
+          "theorem": "Théorème des nombres premiers, forme p_n ~ n ln n",
+          "statement": "Le n-ième nombre premier vérifie \\( p_n \\sim n \\ln n \\) quand \\( n \\to +\\infty \\) ; c'est une reformulation du théorème des nombres premiers \\( \\pi(x) \\sim x/\\ln x \\).",
+          "depth": "fondamental",
+          "origine": "inclusion",
+          "annee": 1896,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e90227",
+          "vers": "Y20EQN",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : suite des nombres premiers",
+          "statement": "Il existe une suite équivalente à n ln n qui n'est pas la suite des nombres premiers.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "a_n = n ln n : a₂ = 2 ln 2 n'est pas un nombre premier."
+        }
+      ]
+    },
+    {
+      "id": "Y20PI",
+      "label": "La fonction de comptage des nombres premiers π",
+      "latex": "\\pi(x)=\\#\\{p\\le x\\}",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction π(x) qui compte les nombres premiers inférieurs ou égaux à x.",
+      "relations": [
+        {
+          "id": "e14017",
+          "vers": "Y20EQ",
+          "kind": "appartient",
+          "theorem": "Théorème des nombres premiers (Hadamard et de la Vallée Poussin, 1896)",
+          "statement": "On a \\( \\pi(x) \\sim x/\\ln x \\) quand \\( x \\to +\\infty \\).",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1896,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e14021",
+          "vers": "Y20RHE",
+          "kind": "conjecture",
+          "theorem": "Hypothèse de Riemann, forme de von Koch (1901)",
+          "statement": "L'hypothèse de Riemann est équivalente à \\( \\pi(x) = \\mathrm{li}(x) + O(\\sqrt{x}\\,\\ln x) \\) quand \\( x \\to +\\infty \\) ; l'énoncé est ouvert.",
+          "depth": "profond",
+          "origine": "conjecture",
+          "annee": 1901,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e30385",
+          "vers": "TCX1",
+          "kind": "appartient",
+          "theorem": "Théorème de Tchebychev (ordre de grandeur de π, 1852)",
+          "statement": "Il existe des constantes strictement positives a et b avec, pour tout x au moins égal à 2 : a x/ln x ≤ π(x) ≤ b x/ln x. Avant le théorème des nombres premiers, Tchebychev encadre la fonction de comptage à constantes près.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1852,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y20THC",
+      "label": "La fonction θ de Tchebychev",
+      "latex": "\\theta(x)=\\sum_{p\\le x}\\ln p",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction θ(x), somme des logarithmes des nombres premiers inférieurs ou égaux à x.",
+      "relations": [
+        {
+          "id": "e14019",
+          "vers": "Y20ETX",
+          "kind": "appartient",
+          "theorem": "Théorème des nombres premiers, forme θ(x) ~ x",
+          "statement": "La première fonction de Tchebychev vérifie \\( \\theta(x) \\sim x \\) quand \\( x \\to +\\infty \\) ; c'est une forme équivalente du théorème des nombres premiers.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1896,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y20PSI",
+      "label": "La fonction ψ de Tchebychev",
+      "latex": "\\psi(x)=\\sum_{p^k\\le x}\\ln p",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction ψ(x), somme de ln p sur les puissances de nombres premiers p^k ≤ x (k ≥ 1).",
+      "relations": [
+        {
+          "id": "e14018",
+          "vers": "Y20ETX",
+          "kind": "appartient",
+          "theorem": "Théorème des nombres premiers, forme ψ(x) ~ x",
+          "statement": "La seconde fonction de Tchebychev vérifie \\( \\psi(x) \\sim x \\) quand \\( x \\to +\\infty \\) ; c'est une forme équivalente du théorème des nombres premiers.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1896,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y20SLP",
+      "label": "La fonction x ↦ somme des (ln p)/p sur les premiers p ≤ x",
+      "latex": "x\\mapsto\\sum_{p\\le x}\\frac{\\ln p}{p}",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction x ↦ Σ_{p ≤ x} (ln p)/p (nulle pour x < 2) de la première formule de Mertens.",
+      "relations": [
+        {
+          "id": "e14024",
+          "vers": "Y20MT1",
+          "kind": "appartient",
+          "theorem": "Première formule de Mertens (1874)",
+          "statement": "On a \\( \\sum_{p \\le x} \\tfrac{\\ln p}{p} = \\ln x + O(1) \\) pour \\( x \\ge 2 \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1874,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y20SIP",
+      "label": "La fonction x ↦ somme des inverses des premiers p ≤ x",
+      "latex": "x\\mapsto\\sum_{p\\le x}\\frac1p",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction x ↦ Σ_{p ≤ x} 1/p (nulle pour x < 2) de la deuxième formule de Mertens.",
+      "relations": [
+        {
+          "id": "e14025",
+          "vers": "Y20MCV",
+          "kind": "appartient",
+          "theorem": "Deuxième formule de Mertens (1874)",
+          "statement": "Il existe une constante M (de Meissel-Mertens) telle que \\( \\sum_{p \\le x} \\tfrac{1}{p} = \\ln\\ln x + M + O(1/\\ln x) \\) ; en particulier \\( \\sum_{p \\le x} 1/p - \\ln\\ln x \\to M \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1874,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y20PRD",
+      "label": "La fonction x ↦ produit des (1 − 1/p)^{-1} sur les premiers p ≤ x",
+      "latex": "x\\mapsto\\prod_{p\\le x}\\Big(1-\\frac1p\\Big)^{-1}",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction x ↦ Π_{p ≤ x} (1 − 1/p)^{-1} (égale à 1 pour x < 2) de la troisième formule de Mertens.",
+      "relations": [
+        {
+          "id": "e14026",
+          "vers": "Y20MT3",
+          "kind": "appartient",
+          "theorem": "Troisième formule de Mertens (1874)",
+          "statement": "On a \\( \\prod_{p \\le x} (1 - 1/p)^{-1} \\sim e^{\\gamma} \\ln x \\) quand \\( x \\to +\\infty \\), où \\( \\gamma \\) est la constante d'Euler.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1874,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e91022",
+          "vers": "Y20MT3",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : en escalier",
+          "statement": "Une fonction équivalente à e^γ ln x n'est pas forcément un produit de Mertens.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "f(x) = e^γ ln x pour x ≥ 1 et f(x) = 0 sinon : f(x) ~ e^γ ln x en +∞, donc f ∈ Y20MT3, mais f est strictement croissante sur [2, 3], alors que le produit de Mertens est constant sur [2, 3[ (f(2) ≠ f(5/2))."
+        }
+      ]
+    },
+    {
+      "id": "Y20DSM",
+      "label": "La fonction sommatoire du nombre de diviseurs",
+      "latex": "x\\mapsto\\sum_{n\\le x} d(n)",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction x ↦ Σ_{1 ≤ n ≤ x} d(n), où d(n) est le nombre de diviseurs positifs de n.",
+      "relations": [
+        {
+          "id": "e14027",
+          "vers": "Y20XLX",
+          "kind": "appartient",
+          "theorem": "Problème des diviseurs de Dirichlet (1849)",
+          "statement": "On a \\( \\sum_{n \\le x} d(n) = x \\ln x + (2\\gamma - 1)x + O(\\sqrt{x}) \\), donc \\( \\sum_{n \\le x} d(n) \\sim x \\ln x \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1849,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e90010",
+          "vers": "Y20XLX",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : fonction sommatoire des diviseurs",
+          "statement": "Il existe une fonction équivalente à x ln x qui n'est pas la fonction sommatoire de d(n).",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "f(x) = x ln x pour x > 0, f(x) = 0 sinon : f(x) ~ x ln x en +∞, donc f est dans Y20XLX. Mais la fonction sommatoire D(x) = Σ_{n≤x} d(n) est constante égale à 1 sur [1,2[, alors que f(1) = 0 et f(3/2) = (3/2) ln(3/2) > 0 : f n'est pas constante sur [1,2[, donc f ≠ D."
+        }
+      ]
+    },
+    {
+      "id": "Y20PHS",
+      "label": "La fonction sommatoire de l'indicatrice d'Euler",
+      "latex": "x\\mapsto\\sum_{n\\le x}\\varphi(n)",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction x ↦ Σ_{1 ≤ n ≤ x} φ(n), où φ est l'indicatrice d'Euler.",
+      "relations": [
+        {
+          "id": "e14028",
+          "vers": "Y20E3",
+          "kind": "appartient",
+          "theorem": "Ordre moyen de l'indicatrice d'Euler (Mertens, 1874)",
+          "statement": "On a \\( \\sum_{n \\le x} \\varphi(n) = \\tfrac{3}{\\pi^{2}} x^{2} + O(x \\ln x) \\), donc \\( \\sum_{n \\le x} \\varphi(n) \\sim 3x^{2}/\\pi^{2} \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1874,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y20PLI",
+      "label": "La fonction π(x) − li(x)",
+      "latex": "\\pi(x)-\\operatorname{li}(x)",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "L'écart entre le nombre de premiers inférieurs à x et le logarithme intégral (prolongé par 0 avant 2).",
+      "relations": [
+        {
+          "id": "e14029",
+          "vers": "Y20SGN",
+          "kind": "appartient",
+          "theorem": "Théorème de Littlewood (1914)",
+          "statement": "La différence \\( \\pi(x) - \\mathrm{li}(x) \\) change de signe une infinité de fois : elle prend des valeurs strictement positives et strictement négatives en des points arbitrairement grands.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1914,
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y20ZETA",
+      "label": "La fonction zêta de Riemann",
+      "latex": "\\zeta",
+      "base": "MER1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le prolongement analytique ζ à ℂ privé de 1 de la série de Dirichlet Σ n^{-s}, considéré comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14030",
+          "vers": "Y20FM1",
+          "kind": "appartient",
+          "theorem": "Prolongement méromorphe de la fonction zêta (Riemann, 1859)",
+          "statement": "La fonction \\( \\zeta(s) = \\sum n^{-s} \\) se prolonge analytiquement à \\( \\mathbb{C} \\setminus \\{1\\} \\) ; son unique pôle est en 1, simple, de résidu 1.",
+          "depth": "fondamental",
+          "origine": "inclusion",
+          "annee": 1859,
+          "domain": "analyse complexe"
+        },
+        {
+          "id": "e14034",
+          "vers": "Y20NZ",
+          "kind": "appartient",
+          "theorem": "Non-annulation de ζ sur la droite Re s = 1 (Hadamard, de la Vallée Poussin, 1896)",
+          "statement": "Pour tout réel t, \\( \\zeta(1+it) \\ne 0 \\) (et ζ a un pôle en 1) ; c'est le résultat clé de la preuve analytique du théorème des nombres premiers.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1896,
+          "domain": "analyse complexe"
+        }
+      ]
+    },
+    {
+      "id": "Y20XI",
+      "label": "La fonction ξ de Riemann",
+      "latex": "\\xi",
+      "base": "X2",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction ξ(s) = ½ s(s−1) π^{-s/2} Γ(s/2) ζ(s), prolongée en une fonction entière.",
+      "relations": [
+        {
+          "id": "e14032",
+          "vers": "Y20SYM",
+          "kind": "appartient",
+          "theorem": "Équation fonctionnelle de Riemann (1859)",
+          "statement": "La fonction \\( \\xi(s) = \\tfrac{1}{2} s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s) \\) est entière et vérifie \\( \\xi(s) = \\xi(1-s) \\) pour tout \\( s \\in \\mathbb{C} \\).",
+          "depth": "fondamental",
+          "origine": "inclusion",
+          "annee": 1859,
+          "domain": "analyse complexe"
+        },
+        {
+          "id": "e14033",
+          "vers": "HFD1",
+          "kind": "appartient",
+          "theorem": "La fonction ξ est entière d'ordre 1",
+          "statement": "La fonction \\( \\xi \\) est entière et vérifie \\( |\\xi(s)| \\le e^{|s|^{\\rho}} \\) pour \\( |s| \\) grand et tout \\( \\rho > 1 \\) : c'est une fonction entière d'ordre fini (égal à 1), ce qui permet d'appliquer la factorisation de Hadamard.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "analyse complexe"
+        },
+        {
+          "id": "e90910",
+          "vers": "HFD1",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : e^z n'est pas la fonction ξ",
+          "statement": "Une fonction entière d'ordre fini n'est pas forcément la fonction ξ de Riemann.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "analyse complexe",
+          "counterexample": "f(z) = e^z : entière d'ordre 1, mais e⁰ = 1 ≠ 1/2 = ξ(0)."
+        }
+      ]
+    },
+    {
+      "id": "Y20MOB",
+      "label": "La fonction de Möbius",
+      "latex": "\\mu",
+      "base": "ARFN",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction de Möbius μ (μ(n) = 0 si n a un facteur carré, (−1)^k si n est produit de k premiers distincts), considérée comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14047",
+          "vers": "Y20MULT",
+          "kind": "appartient",
+          "theorem": "La fonction de Möbius est multiplicative",
+          "statement": "On a \\( \\mu(1) = 1 \\) et \\( \\mu(mn) = \\mu(m)\\mu(n) \\) pour m, n premiers entre eux.",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e43703",
+          "vers": "P037A",
+          "kind": "n_appartient_pas",
+          "theorem": "La fonction de Möbius n'est pas de carré sommable",
+          "statement": "La fonction de Möbius n'est pas de carré sommable : \\( \\sum_{n} \\mu(n)^2 = +\\infty \\), car les entiers sans facteur carré ont pour densité \\( 6/\\pi^2 > 0 \\).",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "μ : μ(n)² = 1 pour tout n sans facteur carré, ensemble de densité 6/π² > 0 ; donc \\( \\sum_n \\mu(n)^2 = +\\infty \\), et μ n'est pas dans P037A."
+        },
+        {
+          "id": "e43706",
+          "vers": "Y20MS",
+          "kind": "n_appartient_pas",
+          "theorem": "La fonction de Möbius n'est pas sommable",
+          "statement": "La fonction de Möbius n'est pas sommable : \\( \\sum_{n} |\\mu(n)| = +\\infty \\), car les entiers sans facteur carré ont pour densité \\( 6/\\pi^2 \\).",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "μ : |μ(n)| = 1 pour tout n sans facteur carré, ensemble de densité 6/π² ; donc \\( \\sum_n |\\mu(n)| = +\\infty \\)."
+        },
+        {
+          "id": "e43711",
+          "vers": "P037C",
+          "kind": "appartient",
+          "theorem": "La fonction de Möbius vérifie la borne de Ramanujan",
+          "statement": "Pour tout nombre premier \\( p \\), \\( |\\mu(p)| = 1 \\le 2\\sqrt{p} \\) : la fonction de Möbius, multiplicative, vérifie la borne \\( |f(p)| \\le 2\\sqrt{p} \\).",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e43721",
+          "vers": "P037B",
+          "kind": "appartient",
+          "theorem": "La fonction de Möbius est entière et multiplicative",
+          "statement": "La fonction de Möbius prend ses valeurs dans \\( \\{-1, 0, 1\\} \\subset \\mathbb{Z} \\) et est multiplicative : \\( \\mu(mn) = \\mu(m)\\mu(n) \\) pour \\( m \\wedge n = 1 \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e43728",
+          "vers": "Y20NZ1",
+          "kind": "n_appartient_pas",
+          "theorem": "La série de Möbius sur n a une somme nulle",
+          "statement": "La série \\( \\sum_{n} \\mu(n)/n \\) converge et sa somme vaut \\( 0 \\) (fait équivalent au théorème des nombres premiers) : la somme est nulle, donc \\( \\mu \\) n'est pas dans Y20NZ1.",
+          "depth": "profond",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "μ : \\( \\sum_{n} \\mu(n)/n = 0 \\) (équivalence avec le théorème des nombres premiers), donc μ n'est pas dans Y20NZ1."
+        },
+        {
+          "id": "e43729",
+          "vers": "Y20SDC",
+          "kind": "appartient",
+          "theorem": "Convergence de la série de Möbius sur n",
+          "statement": "La série \\( \\sum_{n} \\mu(n)/n \\) converge, ce qui est une conséquence du théorème des nombres premiers.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e43740",
+          "vers": "P037C",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : la fonction de Möbius est un cas particulier de P037C",
+          "statement": "La fonction constante \\( 1 \\) est multiplicative et vérifie \\( |1| \\le 2\\sqrt{p} \\) pour tout premier \\( p \\), mais elle n'est pas la fonction de Möbius.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "f ≡ 1 : dans P037C car 1 ≤ 2√p ; f(2) = 1 ≠ −1 = μ(2), donc f n'est pas dans Y20MOB."
+        },
+        {
+          "id": "e43747",
+          "vers": "P037B",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : la fonction de Möbius dans P037B",
+          "statement": "L'indicatrice d'Euler est multiplicative à valeurs entières, mais n'est pas la fonction de Möbius.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "f = φ : dans P037B ; φ(3) = 2 ≠ −1 = μ(3), donc φ n'est pas dans Y20MOB."
+        }
+      ]
+    },
+    {
+      "id": "Y20PHI",
+      "label": "La fonction indicatrice d'Euler",
+      "latex": "\\varphi",
+      "base": "ARFN",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction φ(n) = nombre d'entiers de [1, n] premiers à n, considérée comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14048",
+          "vers": "Y20MULT",
+          "kind": "appartient",
+          "theorem": "L'indicatrice d'Euler est multiplicative",
+          "statement": "On a \\( \\varphi(1) = 1 \\) et \\( \\varphi(mn) = \\varphi(m)\\varphi(n) \\) pour m, n premiers entre eux (lemme chinois).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e43704",
+          "vers": "P037A",
+          "kind": "n_appartient_pas",
+          "theorem": "L'indicatrice d'Euler n'est pas de carré sommable",
+          "statement": "\\( \\varphi(n) \\ge 1 \\) pour tout \\( n \\ge 1 \\), donc \\( \\sum_n \\varphi(n)^2 = +\\infty \\) : l'indicatrice d'Euler n'est pas de carré sommable.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "φ(n) ≥ 1 pour tout n, donc \\( \\sum_n \\varphi(n)^2 = +\\infty \\) ; φ n'est pas dans P037A."
+        },
+        {
+          "id": "e43707",
+          "vers": "Y20MS",
+          "kind": "n_appartient_pas",
+          "theorem": "L'indicatrice d'Euler n'est pas sommable",
+          "statement": "\\( \\varphi(n) \\ge 1 \\) pour tout \\( n \\), donc \\( \\sum_n |\\varphi(n)| = +\\infty \\) : l'indicatrice d'Euler n'est pas sommable.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "φ(n) ≥ 1 pour tout n, donc \\( \\sum_n \\varphi(n) = +\\infty \\)."
+        },
+        {
+          "id": "e43714",
+          "vers": "P037C",
+          "kind": "n_appartient_pas",
+          "theorem": "L'indicatrice d'Euler ne vérifie pas la borne de Ramanujan",
+          "statement": "L'indicatrice d'Euler ne vérifie pas la borne \\( |f(p)| \\le 2\\sqrt{p} \\) : pour \\( p = 7 \\), \\( \\varphi(7) = 6 > 2\\sqrt{7} \\approx 5{,}29 \\).",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "φ(7) = 6 > 2√7 ≈ 5,29 : φ est multiplicative, mais n'est pas dans P037C."
+        },
+        {
+          "id": "e43722",
+          "vers": "P037B",
+          "kind": "appartient",
+          "theorem": "L'indicatrice d'Euler est entière et multiplicative",
+          "statement": "L'indicatrice d'Euler prend des valeurs entières et est multiplicative : \\( \\varphi(mn) = \\varphi(m)\\varphi(n) \\) pour \\( m \\wedge n = 1 \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e43730",
+          "vers": "Y20SDC",
+          "kind": "n_appartient_pas",
+          "theorem": "Série de l'indicatrice d'Euler sur n divergente",
+          "statement": "On a \\( \\sum_{n \\le x} \\varphi(n)/n \\sim \\frac{6}{\\pi^2}\\, x \\) : la série \\( \\sum_{n} \\varphi(n)/n \\) diverge.",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "φ : \\( \\sum_{n \\le x} \\varphi(n)/n \\sim 6x/\\pi^2 \\to +\\infty \\), donc la série diverge et φ n'est pas dans Y20SDC."
+        },
+        {
+          "id": "e90433",
+          "vers": "P037B",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : fonction de Möbius",
+          "statement": "Une fonction arithmétique multiplicative à valeurs entières n'est pas forcément l'indicatrice d'Euler.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "théorie des nombres",
+          "counterexample": "La fonction de Möbius μ est multiplicative et à valeurs entières, mais μ(2) = −1 ≠ 1 = φ(2) : μ n'est pas dans Y20PHI."
+        }
+      ]
+    },
+    {
+      "id": "Y20ZZ",
+      "label": "L'ensemble des zéros non triviaux de la fonction zêta",
+      "latex": "\\{\\rho : \\zeta(\\rho)=0,\\ 0<\\operatorname{Re}\\rho<1\\}",
+      "base": "Y20PC",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La partie de ℂ formée des zéros de ζ autres que les entiers pairs strictement négatifs, considérée comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14052",
+          "vers": "Y20BAND",
+          "kind": "appartient",
+          "theorem": "Les zéros non triviaux de ζ sont dans la bande critique",
+          "statement": "Tout zéro de \\( \\zeta \\) autre que les entiers pairs strictement négatifs vérifie \\( 0 < \\operatorname{Re} s < 1 \\) (non-annulation sur \\( \\operatorname{Re} s = 1 \\) puis équation fonctionnelle).",
+          "depth": "profond",
+          "origine": "inclusion",
+          "domain": "analyse complexe"
+        },
+        {
+          "id": "e14053",
+          "vers": "Y20INFC",
+          "kind": "appartient",
+          "theorem": "Théorème de Hardy (1914)",
+          "statement": "La fonction zêta de Riemann a une infinité de zéros sur la droite critique \\( \\operatorname{Re} s = 1/2 \\).",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1914,
+          "domain": "analyse complexe"
+        },
+        {
+          "id": "e14054",
+          "vers": "Y20SYMZ",
+          "kind": "appartient",
+          "theorem": "Symétries de l'ensemble des zéros non triviaux",
+          "statement": "Si s est un zéro non trivial de \\( \\zeta \\), alors \\( 1 - s \\) et \\( \\bar{s} \\) le sont aussi (équation fonctionnelle de \\( \\xi \\) et relation \\( \\zeta(\\bar{s}) = \\overline{\\zeta(s)} \\)).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "analyse complexe"
+        },
+        {
+          "id": "e14055",
+          "vers": "Y20CRL",
+          "kind": "conjecture",
+          "theorem": "Hypothèse de Riemann (1859)",
+          "statement": "Tous les zéros non triviaux de la fonction zêta de Riemann ont pour partie réelle \\( 1/2 \\) ; l'énoncé est ouvert.",
+          "depth": "profond",
+          "origine": "conjecture",
+          "annee": 1859,
+          "domain": "analyse complexe"
+        },
+        {
+          "id": "e14057",
+          "vers": "Y20DISC",
+          "kind": "appartient",
+          "theorem": "Les zéros non triviaux de ζ forment une partie fermée discrète",
+          "statement": "La fonction \\( \\zeta \\) n'est pas identiquement nulle et a un pôle en 1 : ses zéros sont isolés et ne s'accumulent en aucun point de \\( \\mathbb{C} \\), donc forment une partie fermée discrète de \\( \\mathbb{C} \\).",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "analyse complexe"
+        }
+      ]
+    },
+    {
+      "id": "Y20ZE3",
+      "label": "La constante d'Apéry ζ(3)",
+      "latex": "\\zeta(3)",
+      "base": "REEL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le réel ζ(3) = Σ 1/n³, considéré comme un unique objet.",
+      "relations": [
+        {
+          "id": "e14060",
+          "vers": "Y20IRR",
+          "kind": "appartient",
+          "theorem": "Irrationalité de ζ(3) (Apéry, 1978)",
+          "statement": "Le nombre \\( \\zeta(3) = \\sum 1/n^{3} \\) est irrationnel.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1978,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e14466",
+          "vers": "TRS",
+          "kind": "conjecture",
+          "theorem": "Transcendance conjecturée de ζ(3)",
+          "statement": "On conjecture que \\(\\zeta(3)\\) est transcendant ; le problème est ouvert.",
+          "depth": "profond",
+          "origine": "conjecture",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e90203",
+          "vers": "Y20IRR",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : irrationalité de ζ(3)",
+          "statement": "Il existe un nombre irrationnel différent de ζ(3).",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "arithmétique",
+          "counterexample": "√2 est irrationnel, et √2 ≈ 1,414 ≠ ζ(3) ≈ 1,202."
+        }
+      ]
+    },
+    {
+      "id": "Y23SN3",
+      "label": "L'entier 3",
+      "latex": "3",
+      "base": "ZENT",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "L'ensemble réduit à l'entier 3.",
+      "relations": [
+        {
+          "id": "e14669",
+          "vers": "Y23MB1",
+          "kind": "unique",
+          "theorem": "Équation de Bachet y² = x³ − 2 (Fermat, Euler)",
+          "statement": "Les solutions entières de \\(y^2=x^3-2\\) sont exactement \\((3,\\pm5)\\) : le seul entier \\(x\\) tel que \\(x^3-2\\) soit un carré est 3.",
+          "depth": "classique",
+          "origine": "equivalence",
+          "domain": "théorie algébrique des nombres"
+        },
+        {
+          "id": "e14670",
+          "vers": "ZENT",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "Le singleton {3} est une partie de ℤ.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y23S8",
+      "label": "L'entier 8",
+      "latex": "8",
+      "base": "A1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "L'ensemble réduit à l'entier 8.",
+      "relations": [
+        {
+          "id": "e14678",
+          "vers": "Y23CP",
+          "kind": "unique",
+          "theorem": "Conjecture de Catalan, théorème de Mihăilescu (2002)",
+          "statement": "Les seules puissances parfaites consécutives (bases et exposants au moins 2) sont 8 et 9 : \\(x^a-y^b=1\\) n'a pour seule solution que \\(3^2-2^3=1\\).",
+          "depth": "profond",
+          "origine": "equivalence",
+          "annee": 2002,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e14679",
+          "vers": "A1",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "Le singleton {8} est une partie de ℕ*.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y22E",
+      "label": "Le nombre e",
+      "latex": "e",
+      "base": "REEL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le singleton formé de la base des logarithmes népériens.",
+      "relations": [
+        {
+          "id": "e14416",
+          "vers": "Y22ROT",
+          "kind": "appartient",
+          "theorem": "Mesure d'irrationalité de e (Euler)",
+          "statement": "Le développement \\(e=[2;1,2,1,1,4,1,1,6,\\ldots]\\) a des quotients partiels \\(a_n=O(n)\\), d'où \\(|e-p/q|\\ge q^{-2-\\varepsilon}\\) pour \\(q\\) assez grand : e est de type Roth.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1737,
+          "domain": "approximation diophantienne"
+        },
+        {
+          "id": "e14455",
+          "vers": "TRS",
+          "kind": "appartient",
+          "theorem": "Transcendance de e (Hermite, 1873)",
+          "statement": "Le nombre e n'est racine d'aucun polynôme entier non nul.",
+          "depth": "fondamental",
+          "origine": "inclusion",
+          "annee": 1873,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e90718",
+          "vers": "Y22ROT",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : irrationnel de type Roth",
+          "statement": "Un irrationnel de type Roth n'est pas forcément égal à \\(e\\).",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des nombres",
+          "counterexample": "\\(\\sqrt{2}\\) : irrationnel algébrique, donc de type Roth (théorème de Roth), mais \\(\\sqrt{2} \\ne e\\)."
+        }
+      ]
+    },
+    {
+      "id": "Y22PI",
+      "label": "Le nombre π",
+      "latex": "\\pi",
+      "base": "REEL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le singleton formé du rapport de la circonférence au diamètre.",
+      "relations": [
+        {
+          "id": "e14456",
+          "vers": "TRS",
+          "kind": "appartient",
+          "theorem": "Transcendance de π (Lindemann, 1882)",
+          "statement": "Le nombre π est transcendant ; en particulier la quadrature du cercle est impossible à la règle et au compas.",
+          "depth": "fondamental",
+          "origine": "inclusion",
+          "annee": 1882,
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e14457",
+          "vers": "LIO",
+          "kind": "n_appartient_pas",
+          "theorem": "π n'est pas un nombre de Liouville (Mahler, 1953)",
+          "statement": "Avec la définition usuelle (dénominateur \\(q\\ge2\\)), \\(\\pi\\) n'est pas un nombre de Liouville : Mahler (1953) a montré \\(|\\pi-p/q|>q^{-42}\\) pour \\(q\\) assez grand, donc la mesure d'irrationalité de \\(\\pi\\) est finie. La propriété de l'ensemble des nombres de Liouville doit porter sur \\(p/q\\) avec \\(q\\ge2\\).",
+          "depth": "profond",
+          "origine": "disjoint",
+          "annee": 1953,
+          "domain": "approximation diophantienne"
+        }
+      ]
+    },
+    {
+      "id": "Y22CHA",
+      "label": "La constante de Champernowne en base 10",
+      "latex": "0{,}123456789101112\\ldots",
+      "base": "REEL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le nombre dont le développement décimal concatène les entiers naturels successifs : 0,123456789101112…",
+      "relations": [
+        {
+          "id": "e14437",
+          "vers": "Y22NR10",
+          "kind": "appartient",
+          "theorem": "Théorème de Champernowne (1933)",
+          "statement": "La constante \\(0{,}123456789101112\\ldots\\) obtenue en concaténant les entiers est normale en base 10.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1933,
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e14438",
+          "vers": "TRS",
+          "kind": "appartient",
+          "theorem": "Transcendance de la constante de Champernowne (Mahler, 1937)",
+          "statement": "La constante de Champernowne en base 10 est transcendante.",
+          "depth": "profond",
+          "origine": "inclusion",
+          "annee": 1937,
+          "domain": "théorie des nombres"
+        }
+      ]
+    },
+    {
+      "id": "Y19T3E",
+      "label": "Le nombre premier 3",
+      "latex": "3",
+      "base": "A2",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Singleton formé du premier 3.",
+      "relations": [
+        {
+          "id": "e13826",
+          "vers": "Y19M1PR",
+          "kind": "unique",
+          "theorem": "−1 racine primitive",
+          "statement": "Un premier impair p a −1 pour racine primitive si et seulement si p = 3.",
+          "depth": "facile",
+          "origine": "equivalence",
+          "domain": "arithmétique"
+        },
+        {
+          "id": "e13870",
+          "vers": "A2",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "« Le nombre premier 3 » : toujours un nombre premier.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "arithmétique"
+        }
+      ]
+    },
+    {
+      "id": "Y24ZERO",
+      "label": "La fonction nulle sur le demi-plan de Poincaré",
+      "latex": "0",
+      "base": "Y24HH",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Collection réduite à la seule fonction identiquement nulle sur ℍ.",
+      "relations": [
+        {
+          "id": "e14804",
+          "vers": "Y24CST",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "La fonction nulle est constante.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "analyse complexe"
+        },
+        {
+          "id": "e14827",
+          "vers": "Y24ODD",
+          "kind": "unique",
+          "theorem": "Pas de forme modulaire non nulle de poids impair",
+          "statement": "Une forme modulaire de poids impair pour SL₂(ℤ) est nulle : l'élément −I de SL₂(ℤ) agit trivialement sur ℍ et impose f(z) = (−1)^k f(z). Réciproquement la fonction nulle est de tout poids.",
+          "depth": "facile",
+          "origine": "equivalence",
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e14828",
+          "vers": "Y24NEG",
+          "kind": "unique",
+          "theorem": "Annulation en poids négatif",
+          "statement": "Une forme modulaire de poids k < 0 pour SL₂(ℤ) est nulle : par la formule des valences, une forme non nulle de poids k a un nombre de zéros (comptés avec pondération) égal à k/12, donc k ≥ 0.",
+          "depth": "classique",
+          "origine": "equivalence",
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e14829",
+          "vers": "Y24W2",
+          "kind": "unique",
+          "theorem": "Il n'y a pas de forme modulaire de poids 2 pour SL₂(ℤ)",
+          "statement": "L'espace M₂(SL₂(ℤ)) est nul : par la formule des valences, une forme non nulle de poids 2 aurait k/12 = 1/6 comme total de zéros pondérés, ce qui est impossible puisque les pondérations en i et ρ valent 1/2 et 1/3 et que les autres zéros comptent pour des entiers.",
+          "depth": "classique",
+          "origine": "equivalence",
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e14834",
+          "vers": "Y24SLOW",
+          "kind": "unique",
+          "theorem": "Annulation des formes paraboliques de poids petit",
+          "statement": "Toute forme parabolique de poids entier k ≤ 11 pour SL₂(ℤ) est nulle : en poids impair ou négatif il n'y a que 0, en poids 0 les constantes paraboliques sont nulles, M₂ = 0, et pour k ∈ {4, 6, 8, 10} on a dim M_k = 1 avec M_k engendré par une série d'Eisenstein non parabolique.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e14835",
+          "vers": "Y24S14",
+          "kind": "unique",
+          "theorem": "S₁₄(SL₂(ℤ)) = 0",
+          "statement": "Il n'y a pas de forme parabolique non nulle de poids 14 pour SL₂(ℤ) : M₁₄ est de dimension 1, engendré par G₄²G₆ dont le terme constant est non nul.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des nombres"
+        }
+      ]
+    },
+    {
+      "id": "Y24DELTA",
+      "label": "Le discriminant Δ de Ramanujan",
+      "latex": "\\Delta",
+      "base": "Y24HH",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction Δ(z) = q ∏ (1 − q^n)^{24} = Σ τ(n) q^n, avec q = e^{2iπz}.",
+      "relations": [
+        {
+          "id": "e14839",
+          "vers": "Y24S12",
+          "kind": "appartient",
+          "theorem": "Δ est une forme parabolique de poids 12",
+          "statement": "La fonction Δ(z) = q ∏ (1 − q^n)^{24} est une forme parabolique de poids 12 pour SL₂(ℤ) : c'est la combinaison (g₂³ − 27g₃²) normalisée, nulle à l'infini avec Δ = q + O(q²).",
+          "depth": "fondamental",
+          "origine": "inclusion",
+          "annee": 1916,
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e14840",
+          "vers": "Y24HH0",
+          "kind": "appartient",
+          "theorem": "Δ ne s'annule pas sur ℍ",
+          "statement": "Δ(z) = q ∏ (1 − q^n)^{24} ne s'annule en aucun point de ℍ : le produit infini converge absolument avec |q| < 1 et aucun facteur n'est nul.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e14842",
+          "vers": "Y24NEW",
+          "kind": "appartient",
+          "theorem": "Δ est une forme nouvelle de niveau 1",
+          "statement": "Δ est l'unique forme parabolique normalisée de poids 12 pour SL₂(ℤ) ; elle est propre pour tous les opérateurs de Hecke et, le niveau valant 1, nouvelle.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e90828",
+          "vers": "Y24NEW",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : forme nouvelle de niveau 1",
+          "statement": "Une forme nouvelle de niveau \\(N\\) n'est pas forcément la fonction \\(\\Delta\\).",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des nombres",
+          "counterexample": "\\(\\eta(z)^2\\eta(11z)^2 = q - 2q^2 - \\cdots\\), nouvelle de niveau \\(11\\) et de poids \\(2\\) : son coefficient de \\(q^2\\) vaut \\(-2\\), contre \\(-24\\) pour \\(\\Delta\\)."
+        }
+      ]
+    },
+    {
+      "id": "Y24JINV",
+      "label": "L'invariant modulaire j",
+      "latex": "j",
+      "base": "Y24FMOD",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La fonction j = 1728 g₂³/Δ, de développement q^{-1} + 744 + 196884 q + ⋯.",
+      "relations": [
+        {
+          "id": "e14846",
+          "vers": "Y24HMOD",
+          "kind": "appartient",
+          "theorem": "j est une fonction modulaire holomorphe à pôle simple à l'infini",
+          "statement": "L'invariant j = 1728 g₂³/Δ est holomorphe sur ℍ (Δ ne s'annule pas), SL₂(ℤ)-invariant, avec un pôle simple à l'infini : j = q^{-1} + 744 + ⋯.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des nombres"
+        }
+      ]
+    },
+    {
+      "id": "Y24TAU",
+      "label": "La fonction τ de Ramanujan",
+      "latex": "\\tau",
+      "base": "ARFN",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La suite des coefficients de Fourier de Δ : τ(1) = 1, τ(2) = −24, τ(3) = 252, τ(4) = −1472.",
+      "relations": [
+        {
+          "id": "e14869",
+          "vers": "Y24COEF",
+          "kind": "appartient",
+          "theorem": "Multiplicativité de τ (Mordell, Hecke)",
+          "statement": "La suite τ est celle des coefficients de la forme nouvelle Δ ; en particulier τ(mn) = τ(m)τ(n) pour m ∧ n = 1 et τ(p^{r+1}) = τ(p)τ(p^r) − p^{11}τ(p^{r−1}) pour p premier.",
+          "depth": "classique",
+          "origine": "inclusion",
+          "annee": 1917,
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e43720",
+          "vers": "P037B",
+          "kind": "appartient",
+          "theorem": "Multiplicativité et intégralité de τ (Mordell, Hecke)",
+          "statement": "La fonction τ est à valeurs entières et multiplicative : \\( \\tau(mn) = \\tau(m)\\tau(n) \\) pour \\( m \\wedge n = 1 \\) (Mordell, Hecke).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des nombres"
+        },
+        {
+          "id": "e43734",
+          "vers": "Y24COEF",
+          "kind": "non_unique",
+          "theorem": "Une forme nouvelle de niveau 11 n'est pas Δ",
+          "statement": "La forme \\( \\eta(z)^2 \\eta(11z)^2 = \\sum_{n} a(n) q^n \\), forme nouvelle de poids 2 et de niveau 11, a \\( a(2) = -2 \\neq -24 = \\tau(2) \\) : sa suite de coefficients n'est pas la suite τ.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "théorie des nombres",
+          "counterexample": "a(2) = −2 pour η(z)²η(11z)² (q − 2q² − q³ + ⋯) : c'est une forme nouvelle, donc dans Y24COEF, mais a(2) ≠ τ(2) = −24, donc elle n'est pas dans Y24TAU."
+        }
+      ]
+    },
+    {
+      "id": "Y27HAR",
+      "label": "La suite harmonique",
+      "latex": "(1/n)_{n\\ge1}",
+      "base": "BR1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "L'unique suite (1/n)_{n≥1}.",
+      "relations": [
+        {
+          "id": "e15427",
+          "vers": "Y27RZ2",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "La suite harmonique est la suite de Riemann d'exposant \\(s = 1\\).",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e15428",
+          "vers": "CZER",
+          "kind": "appartient",
+          "theorem": "La suite harmonique tend vers 0",
+          "statement": "\\(1/n \\to 0\\) : la suite harmonique est un exemple de terme général tendant vers 0 de série divergente.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e40604",
+          "vers": "Y27DD",
+          "kind": "appartient",
+          "theorem": "Divergence de la série harmonique",
+          "statement": "La suite \\((1/n)\\) est décroissante, strictement positive, et sa série \\(\\sum 1/n\\) diverge.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e40605",
+          "vers": "Y27DZ",
+          "kind": "appartient",
+          "theorem": "Suite harmonique de limite nulle",
+          "statement": "La suite \\((1/n)\\) est décroissante et tend vers \\(0\\).",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e40606",
+          "vers": "Y27PRM",
+          "kind": "different_de",
+          "theorem": "Premier terme de la suite harmonique",
+          "statement": "La suite \\((1/n)\\) n'est pas la suite des inverses des nombres premiers : leurs premiers termes diffèrent.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "analyse de séries",
+          "counterexample": "a_1 = 1 pour \\((1/n)\\), alors que \\(1/p_1 = 1/2\\) pour la suite des inverses des nombres premiers."
+        },
+        {
+          "id": "e40613",
+          "vers": "Y27NA0",
+          "kind": "n_appartient_pas",
+          "theorem": "Suite harmonique et produit n·a_n",
+          "statement": "Pour \\(a_n = 1/n\\), on a \\(n a_n = 1\\) : la suite harmonique n'est pas dans la classe des suites telles que \\(n a_n \\to 0\\).",
+          "depth": "immédiat",
+          "origine": "disjoint",
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e40636",
+          "vers": "L2S",
+          "kind": "appartient",
+          "theorem": "Série de Riemann d'exposant 2",
+          "statement": "La suite \\((1/n)\\) est de carré sommable, puisque \\(\\sum 1/n^2\\) converge.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "analyse fonctionnelle"
+        },
+        {
+          "id": "e91112",
+          "vers": "Y27DD",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : pas la suite harmonique",
+          "statement": "Une suite décroissante positive de série divergente n'est pas forcément la suite harmonique.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "analyse de séries",
+          "counterexample": "aₙ = 1/(n + 1) : décroissante, positive, de série divergente, mais a₁ = 1/2 ≠ 1."
+        }
+      ]
+    },
+    {
+      "id": "Y27PRM",
+      "label": "Suite des inverses des nombres premiers",
+      "latex": "(1/p_n)_{n\\ge1}",
+      "base": "BR1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "L'unique suite (1/2, 1/3, 1/5, 1/7, …) des inverses des nombres premiers.",
+      "relations": [
+        {
+          "id": "e15429",
+          "vers": "Y27PDV",
+          "kind": "appartient",
+          "theorem": "Divergence de la série des inverses des nombres premiers (Euler, 1737)",
+          "statement": "La série \\(\\sum_{p \\text{ premier}} 1/p\\) diverge : si elle convergeait, le produit eulérien \\(\\prod_p (1-1/p)^{-1} = \\sum 1/n\\) convergerait.",
+          "depth": "fondamental",
+          "origine": "inclusion",
+          "annee": 1737,
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e40607",
+          "vers": "Y27DD",
+          "kind": "appartient",
+          "theorem": "Divergence de la série des inverses des nombres premiers (Euler, 1737)",
+          "statement": "La suite \\((1/p_n)\\) est strictement décroissante, positive, et \\(\\sum 1/p_n\\) diverge.",
+          "depth": "fondamental",
+          "origine": "inclusion",
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e40608",
+          "vers": "Y27DZ",
+          "kind": "appartient",
+          "theorem": "Inverses des nombres premiers tendant vers 0",
+          "statement": "La suite \\((1/p_n)\\) est décroissante et tend vers \\(0\\), puisque \\(p_n \\to +\\infty\\).",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "analyse de séries"
+        },
+        {
+          "id": "e40637",
+          "vers": "L2S",
+          "kind": "appartient",
+          "theorem": "Inverses des nombres premiers de carré sommable",
+          "statement": "La suite \\((1/p_n)\\) est de carré sommable, car \\(p_n \\ge n+1\\) donne \\(1/p_n^2 \\le 1/(n+1)^2\\).",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "analyse fonctionnelle"
+        },
+        {
+          "id": "e40642",
+          "vers": "Y27PDV",
+          "kind": "non_unique",
+          "theorem": "Divergence sans les inverses des premiers",
+          "statement": "Une suite à termes positifs de série divergente n'est pas forcément la suite des inverses des nombres premiers.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "analyse de séries",
+          "counterexample": "a_n = 1 pour tout \\(n\\) : termes positifs, série divergente, mais \\(a_1 = 1 \\ne 1/2\\)."
+        },
+        {
+          "id": "e90933",
+          "vers": "L2S",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : suite (1/n)",
+          "statement": "Une suite réelle de carré sommable n'est pas forcément la suite des inverses des premiers.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "analyse fonctionnelle",
+          "counterexample": "(1/n) : de carré sommable, mais son premier terme vaut 1 ≠ 1/2."
+        }
+      ]
+    },
+    {
+      "id": "Y28Z0",
+      "label": "Fonction nulle de ℝ dans ℝ",
+      "latex": "0",
+      "base": "F",
+      "verifie": [
+        "NUL"
+      ],
+      "ne_verifie_pas": [],
+      "explication": "Ensemble réduit à la fonction identiquement nulle.",
+      "relations": [
+        {
+          "id": "e15703",
+          "vers": "Y28ACS",
+          "kind": "unique",
+          "theorem": "Une analytique à support compact est nulle",
+          "statement": "Une fonction analytique réelle sur ℝ nulle en dehors d'un compact s'annule sur un ouvert non vide, donc est identiquement nulle par le principe du prolongement analytique sur l'intervalle connexe ℝ.",
+          "depth": "classique",
+          "origine": "equivalence",
+          "domain": "analyse réelle"
+        },
+        {
+          "id": "e15705",
+          "vers": "Y28AZ",
+          "kind": "unique",
+          "theorem": "Principe des zéros isolés",
+          "statement": "Si une fonction analytique \\( f : \\mathbb{R} \\to \\mathbb{R} \\) a un ensemble de zéros admettant un point d'accumulation dans ℝ, alors \\( f \\) est identiquement nulle, car ℝ est connexe.",
+          "depth": "classique",
+          "origine": "equivalence",
+          "domain": "analyse réelle"
+        },
+        {
+          "id": "e15707",
+          "vers": "D7",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "La fonction nulle est constante.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "analyse réelle"
+        },
+        {
+          "id": "e30013",
+          "vers": "APTP",
+          "kind": "appartient",
+          "theorem": "Polynôme nul",
+          "statement": "La fonction nulle est le polynôme trigonométrique généralisé de somme vide (ou \\(a_1=b_1=0\\)).",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "analyse harmonique"
+        },
+        {
+          "id": "e30014",
+          "vers": "APZ",
+          "kind": "unique",
+          "theorem": "Presque périodique tendant vers 0",
+          "statement": "Une fonction presque périodique de Bohr qui tend vers 0 en \\(+\\infty\\) est nulle : si \\(f(x_0)\\ne0\\), les \\(\\varepsilon\\)-presque-périodes (avec \\(\\varepsilon=|f(x_0)|/2\\)) sont relativement denses, donc il y en a d'arbitrairement grandes \\(\\tau\\), avec \\(|f(x_0+\\tau)|\\ge|f(x_0)|/2\\), ce qui contredit \\(f(x)\\to0\\).",
+          "depth": "facile",
+          "origine": "equivalence",
+          "domain": "analyse harmonique"
+        },
+        {
+          "id": "e30015",
+          "vers": "APFZ",
+          "kind": "unique",
+          "theorem": "Théorème d'unicité de Bohr",
+          "statement": "Une fonction presque périodique dont tous les coefficients de Fourier–Bohr \\(a(\\lambda)=\\lim\\frac1{2T}\\int_{-T}^Tf(t)e^{-i\\lambda t}dt\\) sont nuls est identiquement nulle (Bohr, via l'égalité de Parseval \\(M(|f|^2)=\\sum|a(\\lambda)|^2\\)).",
+          "depth": "profond",
+          "origine": "equivalence",
+          "annee": 1925,
+          "domain": "analyse harmonique"
+        },
+        {
+          "id": "e91124",
+          "vers": "D7",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : constante non nulle",
+          "statement": "Une fonction constante n'est pas forcément la fonction nulle.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "analyse réelle",
+          "counterexample": "x ↦ 5."
+        }
+      ],
+      "anciens_ids": [
+        "APNL"
+      ]
+    },
+    {
+      "id": "Y29N01",
+      "label": "Fonction nulle sur [0,1]",
+      "latex": "0\\ \\text{sur } [0,1]",
+      "base": "Y29C01",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le singleton formé de la fonction identiquement nulle sur [0,1].",
+      "relations": [
+        {
+          "id": "e15823",
+          "vers": "Y29ZC",
+          "kind": "unique",
+          "theorem": "Continue positive d'intégrale nulle",
+          "statement": "Une fonction continue positive sur \\([0,1]\\) d'intégrale nulle est identiquement nulle : si \\(f(x_0) > 0\\), alors \\(f \\ge f(x_0)/2\\) sur un intervalle de longueur non nulle, d'où \\(\\int f > 0\\).",
+          "depth": "facile",
+          "origine": "equivalence",
+          "domain": "analyse réelle"
+        },
+        {
+          "id": "e15824",
+          "vers": "Y29MO",
+          "kind": "unique",
+          "theorem": "Une continue de moments nuls est nulle",
+          "statement": "Si \\(f\\) est continue sur \\([0,1]\\) et \\(\\int_0^1 f(t) t^n\\, dt = 0\\) pour tout \\(n \\in \\mathbb{N}\\), alors \\(f = 0\\) : par le théorème de Weierstrass, \\(\\int f P = 0\\) pour toute fonction polynomiale \\(P\\), puis \\(\\int f^2 = 0\\) par densité.",
+          "depth": "classique",
+          "origine": "equivalence",
+          "domain": "analyse réelle"
+        },
+        {
+          "id": "e15873",
+          "vers": "Y29C01",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "La fonction nulle est continue.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "analyse réelle"
+        }
+      ]
+    },
+    {
+      "id": "Y33DIR",
+      "label": "Masse de Dirac en 0",
+      "latex": "\\delta_0",
+      "base": "Y33DFO",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Singleton formé de la distribution \\(\\varphi \\mapsto \\varphi(0)\\).",
+      "relations": [
+        {
+          "id": "e16639",
+          "vers": "Y33SUPP0",
+          "kind": "appartient",
+          "theorem": "Dirac a son support en 0",
+          "statement": "Le support de \\(\\delta_0\\) est \\(\\{0\\}\\).",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "analyse harmonique"
+        },
+        {
+          "id": "e16640",
+          "vers": "Y33ORD0",
+          "kind": "appartient",
+          "theorem": "Dirac est une mesure",
+          "statement": "\\(\\delta_0\\) est la mesure de Dirac en 0, donc une distribution d'ordre 0.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "analyse harmonique"
+        },
+        {
+          "id": "e16653",
+          "vers": "Y33HM1",
+          "kind": "appartient",
+          "theorem": "Dirac dans H^{-1}",
+          "statement": "\\(\\hat{\\delta_0}=1\\) et \\(\\int(1+\\xi^2)^{-1}d\\xi<\\infty\\), donc \\(\\delta_0\\in H^{-1}(\\mathbb{R})\\) (en dimension 1, \\(\\delta_0\\in H^{s}\\) si et seulement si \\(s<-1/2\\)).",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "analyse des équations différentielles"
+        }
+      ]
+    },
+    {
+      "id": "Y33VP",
+      "label": "Valeur principale de 1/x",
+      "latex": "\\operatorname{vp}\\frac1x",
+      "base": "Y33DFO",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Singleton formé de la distribution \\(\\varphi \\mapsto \\lim_{\\varepsilon\\to 0}\\int_{|x|>\\varepsilon} \\varphi(x)/x\\,dx\\).",
+      "relations": [
+        {
+          "id": "e16641",
+          "vers": "Y33TEMP",
+          "kind": "appartient",
+          "theorem": "La valeur principale est tempérée",
+          "statement": "\\(\\operatorname{vp}(1/x)\\) définit une distribution tempérée : \\(\\langle\\operatorname{vp}\\tfrac1x,\\varphi\\rangle=\\int_{|x|\\le1}\\frac{\\varphi(x)-\\varphi(0)}{x}dx+\\int_{|x|>1}\\frac{\\varphi(x)}{x}dx\\), contrôlé par \\(\\|\\varphi'\\|_\\infty\\) et \\(\\sup(1+x^2)|\\varphi|\\).",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "analyse harmonique"
+        },
+        {
+          "id": "e16642",
+          "vers": "Y33ORD0",
+          "kind": "n_appartient_pas",
+          "theorem": "vp(1/x) n'est pas une mesure",
+          "statement": "La valeur principale de 1/x est une distribution d'ordre 1 qui n'est pas une mesure de Radon.",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "analyse harmonique",
+          "counterexample": "\\(\\operatorname{vp}(1/x)\\) elle-même : soit \\(\\varphi_n\\) impaire, de classe \\(C^\\infty\\), à support dans \\([-2,2]\\), avec \\(\\varphi_n(x)=1\\) sur \\([1/n,1]\\), \\(0\\le\\varphi_n\\le1\\) sur \\(\\mathbb{R}_+\\) (donc \\(\\varphi_n=\\operatorname{sgn}(x)\\) sur \\(1/n\\le|x|\\le1\\), régularisée près de 0 et de ±2). Alors \\(\\varphi_n(x)/x\\ge0\\) et \\(\\langle\\operatorname{vp}\\tfrac1x,\\varphi_n\\rangle=2\\int_0^\\infty\\frac{\\varphi_n(x)}{x}dx\\ge2\\ln n\\to\\infty\\) avec \\(\\|\\varphi_n\\|_\\infty\\le1\\) : aucune majoration \\(|\\langle T,\\varphi\\rangle|\\le C\\|\\varphi\\|_\\infty\\) sur \\([-2,2]\\), donc ce n'est pas une mesure."
+        }
+      ]
+    },
+    {
+      "id": "Y34ZERO",
+      "label": "Classe nulle de L¹(ℝ)",
+      "latex": "0",
+      "base": "L1R",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le singleton formé de la classe nulle dans L¹(ℝ).",
+      "relations": [
+        {
+          "id": "e16888",
+          "vers": "Y34FZ",
+          "kind": "unique",
+          "theorem": "Injectivité de la transformée de Fourier sur L¹",
+          "statement": "Si \\(f\\in L^1(\\mathbb{R})\\) et \\(\\hat f=0\\), alors \\(f=0\\) presque partout ; la réciproque est triviale.",
+          "depth": "classique",
+          "origine": "equivalence",
+          "domain": "analyse harmonique"
+        },
+        {
+          "id": "e16889",
+          "vers": "L1R",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "La classe nulle est dans \\(L^1(\\mathbb{R})\\).",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "analyse harmonique"
+        },
+        {
+          "id": "e17008",
+          "vers": "Y35MI",
+          "kind": "unique",
+          "theorem": "La fonction maximale d'une L¹ non nulle n'est pas intégrable",
+          "statement": "Si \\( f \\in L^1(\\mathbb{R}) \\) n'est pas nulle presque partout, il existe \\( R \\) avec \\( c=\\int_{-R}^{R}|f|>0 \\) et alors \\( Mf(x) \\ge \\frac{c}{2(|x|+R)} \\) pour \\( |x|>R \\), fonction non intégrable à l'infini. Ainsi \\( Mf \\in L^1 \\) entraîne \\( f=0 \\) presque partout.",
+          "depth": "facile",
+          "origine": "equivalence",
+          "domain": "analyse harmonique"
+        }
+      ]
+    },
+    {
+      "id": "Y37ZQ",
+      "label": "Fonction nulle sur [0,1]²",
+      "latex": "0\\ \\text{sur } [0,1]^2",
+      "base": "Y29QC",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "La seule fonction identiquement nulle sur le carré unité.",
+      "relations": [
+        {
+          "id": "e17481",
+          "vers": "Y29QC",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "La fonction nulle est continue sur [0,1]².",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "analyse des équations différentielles"
+        },
+        {
+          "id": "e17482",
+          "vers": "Y37HRZ",
+          "kind": "unique",
+          "theorem": "Unicité du problème aux limites pour la chaleur",
+          "statement": "Une solution continue de \\(u_t = u_{xx}\\) sur le carré, nulle sur le bord parabolique, est identiquement nulle (principe du maximum appliqué à \\(u\\) et \\(-u\\)) ; réciproquement la fonction nulle est solution. Il en résulte l'unicité du problème avec données au bord et initiale.",
+          "depth": "classique",
+          "origine": "equivalence",
+          "domain": "analyse des équations différentielles"
+        },
+        {
+          "id": "e91319",
+          "vers": "Y29QC",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : fonction non nulle",
+          "statement": "Une fonction continue sur le carré n'est pas forcément identiquement nulle.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "analyse des équations différentielles",
+          "counterexample": "\\((x,t) \\mapsto xt\\) : elle est continue sur \\([0,1]^2\\) mais non nulle, par exemple en \\((1,1)\\)."
+        }
+      ]
+    },
+    {
+      "id": "P011I",
+      "label": "Graphe de Petersen",
+      "latex": "\\text{graphe de Petersen}",
+      "base": "EGT1",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le graphe de Petersen, à 10 sommets et 15 arêtes, cubique et célèbre pour ses contre-exemples.",
+      "relations": [
+        {
+          "id": "e41122",
+          "vers": "P011B",
+          "kind": "appartient",
+          "theorem": "Petersen est cubique",
+          "statement": "Le graphe de Petersen est cubique : chacun de ses 10 sommets a exactement 3 voisins.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "théorie des graphes"
+        },
+        {
+          "id": "e41123",
+          "vers": "P011L",
+          "kind": "appartient",
+          "theorem": "Petersen possède un couplage parfait",
+          "statement": "Le graphe de Petersen a un couplage parfait, donc de taille 5 : il appartient à \\(P011L\\).",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "théorie des graphes"
+        }
+      ]
+    },
+    {
+      "id": "P031G",
+      "label": "Idéal nul de ℂ[X₁,…,Xₙ]",
+      "latex": "(0)",
+      "base": "Y40IP",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Réduit à l'idéal nul de ℂ[X₁,…,Xₙ].",
+      "relations": [
+        {
+          "id": "e43102",
+          "vers": "P031A",
+          "kind": "appartient",
+          "theorem": "Idéal nul premier",
+          "statement": "L'idéal nul \\((0)\\) est premier, car \\(\\mathbb{C}[X_1,\\dots,X_n]\\) est intègre, et principal.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "géométrie algébrique"
+        },
+        {
+          "id": "e43131",
+          "vers": "P031N",
+          "kind": "appartient",
+          "theorem": "Idéal nul homogène premier",
+          "statement": "L'idéal nul est premier et homogène.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "géométrie algébrique"
+        },
+        {
+          "id": "e43132",
+          "vers": "P031E",
+          "kind": "n_appartient_pas",
+          "theorem": "Idéal nul non annulateur fini",
+          "statement": "Pour \\(n \\geq 1\\), l'idéal nul n'est pas de la forme \\(I(S)\\) avec \\(S\\) fini non vide.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "géométrie algébrique",
+          "counterexample": "(0) : si S est fini non vide, le polynôme non nul f = ∏_{s∈S}(X₁ − s₁) s'annule sur S, donc f ∈ I(S) et I(S) ≠ (0)."
+        },
+        {
+          "id": "e43136",
+          "vers": "P031K",
+          "kind": "non_unique",
+          "theorem": "Irréductible non nul",
+          "statement": "L'idéal \\((X_1)\\) est engendré par un irréductible mais n'est pas l'idéal nul.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "géométrie algébrique",
+          "counterexample": "(X₁) : X₁ est irréductible et non nul."
+        }
+      ]
+    },
+    {
+      "id": "P030A",
+      "label": "Centre de SL₂(ℤ)",
+      "latex": "Z(\\mathrm{SL}_2(\\mathbb{Z}))=\\{\\pm I\\}",
+      "base": "Y24GL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le sous-groupe {±I}, qui est le centre de SL₂(ℤ).",
+      "relations": [
+        {
+          "id": "e43000",
+          "vers": "Y24NOR",
+          "kind": "appartient",
+          "theorem": "Centre distingué",
+          "statement": "Le centre \\( \\{\\pm I\\} \\) de \\( \\mathrm{SL}_2(\\mathbb{Z}) \\) est distingué : un sous-groupe central est stable par conjugaison.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        },
+        {
+          "id": "e43001",
+          "vers": "Y24FIN",
+          "kind": "n_appartient_pas",
+          "theorem": "Centre d'indice infini",
+          "statement": "Le centre n'est pas forcément d'indice fini : \\( \\{\\pm I\\} \\) est fini alors que \\( \\mathrm{SL}_2(\\mathbb{Z}) \\) est infini, donc l'indice est infini.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "\\( \\{\\pm I\\} \\) est fini, alors que \\( \\mathrm{SL}_2(\\mathbb{Z}) \\) est infini : l'indice vaut \\( +\\infty \\)."
+        },
+        {
+          "id": "e43002",
+          "vers": "Y24CONG",
+          "kind": "n_appartient_pas",
+          "theorem": "Centre non de congruence",
+          "statement": "Le centre n'est pas forcément un sous-groupe de congruence : il ne contient aucun \\( \\Gamma(N) \\).",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "\\( \\{\\pm I\\} \\) ne contient pas \\( \\Gamma(N) \\) pour \\( N \\geq 1 \\), car \\( \\Gamma(N) \\) est infini."
+        },
+        {
+          "id": "e43023",
+          "vers": "P030J",
+          "kind": "appartient",
+          "theorem": "Le centre contient −I",
+          "statement": "Le centre \\( \\{\\pm I\\} \\) contient \\( -I \\) : il appartient à la collection des sous-groupes contenant \\( -I \\).",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        }
+      ]
+    },
+    {
+      "id": "P030D",
+      "label": "Sous-groupe des commutateurs de SL₂(ℤ)",
+      "latex": "[\\mathrm{SL}_2(\\mathbb{Z}),\\mathrm{SL}_2(\\mathbb{Z})]",
+      "base": "Y24GL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le sous-groupe engendré par les commutateurs de SL₂(ℤ) : c'est le noyau de l'abélianisation.",
+      "relations": [
+        {
+          "id": "e43007",
+          "vers": "Y24NOR",
+          "kind": "appartient",
+          "theorem": "Commutateurs distingués",
+          "statement": "Le sous-groupe des commutateurs de \\( \\mathrm{SL}_2(\\mathbb{Z}) \\) est distingué : il est engendré par des commutateurs, stables par conjugaison.",
+          "depth": "facile",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        },
+        {
+          "id": "e43008",
+          "vers": "Y24FIN",
+          "kind": "appartient",
+          "theorem": "Abélianisé de SL₂(ℤ) d'ordre 12",
+          "statement": "Le sous-groupe des commutateurs est d'indice 12 : l'abélianisé de \\( \\mathrm{SL}_2(\\mathbb{Z}) \\) est cyclique d'ordre \\( 12 \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        },
+        {
+          "id": "e43013",
+          "vers": "Y24NOR",
+          "kind": "non_unique",
+          "theorem": "Distingué autre que les commutateurs",
+          "statement": "Un sous-groupe distingué n'est pas forcément le sous-groupe des commutateurs : \\( \\Gamma(2) \\) est distingué d'indice 6, alors que celui des commutateurs est d'indice 12.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "\\( \\Gamma(2) \\) est distingué, d'indice \\( 6 \\), donc différent du sous-groupe des commutateurs, d'indice \\( 12 \\)."
+        },
+        {
+          "id": "e43029",
+          "vers": "Y24G0",
+          "kind": "n_appartient_pas",
+          "theorem": "Commutateurs non Γ₀(N)",
+          "statement": "Le sous-groupe des commutateurs n'est pas un \\( \\Gamma_0(N) \\) : seul \\( \\Gamma_0(1) = \\mathrm{SL}_2(\\mathbb{Z}) \\) est distingué parmi les \\( \\Gamma_0(N) \\).",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "Le sous-groupe des commutateurs est distingué d'indice \\( 12 \\), alors que \\( \\Gamma_0(N) \\) n'est distingué que pour \\( N = 1 \\), d'indice \\( 1 \\)."
+        },
+        {
+          "id": "e43031",
+          "vers": "P030J",
+          "kind": "n_appartient_pas",
+          "theorem": "Commutateurs sans −I",
+          "statement": "Le sous-groupe des commutateurs ne contient pas \\( -I \\) : dans l'abélianisé \\( \\mathbb{Z}/12\\mathbb{Z} \\), l'image de \\( -I = S^2 \\) est \\( 6 \\neq 0 \\).",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "Le sous-groupe des commutateurs est d'indice 12 ; \\( -I \\) a pour image \\( 6 \\ne 0 \\) dans l'abélianisé, donc \\( -I \\notin [\\mathrm{SL}_2(\\mathbb{Z}), \\mathrm{SL}_2(\\mathbb{Z})] \\)."
+        },
+        {
+          "id": "e43039",
+          "vers": "Y24G1",
+          "kind": "n_appartient_pas",
+          "theorem": "Commutateurs non Γ₁(N)",
+          "statement": "Le sous-groupe des commutateurs n'est pas un \\( \\Gamma_1(M) \\) : seul \\( \\Gamma_1(1) = \\mathrm{SL}_2(\\mathbb{Z}) \\) est distingué parmi les \\( \\Gamma_1(M) \\).",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "Le sous-groupe des commutateurs est d'indice \\( 12 \\), alors que \\( \\Gamma_1(M) \\) n'est distingué que pour \\( M = 1 \\), d'indice \\( 1 \\)."
+        },
+        {
+          "id": "e90409",
+          "vers": "Y24FIN",
+          "kind": "non_unique",
+          "theorem": "Stricte inclusion : SL₂(ℤ) non égal à son sous-groupe des commutateurs",
+          "statement": "Un sous-groupe d'indice fini de SL₂(ℤ) n'est pas forcément le sous-groupe des commutateurs.",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "SL₂(ℤ) est d'indice 1 dans lui-même, alors que le sous-groupe des commutateurs est d'indice 12 (abélianisé cyclique d'ordre 12) : SL₂(ℤ) n'est pas dans P030D."
+        }
+      ]
+    },
+    {
+      "id": "P030F",
+      "label": "Sous-groupe d'indice 2 de SL₂(ℤ)",
+      "latex": "\\text{sous-groupe d'indice } 2",
+      "base": "Y24GL",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Le sous-groupe d'indice 2 de SL₂(ℤ), unique car l'abélianisé est cyclique d'ordre 12.",
+      "relations": [
+        {
+          "id": "e43015",
+          "vers": "Y24NOR",
+          "kind": "appartient",
+          "theorem": "Indice 2 distingué",
+          "statement": "Un sous-groupe d'indice 2 est distingué : son quotient à deux éléments est abélien.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        },
+        {
+          "id": "e43016",
+          "vers": "Y24FIN",
+          "kind": "appartient",
+          "theorem": "Indice 2 fini",
+          "statement": "Un sous-groupe d'indice 2 est d'indice fini, par définition de son indice.",
+          "depth": "immédiat",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        },
+        {
+          "id": "e43021",
+          "vers": "Y24NOR",
+          "kind": "non_unique",
+          "theorem": "Distingué autre que l'indice 2",
+          "statement": "Un sous-groupe distingué n'est pas forcément l'unique sous-groupe d'indice 2 : \\( \\Gamma(3) \\) est distingué d'indice 24.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "\\( \\Gamma(3) \\) est distingué, mais d'indice \\( 24 \\), donc différent du sous-groupe d'indice \\( 2 \\)."
+        },
+        {
+          "id": "e43030",
+          "vers": "P030J",
+          "kind": "appartient",
+          "theorem": "Indice 2 contient −I",
+          "statement": "Le sous-groupe d'indice 2 contient \\( -I \\) : \\( -I = S^2 \\) a pour image \\( 6 \\) dans \\( \\mathbb{Z}/12\\mathbb{Z} \\), donc \\( 6 \\equiv 0 \\pmod 2 \\).",
+          "depth": "classique",
+          "origine": "inclusion",
+          "domain": "théorie des groupes"
+        },
+        {
+          "id": "e43033",
+          "vers": "Y24GN",
+          "kind": "non_unique",
+          "theorem": "Γ(2) n'est pas l'indice 2",
+          "statement": "Un sous-groupe principal \\( \\Gamma(N) \\) n'est pas forcément d'indice 2 : \\( \\Gamma(2) \\) est d'indice 6.",
+          "depth": "facile",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "\\( \\Gamma(2) \\) est d'indice \\( 6 \\), donc différent du sous-groupe d'indice \\( 2 \\)."
+        },
+        {
+          "id": "e43036",
+          "vers": "Y24G0",
+          "kind": "n_appartient_pas",
+          "theorem": "Indice 2 non Γ₀(N)",
+          "statement": "Le sous-groupe d'indice 2 n'est pas un \\( \\Gamma_0(N) \\) : l'indice de \\( \\Gamma_0(N) \\) est \\( \\psi(N) \\), qui ne vaut jamais 2.",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "Pour \\( N \\ge 2 \\), l'indice de \\( \\Gamma_0(N) \\) est \\( \\psi(N)=N\\prod_{p\\mid N}(1+1/p) \\ge N+1 \\ge 3 \\), et \\( \\psi(1)=1 \\) : jamais \\( 2 \\). Le sous-groupe d'indice 2 n'est donc aucun \\( \\Gamma_0(N) \\)."
+        },
+        {
+          "id": "e43037",
+          "vers": "Y24GN",
+          "kind": "n_appartient_pas",
+          "theorem": "Indice 2 non principal",
+          "statement": "Le sous-groupe d'indice 2 n'est pas un \\( \\Gamma(N) \\) : l'indice de \\( \\Gamma(N) \\) est \\( |\\mathrm{SL}_2(\\mathbb{Z}/N\\mathbb{Z})| \\), qui ne vaut jamais 2.",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "Les indices des \\( \\Gamma(N) \\) valent \\( 1 \\), puis \\( 6, 24, 48, \\dots \\) : jamais \\( 2 \\)."
+        },
+        {
+          "id": "e43038",
+          "vers": "Y24G1",
+          "kind": "n_appartient_pas",
+          "theorem": "Indice 2 non Γ₁(N)",
+          "statement": "Le sous-groupe d'indice 2 n'est pas un \\( \\Gamma_1(M) \\) : aucun \\( \\Gamma_1(M) \\) n'est d'indice 2.",
+          "depth": "classique",
+          "origine": "anti",
+          "domain": "théorie des groupes",
+          "counterexample": "Les indices des \\( \\Gamma_1(M) \\) valent \\( 1, 3, 8, 12, \\dots \\) : jamais \\( 2 \\)."
+        }
+      ]
+    },
+    {
+      "id": "P053E",
+      "label": "Arbre à trois branches de longueur deux",
+      "latex": "T_{2,2,2}",
+      "base": "ARBR",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "Arbre obtenu en subdivisant chaque arête de K_{1,3} : un centre, trois sommets intermédiaires et trois feuilles.",
+      "relations": [
+        {
+          "id": "e45308",
+          "vers": "ARBR",
+          "kind": "appartient",
+          "theorem": "Définition",
+          "statement": "L'arbre à trois branches de longueur deux est connexe et sans cycle : c'est un arbre.",
+          "depth": "définitoire",
+          "origine": "inclusion",
+          "domain": "théorie des graphes"
+        },
+        {
+          "id": "e45318",
+          "vers": "P053D",
+          "kind": "n_appartient_pas",
+          "theorem": "Arbre à griffe",
+          "statement": "L'arbre à trois branches de longueur deux n'est pas sans griffe.",
+          "depth": "immédiat",
+          "origine": "anti",
+          "domain": "théorie des graphes",
+          "counterexample": "S(2,2,2) : son centre a trois voisins deux à deux non adjacents, c'est une griffe induite."
+        }
+      ]
+    },
+    {
+      "id": "Y10ID",
+      "label": "Identité de ℝ (seul automorphisme du corps ℝ)",
+      "latex": "\\mathrm{id}_{\\mathbb{R}}",
+      "base": "F",
+      "verifie": [],
+      "ne_verifie_pas": [],
+      "explication": "L'identité est l'unique automorphisme du corps ℝ.",
+      "relations": [
+        {
+          "id": "u1",
+          "vers": "Y10ARR",
+          "kind": "unique",
+          "theorem": "Rigidité du corps ℝ : le seul automorphisme de corps de ℝ est l'identité",
+          "statement": "Tout automorphisme du corps ℝ préserve les carrés donc l'ordre, fixe ℚ, puis est l'identité par densité : le seul automorphisme de corps de ℝ est l'identité.",
+          "depth": "classique",
+          "origine": "theoreme"
+        }
+      ]
     }
   ]
 }

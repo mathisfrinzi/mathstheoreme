@@ -303,7 +303,8 @@ Promise.all([json("data/graphe_engendre.json"), json("data/proprietes.json"), js
   Object.keys(D.renom).forEach(function (i) { D.nomDe[nj(i)] = i; });
   D.alias = {}; Object.keys(p.alias || {}).forEach(function (a) { D.alias[a] = nc(p.alias[a]); });
   D.theoremes = (p.theoremes || []).map(function (t) { return Object.assign({}, t, { gauche: nc(t.gauche), droite: nc(t.droite) }); });
-  D.exemples = D.exemples.map(function (x) { return Object.assign({}, x, { verifie: x.verifie.map(nj), ne_verifie_pas: x.ne_verifie_pas.map(nj) }); });
+  D.exemples = D.exemples.filter(function (x) { return (x.verifie || []).length || (x.ne_verifie_pas || []).length; })   // les éléments sans propriété du modèle ne sont que sur la carte du graphe
+    .map(function (x) { return Object.assign({}, x, { verifie: x.verifie.map(nj), ne_verifie_pas: x.ne_verifie_pas.map(nj) }); });
   var doms = []; Object.keys(D.props).forEach(function (id) { var d = (D.noeuds[D.props[id].domaine] || {}).domain; if (doms.indexOf(d) < 0) doms.push(d); });
   D.ordreDomaines = doms;
   construire();

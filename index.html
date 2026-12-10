@@ -17,6 +17,8 @@
   header { padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   header h1 { font-size: 17px; margin: 0 10px 0 0; font-weight: 700; letter-spacing: 0.1px; }
   header .sub { font-size: 12px; color: var(--muted); margin-right: 10px; }
+  label.opt { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink); cursor: pointer; user-select: none; }
+  label.opt input { accent-color: var(--pink); margin: 0; }
   .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-left: auto; }
   input[type=text], select { background: #11141a; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; font: 500 12px var(--sans); }
   input[type=text]:focus, select:focus { outline: none; border-color: #4a5668; }
@@ -151,6 +153,12 @@
   aside a.elink:hover { color: var(--pink); text-decoration: underline; }
   .crl { line-height: 1.7; overflow-wrap: anywhere; }
   .crl .arr { color: #8a93a2; margin-right: 4px; }
+  .card.hit { outline: 2px solid var(--pink); }
+  .card.ded { background: #f4f1fb; border-color: #d4c9ee; }
+  .card.pairhead { margin-top: 0; border-radius: 0; border-left: 0; border-right: 0; }
+  .pairsum { font-size: 13.5px; margin-top: 4px; color: #3a404b; }
+  details.preuve { margin-top: 8px; }
+  details.preuve summary { cursor: pointer; color: #5b6676; }
   .abox { background: #fff; border: 1px solid #dde2e9; border-radius: 14px; padding: 10px 14px; margin: 10px 0 14px; }
   .abox h4 { margin: 0 0 4px; font-size: 15px; }
   #hud { position: absolute; top: 12px; right: 12px; z-index: 5; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; max-height: calc(100% - 24px); overflow-y: auto; }
@@ -173,6 +181,9 @@
   #tcount { position: absolute; right: 14px; bottom: 10px; font-size: 11px; color: var(--muted); pointer-events: none; z-index: 4; }
   .leg { display: inline-flex; align-items: center; gap: 6px; }
   .dot { width: 11px; height: 11px; border-radius: 50%; background: #f8cbd8; display: inline-block; }
+  .bic { flex: 0 0 42px; display: inline-block; vertical-align: middle; }
+  .exdot { flex: 0 0 42px; display: inline-flex; justify-content: center; }
+  .exdot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #f8cbd8; border: 1px solid #c4909f; }
   .sw { width: 26px; height: 0; display: inline-block; border-top: 1px solid #fff; }
   .sw.dash { border-top-style: dashed; }
   @media (max-width: 800px) { main { flex-direction: column; } aside { width: 100%; max-width: 100%; height: 50%; } .vsym { width: 76px; height: 76px; font-size: 54px; border-radius: 16px; } .vig h2 { font-size: 21px; } }
@@ -184,6 +195,7 @@
   <div class="controls">
     <input type="text" id="search" placeholder="Rechercher un ensemble ou un théorème…  ( / )" style="min-width:260px"/>
     <select id="colormode"><option value="domaine">Couleur : domaine</option><option value="card">Couleur : dénombrabilité</option><option value="date">Couleur : date du théorème</option></select>
+    <label class="opt" title="Afficher ou masquer les exemples (éléments : un point chacun)"><input type="checkbox" id="optExemples" checked/> Exemples</label>
     <button id="ctxmode" title="Mode contexte : cliquer sur des ensembles pour les placer dans le contexte">Contexte</button>
     <button id="ctxclear" style="display:none">Effacer le contexte</button>
   </div>
@@ -193,14 +205,23 @@
     <div id="hud">
       <button id="sopen" title="Rouvrir le panneau de détails">Détails</button>
       <details id="legend"><summary>Légende</summary><div class="hudbody">
-        <label><input type="checkbox" data-ek="definition" checked/><span class="sw"></span> définition (inclusion définitoire)</label>
-        <label><input type="checkbox" data-ek="theoreme" checked/><span class="sw" style="border-color:#52c98f"></span> théorème A ⊆ B</label>
-        <label><input type="checkbox" data-ek="equivalence" checked/><span class="sw" style="border-color:#5aa9e6"></span> équivalence A = B</label>
-        <label><input type="checkbox" data-ek="partie" checked/><span class="sw" style="border-color:#f29a4e"></span> partie de</label>
-        <label><input type="checkbox" data-ek="anti" checked/><span class="sw dash" style="border-color:#ee5c85"></span> contre-exemple A ⊄ B</label>
-        <label><input type="checkbox" data-ek="conjecture" checked/><span class="sw dash" style="border-color:#f2c14e"></span> conjecture A ⊆? B</label>
-        <label><input type="checkbox" data-ek="disjoint" checked/><span class="sw" style="border-color:#d9487a"></span> disjoint A ∩ B = ∅</label>
-        <label><input type="checkbox" data-ek="isomorphisme" checked/><span class="sw" style="border-color:#b07cf0"></span> isomorphisme A ≃ B</label>
+        <span class="leg" style="display:block"><b>Flèches</b> : une par paire {A, B}, coupée en deux moitiés. Chaque moitié dit où en est « l'autre bout ⊆ ce bout ».</span>
+        <label title="Cocher ou décocher les flèches qui portent une définition"><input type="checkbox" data-ek="definition" checked/><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="21" y2="6" stroke="#ffffff" stroke-width="2.2"/><line x1="21" y1="6" x2="38" y2="6" stroke="#ffffff" stroke-width="2.2"/><polygon points="41,6 34,2.2 34,9.8" fill="#ffffff"/></svg><span>définition : A#P ⊆ A (flèche blanche)</span></label>
+        <label title="Une flèche reste visible tant qu'une des cases de ses états est cochée"><input type="checkbox" data-ek="theoreme" checked/><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="21" y2="6" stroke="#ee5c85" stroke-width="2.2"/><line x1="21" y1="6" x2="38" y2="6" stroke="#52c98f" stroke-width="2.2"/><line x1="3" y1="1.5" x2="3" y2="10.5" stroke="#ee5c85" stroke-width="2.4"/><polygon points="41,6 34,2.2 34,9.8" fill="#52c98f"/></svg><span>théorème A ⊆ B (moitié verte) ; l'autre moitié dit si B ⊆ A est faux (rouge)</span></label>
+        <label><input type="checkbox" data-ek="equivalence" checked/><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="21" y2="6" stroke="#52c98f" stroke-width="2.2"/><line x1="21" y1="6" x2="38" y2="6" stroke="#52c98f" stroke-width="2.2"/><polygon points="1,6 8,2.2 8,9.8" fill="#52c98f"/><polygon points="41,6 34,2.2 34,9.8" fill="#52c98f"/></svg><span>équivalence A = B (deux moitiés vertes)</span></label>
+        <label><input type="checkbox" data-ek="conjecture" checked/><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="21" y2="6" stroke="#5aa9e6" stroke-width="2.2"/><line x1="21" y1="6" x2="38" y2="6" stroke="#f2c14e" stroke-width="2.2"/><line x1="3" y1="1.5" x2="3" y2="10.5" stroke="#5aa9e6" stroke-width="2.4"/><polygon points="41,6 34,2.2 34,9.8" fill="#f2c14e"/></svg><span>conjecture A ⊆? B (moitié jaune)</span></label>
+        <label><input type="checkbox" data-ek="anti" checked/><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="21" y2="6" stroke="#5aa9e6" stroke-width="2.2"/><line x1="21" y1="6" x2="38" y2="6" stroke="#ee5c85" stroke-width="2.2"/><line x1="3" y1="1.5" x2="3" y2="10.5" stroke="#5aa9e6" stroke-width="2.4"/><line x1="39" y1="1.5" x2="39" y2="10.5" stroke="#ee5c85" stroke-width="2.4"/></svg><span>contre-exemple A ⊄ B (moitié rouge, pointe en « tee »)</span></label>
+        <span class="leg"><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="21" y2="6" stroke="#52c98f" stroke-width="2.2"/><line x1="21" y1="6" x2="38" y2="6" stroke="#5aa9e6" stroke-width="2.2"/><polygon points="1,6 8,2.2 8,9.8" fill="#52c98f"/><line x1="39" y1="1.5" x2="39" y2="10.5" stroke="#5aa9e6" stroke-width="2.4"/></svg><span>moitié bleue (« tee ») : on ne sait pas, ce sens n'est pas renseigné (pas de case : c'est l'absence d'arête)</span></span>
+        <label><input type="checkbox" data-ek="partie" checked/><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="38" y2="6" stroke="#f29a4e" stroke-width="2"/><polygon points="41,6 34,2.2 34,9.8" fill="#f29a4e"/></svg><span>partie de (flèche orange)</span></label>
+        <label><input type="checkbox" data-ek="isomorphisme" checked/><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="38" y2="6" stroke="#b07cf0" stroke-width="2.4" stroke-dasharray="2 3"/><polygon points="41,6 34,2.2 34,9.8" fill="#b07cf0"/><polygon points="1,6 8,2.2 8,9.8" fill="#b07cf0"/></svg><span>isomorphisme A ≃ B (pointillé violet)</span></label>
+        <label><input type="checkbox" data-ek="disjoint" checked/><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="38" y2="6" stroke="#d9487a" stroke-width="2"/><line x1="3" y1="1.5" x2="3" y2="10.5" stroke="#d9487a" stroke-width="2.4"/><line x1="39" y1="1.5" x2="39" y2="10.5" stroke="#d9487a" stroke-width="2.4"/></svg><span>disjoint A ∩ B = ∅ (rose, deux « tee »)</span></label>
+        <div class="sep"></div>
+        <span class="leg" style="display:block"><b>Exemples</b> (éléments, un point chacun)</span>
+        <label><input type="checkbox" id="legExemples" checked/><span class="exdot"></span><span>point : exemple (un élément, pas un ensemble) ; son nom apparaît au survol et en zoomant</span></label>
+        <span class="leg"><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="38" y2="6" stroke="#52c98f" stroke-width="1.2"/><polygon style='display:none' points="41,6 34,2.2 34,9.8" fill="#52c98f"/></svg><span>lien vert fin : appartient (théorème stocké ou déduit)</span></span>
+        <span class="leg"><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="38" y2="6" stroke="#ee5c85" stroke-width="1.4" stroke-dasharray="3 3"/><polygon style='display:none' points="41,6 34,2.2 34,9.8" fill="#ee5c85"/></svg><span>rouge pointillé : n'appartient pas</span></span>
+        <span class="leg"><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="38" y2="6" stroke="#5aa9e6" stroke-width="2"/><polygon style='display:none' points="41,6 34,2.2 34,9.8" fill="#5aa9e6"/></svg><span>bleu : unique élément de l'ensemble</span></span>
+        <span class="leg"><svg class="bic" width="42" height="12" viewBox="0 0 42 12" aria-hidden="true"><line x1="4" y1="6" x2="38" y2="6" stroke="#f2c14e" stroke-width="1.4" stroke-dasharray="3 3"/><polygon style='display:none' points="41,6 34,2.2 34,9.8" fill="#f2c14e"/></svg><span>jaune pointillé : appartenance conjecturée</span></span>
         <div class="sep"></div>
         <div id="dateleg" style="display:none">
           <span class="leg"><b>Date du théorème</b></span>
@@ -277,9 +298,12 @@
   Promise.all([
     json("data/graphe_engendre.json"), json("data/contextes.json"), json("data/formules.json"),
     json("data/positions.json", true),   // facultatif : sans positions, la disposition est recalculée
-    json("data/etiquettes.json", true)   // facultatif : sans lui, pas d'onglet « Propriétés » dans les fiches
+    json("data/etiquettes.json", true),  // facultatif : sans lui, pas d'onglet « Propriétés » dans les fiches
+    json("data/exemples.json", true),    // facultatif : sans lui, pas de points (exemples = éléments)
+    json("data/exemples_deduits.json", true)   // facultatif : appartenances déduites des exemples (sinon, relations stockées seules)
   ]).then(function (d) {
     window.GRAPH = d[0]; window.CONTEXTES = d[1]; window.FORMULES = d[2]; window.POSITIONS = d[3]; window.ETIQUETTES = d[4];
+    window.EXEMPLES = d[5]; window.EXEMPLES_DEDUITS = d[6];
     if (!GRAPH.nodes || !GRAPH.edges) { throw new Error("data/graphe_engendre.json invalide (nodes/edges attendus)"); }
     return script("app.js");
   }).then(function () { return script("vue3d.js"); })
