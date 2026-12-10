@@ -32,7 +32,7 @@
 
   // ---------- données ----------
   function buildData() {
-    nodesById = {};
+    nodesById = {}; BIC_OBJS = [];
     var nodes = [];
     cy.nodes().forEach(function (c) {
       if (c.hasClass("ctxobj") || c.data("subCount") === undefined) { return; }
@@ -43,11 +43,19 @@
       nodesById[n.id] = n; nodes.push(n);
     });
     preset = nodes.length > 0 && nodes.filter(function (n) { return n.__pos; }).length >= 0.9 * nodes.length;
-    var links = [];
+    var links = [], BIC = bicolorGroups(GRAPH.edges), byId = {};   // même regroupement qu'en 2D : une liaison par paire {A, B}
+    GRAPH.edges.forEach(function (e) { byId[e.id] = e; });
     GRAPH.edges.forEach(function (e) {
-      if (nodesById[e.from] && nodesById[e.to]) {
-        links.push({ id: e.id, source: e.from, target: e.to, kind: e.kind, depth: e.depth, annee: e.annee });
+      if (!(nodesById[e.from] && nodesById[e.to])) { return; }
+      var b = BIC[e.id];
+      if (b && b.fusionnee) { return; }
+      var l = { id: e.id, source: e.from, target: e.to, kind: e.kind, depth: e.depth, annee: e.annee };
+      if (b && b.data && b.data.bic === 1) {
+        var d = b.data;
+        l.bic = 1; l.cT = d.cT; l.cS = d.cS; l.shT = d.shT; l.shS = d.shS;
+        l.keys = [edgeKeyOf(e)].concat(d.autres.map(function (id) { return edgeKeyOf(byId[id]); }));
       }
+      links.push(l);
     });
     if (preset) {   // ensembles absents du fichier de positions : placés près d'un voisin déjà positionné
       links.forEach(function (l) {
@@ -123,6 +131,7 @@
     G.nodeColor(function (n) { return hoverIds[n.id] ? "rgba(238,92,133,1)" : rgba(n.color, keep && !keep[n.id] ? 0.06 : baseAlpha(n)); });
     G.linkColor(linkColor).linkWidth(function (l) { return keep && endpointsKept(l) ? 1.6 : 0.5; });
     G.nodeVisibility(nodeVisible).linkVisibility(linkVisible);
+    repaintBic();
   }
   function endpointsKept(l) { return keep && keep[idOf(l.source)] && keep[idOf(l.target)]; }
   function idOf(x) { return typeof x === "object" ? x.id : x; }
@@ -134,10 +143,10 @@
   }
   function nodeVisible(n) { return !(window.DOM_OFF && DOM_OFF[n.domain]); }
   function linkVisible(l) {
-    var k = edgeKeyOf(l);
-    if (window.EDGE_VIS && EDGE_VIS[k] === false) { return false; }
+    var ks = l.keys || [edgeKeyOf(l)];   // liaison bicolore : visible si l'un des types de la paire est coché (comme en 2D)
+    if (window.EDGE_VIS && ks.every(function (k) { return EDGE_VIS[k] === false; })) { return false; }
     if (window.DEF && DEF.pure[l.id] && !DEF.all) { return false; }   // flèches définitoires pures : seulement si la case « définition » est cochée
-    if (!showNeg && (k === "anti" || k === "conjecture" || k === "disjoint")) { return false; }
+    if (!showNeg && ks.every(function (k) { return k === "anti" || k === "conjecture" || k === "disjoint"; })) { return false; }
     return nodeVisible(nodesById[idOf(l.source)]) && nodeVisible(nodesById[idOf(l.target)]);
   }
   function select(n, fly) {
@@ -183,6 +192,60 @@
     f.initialize = function (n) { nodes = n; };
     return f;
   }
+  // ---------- liaisons bicolores : un segment de chaque couleur (cS côté A, cT côté B) + une pointe (cône) ou un « tee » (disque) à chaque bout ----------
+  var BG = [15, 18, 22], GEO = null, MATS = {}, LINE_MAT = null, vA = null, vB = null, vD = null, vQ = null, vZ = null;
+  function geos() {
+    if (GEO) { return GEO; }
+    var cone = new THREE.ConeGeometry(1.5, 4.6, 10); cone.translate(0, -2.3, 0); cone.rotateX(Math.PI / 2);   // pointe à l'origine, base derrière (−z)
+    var tee = new THREE.CylinderGeometry(2.2, 2.2, 0.7, 14); tee.translate(0, -0.4, 0); tee.rotateX(Math.PI / 2);   // disque plaqué contre la boule
+    LINE_MAT = new THREE.LineBasicMaterial({ vertexColors: true });
+    vA = new THREE.Vector3(); vB = new THREE.Vector3(); vD = new THREE.Vector3(); vQ = new THREE.Quaternion(); vZ = new THREE.Vector3(0, 0, 1);
+    return (GEO = { triangle: cone, tee: tee });
+  }
+  function mat(c) { return MATS[c] || (MATS[c] = new THREE.MeshBasicMaterial({ color: new THREE.Color(c) })); }
+  function mix(c, a) {   // fondu vers le fond sombre (opacité a), pour garder des couleurs opaques et nettes
+    var h = new THREE.Color(c), r = Math.round(255 * h.r * a + BG[0] * (1 - a)), g = Math.round(255 * h.g * a + BG[1] * (1 - a)), b = Math.round(255 * h.b * a + BG[2] * (1 - a));
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+  function bicColors(l) {
+    var cS = l.cS, cT = l.cT;
+    if (window.COLOR_MODE === "date" && window.dateColor) { cS = cT = window.dateColor(l.annee); }
+    return [cS, cT];
+  }
+  function paintBic(obj, l) {
+    var cs = bicColors(l), kept = keep ? endpointsKept(l) : true, la = keep ? (kept ? 0.95 : 0.04) : 0.9, aa = keep ? (kept ? 1 : 0.06) : 0.95;
+    var line = obj.children[0], col = line.geometry.getAttribute("color"), a = new THREE.Color(mix(cs[0], la)), b = new THREE.Color(mix(cs[1], la));
+    col.setXYZ(0, a.r, a.g, a.b); col.setXYZ(1, a.r, a.g, a.b); col.setXYZ(2, b.r, b.g, b.b); col.setXYZ(3, b.r, b.g, b.b); col.needsUpdate = true;
+    obj.children[1].material = mat(mix(cs[0], aa)); obj.children[2].material = mat(mix(cs[1], aa));
+  }
+  function bicObject(l) {
+    var g = geos(), geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(12), 3));
+    var line = new THREE.LineSegments(geo, LINE_MAT); line.frustumCulled = false;
+    var grp = new THREE.Group(), mS = new THREE.Mesh(g[l.shS] || g.triangle, mat("#ffffff")), mT = new THREE.Mesh(g[l.shT] || g.triangle, mat("#ffffff"));
+    mS.visible = l.shS !== "none"; mS.frustumCulled = false; mT.frustumCulled = false;
+    grp.add(line); grp.add(mS); grp.add(mT); grp.__bic = l; BIC_OBJS.push(grp);
+    paintBic(grp, l);
+    return grp;
+  }
+  var BIC_OBJS = [];
+  function bicUpdate(obj, c, l) {
+    if (!l.bic || !obj.children || obj.children.length !== 3) { return false; }
+    var s = c.start, e = c.end, dx = e.x - s.x, dy = e.y - s.y, dz = e.z - s.z, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+    var P = obj.children[0].geometry.getAttribute("position"), A = P.array;
+    A[0] = s.x; A[1] = s.y; A[2] = s.z; A[3] = A[6] = (s.x + e.x) / 2; A[4] = A[7] = (s.y + e.y) / 2; A[5] = A[8] = (s.z + e.z) / 2; A[9] = e.x; A[10] = e.y; A[11] = e.z;
+    P.needsUpdate = true; obj.children[0].geometry.computeBoundingSphere();
+    var rs = radius(l.source), rt = radius(l.target);
+    vD.set(dx / len, dy / len, dz / len);
+    vQ.setFromUnitVectors(vZ, vD);
+    obj.children[2].position.set(e.x - vD.x * rt, e.y - vD.y * rt, e.z - vD.z * rt); obj.children[2].quaternion.copy(vQ);
+    vD.negate(); vQ.setFromUnitVectors(vZ, vD);
+    obj.children[1].position.set(s.x - vD.x * rs, s.y - vD.y * rs, s.z - vD.z * rs); obj.children[1].quaternion.copy(vQ);
+    return true;
+  }
+  function repaintBic() { if (BIC_OBJS.length > 3 * (graphData ? graphData.links.length : 0) + 100) { BIC_OBJS = BIC_OBJS.filter(function (o) { return o.children.length === 3; }); } BIC_OBJS.forEach(function (o) { if (o.children.length === 3) { paintBic(o, o.__bic); } }); }
+
   function arrowPos(l) {
     var s = l.source, t = l.target;
     if (typeof s !== "object" || s.x === undefined) { return 0.9; }
@@ -199,13 +262,15 @@
       .nodeRelSize(REL).nodeVal(function (n) { return 1 + n.sub; })
       .nodeResolution(12).nodeLabel(function () { return ""; })
       .nodeOpacity(1).showNavInfo(false)
-            .linkDirectionalArrowLength(3.5).linkDirectionalArrowRelPos(arrowPos)
+            .linkThreeObject(function (l) { return l.bic ? bicObject(l) : null; }).linkThreeObjectExtend(false)
+      .linkPositionUpdate(bicUpdate)
+      .linkDirectionalArrowLength(function (l) { return l.bic ? 0 : 3.5; }).linkDirectionalArrowRelPos(arrowPos)
       .linkDirectionalArrowColor(linkColor)
       .linkOpacity(1)
       .onNodeClick(function (n) { select(n, true); })
       .onNodeHover(function (n) { if (n) { window.previewStart("n", n.id); } else { window.previewEnd(); } })
       .onLinkHover(function (l) { if (l) { window.previewStart("e", l.id); } else { window.previewEnd(); } })
-      .onLinkClick(function (l) { showPanel(edgeHtml(cy.getElementById(l.id).data())); hideFormulas(); if (window.markNav) { markNav("e", l.id); } })
+      .onLinkClick(function (l) { showPanel(edgeHtml(window.edgeDataById(l.id))); hideFormulas(); if (window.markNav) { markNav("e", l.id); } })
       .onBackgroundClick(clearSel)
       .cooldownTicks(preset ? 0 : 260).warmupTicks(preset ? 0 : 60)
       .onEngineStop(function () { G.linkDirectionalArrowRelPos(arrowPos); });
@@ -368,6 +433,19 @@
   var cs2d = window.clearSelection;
   window.clearSelection = function () { if (active && G) { clearSel(); } else { cs2d(); } };
   window.__g3d = function () { return graphData; };
+  // pour les tests et les captures : place la caméra face à la liaison `id` (à `dist` de son milieu) et renvoie son milieu à l'écran
+  window.__link3d = function (id, dist) {
+    var l = graphData.links.filter(function (x) { return x.id === id; })[0];
+    if (!G || !l) { return null; }
+    var s = l.source, t = l.target, m = { x: (s.x + t.x) / 2, y: (s.y + t.y) / 2, z: (s.z + t.z) / 2 };
+    var dx = t.x - s.x, dy = t.y - s.y, dz = t.z - s.z, L = Math.hypot(dx, dy, dz) || 1;
+    // direction de vue perpendiculaire à la liaison
+    var px = -dz, py = 0, pz = dx, pl = Math.hypot(px, pz); if (pl < 1e-6) { px = 1; pz = 0; pl = 1; }
+    var d = dist || L * 1.3;
+    G.cameraPosition({ x: m.x + px / pl * d, y: m.y + 0.15 * d, z: m.z + pz / pl * d }, m, 0);
+    var c = G.graph2ScreenCoords(m.x, m.y, m.z), r = host.getBoundingClientRect();
+    return [r.left + c.x, r.top + c.y];
+  };
   window.__g3dReady = function () { return !!G; };
   init();
 })();
