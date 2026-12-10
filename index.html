@@ -44,6 +44,23 @@
   #panel .cxsym { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 20px; color: #2e2a33; }
   #panel .cxtit { line-height: 1.25; font-weight: 600; font-size: 13px; }
   #panel .cxsub { display: block; font-weight: 500; font-size: 11.5px; color: #6b7686; }
+  #panel .cxrow.neg .cxtit { color: #8a4a5e; }
+  #panel .cxrow.neg .cxsym { opacity: .6; }
+  #panel .cxsub .katex { font-size: 1em; }
+  #panel .cxlist { margin-bottom: 6px; }
+  .sub .subc { text-transform: none; letter-spacing: 0; font-family: ui-monospace, Menlo, monospace; font-weight: 600; color: #9aa3b1; margin-left: 6px; }
+  /* Fiche d'arête : bandeau noir « A = … · B = … », onglets de sens colorés par l'état du sens */
+  .ebar { background: var(--dark); color: #fff; font-size: 13.5px; line-height: 1.45; padding: 10px 52px 10px 16px; border-bottom: 1px solid #2d333d; overflow-wrap: anywhere; }
+  .ebar a.nlink, aside .ebar a.nlink { color: #fff; border-bottom: 1px dotted rgba(255,255,255,.6); font-weight: 600; }
+  .ebar a.nlink:hover { color: #ffd0de; }
+  .ebar .sep { color: #8a93a2; padding: 0 4px; }
+  .ptab.col { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); border-radius: 8px 8px 0 0; margin: 6px 2px 0; padding: 7px 13px 6px; opacity: .62; border-bottom: 0; }
+  .ptab.col:hover { color: #fff; opacity: .9; }
+  .ptab.col.on { color: #fff; opacity: 1; box-shadow: inset 0 -4px 0 rgba(0,0,0,.35); }
+  .ptab.col .cnt { color: rgba(255,255,255,.9); }
+  .ptab.col.wht { color: #2a2f38; text-shadow: none; border: 1px solid #aab3c0; border-bottom: 0; }
+  .ptab.col.wht:hover, .ptab.col.wht.on { color: #2a2f38; }
+  .ptab.col.wht .cnt { color: #5b6676; }
   #panel .cxstate { margin-left: auto; font-size: 11px; font-weight: 700; color: #2f9a6a; white-space: nowrap; }
   .home { padding: 26px 24px 30px; color: #1f242c; }
   .hhead { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
@@ -155,8 +172,6 @@
   .crl .arr { color: #8a93a2; margin-right: 4px; }
   .card.hit { outline: 2px solid var(--pink); }
   .card.ded { background: #f4f1fb; border-color: #d4c9ee; }
-  .card.pairhead { margin-top: 0; border-radius: 0; border-left: 0; border-right: 0; }
-  .pairsum { font-size: 13.5px; margin-top: 4px; color: #3a404b; }
   details.preuve { margin-top: 8px; }
   details.preuve summary { cursor: pointer; color: #5b6676; }
   .abox { background: #fff; border: 1px solid #dde2e9; border-radius: 14px; padding: 10px 14px; margin: 10px 0 14px; }

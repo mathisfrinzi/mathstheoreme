@@ -463,7 +463,8 @@ function tabsHtml(kind, tabs) {
   var cur = PTAB[kind];
   if (!tabs.some(function (t) { return t[0] === cur; })) { cur = tabs[0][0]; }
   return "<div class='ptabs' data-k='" + kind + "'>" + tabs.map(function (t) {
-    return "<div class='ptab" + (t[0] === cur ? " on" : "") + "' data-tab='" + t[0] + "'>" + esc(t[1]) + (t[2] ? "<span class='cnt'>" + t[2] + "</span>" : "") + "</div>";
+    var col = t[3] ? " col" + (t[3] === "#ffffff" ? " wht" : "") : "";
+    return "<div class='ptab" + col + (t[0] === cur ? " on" : "") + "' data-tab='" + t[0] + "'" + (t[3] ? " style='background:" + t[3] + "'" : "") + ">" + esc(t[1]) + (t[2] ? "<span class='cnt'>" + t[2] + "</span>" : "") + "</div>";
   }).join("") + "</div>";
 }
 function activeTab(kind, tabs) {
@@ -476,57 +477,97 @@ function nodeDescHtml(n) {
   h.push("<div class='statement'>" + esc(n.description || "") + "</div>");
   h.push("<div class='prop'>\\(" + n.property + "\\)</div>");
   if (n.example) { h.push("<div class='card'><b>Exemple type.</b> " + esc(n.example) + "</div>"); }
-  if (n.notes) { h.push("<p class='note'>" + esc(n.notes) + "</p>"); }
+  if (n.notes && !provNote(n.notes)) { h.push("<p class='note'>" + esc(n.notes) + "</p>"); }
   return h.join("");
 }
-// Onglet « Propriétés » : le code du nœud (base#propriétés), l'étiquette et la définition de chaque propriété, et celles qu'il hérite.
+// ---------- Listes des onglets : un seul format (celui de l'onglet « Contexte ») ----------
+// item : { sym, bg (pastille du domaine), title (HTML), sub (HTML, facultatif), go : [type, id] (clic = ouvre la fiche), cls, attrs, state, f (texte de recherche) }
+function symOf(domain) { return { sym: DOMAIN_SYMBOL[domain] || "·", bg: domainStyle(domain || "").bg }; }
+function provNote(t) { return /^(Nœud engendré|Hub créé|Engendr)/.test(t || ""); }
+function plainText(h) { return (h || "").replace(/<[^>]*>/g, " ").replace(/\\\(|\\\)/g, " "); }
+function listeHtml(items, opts) {
+  opts = opts || {};
+  var h = [];
+  if (!items.length) { return opts.vide ? "<p class='pempty'>" + opts.vide + "</p>" : ""; }
+  if (opts.search || (opts.search !== false && items.length > 12)) {
+    h.push("<input type='search' class='cxq'" + (opts.nid ? " data-nid='" + esc(opts.nid) + "'" : "") + " placeholder='" + esc(opts.placeholder || "Chercher…") + "' autocomplete='off'/>");
+  }
+  h.push("<div class='cxlist'>");
+  items.forEach(function (it) {
+    h.push("<div class='cxrow" + (it.cls ? " " + it.cls : "") + "'" + (it.go ? " data-go='" + esc(it.go[0]) + "' data-id='" + esc(it.go[1]) + "'" : "") + (it.attrs || "") +
+      " data-f='" + esc(fold(it.f || plainText(it.title + " " + (it.sub || "")))) + "'>" +
+      "<span class='cxsym' style='background:" + it.bg + "'>" + it.sym + "</span><span class='cxtit'>" + it.title + (it.sub ? "<span class='cxsub'>" + it.sub + "</span>" : "") + "</span>" +
+      (it.state ? "<span class='cxstate'>" + esc(it.state) + "</span>" : "") + "</div>");
+  });
+  h.push("</div>");
+  return h.join("");
+}
+function listeItem(domain, title, sub, go, extra) {
+  var o = symOf(domain), it = { sym: o.sym, bg: o.bg, title: title, sub: sub, go: go };
+  if (extra) { Object.keys(extra).forEach(function (k) { it[k] = extra[k]; }); }
+  return it;
+}
+function sousTitre(t, n) { return "<div class='sub'>" + esc(t) + (n !== undefined ? " (" + n + ")" : "") + "</div>"; }
+function propDomain(id) {
+  var p = window.ETIQUETTES && ETIQUETTES.proprietes ? ETIQUETTES.proprietes[id] : null, d = p && p.domaine ? nodeById(p.domaine) : null;
+  return d ? d.domain : "";
+}
+function propDefCourte(p) { return p && p.definition && p.definition.length <= 80 ? "\\(" + p.definition + "\\)" : ""; }
+function propItem(jeton, label) {
+  var P = ETIQUETTES.proprietes, p = P[jeton];
+  return listeItem(propDomain(jeton), esc(label || (p && p.label) || jeton), propDefCourte(p), p ? ["p", jeton] : null, { f: (label || (p && p.label) || jeton) + " " + jeton });
+}
+// Onglet « Propriétés » : celles qui définissent le nœud (s'il a un code), puis celles que tous ses éléments vérifient.
 function nodePropsInfo(n) { return window.ETIQUETTES && ETIQUETTES.noeuds ? ETIQUETTES.noeuds[n.id] : null; }
 function nodePropsHtml(n) {
-  var I = nodePropsInfo(n), P = ETIQUETTES.proprietes, h = [];
-  var lab = function (id) { return P[id] ? esc(P[id].label) : esc(id); };
-  if (I.code) {
-    var i = I.code.indexOf("#"), base = i < 0 ? I.code : I.code.slice(0, i);
-    h.push("<div class='sub'>Défini par ses propriétés</div>");
-    h.push("<p>Code <code>" + esc(I.code) + "</code> : les éléments de " + nl(base) + (I.jetons.length ? " qui vérifient <b>toutes</b> les propriétés suivantes" : "") + ".</p><ul>");
-    I.jetons.forEach(function (t) {
-      var renom = null;
-      Object.keys(P).forEach(function (k) { if (P[k].renomme && t.label === P[k].label) { renom = k; } });
-      h.push("<li><b>" + esc(t.label) + "</b> <code>" + esc(t.jeton) + "</code>" + (renom ? " <span class='note'>(nom spécial de " + esc(P[renom].renomme) + ")</span>" : "") +
-        "<div class='prop'>\\(" + t.definition + "\\)</div></li>");
-    });
-    h.push("</ul>");
-  } else {
-    h.push("<p class='note'>Ce nœud n'est pas encore défini par un code de propriétés : ses propriétés exactes ne sont pas encodées. Ci-dessous, seulement ce qui se déduit de ses inclusions.</p>");
+  var I = nodePropsInfo(n), h = [];
+  if (I.code && I.jetons.length) {
+    h.push("<div class='sub'>Définissent cet ensemble <span class='subc'>" + esc(I.code) + "</span></div>");
+    h.push(listeHtml(I.jetons.map(function (t) { return propItem(t.jeton, t.label); }), { search: false }));
   }
   var v = (I.verifiees || []).filter(function (t) { return !I.code || I.jetons.every(function (j) { return j.jeton !== t.jeton; }); });
   if (v.length) {
-    h.push("<div class='sub'>" + (I.code ? "Propriétés qui s'en déduisent" : "Propriétés vérifiées par tous les éléments") + " (" + v.length + ")</div><ul>");
-    v.forEach(function (t) { h.push("<li>" + esc(t.label) + " <code>" + esc(t.jeton) + "</code></li>"); });
-    h.push("</ul>");
-  } else if (!I.code) {
-    h.push("<p>Aucune propriété déduite pour l'instant.</p>");
+    h.push(sousTitre(I.code ? "Vérifiées par tous ses éléments" : "Vérifiées par tous les éléments", v.length));
+    h.push(listeHtml(v.map(function (t) { return propItem(t.jeton, t.label); }), { placeholder: "Chercher une propriété…", nid: n.id }));
   }
-  if (I.heritees && I.heritees.length) {
-    var simples = I.heritees.filter(function (k) { return !P[k].operateur; }), ops = I.heritees.filter(function (k) { return P[k].operateur; });
-    h.push("<details><summary><b>Propriétés qu'on peut imposer à ses éléments (" + simples.length + ")</b></summary>");
-    h.push("<p class='note'>Attention : ce ne sont PAS des propriétés que ses éléments vérifient, seulement celles qui ont un sens pour eux (elles sont définies sur un ensemble qui le contient). On peut les ajouter au code, par exemple <code>" + esc(n.id) + "#" + esc(simples[0]) + "</code>, ou leur négation <code>~" + esc(simples[0]) + "</code>.</p><ul>");
-    simples.forEach(function (k) {
-      var p = P[k];
-      h.push("<li><b>" + lab(k) + "</b> <code>" + esc(k) + "</code>" + (p.renomme ? " <span class='note'>= " + esc(p.renomme) + "</span>" : "") +
-        (p.parametre ? " <span class='note'>paramétrée : <code>" + esc(k) + ":" + esc(p.parametre.nom.replace(/^exposant /, "").replace(/ .*$/, "")) + "</code></span>" : "") +
-        "<div class='prop'>\\(" + p.definition + "\\)</div></li>");
-    });
-    h.push("</ul>");
-    if (ops.length) {
-      h.push("<p><b>Propriétés imbriquées possibles :</b></p><ul>");
-      ops.forEach(function (k) { h.push("<li><code>" + esc(k) + "(P)</code> : " + esc(P[k].operateur.modele.replace("§", "P")) + "</li>"); });
-      h.push("</ul>");
-    }
-    h.push("</details>");
-  }
-  h.push("<p class='note'>Notation : <code>~P</code> = non P ; <code>P:valeur</code> = P avec un paramètre fixé (ex. <code>HOE:0.5</code>) ; <code>OP(P)</code> = P appliquée à l'image par l'opérateur OP (ex. <code>DER(LR)</code>) ; <code>BASE#P1+P2</code> = les éléments de BASE qui vérifient P1 et P2.</p>");
+  if (!h.length) { return "<p class='pempty'>Aucune propriété connue pour cet ensemble.</p>"; }
   return h.join("");
 }
+// Fiche d'une propriété : label, définition, domaine de définition, ensembles qui l'utilisent, exemples qui la vérifient.
+function propHtml(id) {
+  var p = window.ETIQUETTES && ETIQUETTES.proprietes ? ETIQUETTES.proprietes[id] : null;
+  if (!p) { return "<p class='pempty'>Propriété introuvable.</p>"; }
+  var dom = propDomain(id), dn = p.domaine ? nodeById(p.domaine) : null, h = [], CAP = 60;
+  h.push(vig("Propriété", "var(--blue)", p.label, dom, dom));
+  h.push("<span data-sel='p:" + esc(id) + "' hidden></span>");
+  h.push("<div class='body'>");
+  if (p.definition) { h.push("<div class='prop'>\\(" + p.definition + "\\)</div>"); }
+  if (p.operateur && p.operateur.modele) { h.push("<div class='statement'>" + esc(p.operateur.modele.replace("§", "P")) + "</div>"); }
+  if (dn) {
+    h.push(sousTitre("Définie sur"));
+    h.push(listeHtml([listeItem(dn.domain, esc(dn.label), "", ["n", dn.id])], { search: false }));
+  }
+  var def = [], ver = [], ex = [], N = ETIQUETTES.noeuds;
+  Object.keys(N).forEach(function (k) {
+    var I = N[k];
+    if ((I.jetons || []).some(function (t) { return t.jeton === id; })) { def.push(k); }
+    else if ((I.verifiees || []).some(function (t) { return t.jeton === id; })) { ver.push(k); }
+  });
+  EX.list.forEach(function (x) { if ((x.verifie || []).indexOf(id) >= 0) { ex.push(x); } });
+  function bloc(titre, arr, mk) {
+    if (!arr.length) { return; }
+    h.push(sousTitre(titre, arr.length));
+    h.push(listeHtml(arr.slice(0, CAP).map(mk), { search: false }));
+    if (arr.length > CAP) { h.push("<p class='pempty'>… et " + (arr.length - CAP) + " autres</p>"); }
+  }
+  var nodeRow = function (k) { var m = nodeById(k); return listeItem(m && m.domain, esc(labelOf(k)), "", ["n", k]); };
+  bloc("Ensembles définis avec cette propriété", def, nodeRow);
+  bloc("Ensembles dont tous les éléments la vérifient", ver, nodeRow);
+  bloc("Exemples qui la vérifient", ex, function (x) { var b = nodeById(x.base); return listeItem(b && b.domain, esc(x.label), "", ["n", x.id]); });
+  h.push("</div>");
+  return h.join("");
+}
+window.goToProp = function (id) { markNav("p", id); showPanel(propHtml(id)); hideFormulas(); };
 function nl(id) { return "<a class='nlink' data-nid='" + esc(id) + "' title='Aller à cet ensemble'>" + esc(labelOf(id)) + "</a>"; }
 function elink(e, cx) { return "<a class='elink' data-eid='" + esc(e.id) + "'" + (cx ? " data-cx='" + esc(cx) + "'" : "") + ">" + esc(e.theorem || e.id) + "</a>"; }
 function activeContextsFor(ids) {
@@ -534,14 +575,12 @@ function activeContextsFor(ids) {
   try { return activeContexts(); } finally { ctxSel = save; }
 }
 function nodeThmHtml(n) {
-  var h = [], groups = [
-    ["out", "Théorèmes qui en partent", []], ["in", "Théorèmes qui y arrivent", []], ["eq", "Équivalences", []], ["iso", "Isomorphismes", []],
-    ["part", "Liens « partie de »", []], ["disj", "Ensembles disjoints", []], ["anti", "Contre-exemples (non-inclusions)", []], ["conj", "Conjectures", []]];
-  var G = {}; groups.forEach(function (g) { G[g[0]] = g[2]; });
+  var order = ["out", "in", "eq", "iso", "part", "disj", "anti", "conj"], G = {};
+  order.forEach(function (k) { G[k] = []; });
   GRAPH.edges.forEach(function (e) {
     if (e.from !== n.id && e.to !== n.id) { return; }
     var out = e.from === n.id;
-    if (e.kind === "inclusion") { (out ? G.out : G.in).push(e); }
+    if (e.kind === "inclusion") { G[out ? "out" : "in"].push(e); }
     else if (e.kind === "equivalence") { G.eq.push(e); }
     else if (e.kind === "isomorphisme") { G.iso.push(e); }
     else if (e.kind === "partie") { G.part.push(e); }
@@ -549,49 +588,49 @@ function nodeThmHtml(n) {
     else if (e.kind === "anti") { G.anti.push(e); }
     else if (e.kind === "conjecture") { G.conj.push(e); }
   });
-  var op = { out: "⊂", in: "⊂", eq: "=", iso: "≃", part: "· éléments ⊆ ·", disj: "∩ = ∅", anti: "⊄", conj: "⊆?" };
-  var any = false;
-  groups.forEach(function (g) {
-    var list = g[2]; if (!list.length) { return; }
-    any = true;
-    h.push("<div class='sub'>" + g[1] + " (" + list.length + ")</div><ul>");
-    list.forEach(function (e) {
-      h.push("<li" + (g[0] === "anti" || g[0] === "part" || g[0] === "conj" ? " class='antiitem'" : "") + ">" + (e.from === n.id ? esc(labelOf(e.from)) : nl(e.from)) +
-        "<span class='op'" + (g[0] === "conj" ? " style='color:#b8741a'" : "") + ">" + op[g[0]] + "</span>" + (e.to === n.id ? esc(labelOf(e.to)) : nl(e.to)) +
-        " " + elink(e) + "</li>");
+  var op = { out: "⊂", in: "⊃", eq: "=", iso: "≃", part: "partie de", disj: "∩ = ∅ avec", anti: "⊄", conj: "⊆ ?" };
+  var items = [];
+  order.forEach(function (g) {
+    G[g].forEach(function (e) {
+      var out = e.from === n.id, other = out ? e.to : e.from, o = op[g];
+      if (g === "anti" && !out) { o = "⊅"; } else if (g === "conj" && !out) { o = "⊇ ?"; } else if (g === "part" && !out) { o = "contient comme parties"; }
+      var t = e.depth === "définitoire" ? "Définition" : edgeTitle(e);
+      items.push(listeItem(e.domain || (nodeById(e.from) || {}).domain, esc(t), o + " " + esc(labelOf(other)), ["e", e.id], { f: t + " " + labelOf(other) }));
     });
-    h.push("</ul>");
   });
-  var rx = exRelsOf(n.id);
-  if (rx.length) {
-    any = true;
-    h.push("<div class='sub'>Relations d'exemples : éléments connus (" + rx.length + ")</div><ul>");
-    rx.forEach(function (o) {
-      var K = EX_REL[o.r.kind];
-      h.push("<li" + (o.r.kind === "appartient" || o.r.kind === "unique" ? "" : " class='antiitem'") + ">" + nl(o.x.id) + "<span class='op'>" + esc(K.verb) + "</span>" + esc(labelOf(n.id)) + " " + elink(o.r) + "</li>");
-    });
-    h.push("</ul>");
+  exRelsOf(n.id).forEach(function (o) {
+    items.push(listeItem((nodeById(n.id) || {}).domain, esc(o.r.theorem || EX_REL[o.r.kind].verb), esc(o.x.label) + " " + esc(EX_REL[o.r.kind].verb) + " ce nœud", ["e", o.r.id], { f: (o.r.theorem || "") + " " + o.x.label }));
+  });
+  return listeHtml(items, { vide: "Aucun théorème n'est relié à cet ensemble.", placeholder: "Chercher un théorème…", nid: n.id });
+}
+// Première formule « = » du texte d'une formule (courte), pour le sous-libellé de la liste.
+function formuleCourte(f) {
+  var m = (f.statement || "").match(/\\\(.*?\\\)/g) || [], best = "";
+  m.forEach(function (x) { if (!best && x.indexOf("=") >= 0 && x.length <= 110) { best = x; } });
+  if (!best) { m.forEach(function (x) { if (!best && x.length > 8 && x.length <= 110) { best = x; } }); }
+  return best;
+}
+function formuleItem(f) { return listeItem(f.domain, esc(f.label), formuleCourte(f), ["f", f.id], { f: f.label }); }
+function nodeFormHtml(n) {
+  return listeHtml(formulasFor(n.id).map(function (x) { return formuleItem(x.f); }), { vide: "Aucune formule n'est rattachée à cet ensemble.", placeholder: "Chercher une formule…", nid: n.id });
+}
+function formulaHtml(id) {
+  var f = ((FORMULES && FORMULES.nodes) || []).filter(function (x) { return x.id === id && x.kind === "formule"; })[0];
+  if (!f) { return "<p class='pempty'>Formule introuvable.</p>"; }
+  var h = [];
+  h.push(vig("Formule", "var(--blue)", f.label, f.domain, f.domain));
+  h.push("<span data-sel='f:" + esc(id) + "' hidden></span>");
+  h.push("<div class='body'><div class='statement'>" + esc(f.statement) + "</div>");
+  if (f.source) { h.push("<div class='chips'><a class='chip mlink' href='" + esc(f.source) + "' target='_blank' rel='noreferrer'>↗ MathWorld</a></div>"); }
+  var obj = (f.objets || []).filter(function (o) { return nodeById(o); });
+  if (obj.length) {
+    h.push(sousTitre("Ensembles concernés", obj.length));
+    h.push(listeHtml(obj.map(function (o) { return listeItem(nodeById(o).domain, esc(labelOf(o)), "", ["n", o]); }), { search: false }));
   }
-  var act = activeContextsFor([n.id]);
-  act.forEach(function (a) {
-    var list = a.ctx.edges || [];
-    if (!list.length) { return; }
-    any = true;
-    h.push("<div class='sub'>Dans le contexte « " + esc(a.ctx.label) + " » (" + list.length + ")</div><ul>");
-    list.forEach(function (e) {
-      var o = e.kind === "anti" ? "⊄" : e.kind === "equivalence" ? "=" : e.kind === "disjoint" ? "∩ = ∅" : e.kind === "isomorphisme" ? "≃" : "⊂";
-      h.push("<li>" + esc(labelOf(e.from)) + "<span class='op'>" + o + "</span>" + esc(labelOf(e.to)) + " " + elink(e, a.ctx.id) + "</li>");
-    });
-    h.push("</ul>");
-  });
-  if (!any) { h.push("<p class='pempty'>Aucun théorème n'est relié à cet ensemble.</p>"); }
+  h.push("</div>");
   return h.join("");
 }
-function nodeFormHtml(n) {
-  var list = formulasFor(n.id);
-  if (!list.length) { return "<p class='pempty'>Aucune formule n'est rattachée à cet ensemble ni à ceux qui le contiennent.</p>"; }
-  return "<div style='margin:0 -14px'>" + fpanelHtml(n.label, n.id, list, true) + "</div>";
-}
+window.goToFormula = function (id) { markNav("f", id); showPanel(formulaHtml(id)); hideFormulas(); };
 function nodeCrumbHtml(n) {
   var path = crumbPath(n.id);
   if (!path.length) { return "<p class='pempty'>Aucun chemin d'inclusions ne relie cet ensemble à « Ensembles ».</p>"; }
@@ -655,15 +694,11 @@ function nodeCtxHtml(n) {
   h.push("<input type='search' class='cxq' data-nid='" + esc(n.id) + "' placeholder='Chercher un théorème du contexte…' autocomplete='off'/>");
   if (!all.length) { h.push("<p class='pempty'>Aucun contexte défini.</p>"); return h.join(""); }
   var sorted = all.slice().sort(function (a, b) { return (mine[b.c.id] ? 1 : 0) - (mine[a.c.id] ? 1 : 0); });
-  h.push("<div class='cxlist'>");
-  sorted.forEach(function (r) {
-    var ds = domainStyle(r.e.domain || ""), sym = DOMAIN_SYMBOL[r.e.domain] || "·";
+  h.push(listeHtml(sorted.map(function (r) {
     var inCtx = (r.c.requires || []).every(function (id) { return ctxSel.indexOf(id) >= 0; }) && CTX_MODE;
-    h.push("<div class='cxrow" + (mine[r.c.id] ? " dispo" : "") + (inCtx ? " in" : "") + "' data-cx='" + esc(r.c.id) + "' data-nid='" + esc(n.id) + "' data-f='" + esc(fold(r.title + " " + r.c.label)) + "'>" +
-      "<span class='cxsym' style='background:" + ds.bg + "'>" + sym + "</span><span class='cxtit'>" + esc(r.title) + "<span class='cxsub'>" + esc(r.c.label) + "</span></span>" +
-      (inCtx ? "<span class='cxstate'>dans le contexte</span>" : "") + "</div>");
-  });
-  h.push("</div>");
+    return listeItem(r.e.domain || "", esc(r.title), esc(r.c.label), null, { cls: (mine[r.c.id] ? "dispo" : "") + (inCtx ? " in" : ""), attrs: " data-cx='" + esc(r.c.id) + "' data-nid='" + esc(n.id) + "'",
+      state: inCtx ? "dans le contexte" : "", f: r.title + " " + r.c.label });
+  }), { search: false }));
   return h.join("");
 }
 window.addToContext = function (cxid, nid) {
@@ -780,8 +815,7 @@ function thmCardHtml(x, hit) {
   var a = nodeById(x.from), b = nodeById(x.to), kx = EDGE_KX[x.kind] || EDGE_KX.inclusion, h = [];
   var def = x.kind === "inclusion" && x.depth === "définitoire";
   h.push("<div class='card thm" + (hit ? " hit" : "") + "' data-eid='" + esc(x.id) + "'>");
-  h.push("<div class='chips' style='margin:0 0 6px'>" + chipPill(def ? "Définition" : kx[2], def ? "#ffffff" : kx[3]) +
-    (x.engendree ? "<span class='chip'>Engendrée · règle : " + esc(regleLabel(x.regle)) + "</span>" : "<span class='chip'>Stockée dans le graphe</span>") + "</div>");
+  h.push("<div class='chips' style='margin:0 0 6px'>" + chipPill(def ? "Définition" : kx[2], def ? "#ffffff" : kx[3]) + (x.engendree ? "<span class='chip'>déduite</span>" : "") + "</div>");
   h.push("<div class='statement' style='margin:0 0 6px'><b>" + esc(x.theorem || kx[1]) + "</b></div>");
   h.push("<p class='note' style='font-size:14px;margin:0 0 6px'>" + nl(x.from) + " <span class='op'>" + esc(kx[1]) + "</span> " + nl(x.to) + "</p>");
   if (x.statement) { h.push("<div class='statement'>" + esc(x.statement) + "</div>"); }
@@ -790,12 +824,8 @@ function thmCardHtml(x, hit) {
   if (x.kind === "anti" && x.counterexample) { h.push("<div class='ce'><b>Contre-exemple.</b> " + esc(x.counterexample) + "</div>"); }
   if (x.strict && x.strictnessExample) { h.push("<div class='ce ok'><b>Inclusion stricte.</b> " + esc(x.strictnessExample) + "</div>"); }
   if (x.kind === "isomorphisme" && x.structure) { h.push("<div class='card'><b>Structure.</b> " + esc(x.structure) + "</div>"); }
-  if (x.notes) { h.push("<p class='note'>" + esc(x.notes) + "</p>"); }
-  var meta = [];
-  if (x.annee !== null && x.annee !== undefined) { meta.push("découvert vers " + dateFmt(x.annee) + " (estimation)"); }
-  if (x.depth) { meta.push("profondeur : " + esc(x.depth)); }
-  if (x.engendree) { meta.push("engendrée par le modèle de propriétés, règle : " + esc(regleLabel(x.regle))); }
-  if (meta.length) { h.push("<p class='note'>" + meta.join(" · ") + "</p>"); }
+  if (x.notes && !provNote(x.notes)) { h.push("<p class='note'>" + esc(x.notes) + "</p>"); }
+  if (x.annee !== null && x.annee !== undefined) { h.push("<p class='note'>vers " + dateFmt(x.annee) + "</p>"); }
   h.push("<details class='preuve'><summary><b>Preuve</b></summary>" + proofHtml(x) + "</details>");
   h.push("</div>");
   return h.join("");
@@ -843,11 +873,10 @@ function antiDeduit(de, vers, P) {
 }
 function dirTabHtml(pr, de, vers, hitId) {
   var list = dirEdges(pr, de), h = [], P = pairData(), st = de === pr.A ? pr.sAB : pr.sBA;
-  h.push("<p class='note' style='font-size:14px;margin:0 0 8px'>Tout ce que le graphe dit de « " + nl(de) + " <span class='op'>⊆</span> " + nl(vers) + " ».</p>");
   list.forEach(function (x) { h.push(thmCardHtml(x, x.id === hitId)); });
   var direct = list.some(function (x) { return x.kind === "inclusion" || x.kind === "equivalence" || x.kind === "anti"; });
   if (!list.length) {
-    h.push("<div class='card' style='border-color:#b6d6f2;background:#eef6fd'><b style='color:#2f7fc4'>On ne sait pas :</b> aucune information sur « " + esc(labelOf(de)) + " ⊆ " + esc(labelOf(vers)) + " » dans le graphe.</div>");
+    h.push("<p class='pempty'>On ne sait pas : le graphe ne dit rien sur " + esc(labelOf(de)) + " ⊆ " + esc(labelOf(vers)) + ".</p>");
   }
   if (!direct) {
     var ch = incChain(de, vers, P);
@@ -867,29 +896,23 @@ function dirTabHtml(pr, de, vers, hitId) {
   }
   return h.join("");
 }
-function dirSummary(pr, de, vers, st) {
-  var n = dirEdges(pr, de), nthm = n.filter(function (x) { return ["inclusion", "equivalence", "conjecture", "anti"].indexOf(x.kind) >= 0; }).length, other = n.length - nthm;
-  if (st === "def" && !n.length) { st = "unk"; }
-  var lab = STATUT_LAB[st] + (nthm ? " (" + nthm + " théorème" + (nthm > 1 ? "s" : "") + ")" : "") + (other ? (nthm ? " · " : " (") + other + " autre" + (other > 1 ? "s" : "") + " relation" + (other > 1 ? "s" : "") + (nthm ? "" : ")") : "");
-  return "<span class='dot' style='background:" + STATUT[st].c + ";border:1px solid rgba(0,0,0,.25)'></span> <b>" + esc(labelOf(de)) + " → " + esc(labelOf(vers)) + "</b> : " + esc(lab);
+function dirStatut(pr, de) {
+  var st = de === pr.A ? pr.sAB : pr.sBA;
+  if (st === "def" && !dirEdges(pr, de).length) { st = "unk"; }
+  return STATUT[st] ? st : "unk";
 }
 function edgeHtml(e, keep) {
   var pr = pairOf(e), A = pr.A, B = pr.B, a = nodeById(A), b = nodeById(B);
   if (!keep) { PTAB.e = edgeTabOf(e, pr); }
-  var dom = e.domain || (a && a.domain) || (b && b.domain) || "";
-  var kx = EDGE_KX[e.kind] || EDGE_KX.inclusion;
   var nab = dirEdges(pr, A).length, nba = dirEdges(pr, B).length;
-  var tabs = [["ab", "A → B", nab || ""], ["ba", "B → A", nba || ""], ["dA", "Description A"], ["dB", "Description B"]];
+  var tabs = [["ab", "A → B", nab || "", STATUT[dirStatut(pr, A)].c], ["ba", "B → A", nba || "", STATUT[dirStatut(pr, B)].c], ["dA", "Description A"], ["dB", "Description B"]];
   var cur = activeTab("e", tabs), h = [];
-  h.push(vig(kx[2], kx[3], labelOf(A) + " / " + labelOf(B), dom, dom));
+  h.push("<div class='ebar'><b>A</b> = " + nl(A) + " <span class='sep'>·</span> <b>B</b> = " + nl(B) + "</div>");
   h.push("<span data-sel='e:" + esc(e.id) + "' hidden></span>");
-  h.push("<div class='card pairhead'><div><b>A</b> = " + nl(A) + " · <b>B</b> = " + nl(B) + "</div>" +
-    "<div class='pairsum'>" + dirSummary(pr, A, B, pr.sAB) + "</div><div class='pairsum'>" + dirSummary(pr, B, A, pr.sBA) + "</div></div>");
   h.push(tabsHtml("e", tabs));
   h.push("<div class='body'>");
   if (cur === "dA" || cur === "dB") {
-    var n = cur === "dA" ? a : b, id = cur === "dA" ? A : B;
-    h.push("<div class='abox'><h4>" + esc(labelOf(id)) + "</h4><span class='note' style='margin:0'>Ensemble " + (cur === "dA" ? "A" : "B") + ".</span> " + nl(id) + "</div>");
+    var n = cur === "dA" ? a : b;
     h.push(n ? nodeDescHtml(n) : "<p class='pempty'>Fiche introuvable.</p>");
   } else if (cur === "ba") {
     h.push(dirTabHtml(pr, B, A, e.id));
@@ -1173,11 +1196,11 @@ function markNav(k, id) {
 }
 function clearNav() { if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }
 function applyHash() {
-  var m = /^#([ne])=(.+)$/.exec(location.hash);
+  var m = /^#([nepf])=(.+)$/.exec(location.hash);
   if (!m) { return false; }
   var id = decodeURIComponent(m[2]);
   NAV_SILENT = true;
-  try { if (m[1] === "n") { window.goToNode(id); } else { window.goToEdge(id); } } finally { NAV_SILENT = false; }
+  try { if (m[1] === "n") { window.goToNode(id); } else if (m[1] === "p") { window.goToProp(id); } else if (m[1] === "f") { window.goToFormula(id); } else { window.goToEdge(id); } } finally { NAV_SILENT = false; }
   return true;
 }
 window.clearSelection = function () { showPanel(defaultPanel()); hideFormulas(); if (!CTX_MODE) { clearFocus(); } clearNav(); };
@@ -1238,7 +1261,12 @@ document.addEventListener("click", function (ev) {
     return;
   }
   var cr = ev.target.closest && ev.target.closest("#panel .cxrow");
-  if (cr) { window.addToContext(cr.getAttribute("data-cx"), cr.getAttribute("data-nid")); return; }
+  if (cr && cr.getAttribute("data-cx")) { window.addToContext(cr.getAttribute("data-cx"), cr.getAttribute("data-nid")); return; }
+  if (cr && cr.getAttribute("data-go")) {
+    var go = cr.getAttribute("data-go"), gid = cr.getAttribute("data-id");
+    if (go === "n") { window.goToNode(gid); } else if (go === "e") { window.goToEdge(gid); } else if (go === "p") { window.goToProp(gid); } else if (go === "f") { window.goToFormula(gid); }
+    return;
+  }
   var l = ev.target.closest && ev.target.closest("a.elink");
   if (l) { ev.preventDefault(); window.goToEdge(l.getAttribute("data-eid")); }
 });
@@ -1459,10 +1487,10 @@ function exempleHtml(id) {
   h.push("<div class='body'>");
   if (x.explication) { h.push("<div class='statement'>" + esc(x.explication) + "</div>"); }
   if (x.latex) { h.push("<div class='prop'>\\(" + x.latex + "\\)</div>"); }
-  h.push("<p class='note'>Un exemple est un <b>élément</b> (un objet), pas un ensemble. Ensemble ambiant : " + nl(x.base) + ".</p>");
+  h.push("<p class='note'>Dans " + nl(x.base) + "</p>");
   var rels = (x.relations || []).filter(function (r) { return EX_REL[r.kind]; }), stored = {};
   if (rels.length) {
-    h.push("<div class='sub'>Relations stockées (chacune porte un théorème)</div><ul>");
+    h.push("<div class='sub'>Théorèmes</div><ul>");
     rels.forEach(function (r) {
       var K = EX_REL[r.kind], cible = (r.kind === "egal_conjecture" || r.kind === "different_de") ? nl(r.vers) : nl(r.vers);
       if (r.kind === "appartient" || r.kind === "unique") { stored[r.vers] = true; }
@@ -1472,9 +1500,12 @@ function exempleHtml(id) {
   }
   var vr = d ? d.verifie : x.verifie, fx = d ? d.ne_verifie_pas : x.ne_verifie_pas;
   if ((vr && vr.length) || (fx && fx.length)) {
-    h.push("<div class='sub'>Propriétés</div>");
-    if (vr && vr.length) { h.push("<details><summary><b>Vérifie</b> (" + vr.length + ")</summary><ul>" + vr.map(function (t) { return "<li>" + esc(exTokLabel(t)) + "</li>"; }).join("") + "</ul></details>"); }
-    if (fx && fx.length) { h.push("<details><summary><b>Ne vérifie pas</b> (" + fx.length + ")</summary><ul>" + fx.map(function (t) { return "<li>" + esc(exTokLabel(t)) + "</li>"; }).join("") + "</ul></details>"); }
+    var tokItem = function (t, cls) {
+      var core = t.charAt(0) === "~" ? t.slice(1) : t, pid = core.replace(/[:(].*$/, ""), P = (window.ETIQUETTES && ETIQUETTES.proprietes) || {}, ok = core === pid && P[pid];
+      return listeItem(propDomain(pid), esc(exTokLabel(t)), ok ? propDefCourte(P[pid]) : "", ok ? ["p", pid] : null, { cls: cls, f: exTokLabel(t) });
+    };
+    if (vr && vr.length) { h.push("<details><summary><b>Vérifie</b> (" + vr.length + ")</summary>" + listeHtml(vr.map(function (t) { return tokItem(t, ""); }), { search: false }) + "</details>"); }
+    if (fx && fx.length) { h.push("<details><summary><b>Ne vérifie pas</b> (" + fx.length + ")</summary>" + listeHtml(fx.map(function (t) { return tokItem(t, "neg"); }), { search: false }) + "</details>"); }
   }
   var mins = exMinimaux(x), dans = d && d.appartient ? d.appartient : [];
   h.push("<div class='sub'>Appartient aux plus petits ensembles du graphe (déduit)</div><ul>");
@@ -1520,25 +1551,12 @@ function relHtml(d) {
   return h.join("");
 }
 function nodeExHtml(n) {
-  var list = (EX.byNode[n.id] || []).slice(), h = [];
-  var hors = [];
+  var list = (EX.byNode[n.id] || []).slice(), hors = [], items = [];
   EX.list.forEach(function (x) { (x.relations || []).forEach(function (r) { if (r.kind === "n_appartient_pas" && r.vers === n.id) { hors.push({ x: x, r: r }); } }); });
-  if (!list.length && !hors.length) { return "<p class='pempty'>Aucun exemple (élément) connu pour cet ensemble.</p>"; }
   list.sort(function (a, b) { return (a.rel ? 0 : 1) - (b.rel ? 0 : 1) || (a.x.label < b.x.label ? -1 : 1); });
-  if (list.length) {
-    h.push("<div class='sub'>Éléments connus (" + list.length + ")</div><ul>");
-    list.forEach(function (e) {
-      var rr = e.rel && EX.rel[e.rel] ? EX.rel[e.rel].r : null;
-      h.push("<li>" + exLine(e.x, rr) + (rr ? "" : " <span class='note' style='display:inline'>déduit</span>") + "</li>");
-    });
-    h.push("</ul>");
-  }
-  if (hors.length) {
-    h.push("<div class='sub'>Éléments qui n'y appartiennent pas (" + hors.length + ")</div><ul>");
-    hors.forEach(function (e) { h.push("<li class='antiitem'>" + exLine(e.x, e.r) + "</li>"); });
-    h.push("</ul>");
-  }
-  return h.join("");
+  list.forEach(function (e) { items.push(listeItem(n.domain, esc(e.x.label), "", ["n", e.x.id], { f: e.x.label })); });
+  hors.forEach(function (e) { items.push(listeItem(n.domain, esc(e.x.label), "n'y appartient pas", ["n", e.x.id], { cls: "neg", f: e.x.label })); });
+  return listeHtml(items, { vide: "Aucun exemple connu pour cet ensemble.", placeholder: "Chercher un exemple…", nid: n.id });
 }
 // Relations stockées des exemples visant ce nœud : ce sont aussi des théorèmes du nœud.
 function exRelsOf(id) {
@@ -1902,8 +1920,6 @@ function fpanelHtml(label, id, list, noHead) {
     h.push("<div class='fcard'>");
     h.push("<div class='fcv'><div class='fsym' style='background:" + ds.bg + "'>" + sym + "</div><div class='fvt'><h4>" + esc(f.label) + "</h4><div class='fdom'>" + esc(f.domain) + "</div></div></div>");
     h.push("<div class='fbody'><div class='fstat'>" + esc(f.statement) + "</div>");
-    if (f.notes) { h.push("<p class='note'>" + esc(f.notes) + "</p>"); }
-    if (x.via !== id) { h.push("<p class='note'>Vaut pour tout ensemble contenu dans « " + esc(labelOf(x.via)) + " ».</p>"); }
     if (f.source) { h.push("<a class='chip mlink' href='" + esc(f.source) + "' target='_blank' rel='noreferrer'>↗ MathWorld</a>"); }
     h.push("</div></div>");
   });
