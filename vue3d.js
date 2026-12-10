@@ -136,6 +136,7 @@
   function linkVisible(l) {
     var k = edgeKeyOf(l);
     if (window.EDGE_VIS && EDGE_VIS[k] === false) { return false; }
+    if (window.DEF && DEF.pure[l.id] && !DEF.all) { return false; }   // flèches définitoires pures : seulement si la case « définition » est cochée
     if (!showNeg && (k === "anti" || k === "conjecture" || k === "disjoint")) { return false; }
     return nodeVisible(nodesById[idOf(l.source)]) && nodeVisible(nodesById[idOf(l.target)]);
   }
@@ -286,9 +287,9 @@
     var ge2d = window.goToEdge;
     window.goToEdge = function (id) {
       if (!(active && G)) { ge2d(id); return; }
-      var ed = cy.getElementById(id).data(), n = nodesById[ed.source] || nodesById[ed.from] || nodesById[ed.target];
+      var ed = window.edgeDataById(id), n = nodesById[ed.source] || nodesById[ed.from] || nodesById[ed.target];
       // lien d'un exemple (point) : les exemples ne sont pas dessinés en 3D, on affiche seulement la fiche de la relation
-      if (n) { var sv = NAV_SILENT; NAV_SILENT = true; try { select(n, true); } finally { NAV_SILENT = sv; } showPanel(ed.rkind ? relHtml(ed) : edgeHtml(ed)); hideFormulas(); markNav("e", id); }
+      if (n && ed) { var sv = NAV_SILENT; NAV_SILENT = true; try { select(n, true); } finally { NAV_SILENT = sv; } showPanel(ed.rkind ? relHtml(ed) : edgeHtml(ed)); hideFormulas(); markNav("e", id); }
     };
     window.goToNode = function (id) {
       if (active && G && nodesById[id]) { select(nodesById[id], true); } else { g2d(id); }

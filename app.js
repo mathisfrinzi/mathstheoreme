@@ -178,6 +178,7 @@ function buildElements(g) {
   g.nodes.forEach(function (n) { idToLabel[n.id] = n.label; });
   var inDeg = {};
   g.edges.forEach(function (e) { inDeg[e.to] = (inDeg[e.to] || 0) + 1; });
+  DEF_EDGE = {}; g.edges.forEach(function (e) { DEF_EDGE[e.id] = e; });
   // v0.16.5 : sous-ensembles contenus par nœud — fermeture transitive des inclusions, équivalences et liens orange
   // équivalences et liens orange « partie de » (la même règle que le halo du clic) ; une équivalence compte
   // dans les deux sens.
@@ -220,18 +221,50 @@ function buildElements(g) {
     } });
   });
   var BIC = bicolorGroups(g.edges);
+  var defUnit = defPureUnits(g.edges, BIC);
   g.edges.forEach(function (e) {
     var bi = BIC[e.id] || {};
-    els.push({ classes: bi.fusionnee ? "fusionnee" : "", data: Object.assign({
+    var el = { classes: bi.fusionnee ? "fusionnee" : "", data: Object.assign({
       id: e.id, source: e.from, target: e.to, from: e.from, to: e.to, kind: e.kind,
       domain: e.domain || "", mathlib: e.mathlib || "",
       theorem: e.theorem, statement: e.statement, depth: e.depth,
       counterexample: e.counterexample || "", strict: e.kind === "inclusion" && e.strict,
       strictnessExample: e.strictnessExample || "", notes: e.notes || "", annee: e.annee == null ? null : e.annee
-    }, bi.data || { bic: 0 }) });
+    }, bi.data || { bic: 0 }) };
+    var u = defUnit.byEdge[e.id];
+    if (u) { u.els.push(el); } else { els.push(el); }   // les flèches définitoires pures restent en mémoire, hors de cy
   });
   return els.concat(exElements(g));
 }
+
+// ---------- Flèches définitoires pures ----------
+// Une flèche (paire {A, B}) est « définitoire pure » quand toutes ses arêtes sont des inclusions de profondeur « définitoire » et que
+// la paire ne porte rien d'autre (ni théorème, conjecture, contre-exemple, ni partie de, disjonction, isomorphisme). Ces flèches
+// ne sont pas dans cy par défaut : elles restent ici, en mémoire, et sont ajoutées au clic sur un ensemble (ou toutes, case « définition »).
+var DEF = { units: [], byEdge: {}, pure: {}, inCy: {}, all: false, token: 0, timer: null, rv: null };
+function defPureUnits(edges, BIC) {
+  var simple = {}, units = [], byEdge = {};
+  edges.forEach(function (e) {
+    var b = BIC[e.id];
+    if (!b || (!b.fusionnee && !(b.data && b.data.bic === 1))) { simple[pairKey(e.from, e.to)] = true; }
+  });
+  edges.forEach(function (e) {
+    var b = BIC[e.id];
+    if (!b || !b.data || b.data.bic !== 1) { return; }
+    var ids = [e.id].concat(b.data.autres), ok = !simple[pairKey(e.from, e.to)];
+    if (ok) {
+      ids.forEach(function (id) { var x = DEF_EDGE[id]; if (!x || x.kind !== "inclusion" || x.depth !== "définitoire") { ok = false; } });
+    }
+    if (!ok) { return; }
+    var u = { id: e.id, a: e.from, b: e.to, ids: ids, els: [] };
+    units.push(u);
+    ids.forEach(function (id) { byEdge[id] = u; });
+  });
+  DEF.units = units; DEF.byEdge = byEdge; DEF.pure = {}; DEF.inCy = {}; DEF.rv = null; DEF.token++; clearTimeout(DEF.timer);
+  units.forEach(function (u) { u.ids.forEach(function (id) { DEF.pure[id] = true; }); });
+  return DEF;
+}
+var DEF_EDGE = {};
 
 // ---------- Flèches bicolores : une arête par paire {A, B}, une moitié par sens ----------
 // Chaque moitié dit où en est « l'ensemble de l'autre bout ⊆ ce bout » : blanc = définition (propriété ajoutée),
@@ -326,6 +359,10 @@ function styleSheet() {
     { selector: ".faded", style: { "opacity": 0.07 } },
     { selector: "edge.ehit", style: { "width": 3, "opacity": 1, "label": "data(theorem)", "font-size": 10, "color": "#ffffff", "text-background-color": "#11141a", "text-background-opacity": 0.88, "text-background-padding": 3, "text-rotation": "autorotate", "z-index": 20 } },
     { selector: ".filtered", style: { "opacity": 0.06, "events": "no" } },
+    { selector: "edge.ndef", style: { "transition-property": "opacity, width", "transition-duration": "0.45s" } },
+    { selector: "edge.born", style: { "opacity": 0, "width": 5 } },
+    { selector: "node.nw", style: { "overlay-shape": "ellipse", "overlay-color": "#52c98f", "overlay-opacity": 0, "overlay-padding": 4, "transition-property": "overlay-opacity, overlay-padding", "transition-duration": "0.35s" } },
+    { selector: "node.nwon", style: { "overlay-opacity": 0.45, "overlay-padding": 12 } },
     { selector: ".dim", style: { "opacity": 0.08 } }
   ];
 }
@@ -866,7 +903,7 @@ function edgeHtml(e, keep) {
 function defaultPanel() {
   var h = [];
   var kinds = [["#52c98f", "", "Inclusion", "moitié verte : A ⊆ B démontré (deux moitiés vertes = équivalence A = B)"],
-    ["#ffffff", "", "Définition", "flèche blanche : inclusion immédiate, propriété ajoutée (S#P ⊆ S)"],
+    ["#ffffff", "", "Définition", "flèche blanche : inclusion immédiate, propriété ajoutée (S#P ⊆ S) ; elle n'apparaît qu'au clic sur l'ensemble (ou case « définition » de la légende)"],
     ["#f2c14e", "", "Conjecture", "moitié jaune : A ⊆ B attendu, ni prouvé ni réfuté"],
     ["#ee5c85", "", "Contre-exemple", "moitié rouge : A ⊄ B, avec un exemple explicite"],
     ["#5aa9e6", "", "On ne sait pas", "moitié bleue : l'inclusion dans ce sens n'est pas renseignée"],
@@ -905,6 +942,14 @@ function applyVisibility() {
         }
       });
     }
+    if (q !== "") {
+      DEF.units.forEach(function (u) {
+        if (DEF.inCy[u.id]) { return; }
+        u.els.forEach(function (el) {
+          if (((el.data.theorem || "") + " " + (el.data.statement || "")).toLowerCase().indexOf(q) >= 0) { keepN[el.data.from] = true; keepN[el.data.to] = true; }
+        });
+      });
+    }
     cy.nodes().forEach(function (n) {
       if (n.hasClass("ctxobj")) { return; }
       var nd = n.data();
@@ -920,42 +965,204 @@ function applyVisibility() {
   });
 }
 
-function clearFocus() { if (!PREVIEWING) { COMMIT.focus = null; } cy.elements().removeClass("dim"); }
+function clearFocus() {
+  if (!PREVIEWING) { COMMIT.focus = null; cancelReveal(); }
+  cy.elements().removeClass("dim");
+}
+
+// Relation « sous-ensemble de » du focus, sur les données (donc aussi les arêtes définitoires, absentes de cy) :
+// FOC.preds[x] = ensembles qui entrent dans x par inclusion, équivalence (dans les deux sens) ou lien orange « partie de ».
+var FOC = { key: "", preds: {} };
+function focusPreds() {
+  var key = GRAPH.nodes.length + ":" + GRAPH.edges.length;
+  if (FOC.key === key) { return FOC.preds; }
+  var preds = {};
+  GRAPH.edges.forEach(function (e) {
+    if (e.kind !== "inclusion" && e.kind !== "equivalence" && e.kind !== "partie") { return; }
+    (preds[e.to] = preds[e.to] || []).push(e.from);
+    if (e.kind === "equivalence") { (preds[e.from] = preds[e.from] || []).push(e.to); }
+  });
+  FOC = { key: key, preds: preds };
+  return preds;
+}
+// Distance (en inclusions) de chaque sous-ensemble à l'ensemble cliqué.
+function focusDist(id) {
+  var preds = focusPreds(), dist = {}, q = [id], i;
+  dist[id] = 0;
+  for (i = 0; i < q.length; i++) {
+    (preds[q[i]] || []).forEach(function (p) { if (dist[p] === undefined) { dist[p] = dist[q[i]] + 1; q.push(p); } });
+  }
+  return dist;
+}
+
+// ---------- Animation : les flèches définitoires apparaissent du nœud cliqué vers ses sous-ensembles ----------
+// Plan : niveau 0 = flèches adjacentes au nœud (entrantes et sortantes), puis niveau k = flèches entre sous-ensembles dont
+// l'extrémité la plus lointaine est à k inclusions du nœud. Chaque vague est ajoutée à cy en un seul batch.
+var REVEAL_MAX_LEVELS = 25, REVEAL_MAX_EDGES = 1500, REVEAL_DELAY = 60;
+function planReveal(id, dist) {
+  var lit = {}, ids = {}, by = {}, lv = [];
+  DEF.units.forEach(function (u) {
+    var level;
+    if (u.a === id || u.b === id) {
+      level = 0;
+      [u.a, u.b].forEach(function (x) { if (dist[x] === undefined) { lit[x] = true; } });
+    } else if (dist[u.a] !== undefined && dist[u.b] !== undefined) { level = Math.max(dist[u.a], dist[u.b]); }
+    else { return; }
+    u.ids.forEach(function (e) { ids[e] = true; });
+    (by[level] = by[level] || []).push(u);
+  });
+  Object.keys(by).map(Number).sort(function (x, y) { return x - y; }).forEach(function (k) { lv.push(by[k]); });
+  return { node: id, lit: lit, ids: ids, levels: lv };
+}
+function cloneEl(el, extra) { return { group: "edges", classes: (el.classes ? el.classes + " " : "") + extra, data: Object.assign({}, el.data) }; }
+// Ajoute des flèches définitoires à cy (celles qui n'y sont pas déjà) ; anim : elles naissent transparentes puis se précisent.
+function addUnits(units, anim) {
+  if (!cy) { return cy && cy.collection(); }
+  var els = [], todo = [];
+  units.forEach(function (u) {
+    if (DEF.inCy[u.id]) { return; }
+    DEF.inCy[u.id] = true; todo.push(u);
+    u.els.forEach(function (el) { els.push(cloneEl(el, "ndef" + (anim ? " born" : ""))); });
+  });
+  if (!els.length) { return cy.collection(); }
+  var added;
+  cy.batch(function () {
+    added = cy.add(els);
+    decorateEdges(added);
+    if (PREVIEW_ON) { added.addClass("dim"); }
+  });
+  if (anim) { setTimeout(function () { if (cy) { added.removeClass("born"); } }, 24); }
+  return added;
+}
+function removeUnits(units) {
+  var ids = [];
+  units.forEach(function (u) { if (DEF.inCy[u.id]) { delete DEF.inCy[u.id]; u.ids.forEach(function (i) { ids.push(i); }); } });
+  if (!ids.length || !cy) { return; }
+  cy.batch(function () { ids.forEach(function (i) { var e = cy.getElementById(i); if (e.length) { e.remove(); } }); });
+}
+// Les nouvelles flèches suivent l'état du graphe : domaines filtrés, recherche, mode « date ».
+function decorateEdges(eles) {
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  eles.forEach(function (e) {
+    var s = e.source(), t = e.target();
+    e.toggleClass("filtered", s.hasClass("filtered") || t.hasClass("filtered"));
+    e.toggleClass("faded", q !== "" && (s.hasClass("faded") || t.hasClass("faded")));
+    if (COLOR_MODE === "date") {
+      var c = dateColor(e.data("annee"));
+      e.style({ "line-color": c, "target-arrow-color": c, "source-arrow-color": c, "line-gradient-stop-colors": c + " " + c + " " + c + " " + c });
+    }
+  });
+}
+function pulseNodes(ids) {
+  var ns = cy.collection();
+  ids.forEach(function (i) { var n = cy.getElementById(i); if (n.length) { ns = ns.union(n); } });
+  if (!ns.length) { return; }
+  ns.addClass("nw");
+  setTimeout(function () { ns.addClass("nwon"); }, 24);
+  setTimeout(function () { ns.removeClass("nwon"); }, 380);
+  setTimeout(function () { ns.removeClass("nw"); }, 900);
+}
+function cancelReveal() {
+  DEF.token++; clearTimeout(DEF.timer); DEF.rv = null;
+  if (!cy) { return; }
+  cy.nodes(".nw, .nwon").removeClass("nw nwon");
+  if (DEF.all) { return; }
+  removeUnits(DEF.units.filter(function (u) { return DEF.inCy[u.id]; }));
+}
+// Lance l'animation pour le plan rv : retire les flèches d'un focus précédent, ajoute les nouvelles par vagues.
+function runReveal(rv) {
+  DEF.token++; clearTimeout(DEF.timer);
+  var tok = DEF.token;
+  cy.nodes(".nw, .nwon").removeClass("nw nwon");
+  if (DEF.all) { return; }
+  var keepId = {};
+  rv.levels.forEach(function (l) { l.forEach(function (u) { keepId[u.id] = true; }); });
+  removeUnits(DEF.units.filter(function (u) { return DEF.inCy[u.id] && !keepId[u.id]; }));
+  var levels = rv.levels.map(function (l) { return l.filter(function (u) { return !DEF.inCy[u.id]; }); }).filter(function (l) { return l.length; });
+  var i = 0, total = 0, seen = {};
+  function step() {
+    if (tok !== DEF.token || !cy) { return; }
+    var wave = [], last = false;
+    if (i >= REVEAL_MAX_LEVELS - 1 || total >= REVEAL_MAX_EDGES) { levels.slice(i).forEach(function (l) { wave = wave.concat(l); }); i = levels.length; last = true; }
+    else { wave = levels[i++]; total += wave.length; }
+    var pn = [];
+    wave.forEach(function (u) { [u.a, u.b].forEach(function (x) { if (!seen[x]) { seen[x] = true; pn.push(x); } }); });
+    addUnits(wave, !last);
+    if (!last) { pulseNodes(pn); }
+    if (i < levels.length) { DEF.timer = setTimeout(step, REVEAL_DELAY); }
+  }
+  if (levels.length) { pulseNodes([rv.node]); step(); }
+}
+// Case « définition » de la légende : toutes les flèches définitoires pures en permanence.
+function setDefAll(on) {
+  DEF.all = !!on;
+  if (!cy) { return; }
+  if (DEF.all) {
+    DEF.token++; clearTimeout(DEF.timer);
+    cy.nodes(".nw, .nwon").removeClass("nw nwon");
+    addUnits(DEF.units.filter(function (u) { return !DEF.inCy[u.id]; }), false);
+  } else {
+    var rv = DEF.rv;
+    removeUnits(DEF.units.filter(function (u) { return DEF.inCy[u.id] && !(rv && rv.ids[u.id]); }));
+    if (rv && COMMIT.focus && cy.getElementById(COMMIT.focus).length) { focusSubsets(cy.getElementById(COMMIT.focus)); }
+  }
+}
+// Ajoute à cy l'arête définitoire d'identifiant id si elle n'y est pas (lien #e=…, recherche, liste des théorèmes d'un nœud…).
+function ensureEdge(id) {
+  if (!cy) { return false; }
+  if (cy.getElementById(id).length) { return true; }
+  var u = DEF.byEdge[id];
+  if (!u) { return false; }
+  addUnits([u], false);
+  return cy.getElementById(id).length > 0;
+}
+window.ensureEdge = ensureEdge;
+function edgeEnds(id) {
+  var e = cy && cy.getElementById(id);
+  if (e && e.length) { return [e.data("from"), e.data("to")]; }
+  var x = DEF_EDGE[id];
+  return x ? [x.from, x.to] : [];
+}
+window.edgeDataById = function (id) { return ensureEdge(id) ? cy.getElementById(id).data() : null; };
 
 // Clic sur un ensemble : lui-même et tous ses sous-ensembles (chemins d'inclusions, d'équivalences ou de liens orange « partie de »
-// arrivant sur lui) restent éclairés, tout le reste s'assombrit.
+// arrivant sur lui) restent éclairés, tout le reste s'assombrit. Au clic (pas au survol), les flèches définitoires pures
+// adjacentes, puis celles de ses sous-ensembles, apparaissent par vagues.
 function focusSubsets(node) {
   if (node.hasClass("exemple")) { focusExemple(node); return; }
   if (!PREVIEWING) { COMMIT.focus = node.id(); }
-  var keep = {}, pile = [node];
-  keep[node.id()] = true;
-  while (pile.length) {
-    var x = pile.pop();
-    x.incomers("edge").forEach(function (e) {
-      var k = e.data("kind");
-      if (k !== "inclusion" && k !== "equivalence" && k !== "partie") { return; }
-      var s = e.source();
-      if (!keep[s.id()]) { keep[s.id()] = true; pile.push(s); }
-    });
-    x.outgoers("edge").forEach(function (e) {
-      if (e.data("kind") !== "equivalence") { return; }
-      var t = e.target();
-      if (!keep[t.id()]) { keep[t.id()] = true; pile.push(t); }
-    });
+  var id = node.id(), dist = focusDist(id), keep = {};
+  for (var k in dist) { keep[k] = true; }
+  if (cy.edges(".ctxedge").length) {   // objets de contexte : arêtes présentes dans cy seulement
+    var pile = [node];
+    while (pile.length) {
+      var x = pile.pop();
+      x.incomers("edge.ctxedge").forEach(function (e) {
+        var kk = e.data("kind");
+        if (kk !== "inclusion" && kk !== "equivalence" && kk !== "partie") { return; }
+        var s = e.source();
+        if (!keep[s.id()]) { keep[s.id()] = true; pile.push(s); }
+      });
+    }
   }
+  var rv = null;
+  if (!PREVIEWING) { rv = planReveal(id, dist); DEF.rv = rv; }
+  else if (DEF.rv && DEF.rv.node === id) { rv = DEF.rv; }
   cy.batch(function () {
     cy.nodes().forEach(function (n) {
       // un exemple reste éclairé quand l'un des ensembles qu'il relie l'est
-      var on = keep[n.id()] || (n.hasClass("exemple") && n.neighborhood("node").some(function (m) { return keep[m.id()]; }));
+      var on = keep[n.id()] || (rv && rv.lit[n.id()]) || (n.hasClass("exemple") && n.neighborhood("node").some(function (m) { return keep[m.id()]; }));
       n.toggleClass("dim", !on);
     });
     cy.edges().forEach(function (e) {
       var k = e.data("kind");
       var on = keep[e.source().id()] && keep[e.target().id()] && (k === "inclusion" || k === "equivalence" || k === "partie");
+      if (rv && rv.ids[e.id()]) { on = true; }
       if (e.hasClass("exedge")) { on = !e.source().hasClass("dim") && keep[e.target().id()] !== undefined; }
       e.toggleClass("dim", !on);
     });
   });
+  if (rv && !PREVIEWING) { runReveal(rv); }
 }
 
 var NAV_SILENT = false;
@@ -1012,7 +1219,7 @@ function ctxEdgeById(id) {
   return r;
 }
 window.goToEdge = function (id) {
-  if (cy && cy.getElementById(id).length) { goToEdge2d(id); return; }
+  if (cy && ensureEdge(id)) { goToEdge2d(id); return; }
   var e = ctxEdgeById(id) || (GRAPH.edges.filter(function (x) { return x.id === id; })[0]);
   if (e) { markNav("e", id); showPanel(edgeHtml(ctxEdgeData(e))); hideFormulas(); }
 };
@@ -1133,7 +1340,7 @@ function highlightIds(ids) {
 function idsOfResult(r) {
   if (!r) { return []; }
   if (r.t === "n" || r.t === "x") { return [r.id]; }
-  var e = cy.getElementById(r.id); return e.length ? [e.data("from"), e.data("to")] : [];
+  return edgeEnds(r.id);
 }
 function hoverResult(i) { highlightIds(idsOfResult(SEARCH_HITS[i])); }
 document.addEventListener("mouseover", function (ev) {
@@ -1340,7 +1547,7 @@ function exRelsOf(id) {
   return out;
 }
 function focusExemple(n) {
-  if (!PREVIEWING) { COMMIT.focus = n.id(); }
+  if (!PREVIEWING) { COMMIT.focus = n.id(); cancelReveal(); }
   var keep = {};
   keep[n.id()] = true;
   n.neighborhood("node").forEach(function (m) { keep[m.id()] = true; });
@@ -1396,6 +1603,7 @@ function rebuild() {
   cy.on("mouseout", "node.exemple", function (ev) { ev.target.removeClass("exhov"); });
   cy.on("zoom", exSize);
   cy.on("tap", function (ev) { if (ev.target === cy) { window.clearSelection(); } });
+  if (DEF.all) { addUnits(DEF.units, false); }
   applyEdgeVis();
   applyExemples();
   applyVisibility();
@@ -1418,7 +1626,7 @@ function applyEdgeVis() {
   cy.batch(function () {
     cy.edges().forEach(function (e) {
       if (e.hasClass("ctxedge")) { return; }
-      if (e.hasClass("fusionnee") || e.hasClass("exedge")) { return; }
+      if (e.hasClass("fusionnee") || e.hasClass("exedge") || DEF.pure[e.id()]) { return; }
       var d = e.data(), cache = EDGE_VIS[edgeKey(d)] === false;
       (d.autres || []).forEach(function (id) { if (cache && EDGE_VIS[edgeKey(cy.getElementById(id).data())] !== false) { cache = false; } });
       e.toggleClass("hiddenedge", cache);
@@ -1729,7 +1937,11 @@ document.getElementById("ctxmode").addEventListener("click", function () {
 document.getElementById("ctxclear").addEventListener("click", function () { ctxSel = []; applyContext(); });
 
 document.querySelectorAll("#legend input[data-ek]").forEach(function (i) {
-  i.addEventListener("change", function () { EDGE_VIS[i.getAttribute("data-ek")] = i.checked; applyEdgeVis(); });
+  i.addEventListener("change", function () {
+    var k = i.getAttribute("data-ek");
+    if (k === "definition") { setDefAll(i.checked); return; }   // les flèches définitoires pures ne sont pas dans cy par défaut
+    EDGE_VIS[k] = i.checked; applyEdgeVis();
+  });
 });
 document.getElementById("filterbody").addEventListener("change", function (ev) {
   var d = ev.target.getAttribute("data-dom");
