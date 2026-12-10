@@ -500,7 +500,7 @@
       "id": "EBH1",
       "label": "Suite des rangs des exposants premiers de Mersenne",
       "latex": "(k)\\ \\text{tels que } 2^{p_k}-1 \\text{ est premier}",
-      "base": "NATL",
+      "base": "Y40FN",
       "verifie": [],
       "ne_verifie_pas": [],
       "explication": "La suite des exposants p donnant un nombre de Mersenne premier : 2, 3, 5, 7, 13, 17, 19, 31… ; Eberhart conjecturait sa croissance géométrique de raison 3/2, Wagstaff (1983) propose la base 2^{e^{−γ}}.",
@@ -517,10 +517,10 @@
         },
         {
           "id": "e1771",
-          "vers": "NATL",
+          "vers": "Y40FN",
           "kind": "appartient",
           "theorem": "Définition",
-          "statement": "Un élément de « Rangs des exposants premiers de Mersenne » est un entier naturel : chaînon vers le hub « Entiers naturels ℕ ».",
+          "statement": "Un élément de « Rangs des exposants premiers de Mersenne » est une fonction (une suite) de ℕ dans ℕ : chaînon vers le hub « Fonctions de ℕ dans ℕ ».",
           "depth": "définitoire",
           "origine": "inclusion",
           "domain": "arithmétique"
@@ -561,12 +561,12 @@
     },
     {
       "id": "EUW1",
-      "label": "Nombres de Waring g(k)",
-      "latex": "(g(k))_{k\\ge 2}",
-      "base": "NATL",
+      "label": "Nombres de Waring g(k), k ≥ 2",
+      "latex": "(g(k+2))_{k\\ge 0}",
+      "base": "Y40FN",
       "verifie": [],
       "ne_verifie_pas": [],
-      "explication": "La fonction de Waring : le plus petit s tel que tout entier positif est somme d'au plus s k-ièmes puissances positives ; g(2) = 4 (Lagrange), g(3) = 9, g(4) = 19.",
+      "explication": "La fonction de Waring : le plus petit s tel que tout entier positif est somme d'au plus s k-ièmes puissances positives ; g(2) = 4 (Lagrange), g(3) = 9, g(4) = 19. (Suite indexée à partir de 0 : k ↦ g(k+2).)",
       "relations": [
         {
           "id": "e1551",
@@ -581,10 +581,10 @@
         },
         {
           "id": "e1792",
-          "vers": "NATL",
+          "vers": "Y40FN",
           "kind": "appartient",
           "theorem": "Définition",
-          "statement": "Un élément de « Nombres de Waring g(k) » est un entier naturel : chaînon vers le hub « Entiers naturels ℕ ».",
+          "statement": "Un élément de « Nombres de Waring g(k) » est une fonction (une suite) de ℕ dans ℕ : chaînon vers le hub « Fonctions de ℕ dans ℕ ».",
           "depth": "définitoire",
           "origine": "inclusion",
           "domain": "arithmétique"
@@ -616,7 +616,7 @@
       "id": "XGD1",
       "label": "Nombre de représentations de Goldbach R(n)",
       "latex": "R(n)=\\#\\{(p,q)\\ \\text{premiers} : p+q=n\\}",
-      "base": "NATL",
+      "base": "Y40FN",
       "verifie": [],
       "ne_verifie_pas": [],
       "explication": "Le nombre de représentations ordonnées d'un entier pair n comme somme de deux nombres premiers ; la conjecture étendue de Goldbach (Hardy et Littlewood 1923) en donne l'asymptotique, impliquant Goldbach pour tout pair assez grand.",
@@ -635,10 +635,10 @@
         },
         {
           "id": "e1799",
-          "vers": "NATL",
+          "vers": "Y40FN",
           "kind": "appartient",
           "theorem": "Définition",
-          "statement": "Un élément de « Nombres de représentations de Goldbach R(n) » est un entier naturel : chaînon vers le hub « Entiers naturels ℕ ».",
+          "statement": "Un élément de « Nombres de représentations de Goldbach R(n) » est une fonction (une suite) de ℕ dans ℕ : chaînon vers le hub « Fonctions de ℕ dans ℕ ».",
           "depth": "définitoire",
           "origine": "inclusion",
           "domain": "arithmétique"

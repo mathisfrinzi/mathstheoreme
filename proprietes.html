@@ -259,7 +259,7 @@ function visibilite() {
 
 function disposer() {
   // 1) propriétés, ensembles et théorèmes ; 2) chaque exemple est un point posé au barycentre de ses propriétés (sauf position fixée)
-  cy.layout({ name: "cose", eles: cy.elements().not(".exemple"), animate: false, nodeRepulsion: 90000, idealEdgeLength: 240, nodeDimensionsIncludeLabels: true, padding: 40, randomize: false }).run();
+  cy.layout({ name: "cose", eles: cy.elements(":visible").not(".exemple"), animate: false, nodeRepulsion: 90000, idealEdgeLength: 240, nodeDimensionsIncludeLabels: true, padding: 40, randomize: false }).run();
   cy.nodes(".exemple").forEach(function (x, i) {
     if (x.data("fixe")) return;
     var vs = x.neighborhood("node[type='prop']"), cx = 0, cyy = 0;
