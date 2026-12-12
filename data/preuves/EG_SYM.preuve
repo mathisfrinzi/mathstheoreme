@@ -1,0 +1,7 @@
+titre    Symétrie de l'égalité : si a = b alors b = a
+variable a : ZRM1
+variable b : ZRM1
+hyp      h : EGAL(a,b)
+etape 1 : EGAL(a,a)    par LOG_REFL
+etape 2 : EGAL(b,a)    par SUBST [h, 1]
+sortie   : EGAL(b,a)   par 2

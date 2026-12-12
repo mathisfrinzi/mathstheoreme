@@ -1,0 +1,22 @@
+titre    P(∅) = {∅}
+variable X : PARTIES(VIDE)
+variable z : PAIRE(VIDE,VIDE)
+etape 1 : X.PARTIES(VIDE) par TYPE
+etape 2 : X.INCL(VIDE)    par ZF_PARTIES_ELIM [1]
+etape 3 : EGAL(X, VIDE)   par INCL_VIDE_EGAL [2]
+etape 4 : VIDE.PAIRE(VIDE,VIDE)    par ZF_PAIRE
+etape 5 : X.PAIRE(VIDE,VIDE)       par SUBST [3, 4]
+etape 6 : PARTIES(VIDE).INCL(PAIRE(VIDE,VIDE))    par INCL [5]
+etape 7 : z.PAIRE(VIDE,VIDE)       par TYPE
+etape 8 : EGAL(VIDE,VIDE)         par LOG_REFL
+etape 9 : VIDE.EGALA(VIDE)        par EGALA [8]
+etape 10 : VIDE.PAIRE(VIDE,VIDE)   par ZF_PAIRE
+etape 11 : VIDE.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par SEP [10, 9]
+etape 12 : z.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)     par ZF_PAIRE_MIN [7, 11, 11]
+etape 13 : z.EGALA(VIDE)           par SEP [12]
+etape 14 : EGAL(z, VIDE)           par EGALA [13]
+etape 15 : z.INCL(VIDE)            par EGAL_INCL [14]
+etape 16 : z.PARTIES(VIDE)         par ZF_PARTIES_INTRO [15]
+etape 17 : PAIRE(VIDE,VIDE).INCL(PARTIES(VIDE))    par INCL [16]
+etape 18 : EGAL(PARTIES(VIDE), PAIRE(VIDE,VIDE))    par ZF_EXT [6, 17]
+sortie   : EGAL(PARTIES(VIDE), PAIRE(VIDE,VIDE))    par 18

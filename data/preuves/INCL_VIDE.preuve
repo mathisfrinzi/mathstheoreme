@@ -1,0 +1,7 @@
+titre    L'ensemble vide est inclus dans tout ensemble : ∅ ⊆ A
+variable A : ZRM1
+variable z : VIDE
+etape 1 : z.VIDE        par TYPE
+etape 2 : z.A           par ZF_VIDE_MIN [1]
+etape 3 : VIDE.INCL(A)    par INCL [2]
+sortie   : VIDE.INCL(A)    par 3

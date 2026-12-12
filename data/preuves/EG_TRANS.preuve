@@ -1,0 +1,10 @@
+titre    Transitivité de l'égalité : si a = b et b = c alors a = c
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+hyp      h1 : EGAL(a,b)
+hyp      h2 : EGAL(b,c)
+etape 1 : EGAL(b,b)    par LOG_REFL
+etape 2 : EGAL(a,b)    par SUBST [h1, 1]
+etape 3 : EGAL(a,c)    par SUBST [h2, 2]
+sortie   : EGAL(a,c)   par 3

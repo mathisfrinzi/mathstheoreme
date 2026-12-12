@@ -1,0 +1,33 @@
+titre    Congruence pour l'union : si A = B alors ⋃A = ⋃B
+variable A : ZRM1
+variable B : ZRM1
+variable y : A
+variable w : y
+variable y2 : B
+variable w2 : y2
+variable z : UNION(A)
+variable z2 : UNION(B)
+hyp      h : EGAL(A, B)
+etape 1 : A.INCL(B)    par EGAL_INCL [h]
+etape 2 : y.A          par TYPE
+etape 3 : y.B          par INCL_APPART [1]
+etape 4 : w.y          par TYPE
+etape 5 : w.UNION(B)   par ZF_UNION_INTRO [4, 3]
+etape 6 : y.INCL(UNION(B))    par INCL [5]
+etape 7 : A.MAJORE(UNION(B))  par MAJORE [6]
+etape 8 : z.UNION(A)   par TYPE
+etape 9 : z.UNION(B)   par ZF_UNION_MIN [8, 7]
+etape 10 : UNION(A).INCL(UNION(B))    par INCL [9]
+etape 11 : EGAL(B, A)   par EG_SYM [h]
+etape 12 : B.INCL(A)   par EGAL_INCL [11]
+etape 13 : y2.B         par TYPE
+etape 14 : y2.A         par INCL_APPART [12]
+etape 15 : w2.y2        par TYPE
+etape 16 : w2.UNION(A)  par ZF_UNION_INTRO [15, 14]
+etape 17 : y2.INCL(UNION(A))    par INCL [16]
+etape 18 : B.MAJORE(UNION(A))    par MAJORE [17]
+etape 19 : z2.UNION(B)  par TYPE
+etape 20 : z2.UNION(A)  par ZF_UNION_MIN [19, 18]
+etape 21 : UNION(B).INCL(UNION(A))    par INCL [20]
+etape 22 : EGAL(UNION(A), UNION(B))    par ZF_EXT [10, 21]
+sortie   : EGAL(UNION(A), UNION(B))    par 22

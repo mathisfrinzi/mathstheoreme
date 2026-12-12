@@ -1,0 +1,3 @@
+titre    Axiome de la réunion (Zermelo) : ⋃X, la réunion des éléments de X, est un ensemble
+variable X : ZRM1
+axiome   : UNION(X).ZRM1

@@ -1,0 +1,5 @@
+titre    Les u tels que u ≠ a (u différent de a) : {x ∈ {a} | x = u} = ∅
+variable u : ZRM1
+variable a : ZRM1
+hyp      h : u.NA(a)
+sortie   : EGAL(SEP(PAIRE(a,a), EGALA, u), VIDE)

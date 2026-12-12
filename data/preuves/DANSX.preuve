@@ -1,0 +1,6 @@
+titre    Les z tels que z ∈ y pour tout y ∈ X (z est dans tous les éléments de X) : y contient z
+variable z : ZRM1
+variable X : ZRM1
+variable y : X
+hyp      h : z.DANSX(X)
+sortie   : y.ADE(z)

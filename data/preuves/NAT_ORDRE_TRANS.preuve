@@ -1,0 +1,18 @@
+titre    Transitivité de l'ordre : si m ≤ n et n ≤ p alors m ≤ p
+variable m : ZRM1
+variable n : ZRM1
+variable p : ZRM1
+variable z : m
+variable y : n
+hyp      h1 : m.ORDRE(n)
+hyp      h2 : n.ORDRE(p)
+etape 1 : z.m          par TYPE
+etape 2 : z.n          par ORDRE [h1]
+etape 3 : m.INCL(n)    par INCL [2]
+etape 4 : y.n          par TYPE
+etape 5 : y.p          par ORDRE [h2]
+etape 6 : n.INCL(p)    par INCL [5]
+etape 7 : m.INCL(p)    par INCL_TRANS [3, 6]
+etape 8 : z.p          par INCL [7]
+etape 9 : m.ORDRE(p)   par ORDRE [8]
+sortie   : m.ORDRE(p)   par 9

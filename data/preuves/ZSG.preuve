@@ -1,0 +1,5 @@
+titre    Successeur à gauche : c vérifie S(a) + c = S(a + c)
+variable c : ZRM1
+variable a : ZRM1
+hyp      h : c.ZSG(a)
+sortie   : EGAL(PLUS(SUCC(a),c), SUCC(PLUS(a,c)))

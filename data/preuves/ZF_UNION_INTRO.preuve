@@ -1,0 +1,7 @@
+titre    Axiome de la réunion (suite) : un élément d'un élément de X est dans ⋃X
+variable X : ZRM1
+variable y : ZRM1
+variable z : ZRM1
+hyp      h1 : z.y
+hyp      h2 : y.X
+axiome   : z.UNION(X)

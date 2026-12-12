@@ -1,0 +1,12 @@
+titre    Si x ∈ {a} alors x = a (minimalité avec C = {y ∈ {a} | y = a})
+variable a : ZRM1
+variable x : PAIRE(a,a)
+etape 1 : x.PAIRE(a,a)    par TYPE
+etape 2 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 3 : EGAL(a,a)       par LOG_REFL
+etape 4 : a.EGALA(a)      par EGALA [3]
+etape 5 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [2, 4]
+etape 6 : x.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [1, 5, 5]
+etape 7 : x.EGALA(a)     par SEP [6]
+etape 8 : EGAL(x, a)      par EGALA [7]
+sortie   : EGAL(x, a)      par 8

@@ -1,0 +1,12 @@
+titre    Dans un groupe d'exposant 2 : a·b·a·b = e
+variable s : CYL1#EXD:2
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+variable a : s
+variable b : s
+hyp      h : s.EXD:2
+etape 1 : EGAL(loi(loi(a,b),loi(a,b)), e)                     par s.EXD:2
+etape 2 : EGAL(loi(loi(loi(a,b),a),b), loi(loi(a,b),loi(a,b))) par loi.RAS
+etape 3 : EGAL(loi(loi(loi(a,b),a),b), e)                       par EG_TRANS [2, 1]
+sortie   : EGAL(loi(loi(loi(a,b),a),b), e)                     par 3

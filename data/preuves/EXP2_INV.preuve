@@ -1,0 +1,10 @@
+titre    Dans un groupe d'exposant 2 : a⁻¹ = a
+variable s : CYL1#EXD:2
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+variable a : s
+hyp      h : s.EXD:2
+etape 1 : EGAL(loi(a,a), e)                                   par s.EXD:2
+etape 2 : EGAL(a, inv(a))                                     par INVERSE_UNIQUE [1]
+sortie   : EGAL(a, inv(a))                                    par 2

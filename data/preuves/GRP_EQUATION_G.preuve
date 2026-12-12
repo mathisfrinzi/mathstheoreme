@@ -1,0 +1,15 @@
+titre    Dans un groupe, l'équation a·x = b a pour solution x = a⁻¹·b
+variable s : CYL1
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+variable a : s
+variable b : s
+etape 1 : EGAL(loi(a,inv(a)), e)                              par inv.INVS
+etape 2 : EGAL(loi(loi(a,inv(a)),b), loi(a,loi(inv(a),b)))     par loi.RAS
+etape 3 : EGAL(loi(e,b), loi(a,loi(inv(a),b)))                 par SUBST [1, 2]
+etape 4 : EGAL(loi(e,b), b)                                    par e.NEUT
+etape 5 : EGAL(b, loi(e,b))                                   par EG_SYM [4]
+etape 6 : EGAL(b, loi(a,loi(inv(a),b)))                         par EG_TRANS [5, 3]
+etape 7 : EGAL(loi(a,loi(inv(a),b)), b)                         par EG_SYM [6]
+sortie   : EGAL(loi(a,loi(inv(a),b)), b)                         par 7

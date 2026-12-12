@@ -1,0 +1,8 @@
+titre    Les x tels que x ∈ ⋂p, x = u et ⋃p ≠ ⋂p
+variable x : ZRM1
+variable u : ZRM1
+variable p : ZRM1
+hyp      h : x.W(u,p)
+sortie   : x.SEP(UNION(p), DANSX, p)
+sortie   : EGAL(x, u)
+sortie   : EGAL(SEP(PAIRE(VIDE,VIDE), EQINT, p), VIDE)

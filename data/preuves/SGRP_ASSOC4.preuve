@@ -1,0 +1,11 @@
+titre    Dans un semigroupe : ((a·b)·c)·d = a·(b·(c·d))
+variable s : SGRP
+contexte loi = LOI(s)
+variable a : s
+variable b : s
+variable c : s
+variable d : s
+etape 1 : EGAL(loi(loi(loi(a,b),c),d), loi(loi(a,b),loi(c,d)))   par loi.RAS
+etape 2 : EGAL(loi(loi(a,b),loi(c,d)), loi(a,loi(b,loi(c,d))))   par loi.RAS
+etape 3 : EGAL(loi(loi(loi(a,b),c),d), loi(a,loi(b,loi(c,d))))   par EG_TRANS [1, 2]
+sortie   : EGAL(loi(loi(loi(a,b),c),d), loi(a,loi(b,loi(c,d)))) par 3

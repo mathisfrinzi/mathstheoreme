@@ -21,15 +21,16 @@
       n++;
       var s = STAT[p.statut] || STAT.a_faire;
       if (p.source) {
-        h.push("<div class='pit" + (courant === p.id ? " sel" : "") + "' data-id='" + esc(p.id) + "'><div class='t'>" + esc(p.id) + " — " + esc(p.titre) + "</div><div class='s'><span class='badge " + (p.genre === "axiome" ? "auto" : "") + "'>" + (p.genre === "axiome" ? "axiome" : "théorème") + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifié ✓</span>" : "<span class='badge ko'>non vérifié</span>") + esc(p.dans_label || "") + "</div></div>");
+        h.push("<div class='pit" + (courant === p.id ? " sel" : "") + "' data-id='" + esc(p.id) + "'><div class='t'>" + esc(p.id) + " — " + esc(p.titre) + "</div><div class='s'><span class='badge " + GENRE_CLS[genreDe(p)] + "'>" + GENRE_LAB[genreDe(p)] + "</span>" + etatBadge(p, true) + esc(p.dans_label || "") + "</div></div>");
         return;
       }
       h.push("<div class='pit" + (courant === p.id ? " sel" : "") + "' data-id='" + esc(p.id) + "'><div class='t'>" + esc(p.titre) + "</div><div class='s'><span class='badge " + s[1] + "'>" + s[0] + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifiée ✓</span>" : (p.source ? "<span class='badge ko'>non vérifiée</span>" : "")) + (e.from ? esc(lab(e.from)) + " ⊆ " + esc(lab(e.to)) : "") + "</div></div>");
     });
     var kinds = GRAPH.edges.filter(function (e) { return e.kind === "inclusion"; }).length, avec = {};
     P.forEach(function (p) { avec[p.arete] = 1; });
-    var nAx = P.filter(function (x) { return x.genre === "axiome"; }).length, nOk = P.filter(function (x) { return x.verifiee; }).length;
-    if (P.some(function (x) { return x.source; })) { document.getElementById("pcount").textContent = P.length + " preuves : " + nAx + " axiome" + (nAx > 1 ? "s" : "") + ", " + (P.length - nAx) + " théorème" + (P.length - nAx > 1 ? "s" : "") + " · " + nOk + " vérifié" + (nOk > 1 ? "s" : "") + " sur " + P.length; document.getElementById("pitems").innerHTML = h.join("") || "<p class='muted'>Aucune preuve ne correspond.</p>"; return; }
+    var nb = function (g) { return P.filter(function (x) { return genreDe(x) === g; }).length; }, nOk = P.filter(function (x) { return x.verifiee; }).length;
+    var pl = function (n, s) { return n + " " + s + (n > 1 ? "s" : ""); };
+    if (P.some(function (x) { return x.source; })) { document.getElementById("pcount").textContent = P.length + " fichiers de preuve : " + pl(nb("theoreme"), "théorème") + ", " + pl(nb("definition"), "définition") + ", " + pl(nb("axiome"), "axiome") + " · " + nOk + " sans erreur sur " + P.length; document.getElementById("pitems").innerHTML = h.join("") || "<p class='muted'>Aucune preuve ne correspond.</p>"; return; }
     document.getElementById("pcount").textContent = n + " preuve" + (n > 1 ? "s" : "") + " · " + Object.keys(avec).length + " théorèmes d'inclusion couverts sur " + kinds;
     document.getElementById("pitems").innerHTML = h.join("") || "<p class='muted'>Aucune preuve" + (P.length ? " ne correspond." : " dans data/preuves.json.") + "</p>";
   }
@@ -62,11 +63,30 @@
     s = s.replace(/(\spar\s+)([A-Za-z0-9_]+)/, function (m, a, id) { return P.some(function (x) { return x.id === id; }) ? a + "<a class='plien' data-p='" + esc(id) + "'>" + esc(id) + "</a>" : m; });
     return s || "&nbsp;";
   }
+  // Genre d'un fichier : théorème (démontré), définition (pose une notion ou un symbole), axiome (admis).
+  var GENRE_LAB = { theoreme: "théorème", definition: "définition", axiome: "axiome" };
+  var GENRE_LONG = { theoreme: "théorème", definition: "définition (pose une notion, ne démontre rien)", axiome: "axiome (admis, non démontré)" };
+  var GENRE_CLS = { theoreme: "", definition: "def", axiome: "auto" };
+  function genreDe(p) { return GENRE_LAB[p.genre] ? p.genre : "theoreme"; }
+  function etatBadge(p, court) {
+    if (!p.verifiee) { return "<span class='badge ko'>" + (court ? "erreur" : "rejeté par verifier_preuve.py") + "</span>"; }
+    if (genreDe(p) === "theoreme") { return "<span class='badge ok'>" + (court ? "démontré ✓" : "démonstration vérifiée par verifier_preuve.py ✓") + "</span>"; }
+    return "<span class='badge'>" + (court ? "bien formé" : "bien formé (vérifié par verifier_preuve.py), à relire") + "</span>";
+  }
+  function labelArete(e) {
+    var a = (typeof nodeById === "function" && nodeById(e.from)) || { label: e.from }, b = (typeof nodeById === "function" && nodeById(e.to)) || { label: e.to };
+    return a.label + " ⊆ " + b.label;
+  }
   function montreDouble(p) {
     courant = p.id;
     var src = p.source.split("\n"), lat = {}, h = [];
     p.latex.forEach(function (l) { (lat[l.ligne] = lat[l.ligne] || []).push(l.html); });
-    h.push("<h2>" + esc(p.id) + " — " + esc(p.titre) + "</h2><div><span class='badge " + (p.genre === "axiome" ? "auto" : "") + "'>" + (p.genre === "axiome" ? "axiome (admis)" : p.genre === "definition" ? "définition" : "théorème") + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifié par verifier_preuve.py ✓</span>" : "<span class='badge ko'>non vérifié</span>") + "</div>");
+    h.push("<h2>" + esc(p.id) + " — " + esc(p.titre) + "</h2><div><span class='badge " + GENRE_CLS[genreDe(p)] + "'>" + GENRE_LONG[genreDe(p)] + "</span>" + etatBadge(p, false) + "</div>");
+    if ((p.aretes_def || []).length) {
+      h.push("<div class='parete'>" + p.aretes_def.map(function (id) { var e = edges[id]; return e ? "<button type='button' class='voirarete' data-arete='" + esc(id) + "'>Arête de définition : " + esc(labelArete(e)) + "</button>" : ""; }).join(" ") + "</div>");
+    } else if (genreDe(p) === "definition") {
+      h.push("<div class='parete'><span class='badge'>notion qui n'est pas (encore) un nœud du graphe</span></div>");
+    }
     if (p.a_valider && p.a_valider.length) { h.push("<div><span class='badge ko'>à relire et valider (python valider.py) : " + p.a_valider.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
     if (p.definitions_utilisees && p.definitions_utilisees.length) { h.push("<div><span class='badge'>repose sur les définitions : " + p.definitions_utilisees.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
     if (p.aretes_utilisees && p.aretes_utilisees.length) { h.push("<div><span class='badge'>utilise les arêtes démontrées : " + p.aretes_utilisees.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
@@ -85,6 +105,9 @@
     h.push("</div></div>");
     var el = document.getElementById("pview"); el.innerHTML = h.join("");
     mathifyEl(el);
+    Array.prototype.forEach.call(el.querySelectorAll(".voirarete"), function (b) {
+      b.addEventListener("click", function () { aller("graphe"); if (window.goToEdge) { window.goToEdge(b.getAttribute("data-arete")); } });
+    });
     var bv = document.getElementById("pvoir");
     if (bv) { bv.addEventListener("click", function () { aller("graphe"); var e = edges[p.arete]; if (window.goToEdge) { window.goToEdge(e.id); } else if (window.goToNode) { window.goToNode(e.from); showPanel(edgeHtml(e)); } }); }
     function surligne(ev, on) {

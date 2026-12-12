@@ -1,0 +1,33 @@
+titre    m ≤ m + n (m ⊆ m + n), par récurrence sur n
+variable m : ZRM1
+variable n : ZRM1
+variable k : SEP(OMEGA, MSG, m)
+variable z : m
+hyp      hm : m.OMEGA
+hyp      hn : n.OMEGA
+etape 1 : VIDE.OMEGA                                    par ZF_INFINI
+etape 2 : EGAL(PLUS(m,VIDE), m)                          par NAT_PLUS_ZERO [hm]
+etape 3 : m.INCL(m)                                      par INCL_REFL
+etape 4 : m.INCL(PLUS(m,VIDE))                            par SUBST [2, 3]
+etape 5 : VIDE.MSG(m)                                   par MSG [4]
+etape 6 : VIDE.SEP(OMEGA, MSG, m)                        par SEP [1, 5]
+etape 7 : k.SEP(OMEGA, MSG, m)                          par TYPE
+etape 8 : k.OMEGA                                       par SEP [7]
+etape 9 : k.MSG(m)                                      par SEP [7]
+etape 10 : m.INCL(PLUS(m,k))                             par MSG [9]
+etape 11 : PLUS(m,k).INCL(SUCC(PLUS(m,k)))               par SUCC_INCL
+etape 12 : m.INCL(SUCC(PLUS(m,k)))                       par INCL_TRANS [10, 11]
+etape 13 : EGAL(PLUS(m,SUCC(k)), SUCC(PLUS(m,k)))        par NAT_PLUS_SUCC [hm, 8]
+etape 14 : m.INCL(PLUS(m,SUCC(k)))                       par SUBST [13, 12]
+etape 15 : SUCC(k).MSG(m)                               par MSG [14]
+etape 16 : SUCC(k).OMEGA                                par ZF_INFINI_SUCC [8]
+etape 17 : SUCC(k).SEP(OMEGA, MSG, m)                   par SEP [16, 15]
+etape 18 : SEP(OMEGA, MSG, m).STABLE                     par STABLE [17]
+etape 19 : OMEGA.INCL(SEP(OMEGA, MSG, m))                par ZF_INFINI_REC [6, 18]
+etape 20 : n.SEP(OMEGA, MSG, m)                         par INCL [19]
+etape 21 : n.MSG(m)                                     par SEP [20]
+etape 22 : m.INCL(PLUS(m,n))                            par MSG [21]
+etape 23 : z.m                                           par TYPE
+etape 24 : z.PLUS(m,n)                                  par INCL [22]
+etape 25 : m.ORDRE(PLUS(m,n))                           par ORDRE [24]
+sortie   : m.ORDRE(PLUS(m,n))                           par 25

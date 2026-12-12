@@ -1,0 +1,6 @@
+titre    Réflexivité de l'ordre : m ≤ m
+variable m : ZRM1
+variable z : m
+etape 1 : z.m          par TYPE
+etape 2 : m.ORDRE(m)   par ORDRE [1]
+sortie   : m.ORDRE(m)   par 2

@@ -1,0 +1,8 @@
+titre    Si x ∈ A et A ⊆ B alors x ∈ B (sens direct de INCL)
+variable A : ZRM1
+variable B : ZRM1
+variable x : A
+hyp      h : A.INCL(B)
+etape 1 : x.A    par TYPE
+etape 2 : x.B    par INCL [h]
+sortie   : x.B    par 2

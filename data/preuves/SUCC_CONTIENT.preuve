@@ -1,0 +1,7 @@
+titre    x ∈ S(x)
+variable x : ZRM1
+etape 1 : x.PAIRE(x,x)    par ZF_PAIRE
+etape 2 : x.REUNION(x,PAIRE(x,x))    par ZF_REUNION_D [1]
+etape 3 : EGAL(SUCC(x), REUNION(x,PAIRE(x,x)))    par SUCC
+etape 4 : x.SUCC(x)      par SUBST [3, 2]
+sortie   : x.SUCC(x)      par 4

@@ -1,0 +1,23 @@
+titre    Dans un monoïde commutatif : (a·b)·(c·d) = (a·c)·(b·d)
+variable s : ABG1
+contexte loi = LOI(s)
+variable a : s
+variable b : s
+variable c : s
+variable d : s
+etape 1 : EGAL(loi(loi(a,b),loi(c,d)), loi(a,loi(b,loi(c,d))))   par loi.RAS
+etape 2 : EGAL(loi(loi(b,c),d), loi(b,loi(c,d)))                  par loi.RAS
+etape 3 : EGAL(loi(b,loi(c,d)), loi(loi(b,c),d))                  par EG_SYM [2]
+etape 4 : EGAL(loi(loi(a,b),loi(c,d)), loi(a,loi(loi(b,c),d)))   par SUBST [3, 1]
+etape 5 : EGAL(loi(b,c), loi(c,b))                                par loi.RCO
+etape 6 : EGAL(loi(loi(b,c),d), loi(loi(b,c),d))                  par LOG_REFL
+etape 7 : EGAL(loi(loi(c,b),d), loi(loi(b,c),d))                  par SUBST [5, 6]
+etape 8 : EGAL(loi(loi(b,c),d), loi(loi(c,b),d))                  par EG_SYM [7]
+etape 9 : EGAL(loi(loi(a,b),loi(c,d)), loi(a,loi(loi(c,b),d)))   par SUBST [8, 4]
+etape 10 : EGAL(loi(loi(c,b),d), loi(c,loi(b,d)))                 par loi.RAS
+etape 11 : EGAL(loi(c,loi(b,d)), loi(loi(c,b),d))                 par EG_SYM [10]
+etape 12 : EGAL(loi(loi(a,b),loi(c,d)), loi(a,loi(c,loi(b,d))))   par SUBST [11, 9]
+etape 13 : EGAL(loi(loi(a,c),loi(b,d)), loi(a,loi(c,loi(b,d))))   par loi.RAS
+etape 14 : EGAL(loi(a,loi(c,loi(b,d))), loi(loi(a,c),loi(b,d)))   par EG_SYM [13]
+etape 15 : EGAL(loi(loi(a,b),loi(c,d)), loi(loi(a,c),loi(b,d)))   par EG_TRANS [12, 14]
+sortie   : EGAL(loi(loi(a,b),loi(c,d)), loi(loi(a,c),loi(b,d)))   par 15

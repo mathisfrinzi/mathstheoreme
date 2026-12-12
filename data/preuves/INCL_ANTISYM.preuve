@@ -1,0 +1,8 @@
+titre    Si A ⊆ B et B ⊆ A alors A = B (par ZF_EXT, avec les variables dans l'autre ordre)
+variable A : ZRM1
+variable B : ZRM1
+hyp      h1 : A.INCL(B)
+hyp      h2 : B.INCL(A)
+etape 1 : EGAL(B, A)    par ZF_EXT [h2, h1]
+etape 2 : EGAL(A, B)    par EG_SYM [1]
+sortie   : EGAL(A, B)    par 2

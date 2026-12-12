@@ -1,0 +1,12 @@
+titre    Dans un groupe abélien : (a·b)⁻¹ = a⁻¹·b⁻¹
+variable s : ABG1
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+variable a : s
+variable b : s
+etape 1 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))             par INVERSE_PRODUIT
+etape 2 : EGAL(loi(inv(b),inv(a)), loi(inv(a),inv(b)))         par loi.RCO
+etape 3 : EGAL(loi(inv(a),inv(b)), loi(inv(b),inv(a)))         par EG_SYM [2]
+etape 4 : EGAL(loi(inv(a),inv(b)), inv(loi(a,b)))             par EG_TRANS [3, 1]
+sortie   : EGAL(loi(inv(a),inv(b)), inv(loi(a,b)))             par 4

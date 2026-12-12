@@ -1,0 +1,25 @@
+titre    Lemme : si m, n ∈ ω et S(m) = S(n) alors m ⊆ n
+variable m : ZRM1
+variable n : ZRM1
+variable u : n
+hyp      hm : m.OMEGA
+hyp      hn : n.OMEGA
+hyp      h : EGAL(SUCC(m), SUCC(n))
+etape 1 : m.SUCC(m)     par SUCC_CONTIENT
+etape 2 : m.SUCC(n)     par SUBST [h, 1]
+etape 3 : EGAL(SUCC(n), REUNION(n,PAIRE(n,n)))    par SUCC
+etape 4 : m.REUNION(n,PAIRE(n,n))    par SUBST [3, 2]
+etape 5 : u.n            par TYPE
+etape 6 : u.INCL(n)     par NAT_TRANSITIF [hn]
+etape 7 : n.INCL(SUCC(n))    par SUCC_INCL
+etape 8 : u.INCL(SUCC(n))    par INCL_TRANS [6, 7]
+etape 9 : u.SUCC(n)     par INCL_APPART [7]
+etape 10 : u.SEP(SUCC(n), INCL, n)    par SEP [9, 6]
+etape 11 : n.INCL(SEP(SUCC(n), INCL, n))    par INCL [10]
+etape 12 : n.SUCC(n)     par SUCC_CONTIENT
+etape 13 : n.INCL(n)     par INCL_REFL
+etape 14 : n.SEP(SUCC(n), INCL, n)    par SEP [12, 13]
+etape 15 : PAIRE(n,n).INCL(SEP(SUCC(n), INCL, n))    par PAIRE_INCL [14, 14]
+etape 16 : m.SEP(SUCC(n), INCL, n)    par ZF_REUNION_MIN [4, 11, 15]
+etape 17 : m.INCL(n)     par SEP [16]
+sortie   : m.INCL(n)      par 17

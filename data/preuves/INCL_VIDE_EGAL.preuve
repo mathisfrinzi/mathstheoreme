@@ -1,0 +1,6 @@
+titre    Si A ⊆ ∅ alors A = ∅
+variable A : ZRM1
+hyp      h : A.INCL(VIDE)
+etape 1 : VIDE.INCL(A)    par INCL_VIDE
+etape 2 : EGAL(A, VIDE)    par ZF_EXT [h, 1]
+sortie   : EGAL(A, VIDE)    par 2

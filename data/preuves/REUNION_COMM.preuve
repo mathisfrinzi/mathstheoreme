@@ -1,0 +1,11 @@
+titre    Commutativité de la réunion : a ∪ b = b ∪ a
+variable a : ZRM1
+variable b : ZRM1
+etape 1 : a.INCL(REUNION(b,a))    par REUNION_INCL_D
+etape 2 : b.INCL(REUNION(b,a))    par REUNION_INCL_G
+etape 3 : REUNION(a,b).INCL(REUNION(b,a))    par REUNION_MAJ [1, 2]
+etape 4 : b.INCL(REUNION(a,b))    par REUNION_INCL_D
+etape 5 : a.INCL(REUNION(a,b))    par REUNION_INCL_G
+etape 6 : REUNION(b,a).INCL(REUNION(a,b))    par REUNION_MAJ [4, 5]
+etape 7 : EGAL(REUNION(a,b), REUNION(b,a))    par ZF_EXT [3, 6]
+sortie   : EGAL(REUNION(a,b), REUNION(b,a))    par 7

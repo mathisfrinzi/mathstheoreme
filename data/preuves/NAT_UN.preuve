@@ -1,0 +1,19 @@
+titre    1 = {0} : SUCC(∅) = {∅}
+variable z : SUCC(VIDE)
+variable y : VIDE
+variable w : PAIRE(VIDE,VIDE)
+etape 1 : z.SUCC(VIDE)   par TYPE
+etape 2 : EGAL(SUCC(VIDE), REUNION(VIDE,PAIRE(VIDE,VIDE)))    par SUCC
+etape 3 : z.REUNION(VIDE,PAIRE(VIDE,VIDE))    par SUBST [2, 1]
+etape 4 : y.VIDE         par TYPE
+etape 5 : y.PAIRE(VIDE,VIDE)    par ZF_VIDE_MIN [4]
+etape 6 : VIDE.INCL(PAIRE(VIDE,VIDE))    par INCL [5]
+etape 7 : PAIRE(VIDE,VIDE).INCL(PAIRE(VIDE,VIDE))    par INCL_REFL
+etape 8 : z.PAIRE(VIDE,VIDE)    par ZF_REUNION_MIN [3, 6, 7]
+etape 9 : SUCC(VIDE).INCL(PAIRE(VIDE,VIDE))    par INCL [8]
+etape 10 : w.PAIRE(VIDE,VIDE)   par TYPE
+etape 11 : w.REUNION(VIDE,PAIRE(VIDE,VIDE))    par ZF_REUNION_D [10]
+etape 12 : w.SUCC(VIDE)        par SUBST [2, 11]
+etape 13 : PAIRE(VIDE,VIDE).INCL(SUCC(VIDE))    par INCL [12]
+etape 14 : EGAL(SUCC(VIDE), PAIRE(VIDE,VIDE))    par ZF_EXT [9, 13]
+sortie   : EGAL(SUCC(VIDE), PAIRE(VIDE,VIDE))    par 14

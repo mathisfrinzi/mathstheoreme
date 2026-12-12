@@ -1,0 +1,10 @@
+titre    x ∈ {a, b} ⇒ x ∈ C pour tout C contenant a et b (lemme avec SEP : C = {y ∈ {a,b} | y ∈ C})
+variable a : ZRM1
+variable b : ZRM1
+variable C : ZRM1
+variable x : PAIRE(a,b)
+hyp      h1 : a.C
+hyp      h2 : b.C
+etape 1 : x.PAIRE(a,b)    par TYPE
+etape 2 : x.C            par ZF_PAIRE_MIN [1, h1, h2]
+sortie   : x.C            par 2

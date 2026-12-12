@@ -1,0 +1,5 @@
+titre    Les x tels que ⋃p ≠ ⋂p : {y ∈ {∅} | ⋃p = ⋂p} = ∅
+variable x : ZRM1
+variable p : ZRM1
+hyp      h : x.NE(p)
+sortie   : EGAL(SEP(PAIRE(VIDE,VIDE), EQINT, p), VIDE)

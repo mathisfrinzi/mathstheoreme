@@ -1,0 +1,5 @@
+titre    Les u tels que a ∈ u (u contient a)
+variable u : ZRM1
+variable a : ZRM1
+hyp      h : u.ADE(a)
+sortie   : a.u

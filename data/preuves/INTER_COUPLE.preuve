@@ -1,0 +1,45 @@
+titre    ⋂(a, b) = {a}
+variable a : ZRM1
+variable b : ZRM1
+variable z : INTER(COUPLE(a,b))
+variable y : COUPLE(a,b)
+etape 1 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE
+etape 2 : EGAL(INTER(COUPLE(a,b)), SEP(UNION(COUPLE(a,b)), DANSX, COUPLE(a,b)))    par INTER
+etape 3 : z.INTER(COUPLE(a,b))    par TYPE
+etape 4 : z.SEP(UNION(COUPLE(a,b)), DANSX, COUPLE(a,b))    par SUBST [2, 3]
+etape 5 : z.DANSX(COUPLE(a,b))    par SEP [4]
+etape 6 : z.UNION(COUPLE(a,b))    par SEP [4]
+etape 7 : EGAL(UNION(COUPLE(a,b)), PAIRE(a,b))    par UNION_COUPLE
+etape 8 : z.PAIRE(a,b)    par SUBST [7, 6]
+etape 9 : PAIRE(a,a).PAIRE(PAIRE(a,a),PAIRE(a,b))    par ZF_PAIRE
+etape 10 : PAIRE(a,a).COUPLE(a,b)    par SUBST [1, 9]
+etape 11 : PAIRE(a,a).ADE(z)    par DANSX [5]
+etape 12 : z.PAIRE(a,a)    par ADE [11]
+etape 13 : EGAL(a,a)    par LOG_REFL
+etape 14 : a.EGALA(a)    par EGALA [13]
+etape 15 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 16 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [15, 14]
+etape 17 : z.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [12, 16, 16]
+etape 18 : z.EGALA(a)    par SEP [17]
+etape 19 : EGAL(z, a)    par EGALA [18]
+etape 20 : z.PAIRE(a,a)    par SUBST [19, 15]
+etape 21 : INTER(COUPLE(a,b)).INCL(PAIRE(a,a))    par INCL [20]
+etape 22 : a.PAIRE(a,b)    par ZF_PAIRE
+etape 23 : a.UNION(COUPLE(a,b))    par SUBST [7, 22]
+etape 24 : y.COUPLE(a,b)    par TYPE
+etape 25 : y.PAIRE(PAIRE(a,a),PAIRE(a,b))    par SUBST [1, 24]
+etape 26 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 27 : PAIRE(a,a).ADE(a)    par ADE [26]
+etape 28 : PAIRE(a,a).PAIRE(PAIRE(a,a),PAIRE(a,b))    par ZF_PAIRE
+etape 29 : PAIRE(a,a).SEP(PAIRE(PAIRE(a,a),PAIRE(a,b)), ADE, a)    par SEP [28, 27]
+etape 30 : PAIRE(a,b).ADE(a)    par ADE [22]
+etape 31 : PAIRE(a,b).PAIRE(PAIRE(a,a),PAIRE(a,b))    par ZF_PAIRE
+etape 32 : PAIRE(a,b).SEP(PAIRE(PAIRE(a,a),PAIRE(a,b)), ADE, a)    par SEP [31, 30]
+etape 33 : y.SEP(PAIRE(PAIRE(a,a),PAIRE(a,b)), ADE, a)    par ZF_PAIRE_MIN [25, 29, 32]
+etape 34 : y.ADE(a)    par SEP [33]
+etape 35 : a.DANSX(COUPLE(a,b))    par DANSX [34]
+etape 36 : a.SEP(UNION(COUPLE(a,b)), DANSX, COUPLE(a,b))    par SEP [23, 35]
+etape 37 : a.INTER(COUPLE(a,b))    par SUBST [2, 36]
+etape 38 : PAIRE(a,a).INCL(INTER(COUPLE(a,b)))    par PAIRE_INCL [37, 37]
+etape 39 : EGAL(INTER(COUPLE(a,b)), PAIRE(a,a))    par ZF_EXT [21, 38]
+sortie   : EGAL(INTER(COUPLE(a,b)), PAIRE(a,a))    par 39

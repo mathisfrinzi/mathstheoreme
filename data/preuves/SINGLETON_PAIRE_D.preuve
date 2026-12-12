@@ -1,0 +1,17 @@
+titre    Si {a} = {b, c} alors a = c
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+variable z : PAIRE(a,a)
+hyp      h : EGAL(PAIRE(a,a), PAIRE(b,c))
+etape 1 : c.PAIRE(b,c)    par ZF_PAIRE
+etape 2 : c.PAIRE(a,a)    par SUBST [h, 1]
+etape 3 : EGAL(a,a)       par LOG_REFL
+etape 4 : a.EGALA(a)      par EGALA [3]
+etape 5 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 6 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [5, 4]
+etape 7 : c.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [2, 6, 6]
+etape 8 : c.EGALA(a)     par SEP [7]
+etape 9 : EGAL(c, a)      par EGALA [8]
+etape 10 : EGAL(a, c)     par EG_SYM [9]
+sortie   : EGAL(a, c)      par 10

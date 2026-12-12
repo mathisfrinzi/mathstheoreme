@@ -1,0 +1,9 @@
+titre    Si A = B alors A ⊆ B
+variable A : ZRM1
+variable B : ZRM1
+variable z : A
+hyp      h : EGAL(A, B)
+etape 1 : z.A          par TYPE
+etape 2 : z.B          par SUBST [h, 1]
+etape 3 : A.INCL(B)    par INCL [2]
+sortie   : A.INCL(B)    par 3

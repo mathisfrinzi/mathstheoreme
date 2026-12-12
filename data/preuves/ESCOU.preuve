@@ -1,0 +1,8 @@
+titre    p est un couple (a, b) avec a ∈ A et b ∈ B
+variable p : ZRM1
+variable A : ZRM1
+variable B : ZRM1
+hyp      h : p.ESCOU(A,B)
+sortie   : PROJ1(p).A
+sortie   : PROJ2(p).B
+sortie   : EGAL(p, COUPLE(PROJ1(p), PROJ2(p)))

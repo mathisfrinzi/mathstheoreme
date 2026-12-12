@@ -1,0 +1,18 @@
+titre    Si a ∈ A et b ∈ B alors (a, b) ∈ P(P(A ∪ B))
+variable a : ZRM1
+variable b : ZRM1
+variable A : ZRM1
+variable B : ZRM1
+hyp      ha : a.A
+hyp      hb : b.B
+etape 1 : a.REUNION(A,B) par ZF_REUNION_G [ha]
+etape 2 : b.REUNION(A,B) par ZF_REUNION_D [hb]
+etape 3 : PAIRE(a,a).INCL(REUNION(A,B))    par PAIRE_INCL [1, 1]
+etape 4 : PAIRE(a,b).INCL(REUNION(A,B))    par PAIRE_INCL [1, 2]
+etape 5 : PAIRE(a,a).PARTIES(REUNION(A,B))    par ZF_PARTIES_INTRO [3]
+etape 6 : PAIRE(a,b).PARTIES(REUNION(A,B))    par ZF_PARTIES_INTRO [4]
+etape 7 : PAIRE(PAIRE(a,a),PAIRE(a,b)).INCL(PARTIES(REUNION(A,B)))    par PAIRE_INCL [5, 6]
+etape 8 : PAIRE(PAIRE(a,a),PAIRE(a,b)).PARTIES(PARTIES(REUNION(A,B)))    par ZF_PARTIES_INTRO [7]
+etape 9 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE
+etape 10 : COUPLE(a,b).PARTIES(PARTIES(REUNION(A,B)))    par SUBST [9, 8]
+sortie   : COUPLE(a,b).PARTIES(PARTIES(REUNION(A,B)))    par 10

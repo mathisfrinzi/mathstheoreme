@@ -1,0 +1,9 @@
+titre    Congruence pour la réunion : si a = b alors a ∪ c = b ∪ c
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+hyp      h : EGAL(a,b)
+etape 1 : EGAL(REUNION(a,c), REUNION(a,c))    par LOG_REFL
+etape 2 : EGAL(REUNION(b,c), REUNION(a,c))    par SUBST [h, 1]
+etape 3 : EGAL(REUNION(a,c), REUNION(b,c))    par EG_SYM [2]
+sortie   : EGAL(REUNION(a,c), REUNION(b,c))    par 3

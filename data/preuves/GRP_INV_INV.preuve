@@ -1,0 +1,9 @@
+titre    Dans un groupe : (a⁻¹)⁻¹ = a
+variable s : CYL1
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+variable a : s
+etape 1 : EGAL(loi(inv(a),a), e)   par inv.INVS
+etape 2 : EGAL(a, inv(inv(a)))     par INVERSE_UNIQUE [1]
+sortie   : EGAL(a, inv(inv(a)))     par 2

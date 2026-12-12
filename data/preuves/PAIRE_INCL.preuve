@@ -1,0 +1,11 @@
+titre    {a, b} ⊆ C dès que a ∈ C et b ∈ C
+variable a : ZRM1
+variable b : ZRM1
+variable C : ZRM1
+variable z : PAIRE(a,b)
+hyp      h1 : a.C
+hyp      h2 : b.C
+etape 1 : z.PAIRE(a,b)    par TYPE
+etape 2 : z.C            par ZF_PAIRE_MIN [1, h1, h2]
+etape 3 : PAIRE(a,b).INCL(C)    par INCL [2]
+sortie   : PAIRE(a,b).INCL(C)    par 3

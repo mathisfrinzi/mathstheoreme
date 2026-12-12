@@ -1,0 +1,7 @@
+titre    {x ∈ A | x est stable} ⊆ A
+variable A : ZRM1
+variable z : SEP(A, STABLE)
+etape 1 : z.SEP(A, STABLE)    par TYPE
+etape 2 : z.A            par SEP [1]
+etape 3 : SEP(A, STABLE).INCL(A)    par INCL [2]
+sortie   : SEP(A, STABLE).INCL(A)    par 3

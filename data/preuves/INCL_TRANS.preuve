@@ -1,0 +1,12 @@
+titre    Transitivité de l'inclusion : si A ⊆ B et B ⊆ C alors A ⊆ C
+variable A : ZRM1
+variable B : ZRM1
+variable C : ZRM1
+variable z : A
+hyp      h1 : A.INCL(B)
+hyp      h2 : B.INCL(C)
+etape 1 : z.A        par TYPE
+etape 2 : z.B        par INCL [h1]
+etape 3 : z.C        par INCL [h2]
+etape 4 : A.INCL(C)  par INCL [3]
+sortie   : A.INCL(C)  par 4

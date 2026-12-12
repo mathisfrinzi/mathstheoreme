@@ -1,0 +1,10 @@
+titre    Première projection d'un couple : proj1((a, b)) = a
+variable a : ZRM1
+variable b : ZRM1
+etape 1 : EGAL(PROJ1(COUPLE(a,b)), UNION(INTER(COUPLE(a,b))))    par PROJ1
+etape 2 : EGAL(INTER(COUPLE(a,b)), PAIRE(a,a))    par INTER_COUPLE
+etape 3 : EGAL(UNION(INTER(COUPLE(a,b))), UNION(PAIRE(a,a)))    par EG_UNION [2]
+etape 4 : EGAL(UNION(PAIRE(a,a)), a)    par UNION_SINGLETON
+etape 5 : EGAL(UNION(INTER(COUPLE(a,b))), a)    par EG_TRANS [3, 4]
+etape 6 : EGAL(PROJ1(COUPLE(a,b)), a)    par EG_TRANS [1, 5]
+sortie   : EGAL(PROJ1(COUPLE(a,b)), a)    par 6

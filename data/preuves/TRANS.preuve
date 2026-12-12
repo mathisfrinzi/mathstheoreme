@@ -1,0 +1,5 @@
+titre    Les n tels que tout élément de n est inclus dans n (ensembles transitifs)
+variable n : ZRM1
+variable m : n
+hyp      h : n.TRANS
+sortie   : m.INCL(n)

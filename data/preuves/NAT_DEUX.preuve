@@ -5,8 +5,8 @@ variable v : PAIRE(VIDE,VIDE)
 variable u : SUCC(VIDE)
 variable w : PAIRE(SUCC(VIDE),SUCC(VIDE))
 variable t : SUCC(SUCC(VIDE))
-etape 1 : EGAL(SUCC(VIDE), REUNION(VIDE,PAIRE(VIDE,VIDE)))                                    par ZF_SUCC
-etape 2 : EGAL(SUCC(SUCC(VIDE)), REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE))))            par ZF_SUCC
+etape 1 : EGAL(SUCC(VIDE), REUNION(VIDE,PAIRE(VIDE,VIDE)))                                    par SUCC
+etape 2 : EGAL(SUCC(SUCC(VIDE)), REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE))))            par SUCC
 etape 3 : VIDE.SUCC(VIDE)                                                                      par NAT_ZERO_DANS_UN
 etape 4 : VIDE.REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE)))                                par ZF_REUNION_G [3]
 etape 5 : VIDE.SUCC(SUCC(VIDE))                                                                par SUBST [2, 4]

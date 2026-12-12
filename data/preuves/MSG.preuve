@@ -1,0 +1,5 @@
+titre    Ordre et addition : c vérifie m ⊆ m + c
+variable c : ZRM1
+variable m : ZRM1
+hyp      h : c.MSG(m)
+sortie   : m.INCL(PLUS(m,c))

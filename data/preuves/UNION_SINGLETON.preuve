@@ -1,0 +1,21 @@
+titre    ⋃{a} = a
+variable a : ZRM1
+variable y : PAIRE(a,a)
+variable z : UNION(PAIRE(a,a))
+etape 1 : y.PAIRE(a,a)    par TYPE
+etape 2 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 3 : a.INCL(a)       par INCL_REFL
+etape 4 : a.SEP(PAIRE(a,a), INCL, a)    par SEP [2, 3]
+etape 5 : y.SEP(PAIRE(a,a), INCL, a)    par ZF_PAIRE_MIN [1, 4, 4]
+etape 6 : y.INCL(a)       par SEP [5]
+etape 7 : PAIRE(a,a).MAJORE(a)    par MAJORE [6]
+etape 8 : z.UNION(PAIRE(a,a))    par TYPE
+etape 9 : z.a             par ZF_UNION_MIN [8, 7]
+etape 10 : UNION(PAIRE(a,a)).INCL(a)    par INCL [9]
+variable w : a
+etape 11 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 12 : w.a            par TYPE
+etape 13 : w.UNION(PAIRE(a,a))    par ZF_UNION_INTRO [12, 11]
+etape 14 : a.INCL(UNION(PAIRE(a,a)))    par INCL [13]
+etape 15 : EGAL(UNION(PAIRE(a,a)), a)    par ZF_EXT [10, 14]
+sortie   : EGAL(UNION(PAIRE(a,a)), a)    par 15

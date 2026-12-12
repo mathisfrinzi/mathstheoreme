@@ -1,0 +1,3 @@
+titre    Axiome de l'ensemble des parties (Zermelo) : P(A) est un ensemble
+variable A : ZRM1
+axiome   : PARTIES(A).ZRM1

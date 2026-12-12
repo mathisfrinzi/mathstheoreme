@@ -1,0 +1,15 @@
+titre    ⋃(a, b) = {a, b}
+variable a : ZRM1
+variable b : ZRM1
+etape 1 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE
+etape 2 : EGAL(UNION(PAIRE(PAIRE(a,a),PAIRE(a,b))), REUNION(PAIRE(a,a),PAIRE(a,b)))    par UNION_PAIRE
+etape 3 : EGAL(UNION(COUPLE(a,b)), UNION(PAIRE(PAIRE(a,a),PAIRE(a,b))))    par EG_UNION [1]
+etape 4 : EGAL(UNION(COUPLE(a,b)), REUNION(PAIRE(a,a),PAIRE(a,b)))    par EG_TRANS [3, 2]
+etape 5 : a.PAIRE(a,b)    par ZF_PAIRE
+etape 6 : PAIRE(a,a).INCL(PAIRE(a,b))    par PAIRE_INCL [5, 5]
+etape 7 : PAIRE(a,b).INCL(PAIRE(a,b))    par INCL_REFL
+etape 8 : REUNION(PAIRE(a,a),PAIRE(a,b)).INCL(PAIRE(a,b))    par REUNION_MAJ [6, 7]
+etape 9 : PAIRE(a,b).INCL(REUNION(PAIRE(a,a),PAIRE(a,b)))    par REUNION_INCL_D
+etape 10 : EGAL(REUNION(PAIRE(a,a),PAIRE(a,b)), PAIRE(a,b))    par ZF_EXT [8, 9]
+etape 11 : EGAL(UNION(COUPLE(a,b)), PAIRE(a,b))    par EG_TRANS [4, 10]
+sortie   : EGAL(UNION(COUPLE(a,b)), PAIRE(a,b))    par 11

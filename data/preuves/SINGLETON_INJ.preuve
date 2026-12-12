@@ -1,0 +1,15 @@
+titre    Si {a} = {b} alors a = b
+variable a : ZRM1
+variable b : ZRM1
+variable z : PAIRE(b,b)
+hyp      h : EGAL(PAIRE(a,a), PAIRE(b,b))
+etape 1 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 2 : a.PAIRE(b,b)    par SUBST [h, 1]
+etape 3 : EGAL(b,b)       par LOG_REFL
+etape 4 : b.EGALA(b)      par EGALA [3]
+etape 5 : b.PAIRE(b,b)    par ZF_PAIRE
+etape 6 : b.SEP(PAIRE(b,b), EGALA, b)    par SEP [5, 4]
+etape 7 : a.SEP(PAIRE(b,b), EGALA, b)    par ZF_PAIRE_MIN [2, 6, 6]
+etape 8 : a.EGALA(b)     par SEP [7]
+etape 9 : EGAL(a, b)      par EGALA [8]
+sortie   : EGAL(a, b)      par 9

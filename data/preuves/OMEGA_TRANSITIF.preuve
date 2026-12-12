@@ -1,0 +1,20 @@
+titre    Tout n ∈ ω est inclus dans ω (récurrence sur C = {n ∈ ω | n ⊆ ω})
+variable n : OMEGA
+variable m : SEP(OMEGA, INCL, OMEGA)
+etape 1 : VIDE.OMEGA     par ZF_INFINI
+etape 2 : VIDE.INCL(OMEGA)    par INCL_VIDE
+etape 3 : VIDE.SEP(OMEGA, INCL, OMEGA)    par SEP [1, 2]
+etape 4 : m.SEP(OMEGA, INCL, OMEGA)    par TYPE
+etape 5 : m.OMEGA        par SEP [4]
+etape 6 : m.INCL(OMEGA)  par SEP [4]
+etape 7 : PAIRE(m,m).INCL(OMEGA)    par PAIRE_INCL [5, 5]
+etape 8 : REUNION(m,PAIRE(m,m)).INCL(OMEGA)    par REUNION_MAJ [6, 7]
+etape 9 : EGAL(SUCC(m), REUNION(m,PAIRE(m,m)))    par SUCC
+etape 10 : SUCC(m).INCL(OMEGA)    par SUBST [9, 8]
+etape 11 : SUCC(m).OMEGA par ZF_INFINI_SUCC [5]
+etape 12 : SUCC(m).SEP(OMEGA, INCL, OMEGA)    par SEP [11, 10]
+etape 13 : SEP(OMEGA, INCL, OMEGA).STABLE    par STABLE [12]
+etape 14 : OMEGA.INCL(SEP(OMEGA, INCL, OMEGA))    par ZF_INFINI_REC [3, 13]
+etape 15 : n.SEP(OMEGA, INCL, OMEGA)    par INCL [14]
+etape 16 : n.INCL(OMEGA)  par SEP [15]
+sortie   : n.INCL(OMEGA)  par 16

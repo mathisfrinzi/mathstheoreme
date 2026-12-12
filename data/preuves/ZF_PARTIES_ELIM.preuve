@@ -1,0 +1,5 @@
+titre    Axiome de l'ensemble des parties (suite) : tout élément de P(A) est une partie de A
+variable A : ZRM1
+variable X : ZRM1
+hyp      h : X.PARTIES(A)
+axiome   : X.INCL(A)

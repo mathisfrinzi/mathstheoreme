@@ -1,0 +1,22 @@
+titre    Simplification à droite dans un groupe : si b·a = c·a alors b = c
+variable s : CYL1
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+variable a : s
+variable b : s
+variable c : s
+hyp      h : EGAL(loi(b,a), loi(c,a))
+etape 1 : EGAL(loi(a,inv(a)), e)                              par inv.INVS
+etape 2 : EGAL(loi(loi(b,a),inv(a)), loi(b,loi(a,inv(a))))    par loi.RAS
+etape 3 : EGAL(loi(loi(b,a),inv(a)), loi(b,e))                  par SUBST [1, 2]
+etape 4 : EGAL(loi(b,e), b)                                    par e.NEUT
+etape 5 : EGAL(loi(loi(b,a),inv(a)), b)                        par EG_TRANS [3, 4]
+etape 6 : EGAL(loi(loi(c,a),inv(a)), loi(c,loi(a,inv(a))))    par loi.RAS
+etape 7 : EGAL(loi(loi(c,a),inv(a)), loi(c,e))                  par SUBST [1, 6]
+etape 8 : EGAL(loi(c,e), c)                                   par e.NEUT
+etape 9 : EGAL(loi(loi(c,a),inv(a)), c)                        par EG_TRANS [7, 8]
+etape 10 : EGAL(loi(loi(c,a),inv(a)), b)                        par SUBST [h, 5]
+etape 11 : EGAL(b, loi(loi(c,a),inv(a)))                       par EG_SYM [10]
+etape 12 : EGAL(b, c)                                         par EG_TRANS [11, 9]
+sortie   : EGAL(b, c)                                         par 12

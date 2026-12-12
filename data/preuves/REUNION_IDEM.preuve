@@ -1,0 +1,7 @@
+titre    Idempotence de la réunion : a ∪ a = a
+variable a : ZRM1
+etape 1 : a.INCL(a)       par INCL_REFL
+etape 2 : REUNION(a,a).INCL(a)    par REUNION_MAJ [1, 1]
+etape 3 : a.INCL(REUNION(a,a))    par REUNION_INCL_G
+etape 4 : EGAL(REUNION(a,a), a)   par ZF_EXT [2, 3]
+sortie   : EGAL(REUNION(a,a), a)   par 4

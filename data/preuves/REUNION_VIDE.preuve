@@ -1,0 +1,8 @@
+titre    a ∪ ∅ = a
+variable a : ZRM1
+etape 1 : a.INCL(a)       par INCL_REFL
+etape 2 : VIDE.INCL(a)    par INCL_VIDE
+etape 3 : REUNION(a,VIDE).INCL(a)    par REUNION_MAJ [1, 2]
+etape 4 : a.INCL(REUNION(a,VIDE))    par REUNION_INCL_G
+etape 5 : EGAL(REUNION(a,VIDE), a)   par ZF_EXT [3, 4]
+sortie   : EGAL(REUNION(a,VIDE), a)   par 5

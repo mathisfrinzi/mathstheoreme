@@ -1,0 +1,41 @@
+titre    Tout entier de ω est transitif : si m ∈ n ∈ ω alors m ⊆ n (récurrence sur C = {n ∈ ω | n transitif})
+variable n : ZRM1
+variable m : n
+variable k : SEP(OMEGA, TRANS)
+variable j : SUCC(k)
+variable p : k
+variable w : VIDE
+hyp      hn : n.OMEGA
+etape 1 : w.VIDE         par TYPE
+etape 2 : w.PARTIES(VIDE) par ZF_VIDE_MIN [1]
+etape 3 : w.INCL(VIDE)   par ZF_PARTIES_ELIM [2]
+etape 4 : VIDE.TRANS     par TRANS [3]
+etape 5 : VIDE.OMEGA     par ZF_INFINI
+etape 6 : VIDE.SEP(OMEGA, TRANS)    par SEP [5, 4]
+etape 7 : k.SEP(OMEGA, TRANS)    par TYPE
+etape 8 : k.TRANS        par SEP [7]
+etape 9 : k.OMEGA        par SEP [7]
+etape 10 : j.SUCC(k)     par TYPE
+etape 11 : EGAL(SUCC(k), REUNION(k,PAIRE(k,k)))    par SUCC
+etape 12 : j.REUNION(k,PAIRE(k,k))    par SUBST [11, 10]
+etape 13 : p.k           par TYPE
+etape 14 : p.INCL(k)     par TRANS [8]
+etape 15 : k.INCL(SUCC(k))    par SUCC_INCL
+etape 16 : p.INCL(SUCC(k))    par INCL_TRANS [14, 15]
+etape 17 : p.SUCC(k)     par INCL_APPART [15]
+etape 18 : p.SEP(SUCC(k), INCL, SUCC(k))    par SEP [17, 16]
+etape 19 : k.INCL(SEP(SUCC(k), INCL, SUCC(k)))    par INCL [18]
+etape 20 : k.SUCC(k)     par SUCC_CONTIENT
+etape 21 : k.SEP(SUCC(k), INCL, SUCC(k))    par SEP [20, 15]
+etape 22 : PAIRE(k,k).INCL(SEP(SUCC(k), INCL, SUCC(k)))    par PAIRE_INCL [21, 21]
+etape 23 : j.SEP(SUCC(k), INCL, SUCC(k))    par ZF_REUNION_MIN [12, 19, 22]
+etape 24 : j.INCL(SUCC(k))    par SEP [23]
+etape 25 : SUCC(k).TRANS  par TRANS [24]
+etape 26 : SUCC(k).OMEGA par ZF_INFINI_SUCC [9]
+etape 27 : SUCC(k).SEP(OMEGA, TRANS)    par SEP [26, 25]
+etape 28 : SEP(OMEGA, TRANS).STABLE    par STABLE [27]
+etape 29 : OMEGA.INCL(SEP(OMEGA, TRANS))    par ZF_INFINI_REC [6, 28]
+etape 30 : n.SEP(OMEGA, TRANS)    par INCL [29]
+etape 31 : n.TRANS       par SEP [30]
+etape 32 : m.INCL(n)     par TRANS [31]
+sortie   : m.INCL(n)      par 32

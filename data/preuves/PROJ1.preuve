@@ -1,0 +1,4 @@
+titre    Définition de la première projection : proj1(p) = ⋃(⋂p)
+variable p : ZRM1
+axiome   : PROJ1(p).ZRM1
+axiome   : EGAL(PROJ1(p), UNION(INTER(p)))

@@ -8,6 +8,7 @@ etape    = #p
 sortie   = Donc #p.
 definit  = Alors #p.
 axiome   = Admis : #p.
+pose     = Posons : #p.
 est      = \(#x\) est « #m »
 car      = , d'après #r
 defn     = , par définition de « #m »

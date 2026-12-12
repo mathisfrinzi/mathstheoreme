@@ -1,0 +1,9 @@
+titre    x ⊆ S(x)
+variable x : ZRM1
+variable z : x
+etape 1 : z.x            par TYPE
+etape 2 : z.REUNION(x,PAIRE(x,x))    par ZF_REUNION_G [1]
+etape 3 : EGAL(SUCC(x), REUNION(x,PAIRE(x,x)))    par SUCC
+etape 4 : z.SUCC(x)      par SUBST [3, 2]
+etape 5 : x.INCL(SUCC(x)) par INCL [4]
+sortie   : x.INCL(SUCC(x)) par 5

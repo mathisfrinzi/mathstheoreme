@@ -1,0 +1,22 @@
+titre    Associativité de la réunion : (a ∪ b) ∪ c = a ∪ (b ∪ c)
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+etape 1 : a.INCL(REUNION(a,REUNION(b,c)))    par REUNION_INCL_G
+etape 2 : b.INCL(REUNION(b,c))    par REUNION_INCL_G
+etape 3 : REUNION(b,c).INCL(REUNION(a,REUNION(b,c)))    par REUNION_INCL_D
+etape 4 : b.INCL(REUNION(a,REUNION(b,c)))    par INCL_TRANS [2, 3]
+etape 5 : REUNION(a,b).INCL(REUNION(a,REUNION(b,c)))    par REUNION_MAJ [1, 4]
+etape 6 : c.INCL(REUNION(b,c))    par REUNION_INCL_D
+etape 7 : c.INCL(REUNION(a,REUNION(b,c)))    par INCL_TRANS [6, 3]
+etape 8 : REUNION(REUNION(a,b),c).INCL(REUNION(a,REUNION(b,c)))    par REUNION_MAJ [5, 7]
+etape 9 : a.INCL(REUNION(a,b))    par REUNION_INCL_G
+etape 10 : REUNION(a,b).INCL(REUNION(REUNION(a,b),c))    par REUNION_INCL_G
+etape 11 : a.INCL(REUNION(REUNION(a,b),c))    par INCL_TRANS [9, 10]
+etape 12 : b.INCL(REUNION(a,b))    par REUNION_INCL_D
+etape 13 : b.INCL(REUNION(REUNION(a,b),c))    par INCL_TRANS [12, 10]
+etape 14 : c.INCL(REUNION(REUNION(a,b),c))    par REUNION_INCL_D
+etape 15 : REUNION(b,c).INCL(REUNION(REUNION(a,b),c))    par REUNION_MAJ [13, 14]
+etape 16 : REUNION(a,REUNION(b,c)).INCL(REUNION(REUNION(a,b),c))    par REUNION_MAJ [11, 15]
+etape 17 : EGAL(REUNION(REUNION(a,b),c), REUNION(a,REUNION(b,c)))    par ZF_EXT [8, 16]
+sortie   : EGAL(REUNION(REUNION(a,b),c), REUNION(a,REUNION(b,c)))    par 17

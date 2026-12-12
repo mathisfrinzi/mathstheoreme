@@ -1,0 +1,35 @@
+titre    S(a) + b = S(a + b), par récurrence sur b
+variable a : ZRM1
+variable b : ZRM1
+variable n : SEP(OMEGA, ZSG, a)
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+etape 1 : VIDE.OMEGA                                    par ZF_INFINI
+etape 2 : SUCC(a).OMEGA                                 par ZF_INFINI_SUCC [ha]
+etape 3 : EGAL(PLUS(SUCC(a),VIDE), SUCC(a))             par NAT_PLUS_ZERO [2]
+etape 4 : EGAL(PLUS(a,VIDE), a)                         par NAT_PLUS_ZERO [ha]
+etape 5 : EGAL(SUCC(PLUS(a,VIDE)), SUCC(a))             par EG_SUCC [4]
+etape 6 : EGAL(SUCC(a), SUCC(PLUS(a,VIDE)))             par EG_SYM [5]
+etape 7 : EGAL(PLUS(SUCC(a),VIDE), SUCC(PLUS(a,VIDE)))  par EG_TRANS [3, 6]
+etape 8 : VIDE.ZSG(a)                                   par ZSG [7]
+etape 9 : VIDE.SEP(OMEGA, ZSG, a)                      par SEP [1, 8]
+etape 10 : n.SEP(OMEGA, ZSG, a)                         par TYPE
+etape 11 : n.OMEGA                                      par SEP [10]
+etape 12 : n.ZSG(a)                                     par SEP [10]
+etape 13 : EGAL(PLUS(SUCC(a),n), SUCC(PLUS(a,n)))       par ZSG [12]
+etape 14 : EGAL(PLUS(a,SUCC(n)), SUCC(PLUS(a,n)))       par NAT_PLUS_SUCC [ha, 11]
+etape 15 : EGAL(PLUS(SUCC(a),SUCC(n)), SUCC(PLUS(SUCC(a),n)))  par NAT_PLUS_SUCC [2, 11]
+etape 16 : EGAL(SUCC(PLUS(SUCC(a),n)), SUCC(SUCC(PLUS(a,n)))) par EG_SUCC [13]
+etape 17 : EGAL(SUCC(PLUS(a,SUCC(n))), SUCC(SUCC(PLUS(a,n)))) par EG_SUCC [14]
+etape 18 : EGAL(PLUS(SUCC(a),SUCC(n)), SUCC(SUCC(PLUS(a,n)))) par EG_TRANS [15, 16]
+etape 19 : EGAL(SUCC(SUCC(PLUS(a,n))), SUCC(PLUS(a,SUCC(n)))) par EG_SYM [17]
+etape 20 : EGAL(PLUS(SUCC(a),SUCC(n)), SUCC(PLUS(a,SUCC(n)))) par EG_TRANS [18, 19]
+etape 21 : SUCC(n).ZSG(a)                               par ZSG [20]
+etape 22 : SUCC(n).OMEGA                                par ZF_INFINI_SUCC [11]
+etape 23 : SUCC(n).SEP(OMEGA, ZSG, a)                   par SEP [22, 21]
+etape 24 : SEP(OMEGA, ZSG, a).STABLE                   par STABLE [23]
+etape 25 : OMEGA.INCL(SEP(OMEGA, ZSG, a))               par ZF_INFINI_REC [9, 24]
+etape 26 : b.SEP(OMEGA, ZSG, a)                         par INCL [25]
+etape 27 : b.ZSG(a)                                     par SEP [26]
+etape 28 : EGAL(PLUS(SUCC(a),b), SUCC(PLUS(a,b)))       par ZSG [27]
+sortie   : EGAL(PLUS(SUCC(a),b), SUCC(PLUS(a,b)))       par 28

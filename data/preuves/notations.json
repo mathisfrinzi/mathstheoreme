@@ -49,6 +49,15 @@
      "exemple": "X1_Nplus"
     }
    ]
+  },
+  "PARTIES": {
+   "latex": "\\mathcal{P}\\left(#1\\right)"
+  },
+  "COUPLE": {
+   "latex": "\\left(#1, #2\\right)"
+  },
+  "UNION": {
+   "latex": "\\bigcup #1"
   }
  }
 }

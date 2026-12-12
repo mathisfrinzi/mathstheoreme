@@ -1,0 +1,11 @@
+titre    S est injectif sur ω : si m, n ∈ ω et S(m) = S(n) alors m = n
+variable m : OMEGA
+variable n : OMEGA
+hyp      h : EGAL(SUCC(m), SUCC(n))
+etape 1 : m.OMEGA        par TYPE
+etape 2 : n.OMEGA        par TYPE
+etape 3 : m.INCL(n)     par SUCC_INJ_H [1, 2, h]
+etape 4 : EGAL(SUCC(n), SUCC(m))    par EG_SYM [h]
+etape 5 : n.INCL(m)     par SUCC_INJ_H [2, 1, 4]
+etape 6 : EGAL(m, n)    par INCL_ANTISYM [3, 5]
+sortie   : EGAL(m, n)     par 6

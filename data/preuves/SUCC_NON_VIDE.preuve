@@ -1,0 +1,6 @@
+titre    Si S(x) = ∅ alors x ∈ ∅
+variable x : ZRM1
+hyp      h : EGAL(SUCC(x), VIDE)
+etape 1 : x.SUCC(x)      par SUCC_CONTIENT
+etape 2 : x.VIDE         par SUBST [h, 1]
+sortie   : x.VIDE         par 2

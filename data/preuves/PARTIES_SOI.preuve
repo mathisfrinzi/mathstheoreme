@@ -1,0 +1,5 @@
+titre    A ∈ P(A)
+variable A : ZRM1
+etape 1 : A.INCL(A)       par INCL_REFL
+etape 2 : A.PARTIES(A)    par ZF_PARTIES_INTRO [1]
+sortie   : A.PARTIES(A)    par 2

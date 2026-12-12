@@ -1,0 +1,3 @@
+titre    Réflexivité de l'égalité (logique) : x = x
+variable x : ZRM1
+axiome   : EGAL(x, x)

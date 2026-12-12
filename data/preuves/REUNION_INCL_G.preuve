@@ -1,0 +1,8 @@
+titre    a ⊆ a ∪ b
+variable a : ZRM1
+variable b : ZRM1
+variable z : a
+etape 1 : z.a            par TYPE
+etape 2 : z.REUNION(a,b) par ZF_REUNION_G [1]
+etape 3 : a.INCL(REUNION(a,b))    par INCL [2]
+sortie   : a.INCL(REUNION(a,b))    par 3

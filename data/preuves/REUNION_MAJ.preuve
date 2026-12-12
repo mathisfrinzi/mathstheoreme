@@ -1,0 +1,11 @@
+titre    Si a ⊆ C et b ⊆ C alors a ∪ b ⊆ C
+variable a : ZRM1
+variable b : ZRM1
+variable C : ZRM1
+variable z : REUNION(a,b)
+hyp      h1 : a.INCL(C)
+hyp      h2 : b.INCL(C)
+etape 1 : z.REUNION(a,b) par TYPE
+etape 2 : z.C            par ZF_REUNION_MIN [1, h1, h2]
+etape 3 : REUNION(a,b).INCL(C)    par INCL [2]
+sortie   : REUNION(a,b).INCL(C)    par 3

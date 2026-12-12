@@ -1,0 +1,14 @@
+titre    Si a + b = 0 alors b = 0
+variable a : ZRM1
+variable b : ZRM1
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+hyp      h : EGAL(PLUS(a,b), VIDE)
+etape 1 : EGAL(a, VIDE)                                 par NAT_PLUS_NUL [ha, hb, h]
+etape 2 : EGAL(PLUS(a,b), PLUS(a,b))                     par LOG_REFL
+etape 3 : EGAL(PLUS(VIDE,b), PLUS(a,b))                  par SUBST [1, 2]
+etape 4 : EGAL(PLUS(VIDE,b), VIDE)                       par SUBST [h, 3]
+etape 5 : EGAL(PLUS(VIDE,b), b)                          par NAT_PLUS_ZERO_G [hb]
+etape 6 : EGAL(b, PLUS(VIDE,b))                          par EG_SYM [5]
+etape 7 : EGAL(b, VIDE)                                 par EG_TRANS [6, 4]
+sortie   : EGAL(b, VIDE)                                par 7

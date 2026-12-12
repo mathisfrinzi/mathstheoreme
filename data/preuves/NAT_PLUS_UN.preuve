@@ -1,0 +1,9 @@
+titre    a + 1 = S(a)
+variable a : ZRM1
+hyp      ha : a.OMEGA
+etape 1 : VIDE.OMEGA                                    par ZF_INFINI
+etape 2 : EGAL(PLUS(a,SUCC(VIDE)), SUCC(PLUS(a,VIDE)))   par NAT_PLUS_SUCC [ha, 1]
+etape 3 : EGAL(PLUS(a,VIDE), a)                         par NAT_PLUS_ZERO [ha]
+etape 4 : EGAL(SUCC(PLUS(a,VIDE)), SUCC(a))              par EG_SUCC [3]
+etape 5 : EGAL(PLUS(a,SUCC(VIDE)), SUCC(a))              par EG_TRANS [2, 4]
+sortie   : EGAL(PLUS(a,SUCC(VIDE)), SUCC(a))              par 5

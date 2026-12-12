@@ -1,0 +1,5 @@
+titre    Commutativité : c vérifie a + c = c + a
+variable c : ZRM1
+variable a : ZRM1
+hyp      h : c.COMM(a)
+sortie   : EGAL(PLUS(a,c), PLUS(c,a))

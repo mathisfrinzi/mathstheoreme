@@ -1,0 +1,6 @@
+titre    Réflexivité de l'inclusion : A ⊆ A
+variable A : ZRM1
+variable z : A
+etape 1 : z.A          par TYPE
+etape 2 : A.INCL(A)    par INCL [1]
+sortie   : A.INCL(A)    par 2

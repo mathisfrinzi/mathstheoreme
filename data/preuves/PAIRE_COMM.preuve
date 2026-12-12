@@ -1,0 +1,11 @@
+titre    Commutativité de la paire : {a, b} = {b, a}
+variable a : ZRM1
+variable b : ZRM1
+etape 1 : a.PAIRE(b,a)    par ZF_PAIRE
+etape 2 : b.PAIRE(b,a)    par ZF_PAIRE
+etape 3 : PAIRE(a,b).INCL(PAIRE(b,a))    par PAIRE_INCL [1, 2]
+etape 4 : a.PAIRE(a,b)    par ZF_PAIRE
+etape 5 : b.PAIRE(a,b)    par ZF_PAIRE
+etape 6 : PAIRE(b,a).INCL(PAIRE(a,b))    par PAIRE_INCL [5, 4]
+etape 7 : EGAL(PAIRE(a,b), PAIRE(b,a))    par ZF_EXT [3, 6]
+sortie   : EGAL(PAIRE(a,b), PAIRE(b,a))    par 7

@@ -1,0 +1,3 @@
+titre    1 ∈ 2 : S(∅) ∈ S(S(∅))
+etape 1 : SUCC(VIDE).SUCC(SUCC(VIDE))    par SUCC_CONTIENT
+sortie   : SUCC(VIDE).SUCC(SUCC(VIDE))    par 1

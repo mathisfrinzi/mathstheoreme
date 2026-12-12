@@ -1,0 +1,14 @@
+titre    Si a + b = 0 alors a = 0
+variable a : ZRM1
+variable b : ZRM1
+variable z : a
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+hyp      h : EGAL(PLUS(a,b), VIDE)
+etape 1 : a.ORDRE(PLUS(a,b))     par NAT_ORDRE_PLUS [ha, hb]
+etape 2 : z.a                     par TYPE
+etape 3 : z.PLUS(a,b)             par ORDRE [1]
+etape 4 : a.INCL(PLUS(a,b))       par INCL [3]
+etape 5 : a.INCL(VIDE)            par SUBST [h, 4]
+etape 6 : EGAL(a, VIDE)           par INCL_VIDE_EGAL [5]
+sortie   : EGAL(a, VIDE)          par 6

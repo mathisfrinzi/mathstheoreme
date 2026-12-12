@@ -1,0 +1,7 @@
+titre    Axiome de la réunion (suite) : ⋃X est le plus petit ensemble qui contient tous les éléments de X
+variable X : ZRM1
+variable C : ZRM1
+variable z : ZRM1
+hyp      h1 : z.UNION(X)
+hyp      h2 : X.MAJORE(C)
+axiome   : z.C

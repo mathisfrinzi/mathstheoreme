@@ -1,0 +1,13 @@
+titre    ⋃∅ = ∅
+variable y : VIDE
+variable z : UNION(VIDE)
+etape 1 : y.VIDE         par TYPE
+etape 2 : y.PARTIES(VIDE) par ZF_VIDE_MIN [1]
+etape 3 : y.INCL(VIDE)   par ZF_PARTIES_ELIM [2]
+etape 4 : VIDE.MAJORE(VIDE)    par MAJORE [3]
+etape 5 : z.UNION(VIDE)  par TYPE
+etape 6 : z.VIDE         par ZF_UNION_MIN [5, 4]
+etape 7 : UNION(VIDE).INCL(VIDE)    par INCL [6]
+etape 8 : VIDE.INCL(UNION(VIDE))    par INCL_VIDE
+etape 9 : EGAL(UNION(VIDE), VIDE)    par ZF_EXT [7, 8]
+sortie   : EGAL(UNION(VIDE), VIDE)    par 9

@@ -1,0 +1,33 @@
+titre    a + b = b + a (commutativité), par récurrence sur b
+variable a : ZRM1
+variable b : ZRM1
+variable n : SEP(OMEGA, COMM, a)
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+etape 1 : VIDE.OMEGA                                    par ZF_INFINI
+etape 2 : EGAL(PLUS(a,VIDE), a)                          par NAT_PLUS_ZERO [ha]
+etape 3 : EGAL(PLUS(VIDE,a), a)                          par NAT_PLUS_ZERO_G [ha]
+etape 4 : EGAL(a, PLUS(VIDE,a))                          par EG_SYM [3]
+etape 5 : EGAL(PLUS(a,VIDE), PLUS(VIDE,a))               par EG_TRANS [2, 4]
+etape 6 : VIDE.COMM(a)                                  par COMM [5]
+etape 7 : VIDE.SEP(OMEGA, COMM, a)                       par SEP [1, 6]
+etape 8 : n.SEP(OMEGA, COMM, a)                         par TYPE
+etape 9 : n.OMEGA                                       par SEP [8]
+etape 10 : n.COMM(a)                                     par SEP [8]
+etape 11 : EGAL(PLUS(a,n), PLUS(n,a))                    par COMM [10]
+etape 12 : EGAL(PLUS(a,SUCC(n)), SUCC(PLUS(a,n)))        par NAT_PLUS_SUCC [ha, 9]
+etape 13 : EGAL(PLUS(SUCC(n),a), SUCC(PLUS(n,a)))        par NAT_PLUS_SUCC_G [9, ha]
+etape 14 : EGAL(PLUS(n,a), PLUS(a,n))                    par EG_SYM [11]
+etape 15 : EGAL(SUCC(PLUS(n,a)), SUCC(PLUS(a,n)))        par EG_SUCC [14]
+etape 16 : EGAL(PLUS(SUCC(n),a), SUCC(PLUS(a,n)))        par EG_TRANS [13, 15]
+etape 17 : EGAL(SUCC(PLUS(a,n)), PLUS(SUCC(n),a))        par EG_SYM [16]
+etape 18 : EGAL(PLUS(a,SUCC(n)), PLUS(SUCC(n),a))        par EG_TRANS [12, 17]
+etape 19 : SUCC(n).COMM(a)                               par COMM [18]
+etape 20 : SUCC(n).OMEGA                                 par ZF_INFINI_SUCC [9]
+etape 21 : SUCC(n).SEP(OMEGA, COMM, a)                   par SEP [20, 19]
+etape 22 : SEP(OMEGA, COMM, a).STABLE                    par STABLE [21]
+etape 23 : OMEGA.INCL(SEP(OMEGA, COMM, a))               par ZF_INFINI_REC [7, 22]
+etape 24 : b.SEP(OMEGA, COMM, a)                         par INCL [23]
+etape 25 : b.COMM(a)                                     par SEP [24]
+etape 26 : EGAL(PLUS(a,b), PLUS(b,a))                    par COMM [25]
+sortie   : EGAL(PLUS(a,b), PLUS(b,a))                    par 26

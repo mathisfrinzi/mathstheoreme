@@ -1,0 +1,12 @@
+titre    Dans un monoïde, le neutre est unique : si e' est neutre alors e' = e
+variable s : MONO
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte ep = NEU(s)
+variable a : s
+hyp      hep : ep.NEUT
+etape 1 : EGAL(loi(ep,e), e)      par ep.NEUT
+etape 2 : EGAL(loi(ep,e), ep)     par e.NEUT
+etape 3 : EGAL(ep, loi(ep,e))     par EG_SYM [2]
+etape 4 : EGAL(ep, e)             par EG_TRANS [3, 1]
+sortie   : EGAL(ep, e)            par 4

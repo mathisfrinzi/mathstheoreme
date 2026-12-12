@@ -1,0 +1,9 @@
+titre    Congruence pour la paire : si a = b alors {a, c} = {b, c}
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+hyp      h : EGAL(a,b)
+etape 1 : EGAL(PAIRE(a,c), PAIRE(a,c))    par LOG_REFL
+etape 2 : EGAL(PAIRE(b,c), PAIRE(a,c))    par SUBST [h, 1]
+etape 3 : EGAL(PAIRE(a,c), PAIRE(b,c))    par EG_SYM [2]
+sortie   : EGAL(PAIRE(a,c), PAIRE(b,c))    par 3

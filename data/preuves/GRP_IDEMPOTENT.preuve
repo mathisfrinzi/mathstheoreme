@@ -1,0 +1,17 @@
+titre    Dans un groupe : si a·a = a alors a = e (idempotent)
+variable s : CYL1
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+variable a : s
+hyp      h : EGAL(loi(a,a), a)
+etape 1 : EGAL(loi(a,inv(a)), e)                              par inv.INVS
+etape 2 : EGAL(loi(loi(a,a),inv(a)), loi(a,loi(a,inv(a))))    par loi.RAS
+etape 3 : EGAL(loi(a,inv(a)), loi(a,loi(a,inv(a))))            par SUBST [h, 2]
+etape 4 : EGAL(loi(a,loi(a,inv(a))), loi(a,inv(a)))            par EG_SYM [3]
+etape 5 : EGAL(loi(a,loi(a,inv(a))), e)                        par EG_TRANS [4, 1]
+etape 6 : EGAL(loi(a,e), a)                                    par e.NEUT
+etape 7 : EGAL(loi(a,loi(a,inv(a))), a)                        par SUBST [1, 6]
+etape 8 : EGAL(a, loi(a,loi(a,inv(a))))                       par EG_SYM [7]
+etape 9 : EGAL(a, e)                                          par EG_TRANS [8, 5]
+sortie   : EGAL(a, e)                                          par 9

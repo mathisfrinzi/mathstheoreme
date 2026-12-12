@@ -1,0 +1,17 @@
+titre    Si X ⊆ Y alors ⋃X ⊆ ⋃Y
+variable X : ZRM1
+variable Y : ZRM1
+variable w : X
+variable u : w
+variable z : UNION(X)
+hyp      h : X.INCL(Y)
+etape 1 : w.X            par TYPE
+etape 2 : w.Y            par INCL_APPART [h]
+etape 3 : u.w            par TYPE
+etape 4 : u.UNION(Y)     par ZF_UNION_INTRO [3, 2]
+etape 5 : w.INCL(UNION(Y))    par INCL [4]
+etape 6 : X.MAJORE(UNION(Y))  par MAJORE [5]
+etape 7 : z.UNION(X)     par TYPE
+etape 8 : z.UNION(Y)     par ZF_UNION_MIN [7, 6]
+etape 9 : UNION(X).INCL(UNION(Y))    par INCL [8]
+sortie   : UNION(X).INCL(UNION(Y))    par 9

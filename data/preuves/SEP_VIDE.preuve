@@ -1,0 +1,8 @@
+titre    {x ∈ ∅ | x est stable} = ∅
+variable z : SEP(VIDE, STABLE)
+etape 1 : z.SEP(VIDE, STABLE)    par TYPE
+etape 2 : z.VIDE         par SEP [1]
+etape 3 : SEP(VIDE, STABLE).INCL(VIDE)    par INCL [2]
+etape 4 : VIDE.INCL(SEP(VIDE, STABLE))    par INCL_VIDE
+etape 5 : EGAL(SEP(VIDE, STABLE), VIDE)    par ZF_EXT [3, 4]
+sortie   : EGAL(SEP(VIDE, STABLE), VIDE)    par 5

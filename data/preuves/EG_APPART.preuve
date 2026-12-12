@@ -1,0 +1,8 @@
+titre    Si a = b et a ∈ C alors b ∈ C
+variable a : ZRM1
+variable b : ZRM1
+variable C : ZRM1
+hyp      h1 : EGAL(a,b)
+hyp      h2 : a.C
+etape 1 : b.C    par SUBST [h1, h2]
+sortie   : b.C    par 1

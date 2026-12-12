@@ -1,0 +1,8 @@
+titre    Congruence pour le successeur : si a = b alors S(a) = S(b)
+variable a : ZRM1
+variable b : ZRM1
+hyp      h : EGAL(a,b)
+etape 1 : EGAL(SUCC(a), SUCC(a))    par LOG_REFL
+etape 2 : EGAL(SUCC(b), SUCC(a))    par SUBST [h, 1]
+etape 3 : EGAL(SUCC(a), SUCC(b))    par EG_SYM [2]
+sortie   : EGAL(SUCC(a), SUCC(b))    par 3

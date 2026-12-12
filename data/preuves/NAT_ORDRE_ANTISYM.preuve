@@ -1,0 +1,15 @@
+titre    Antisymétrie de l'ordre : si m ≤ n et n ≤ m alors m = n
+variable m : ZRM1
+variable n : ZRM1
+variable z : m
+variable y : n
+hyp      h1 : m.ORDRE(n)
+hyp      h2 : n.ORDRE(m)
+etape 1 : z.m          par TYPE
+etape 2 : z.n          par ORDRE [h1]
+etape 3 : m.INCL(n)    par INCL [2]
+etape 4 : y.n          par TYPE
+etape 5 : y.m          par ORDRE [h2]
+etape 6 : n.INCL(m)    par INCL [5]
+etape 7 : EGAL(m, n)   par INCL_ANTISYM [3, 6]
+sortie   : EGAL(m, n)   par 7

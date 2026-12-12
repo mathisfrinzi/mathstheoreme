@@ -1,0 +1,4 @@
+titre    Zéro à gauche : c vérifie 0 + c = c
+variable c : ZRM1
+hyp      h : c.ZPLUSG
+sortie   : EGAL(PLUS(VIDE,c), c)

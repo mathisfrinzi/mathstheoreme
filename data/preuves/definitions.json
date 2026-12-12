@@ -3,6 +3,21 @@
   "description": "Engendré par latex_preuve.py --ecrire à partir des fichiers de définition data/preuves/M.preuve (une hyp « x.M », des sorties sans « par ») : ne pas éditer, ne sert pas au vérificateur."
  },
  "definitions": {
+  "ADE": {
+   "fichier": "ADE.preuve",
+   "titre": "Les u tels que a ∈ u (u contient a)",
+   "nom": "ADE",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "u",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(a \\in u\\)"
+   ]
+  },
   "APP": {
    "fichier": "APP.preuve",
    "titre": "Application",
@@ -35,10 +50,89 @@
    ],
    "appartenances": []
   },
+  "COMM": {
+   "fichier": "COMM.preuve",
+   "titre": "Commutativité : c vérifie a + c = c + a",
+   "nom": "COMM",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [
+    "a + c = c + a"
+   ],
+   "appartenances": []
+  },
+  "DANSX": {
+   "fichier": "DANSX.preuve",
+   "titre": "Les z tels que z ∈ y pour tout y ∈ X (z est dans tous les éléments de X) : y contient z",
+   "nom": "DANSX",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "z",
+   "parametres": [
+    "X"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(y\\) est « ADE \\(\\left(z\\right)\\) »"
+   ]
+  },
+  "EGALA": {
+   "fichier": "EGALA.preuve",
+   "titre": "Les y tels que y = a",
+   "nom": "EGALA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [
+    "y = a"
+   ],
+   "appartenances": []
+  },
+  "EQINT": {
+   "fichier": "EQINT.preuve",
+   "titre": "Les x tels que ⋃p = ⋂p (p est une paire dégénérée (a, a))",
+   "nom": "EQINT",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "p"
+   ],
+   "formules_latex": [
+    "\\bigcup p = \\operatorname{INTER}\\left(p\\right)"
+   ],
+   "appartenances": []
+  },
+  "ESCOU": {
+   "fichier": "ESCOU.preuve",
+   "titre": "p est un couple (a, b) avec a ∈ A et b ∈ B",
+   "nom": "ESCOU",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "A",
+    "B"
+   ],
+   "formules_latex": [
+    "p = \\left(\\operatorname{PROJ1}\\left(p\\right), \\operatorname{PROJ2}\\left(p\\right)\\right)"
+   ],
+   "appartenances": [
+    "\\(\\operatorname{PROJ1}\\left(p\\right) \\in A\\)",
+    "\\(\\operatorname{PROJ2}\\left(p\\right) \\in B\\)"
+   ]
+  },
   "EXD:2": {
    "fichier": "EXD=2.preuve",
    "titre": "Groupe d'exposant divisant 2",
-   "nom": "d'exposant divisant n (entier n = 2)",
+   "nom": "EXD:2",
    "verifie": true,
    "structure": "CYL1",
    "sujet": "s",
@@ -66,7 +160,7 @@
   "INVS": {
    "fichier": "INVS.preuve",
    "titre": "Inverse pour une loi",
-   "nom": "Inversions d'une loi",
+   "nom": "INVS",
    "verifie": true,
    "structure": "CYL1",
    "sujet": "x \\mapsto x^{-1}",
@@ -77,6 +171,21 @@
    ],
    "appartenances": [
     "\\(x \\mapsto x^{-1}\\) est « Applications \\(\\left(s, s\\right)\\) »"
+   ]
+  },
+  "INX": {
+   "fichier": "INX.preuve",
+   "titre": "Les x tels que x ∈ X",
+   "nom": "INX",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "X"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(x \\in X\\)"
    ]
   },
   "LCI": {
@@ -94,10 +203,85 @@
     "\\(f\\) est « Applications \\(\\left(X \\times X, X\\right)\\) »"
    ]
   },
+  "MAJORE": {
+   "fichier": "MAJORE.preuve",
+   "titre": "X est majoré par C : tout élément de X est inclus dans C",
+   "nom": "MAJORE",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "X",
+   "parametres": [
+    "C"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(y\\) est « INCL \\(\\left(C\\right)\\) »"
+   ]
+  },
+  "MSG": {
+   "fichier": "MSG.preuve",
+   "titre": "Ordre et addition : c vérifie m ⊆ m + c",
+   "nom": "MSG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [
+    "m"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(m\\) est « INCL \\(\\left(m + c\\right)\\) »"
+   ]
+  },
+  "NA": {
+   "fichier": "NA.preuve",
+   "titre": "Les u tels que u ≠ a (u différent de a) : {x ∈ {a} | x = u} = ∅",
+   "nom": "NA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "u",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [
+    "\\operatorname{SEP}\\left(\\{a, a\\}, EGALA, u\\right) = \\varnothing"
+   ],
+   "appartenances": []
+  },
+  "NB": {
+   "fichier": "NB.preuve",
+   "titre": "Les u tels que u ≠ proj1(p) ou ⋃p = ⋂p (u est le second élément de la paire p) : {x ∈ {u} | x ∈ ⋂p, x = u, ⋃p ≠ ⋂p} = ∅",
+   "nom": "NB",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "u",
+   "parametres": [
+    "p"
+   ],
+   "formules_latex": [
+    "\\operatorname{SEP}\\left(\\{u, u\\}, W, u, p\\right) = \\varnothing"
+   ],
+   "appartenances": []
+  },
+  "NE": {
+   "fichier": "NE.preuve",
+   "titre": "Les x tels que ⋃p ≠ ⋂p : {y ∈ {∅} | ⋃p = ⋂p} = ∅",
+   "nom": "NE",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "p"
+   ],
+   "formules_latex": [
+    "\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing"
+   ],
+   "appartenances": []
+  },
   "NEUT": {
    "fichier": "NEUT.preuve",
    "titre": "Élément neutre d'une loi",
-   "nom": "Éléments neutres d'une loi",
+   "nom": "NEUT",
    "verifie": true,
    "structure": "MONO",
    "sujet": "e",
@@ -108,6 +292,21 @@
    ],
    "appartenances": [
     "\\(e \\in s\\)"
+   ]
+  },
+  "ORDRE": {
+   "fichier": "ORDRE.preuve",
+   "titre": "Ordre : m ≤ n si tout élément de m est dans n (m ⊆ n)",
+   "nom": "ORDRE",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "m",
+   "parametres": [
+    "n"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(z \\in n\\)"
    ]
   },
   "PLUSDANS": {
@@ -128,7 +327,7 @@
   "RAS": {
    "fichier": "RAS.preuve",
    "titre": "Loi associative",
-   "nom": "associative",
+   "nom": "RAS",
    "verifie": true,
    "structure": "MAGM",
    "sujet": "\\cdot",
@@ -141,7 +340,7 @@
   "RCO": {
    "fichier": "RCO.preuve",
    "titre": "Loi commutative",
-   "nom": "commutative",
+   "nom": "RCO",
    "verifie": true,
    "structure": "MAGM",
    "sujet": "\\cdot",
@@ -163,6 +362,66 @@
    "appartenances": [
     "\\(S\\left(n\\right) \\in C\\)"
    ]
+  },
+  "TRANS": {
+   "fichier": "TRANS.preuve",
+   "titre": "Les n tels que tout élément de n est inclus dans n (ensembles transitifs)",
+   "nom": "TRANS",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(m\\) est « INCL \\(\\left(n\\right)\\) »"
+   ]
+  },
+  "W": {
+   "fichier": "W.preuve",
+   "titre": "Les x tels que x ∈ ⋂p, x = u et ⋃p ≠ ⋂p",
+   "nom": "W",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "u",
+    "p"
+   ],
+   "formules_latex": [
+    "x = u",
+    "\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing"
+   ],
+   "appartenances": [
+    "\\(x \\in \\operatorname{SEP}\\left(\\bigcup p, DANSX, p\\right)\\)"
+   ]
+  },
+  "ZPLUSG": {
+   "fichier": "ZPLUSG.preuve",
+   "titre": "Zéro à gauche : c vérifie 0 + c = c",
+   "nom": "ZPLUSG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [],
+   "formules_latex": [
+    "\\varnothing + c = c"
+   ],
+   "appartenances": []
+  },
+  "ZSG": {
+   "fichier": "ZSG.preuve",
+   "titre": "Successeur à gauche : c vérifie S(a) + c = S(a + c)",
+   "nom": "ZSG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [
+    "S\\left(a\\right) + c = S\\left(a + c\\right)"
+   ],
+   "appartenances": []
   }
  }
 }

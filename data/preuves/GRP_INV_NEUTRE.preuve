@@ -1,0 +1,10 @@
+titre    Dans un groupe : e⁻¹ = e
+variable s : CYL1
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+etape 1 : EGAL(loi(inv(e),e), e)      par inv.INVS
+etape 2 : EGAL(loi(inv(e),e), inv(e))   par e.NEUT
+etape 3 : EGAL(inv(e), loi(inv(e),e))   par EG_SYM [2]
+etape 4 : EGAL(inv(e), e)              par EG_TRANS [3, 1]
+sortie   : EGAL(inv(e), e)             par 4

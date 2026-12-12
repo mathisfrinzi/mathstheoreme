@@ -1,0 +1,5 @@
+titre    Les u tels que u ≠ proj1(p) ou ⋃p = ⋂p (u est le second élément de la paire p) : {x ∈ {u} | x ∈ ⋂p, x = u, ⋃p ≠ ⋂p} = ∅
+variable u : ZRM1
+variable p : ZRM1
+hyp      h : u.NB(p)
+sortie   : EGAL(SEP(PAIRE(u,u), W, u, p), VIDE)

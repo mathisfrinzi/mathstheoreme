@@ -1,0 +1,31 @@
+titre    ⋃{a, b} = a ∪ b
+variable a : ZRM1
+variable b : ZRM1
+variable y : PAIRE(a,b)
+variable z : UNION(PAIRE(a,b))
+etape 1 : y.PAIRE(a,b)    par TYPE
+etape 2 : a.PAIRE(a,b)    par ZF_PAIRE
+etape 3 : a.INCL(REUNION(a,b))    par REUNION_INCL_G
+etape 4 : a.SEP(PAIRE(a,b), INCL, REUNION(a,b))    par SEP [2, 3]
+etape 5 : b.PAIRE(a,b)    par ZF_PAIRE
+etape 6 : b.INCL(REUNION(a,b))    par REUNION_INCL_D
+etape 7 : b.SEP(PAIRE(a,b), INCL, REUNION(a,b))    par SEP [5, 6]
+etape 8 : y.SEP(PAIRE(a,b), INCL, REUNION(a,b))    par ZF_PAIRE_MIN [1, 4, 7]
+etape 9 : y.INCL(REUNION(a,b))    par SEP [8]
+etape 10 : PAIRE(a,b).MAJORE(REUNION(a,b))    par MAJORE [9]
+etape 11 : z.UNION(PAIRE(a,b))    par TYPE
+etape 12 : z.REUNION(a,b)    par ZF_UNION_MIN [11, 10]
+etape 13 : UNION(PAIRE(a,b)).INCL(REUNION(a,b))    par INCL [12]
+etape 14 : a.PAIRE(a,b)    par ZF_PAIRE
+variable w : a
+etape 15 : w.a            par TYPE
+etape 16 : w.UNION(PAIRE(a,b))    par ZF_UNION_INTRO [15, 14]
+etape 17 : a.INCL(UNION(PAIRE(a,b)))    par INCL [16]
+variable v : b
+etape 18 : b.PAIRE(a,b)    par ZF_PAIRE
+etape 19 : v.b            par TYPE
+etape 20 : v.UNION(PAIRE(a,b))    par ZF_UNION_INTRO [19, 18]
+etape 21 : b.INCL(UNION(PAIRE(a,b)))    par INCL [20]
+etape 22 : REUNION(a,b).INCL(UNION(PAIRE(a,b)))    par REUNION_MAJ [17, 21]
+etape 23 : EGAL(UNION(PAIRE(a,b)), REUNION(a,b))    par ZF_EXT [13, 22]
+sortie   : EGAL(UNION(PAIRE(a,b)), REUNION(a,b))    par 23

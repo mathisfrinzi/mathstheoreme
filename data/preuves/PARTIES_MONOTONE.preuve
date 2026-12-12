@@ -1,0 +1,11 @@
+titre    Si A ⊆ B alors P(A) ⊆ P(B)
+variable A : ZRM1
+variable B : ZRM1
+variable X : PARTIES(A)
+hyp      h : A.INCL(B)
+etape 1 : X.PARTIES(A)   par TYPE
+etape 2 : X.INCL(A)      par ZF_PARTIES_ELIM [1]
+etape 3 : X.INCL(B)      par INCL_TRANS [2, h]
+etape 4 : X.PARTIES(B)   par ZF_PARTIES_INTRO [3]
+etape 5 : PARTIES(A).INCL(PARTIES(B))    par INCL [4]
+sortie   : PARTIES(A).INCL(PARTIES(B))    par 5
