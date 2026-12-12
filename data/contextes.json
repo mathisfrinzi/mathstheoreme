@@ -2049,10 +2049,10 @@
         {
           "id": "CXG1_e1",
           "from": "LOI",
-          "to": "S11G",
+          "to": "LCI",
           "kind": "inclusion",
           "theorem": "Définition",
-          "statement": "La loi d'un magma est une relation binaire (le graphe de M × M → M).",
+          "statement": "La loi d'un magma est une loi de composition interne M × M → M.",
           "depth": "définitoire",
           "domain": "théorie des groupes"
         }
@@ -2076,7 +2076,7 @@
         {
           "id": "CXG2_e1",
           "from": "LOI",
-          "to": "RASS",
+          "to": "LCI#RAS",
           "kind": "inclusion",
           "theorem": "Définition",
           "statement": "Un semigroupe est un magma dont la loi est associative : (a · b) · c = a · (b · c).",
@@ -2175,37 +2175,10 @@
         {
           "id": "CXG5_e1",
           "from": "LOI",
-          "to": "RCOM",
+          "to": "LCI#RCO",
           "kind": "inclusion",
           "theorem": "Définition",
           "statement": "Un groupe abélien est un groupe dont la loi est commutative : a · b = b · a.",
-          "depth": "définitoire",
-          "domain": "théorie des groupes"
-        }
-      ]
-    },
-    {
-      "id": "CXG6",
-      "label": "Groupe d'exposant 2 : tout carré est le neutre",
-      "requires": [
-        "CYL1#EXD:2"
-      ],
-      "description": "Ce que l'exposant 2 exige de la loi du groupe : x · x = e pour tout x.",
-      "variables": [
-        {
-          "nom": "G",
-          "domaine": "groupe (G, ·) d'exposant divisant 2 quelconque"
-        }
-      ],
-      "objects": [],
-      "edges": [
-        {
-          "id": "CXG6_e1",
-          "from": "LOI",
-          "to": "LEX2",
-          "kind": "inclusion",
-          "theorem": "Définition",
-          "statement": "Un groupe d'exposant divisant 2 est un groupe dont tout élément vérifie x · x = e.",
           "depth": "définitoire",
           "domain": "théorie des groupes"
         }

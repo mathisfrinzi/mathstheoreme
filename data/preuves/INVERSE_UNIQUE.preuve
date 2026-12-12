@@ -8,7 +8,7 @@ variable b : s
 hyp      h : EGAL(loi(a,b), e)
 etape 1 : EGAL(loi(e,b), b)                                   par e.neutre_gauche
 etape 2 : EGAL(loi(inv(a),a), e)                              par inv.inverse_gauche
-etape 3 : EGAL(loi(loi(inv(a),a),b), loi(inv(a),loi(a,b)))    par loi.associative
+etape 3 : EGAL(loi(loi(inv(a),a),b), loi(inv(a),loi(a,b)))    par loi.RAS
 etape 4 : EGAL(loi(e,b), loi(inv(a),loi(a,b)))                par SUBST [2, 3]
 etape 5 : EGAL(b, loi(inv(a),loi(a,b)))                       par SUBST [1, 4]
 etape 6 : EGAL(b, loi(inv(a),e))                              par SUBST [h, 5]

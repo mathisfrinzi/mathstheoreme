@@ -24,7 +24,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Un groupe d'exposant 2 est abélien\nvariable s : CYL1#EXD:2\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(a,b)), e)                par loi.exposant2\netape 2 : EGAL(loi(a,b), inv(loi(a,b)))                  par INVERSE_UNIQUE [1]\netape 3 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))        par INVERSE_PRODUIT\netape 4 : EGAL(loi(a,a), e)                              par loi.exposant2\netape 5 : EGAL(a, inv(a))                                par INVERSE_UNIQUE [4]\netape 6 : EGAL(loi(b,b), e)                              par loi.exposant2\netape 7 : EGAL(b, inv(b))                                par INVERSE_UNIQUE [6]\netape 8 : EGAL(loi(inv(b),a), inv(loi(a,b)))             par SUBST [5, 3]\netape 9 : EGAL(loi(b,a), inv(loi(a,b)))                  par SUBST [7, 8]\netape 10 : EGAL(loi(b,a), loi(a,b))                      par SUBST [2, 9]\nsortie   : EGAL(loi(b,a), loi(a,b))                      par 10\n",
+   "source": "titre    Un groupe d'exposant 2 est abélien\nvariable s : CYL1#EXD:2\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(a,b)), e)                par s.EXD:2\netape 2 : EGAL(loi(a,b), inv(loi(a,b)))                  par INVERSE_UNIQUE [1]\netape 3 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))        par INVERSE_PRODUIT\netape 4 : EGAL(loi(a,a), e)                              par s.EXD:2\netape 5 : EGAL(a, inv(a))                                par INVERSE_UNIQUE [4]\netape 6 : EGAL(loi(b,b), e)                              par s.EXD:2\netape 7 : EGAL(b, inv(b))                                par INVERSE_UNIQUE [6]\netape 8 : EGAL(loi(inv(b),a), inv(loi(a,b)))             par SUBST [5, 3]\netape 9 : EGAL(loi(b,a), inv(loi(a,b)))                  par SUBST [7, 8]\netape 10 : EGAL(loi(b,a), loi(a,b))                      par SUBST [2, 9]\nsortie   : EGAL(loi(b,a), loi(a,b))                      par 10\n",
    "latex": [
     {
      "ligne": 2,
@@ -52,7 +52,7 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='nlien' data-n='LEX2'>Lois de groupe d&#x27;exposant 2</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='nlien' data-n='CYL1#EXD:2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 9,
@@ -64,7 +64,7 @@
     },
     {
      "ligne": 11,
-     "html": "(4) \\(a \\cdot a = e\\), par définition de « <a class='nlien' data-n='LEX2'>Lois de groupe d&#x27;exposant 2</a> »"
+     "html": "(4) \\(a \\cdot a = e\\), par définition de « <a class='nlien' data-n='CYL1#EXD:2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 12,
@@ -72,7 +72,7 @@
     },
     {
      "ligne": 13,
-     "html": "(6) \\(b \\cdot b = e\\), par définition de « <a class='nlien' data-n='LEX2'>Lois de groupe d&#x27;exposant 2</a> »"
+     "html": "(6) \\(b \\cdot b = e\\), par définition de « <a class='nlien' data-n='CYL1#EXD:2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 14,
@@ -109,7 +109,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.associative\netape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.associative\netape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.inverse_droit\netape 4 : EGAL(loi(e,inv(a)), loi(b,loi(inv(b),inv(a))))                              par SUBST [3, 2]\netape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.neutre_gauche\netape 6 : EGAL(inv(a), loi(b,loi(inv(b),inv(a))))                                     par SUBST [5, 4]\netape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                       par SUBST [6, 1]\netape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.inverse_droit\netape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]\netape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]\nsortie   : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par 10\n",
+   "source": "titre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.RAS\netape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.RAS\netape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.inverse_droit\netape 4 : EGAL(loi(e,inv(a)), loi(b,loi(inv(b),inv(a))))                              par SUBST [3, 2]\netape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.neutre_gauche\netape 6 : EGAL(inv(a), loi(b,loi(inv(b),inv(a))))                                     par SUBST [5, 4]\netape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                       par SUBST [6, 1]\netape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.inverse_droit\netape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]\netape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]\nsortie   : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par 10\n",
    "latex": [
     {
      "ligne": 2,
@@ -137,11 +137,11 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = a \\cdot \\left(b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\right)\\), par définition de « <a class='nlien' data-n='RASS'>Relations associatives</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = a \\cdot \\left(b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\right)\\), par définition de « <a class='nlien' data-n='LCI#RAS'>associative</a> »"
     },
     {
      "ligne": 9,
-     "html": "(2) \\(\\left(b \\cdot b^{-1}\\right) \\cdot a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), par définition de « <a class='nlien' data-n='RASS'>Relations associatives</a> »"
+     "html": "(2) \\(\\left(b \\cdot b^{-1}\\right) \\cdot a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), par définition de « <a class='nlien' data-n='LCI#RAS'>associative</a> »"
     },
     {
      "ligne": 10,
@@ -191,7 +191,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    L'inverse est unique : si ab = e alors b = a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\nhyp      h : EGAL(loi(a,b), e)\netape 1 : EGAL(loi(e,b), b)                                   par e.neutre_gauche\netape 2 : EGAL(loi(inv(a),a), e)                              par inv.inverse_gauche\netape 3 : EGAL(loi(loi(inv(a),a),b), loi(inv(a),loi(a,b)))    par loi.associative\netape 4 : EGAL(loi(e,b), loi(inv(a),loi(a,b)))                par SUBST [2, 3]\netape 5 : EGAL(b, loi(inv(a),loi(a,b)))                       par SUBST [1, 4]\netape 6 : EGAL(b, loi(inv(a),e))                              par SUBST [h, 5]\netape 7 : EGAL(loi(inv(a),e), inv(a))                         par e.neutre_droit\netape 8 : EGAL(b, inv(a))                                     par SUBST [7, 6]\nsortie   : EGAL(b, inv(a))                                    par 8\n",
+   "source": "titre    L'inverse est unique : si ab = e alors b = a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\nhyp      h : EGAL(loi(a,b), e)\netape 1 : EGAL(loi(e,b), b)                                   par e.neutre_gauche\netape 2 : EGAL(loi(inv(a),a), e)                              par inv.inverse_gauche\netape 3 : EGAL(loi(loi(inv(a),a),b), loi(inv(a),loi(a,b)))    par loi.RAS\netape 4 : EGAL(loi(e,b), loi(inv(a),loi(a,b)))                par SUBST [2, 3]\netape 5 : EGAL(b, loi(inv(a),loi(a,b)))                       par SUBST [1, 4]\netape 6 : EGAL(b, loi(inv(a),e))                              par SUBST [h, 5]\netape 7 : EGAL(loi(inv(a),e), inv(a))                         par e.neutre_droit\netape 8 : EGAL(b, inv(a))                                     par SUBST [7, 6]\nsortie   : EGAL(b, inv(a))                                    par 8\n",
    "latex": [
     {
      "ligne": 2,
@@ -231,7 +231,7 @@
     },
     {
      "ligne": 11,
-     "html": "(3) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='nlien' data-n='RASS'>Relations associatives</a> »"
+     "html": "(3) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='nlien' data-n='LCI#RAS'>associative</a> »"
     },
     {
      "ligne": 12,

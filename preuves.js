@@ -67,6 +67,8 @@
     var src = p.source.split("\n"), lat = {}, h = [];
     p.latex.forEach(function (l) { (lat[l.ligne] = lat[l.ligne] || []).push(l.html); });
     h.push("<h2>" + esc(p.id) + " — " + esc(p.titre) + "</h2><div><span class='badge " + (p.genre === "axiome" ? "auto" : "") + "'>" + (p.genre === "axiome" ? "axiome (admis)" : "théorème") + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifié par verifier_preuve.py ✓</span>" : "<span class='badge ko'>non vérifié</span>") + "</div>");
+    if (p.aretes_utilisees && p.aretes_utilisees.length) { h.push("<div><span class='badge'>utilise les arêtes démontrées : " + p.aretes_utilisees.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
+    if (p.axiomes && p.axiomes.length) { h.push("<div><span class='badge auto'>vérifié sous les axiomes admis : " + p.axiomes.map(esc).join(", ") + "</span></div>"); }
     if (p.arete) {
       var ea = edges[p.arete];
       h.push("<div class='parete'>" + (p.arete_ok ? "<span class='badge ok'>démontre l'arête du graphe ✓</span>" : "<span class='badge ko'>ne démontre pas encore l'arête</span>") +

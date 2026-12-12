@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "Ce que la définition d'un nœud autorise dans une preuve. Une règle « alias.nom » d'une .preuve (ex. loi.associative) est lue ici : elle n'est utilisable que si l'objet de contexte `objet` est relié au nœud `noeud` par une arête définitoire d'un contexte dont l'ensemble requis contient la structure de la preuve (voir data/contextes.json). `objets` donne l'arité et la notation LaTeX de chaque objet de contexte (#1, #2 = arguments).",
+  "description": "Ce que la définition d'un nœud autorise dans une preuve. Une règle « alias.nom » d'une .preuve (ex. loi.RAS ; quand la règle est une propriété de data/proprietes.json, son nom est l'id de la propriété). Une règle « structure » est une propriété de la structure elle-même (ex. s.EXD:2 : s est d'exposant divisant 2) : utilisable dès que s appartient au nœud `noeud`, sans arête de contexte est lue ici : elle n'est utilisable que si l'objet de contexte `objet` est relié au nœud `noeud` par une arête définitoire d'un contexte dont l'ensemble requis contient la structure de la preuve (voir data/contextes.json). `objets` donne l'arité et la notation LaTeX de chaque objet de contexte (#1, #2 = arguments).",
   "enonce": "termes : EGAL(…), et les objets de contexte appliqués à leurs arguments (la structure est implicite) ; variables universelles listées dans `variables`"
  },
  "objets": {
@@ -9,7 +9,7 @@
   "INV": {"arite": 1, "latex": "#1^{-1}", "notation": "x \\mapsto x^{-1}"}
  },
  "regles": [
-  {"nom": "associative", "objet": "LOI", "noeud": "RASS", "variables": ["a", "b", "c"],
+  {"nom": "RAS", "objet": "LOI", "noeud": "LCI#RAS", "variables": ["a", "b", "c"],
    "enonce": "EGAL(LOI(LOI(a,b),c),LOI(a,LOI(b,c)))"},
   {"nom": "neutre_gauche", "objet": "NEU", "noeud": "NEUT", "variables": ["a"],
    "enonce": "EGAL(LOI(NEU,a),a)"},
@@ -19,9 +19,9 @@
    "enonce": "EGAL(LOI(INV(a),a),NEU)"},
   {"nom": "inverse_droit", "objet": "INV", "noeud": "INVS", "variables": ["a"],
    "enonce": "EGAL(LOI(a,INV(a)),NEU)"},
-  {"nom": "commutative", "objet": "LOI", "noeud": "RCOM", "variables": ["a", "b"],
+  {"nom": "RCO", "objet": "LOI", "noeud": "LCI#RCO", "variables": ["a", "b"],
    "enonce": "EGAL(LOI(a,b),LOI(b,a))"},
-  {"nom": "exposant2", "objet": "LOI", "noeud": "LEX2", "variables": ["x"],
+  {"nom": "EXD:2", "structure": true, "noeud": "CYL1#EXD:2", "variables": ["x"],
    "enonce": "EGAL(LOI(x,x),NEU)"}
  ]
 }
