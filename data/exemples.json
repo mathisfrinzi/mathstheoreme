@@ -42849,6 +42849,408 @@
           "origine": "anti"
         }
       ]
+    },
+    {
+      "id": "X8_hol_sinus",
+      "label": "Le sinus complexe z ↦ sin z",
+      "latex": "z \\mapsto \\sin z",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "NL0",
+        "OUV",
+        "SUR"
+      ],
+      "ne_verifie_pas": [
+        "PLC",
+        "INJ",
+        "BOR",
+        "NZR",
+        "CST"
+      ],
+      "explication": "\\( \\sin \\) est entière, surjective sur \\( \\mathbb{C} \\) (elle atteint toute valeur complexe), nulle en \\( 0 \\) mais aussi en \\( n\\pi \\) : non injective, non bornée, non polynomiale.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_cosinus",
+      "label": "Le cosinus complexe z ↦ cos z",
+      "latex": "z \\mapsto \\cos z",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "OUV",
+        "SUR"
+      ],
+      "ne_verifie_pas": [
+        "NL0",
+        "PLC",
+        "INJ",
+        "BOR",
+        "CST"
+      ],
+      "explication": "\\( \\cos \\) est entière et surjective sur \\( \\mathbb{C} \\), mais \\( \\cos 0 = 1 \\ne 0 \\) et \\( \\cos(-z) = \\cos z \\) : ni nulle en 0 ni injective.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_sinh",
+      "label": "Le sinus hyperbolique z ↦ sinh z",
+      "latex": "z \\mapsto \\sinh z",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "NL0",
+        "OUV",
+        "SUR"
+      ],
+      "ne_verifie_pas": [
+        "INJ",
+        "PLC",
+        "BOR",
+        "CST"
+      ],
+      "explication": "\\( \\sinh \\) est entière, surjective, nulle en \\( 0 \\) ; mais \\( \\sinh(2\\pi i) = 0 \\) aussi : pas injective, ni bornée, ni polynomiale.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_tan",
+      "label": "La tangente complexe z ↦ tan z",
+      "latex": "z \\mapsto \\tan z\\ \\text{sur}\\ \\mathbb{C} \\setminus (\\tfrac{\\pi}{2} + \\pi\\mathbb{Z})",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "NL0",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "SUR",
+        "PO1",
+        "INJ",
+        "BOR",
+        "PLC",
+        "CST"
+      ],
+      "explication": "Holomorphe hors de ses pôles, nulle en 0, \\( \\pi \\)-périodique donc non injective ; l'équation \\( \\tan z = \\pm i \\) n'a pas de solution : elle omet exactement deux valeurs, donc n'omet pas « au plus une valeur ».",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_exp_m1",
+      "label": "La fonction z ↦ e^z − 1",
+      "latex": "z \\mapsto e^{z} - 1",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "NL0",
+        "PO1",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "INJ",
+        "SUR",
+        "PLC",
+        "IVO",
+        "BOR",
+        "CST"
+      ],
+      "explication": "Entière, nulle en \\( 0 \\), n'atteint jamais \\( -1 \\) (donc omet exactement une valeur) ; \\( e^{z+2\\pi i} = e^z \\) interdit l'injectivité.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_rotation",
+      "label": "La rotation z ↦ iz",
+      "latex": "z \\mapsto i\\,z",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "AFC",
+        "PLC",
+        "ISME",
+        "INJ",
+        "SUR",
+        "BIJ",
+        "NL0",
+        "OUV",
+        "FX1"
+      ],
+      "ne_verifie_pas": [
+        "IVO",
+        "IDT",
+        "CST",
+        "CTR",
+        "NZR"
+      ],
+      "explication": "Rotation d'un quart de tour : affine, polynomiale, isométrique (\\( |iz-iw| = |z-w| \\)), bijection involutive non — \\( i(iz) = -z \\) — de seul point fixe \\( 0 \\).",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_zcube",
+      "label": "Le polynôme z ↦ z³ + z",
+      "latex": "z \\mapsto z^{3} + z",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "PLC",
+        "NL0",
+        "SUR",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "INJ",
+        "CST",
+        "IVO",
+        "NZR"
+      ],
+      "explication": "Polynôme impair de degré 3 : surjectif sur \\( \\mathbb{C} \\), nul en \\( 0 \\) ; points critiques en \\( \\pm i/\\sqrt{3} \\) (\\( 3z^2+1=0 \\)), donc pas injectif.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_z5",
+      "label": "Le polynôme z ↦ z⁵ + z",
+      "latex": "z \\mapsto z^{5} + z",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "PLC",
+        "NL0",
+        "SUR",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "INJ",
+        "BOR",
+        "IVO"
+      ],
+      "explication": "Polynôme de degré 5 impair : surjectif, non borné ; sa dérivée \\( 5z^4+1 \\) s'annule, donc il n'est pas injectif.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_z2p1",
+      "label": "Le polynôme z ↦ z² + 1",
+      "latex": "z \\mapsto z^{2} + 1",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "PLC",
+        "SUR",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "INJ",
+        "NL0",
+        "IVO",
+        "CST"
+      ],
+      "explication": "\\( z^2 \\) étant surjectif, \\( z^2+1 \\) aussi ; mais \\( f(0)=1 \\) et \\( f(-z)=f(z) \\) : ni nulle en 0 ni injective.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_mobi",
+      "label": "L'homographie z ↦ z/(1+z)",
+      "latex": "z \\mapsto \\frac{z}{1+z}\\ \\text{sur}\\ \\mathbb{C} \\setminus \\{-1\\}",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "INJ",
+        "NL0",
+        "PO1",
+        "OUV",
+        "RCT",
+        "FX1"
+      ],
+      "ne_verifie_pas": [
+        "SUR",
+        "IVO",
+        "BOR",
+        "NZR",
+        "CST"
+      ],
+      "explication": "Homographie holomorphe hors du pôle \\( -1 \\), injective (réciproque \\( w \\mapsto w/(1-w) \\) continue), nulle en \\( 0 \\), n'atteignant jamais \\( 1 \\) : elle omet exactement une valeur, et \\( z/(1+z)=z \\) n'a que \\( 0 \\) pour solution.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_1mz2",
+      "label": "La fonction z ↦ 1/(1+z²)",
+      "latex": "z \\mapsto \\frac{1}{1+z^{2}}\\ \\text{sur}\\ \\mathbb{C} \\setminus \\{\\pm i\\}",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "OUV",
+        "PO1"
+      ],
+      "ne_verifie_pas": [
+        "NL0",
+        "INJ",
+        "SUR",
+        "BOR",
+        "NUL",
+        "CST"
+      ],
+      "explication": "Holomorphe hors de \\( \\pm i \\), jamais nulle : \\( 1/(1+z^2)=0 \\) est impossible, donc elle n'omet que \\( 0 \\) ; paire donc non injective, non bornée près des pôles, et \\( f(0)=1 \\).",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_expinv",
+      "label": "La fonction z ↦ e^(1/z)",
+      "latex": "z \\mapsto e^{1/z}\\ \\text{sur}\\ \\mathbb{C}^{*}",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "PO1",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "NL0",
+        "INJ",
+        "SUR",
+        "BOR",
+        "CST"
+      ],
+      "explication": "Holomorphe sur \\( \\mathbb{C}^{*} \\) avec une singularité essentielle en \\( 0 \\) ; \\( e^{1/z} \\ne 0 \\) : elle n'omet que \\( 0 \\), mais n'est ni injective, ni bornée, ni surjective.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_expoexp",
+      "label": "La fonction z ↦ e^(e^z)",
+      "latex": "z \\mapsto e^{e^{z}}",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "PO1",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "NL0",
+        "INJ",
+        "SUR",
+        "PLC",
+        "BOR",
+        "CST"
+      ],
+      "explication": "Composée d'exponentielles : entière, \\( e^{e^z} \\ne 0 \\) donc omet exactement \\( 0 \\) ; \\( f(0)=e \\ne 0 \\) et double périodicité effective interdit l'injectivité.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_log",
+      "label": "Le logarithme principal z ↦ Log z",
+      "latex": "z \\mapsto \\log z\\ \\text{sur}\\ \\mathbb{C} \\setminus (-\\infty, 0]",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "INJ",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "NL0",
+        "SUR",
+        "IVO",
+        "BOR",
+        "CST"
+      ],
+      "explication": "Détermination principale du logarithme, holomorphe et injective sur le plan fendu ; \\( 0 \\) n'est pas dans le domaine, l'image est la bande \\( |\\operatorname{Im} w| < \\pi \\) (pas surjective), et \\( \\log(e^w) \\ne w \\) en général.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_sqrt",
+      "label": "La racine carrée principale z ↦ √z",
+      "latex": "z \\mapsto \\sqrt{z}\\ \\text{sur}\\ \\mathbb{C} \\setminus (-\\infty, 0]",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "INJ",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "NL0",
+        "SUR",
+        "IVO",
+        "CST"
+      ],
+      "explication": "Branche principale holomorphe et injective du plan fendu ; \\( 0 \\) est exclu du domaine, l'image est le demi-plan \\( \\operatorname{Re} > 0 \\) augmenté de l'axe imaginaire positif (pas tout \\( \\mathbb{C} \\)), et \\( \\sqrt{\\sqrt{z}} = z^{1/4} \\ne z \\).",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_sinc",
+      "label": "Le sinus cardinal z ↦ sin z / z",
+      "latex": "z \\mapsto \\frac{\\sin z}{z}\\ \\text{prolongée par}\\ 1",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "NL0",
+        "PLC",
+        "INJ",
+        "NZR",
+        "CST"
+      ],
+      "explication": "Singularité apparente en \\( 0 \\) levée par la valeur 1 : entière et ouverte ; paire donc non injective, nulle en \\( \\pi \\) (donc avec zéro), ni polynomiale ni nulle en 0.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_gamma_inv",
+      "label": "L'inverse de la fonction Gamma z ↦ 1/Γ(z)",
+      "latex": "z \\mapsto \\frac{1}{\\Gamma(z)}",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "NL0",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "PLC",
+        "INJ",
+        "BOR",
+        "CST"
+      ],
+      "explication": "\\( 1/\\Gamma \\) est entière (les pôles de \\( \\Gamma \\) deviennent les zéros \\( 0, -1, -2, \\dots \\) : elle est bien nulle en 0) ; \\( 1/\\Gamma(1) = 1/\\Gamma(2) = 1 \\) la rend non injective, et elle est non bornée.",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_const_i",
+      "label": "La constante z ↦ i",
+      "latex": "z \\mapsto i",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "PLC",
+        "CST",
+        "NZR",
+        "BOR",
+        "LIP",
+        "CM"
+      ],
+      "ne_verifie_pas": [
+        "OUV",
+        "INJ",
+        "SUR",
+        "NL0",
+        "NUL",
+        "PO1",
+        "IVO",
+        "IDT"
+      ],
+      "explication": "Fonction constante holomorphe : polynomiale de degré 0, bornée, lipschitzienne, sans zéro ; mais ni ouverte, ni injective, ni surjective, elle omet toutes les valeurs sauf \\( i \\), et \\( i \\circ i = i \\ne \\mathrm{id} \\).",
+      "relations": []
+    },
+    {
+      "id": "X8_hol_zexp",
+      "label": "La fonction z ↦ z·e^z",
+      "latex": "z \\mapsto z\\,e^{z}",
+      "base": "FNC",
+      "verifie": [
+        "DCX",
+        "NL0",
+        "OUV"
+      ],
+      "ne_verifie_pas": [
+        "INJ",
+        "BOR",
+        "PLC",
+        "IVO",
+        "CST"
+      ],
+      "explication": "Entière, nulle en \\( 0 \\) ; sa dérivée \\( (1+z)e^z \\) s'annule en \\( -1 \\), point critique : elle n'est pas injective ; non bornée, non polynomiale.",
+      "relations": []
     }
   ]
 }

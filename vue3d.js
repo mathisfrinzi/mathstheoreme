@@ -371,7 +371,7 @@
     rbx.style.cssText = "display:none;flex-direction:column;gap:4px;background:rgba(26,30,37,.95);border:1px solid #2a313b;border-radius:12px;padding:6px 10px;color:#e6e9ee;font:12px Inter,system-ui,sans-serif;align-items:stretch";
     rbx.innerHTML = "<label style='display:flex;align-items:center;gap:6px;justify-content:space-between' title='Rotation autour de l axe vertical'>↻ cap<input id='razi' type='range' min='-180' max='180' step='1' value='0' style='width:120px;accent-color:#ee5c85'/></label>" +
       "<label style='display:flex;align-items:center;gap:6px;justify-content:space-between' title='Inclinaison de la vue (haut / bas)'>⤒ inclinaison<input id='rele' type='range' min='-89' max='89' step='1' value='0' style='width:120px;accent-color:#ee5c85'/></label>";
-    if (hudEl) { hudEl.appendChild(zb); } else { wrap.appendChild(zb); }
+    (document.getElementById("echelles") || hudEl || wrap).appendChild(zb);
     var zr = zb.querySelector("#zrange"), ZMIN = 8, ZMAX = 4000;
     function camDist() { var c = G.camera().position, t = G.controls().target; return Math.hypot(c.x - t.x, c.y - t.y, c.z - t.z) || 1; }
     function setDist(d) {
@@ -383,7 +383,7 @@
     zr.addEventListener("input", function () { setDist(ZMIN * Math.pow(ZMAX / ZMIN, 1 - zr.value / 100)); });
     zb.querySelector("#zin").addEventListener("click", function () { if (G) { setDist(camDist() / 1.4); syncZoom(); } });
     zb.querySelector("#zout").addEventListener("click", function () { if (G) { setDist(camDist() * 1.4); syncZoom(); } });
-    if (hudEl) { hudEl.appendChild(rbx); } else { wrap.appendChild(rbx); }
+    (document.getElementById("echelles") || hudEl || wrap).appendChild(rbx);
     var ra = rbx.querySelector("#razi"), re = rbx.querySelector("#rele");
     function orient() {   // angles de la caméra autour du point visé : cap (azimut) et inclinaison
       var c = G.camera().position, t = G.controls().target, dx = c.x - t.x, dy = c.y - t.y, dz = c.z - t.z, r = Math.hypot(dx, dy, dz) || 1;
@@ -402,11 +402,11 @@
     // barre d'espacement : met à l'échelle toutes les distances entre nœuds (2D et 3D)
     var eb = document.createElement("div");
     eb.id = "espace";
-    eb.style.cssText = "display:flex;align-items:center;gap:6px;background:rgba(26,30,37,.95);border:1px solid #2a313b;border-radius:12px;padding:6px 10px;color:#e6e9ee;font:12px Inter,system-ui,sans-serif;margin-top:6px";
+    eb.style.cssText = "display:flex;align-items:center;gap:6px;background:rgba(26,30,37,.95);border:1px solid #2a313b;border-radius:12px;padding:6px 10px;color:#e6e9ee;font:12px Inter,system-ui,sans-serif";
     eb.innerHTML = "<span title='Écarter ou rapprocher tous les nœuds'>↔ espacement</span>" +
       "<input id='esprange' type='range' min='20' max='400' step='1' value='100' style='width:110px;accent-color:#ee5c85'/>" +
       "<span id='espval' style='min-width:36px;text-align:right'>100 %</span>";
-    if (hudEl) { hudEl.appendChild(eb); } else { wrap.appendChild(eb); }
+    (document.getElementById("echelles") || hudEl || wrap).appendChild(eb);
     var er = eb.querySelector("#esprange"), ev = eb.querySelector("#espval");
     function appliquerEspace(k) {
       SPACE = k; ev.textContent = Math.round(k * 100) + " %";

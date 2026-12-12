@@ -5261,6 +5261,258 @@
       "label": "sans chaîne descendante infinie",
       "domaine": "S11G",
       "definition": "\\nexists (x_n)_{n \\in \\mathbb{N}},\\ \\forall n,\\ x_{n+1} R x_n"
+    },
+    {
+      "id": "INV",
+      "label": "inversible (admet une application réciproque)",
+      "domaine": "APP",
+      "definition": "\\exists g : Y \\to X,\\ g \\circ f = \\mathrm{id}_X \\ \\text{ et }\\ f \\circ g = \\mathrm{id}_Y"
+    },
+    {
+      "id": "BNV",
+      "label": "bornée au voisinage de tout point",
+      "domaine": "FMET",
+      "definition": "\\forall x \\in X,\\ \\exists V \\in \\mathcal{V}(x),\\ \\exists M \\ge 0,\\ \\forall y \\in V,\\ d_Y(f(y), f(x)) \\le M"
+    },
+    {
+      "id": "HME",
+      "label": "homéomorphisme (bijective, continue, à réciproque continue)",
+      "domaine": "FMET",
+      "definition": "f \\in \\mathrm{Homeo}(X, Y) : bijective, continue, et f^{-1} continue"
+    },
+    {
+      "id": "PAIR",
+      "label": "paire",
+      "domaine": "F",
+      "definition": "\\forall x,\\ f(-x) = f(x)"
+    },
+    {
+      "id": "IMPR",
+      "label": "impaire",
+      "domaine": "F",
+      "definition": "\\forall x,\\ f(-x) = -f(x)"
+    },
+    {
+      "id": "STRM",
+      "label": "strictement monotone",
+      "domaine": "F",
+      "definition": "\\forall x < y,\\ f(x) < f(y) \\quad\\text{ou}\\quad \\forall x < y,\\ f(x) > f(y)"
+    },
+    {
+      "id": "CRO",
+      "label": "croissante au sens large",
+      "domaine": "F",
+      "definition": "x \\le y \\Rightarrow f(x) \\le f(y)"
+    },
+    {
+      "id": "VAB",
+      "label": "à variation bornée",
+      "domaine": "F",
+      "definition": "\\sup_{x_0 < \\cdots < x_n} \\sum_i |f(x_{i+1}) - f(x_i)| < \\infty"
+    },
+    {
+      "id": "LCH",
+      "label": "localement lipschitzienne",
+      "domaine": "F",
+      "definition": "\\forall x,\\ \\exists V \\in \\mathcal{V}(x),\\ \\exists k,\\ \\forall y \\in V,\\ |f(y) - f(x)| \\le k |y - x|"
+    },
+    {
+      "id": "HOLO",
+      "label": "holomorphe (dérivable au sens complexe en tout point)",
+      "domaine": "FNC",
+      "definition": "\\forall z \\in \\mathbb{C},\\ f'(z) = \\lim_{h \\to 0} \\frac{f(z+h) - f(z)}{h} \\ \\text{existe}"
+    },
+    {
+      "id": "ENT",
+      "label": "entière (holomorphe sur \\mathbb{C} tout entier)",
+      "domaine": "FNC",
+      "definition": "f \\text{ holomorphe sur } \\mathbb{C}"
+    },
+    {
+      "id": "MER",
+      "label": "méromorphe sur \\mathbb{C}",
+      "domaine": "FNC",
+      "definition": "f \\text{ holomorphe sur } \\mathbb{C} \\setminus P, P \\text{ ensemble discret de pôles}"
+    },
+    {
+      "id": "ZISO",
+      "label": "à zéros isolés",
+      "domaine": "FNC",
+      "definition": "f^{-1}(0) \\text{ n'a pas de point d'accumulation dans } \\mathbb{C}"
+    },
+    {
+      "id": "LCX",
+      "label": "localement connexe",
+      "domaine": "TOPO",
+      "definition": "tout point admet une base de voisinages connexes"
+    },
+    {
+      "id": "RCP",
+      "label": "relativement compact (toute partie bornée a une adhérence compacte)",
+      "domaine": "METR",
+      "definition": "\\forall A \\text{ bornée},\\ \\overline{A} \\text{ est compacte}"
+    },
+    {
+      "id": "PSC",
+      "label": "préhilbertien (muni d'un produit scalaire)",
+      "domaine": "EV",
+      "definition": "\\langle \\cdot, \\cdot \\rangle \\ \\text{ forme bilinéaire symétrique définie positive}"
+    },
+    {
+      "id": "FOR",
+      "label": "forêt (chaque composante connexe est un arbre)",
+      "domaine": "GRAP",
+      "definition": "G \\text{ sans cycle, chaque composante connexe étant un arbre}"
+    },
+    {
+      "id": "TRE",
+      "label": "arbre (connexe et acyclique)",
+      "domaine": "GRAP",
+      "definition": "G \\text{ connexe et sans cycle}"
+    },
+    {
+      "id": "RGG",
+      "label": "régulier (tous les sommets de même degré)",
+      "domaine": "GRAP",
+      "definition": "\\exists k,\\ \\forall v,\\ \\deg(v) = k"
+    },
+    {
+      "id": "CPG",
+      "label": "complet (tous les sommets deux à deux adjacents)",
+      "domaine": "GRAP",
+      "definition": "\\forall u \\ne v,\\ u \\sim v"
+    },
+    {
+      "id": "DGB",
+      "label": "de degré borné",
+      "domaine": "GRAP",
+      "definition": "\\exists M,\\ \\forall v,\\ \\deg(v) \\le M"
+    },
+    {
+      "id": "BNS",
+      "label": "bornée",
+      "domaine": "SUIT",
+      "definition": "\\exists M \\ge 0,\\ \\forall n,\\ |u_n| \\le M"
+    },
+    {
+      "id": "MNT",
+      "label": "monotone (croissante ou décroissante)",
+      "domaine": "SUIT",
+      "definition": "\\forall n,\\ u_{n+1} \\ge u_n \\quad\\text{ou}\\quad \\forall n,\\ u_{n+1} \\le u_n"
+    },
+    {
+      "id": "SEM",
+      "label": "semi-convergente (somme finie ou infinie)",
+      "domaine": "SERI",
+      "definition": "\\sum u_n \\text{ converge, ou } \\sum u_n = +\\infty \\text{ ou } -\\infty"
+    },
+    {
+      "id": "GSP",
+      "label": "grossièrement divergente (terme général ne tend pas vers 0)",
+      "domaine": "SERI",
+      "definition": "u_n \\not\\to 0"
+    },
+    {
+      "id": "INTG",
+      "label": "intègre (pas de diviseurs de zéro)",
+      "domaine": "CYL1",
+      "definition": "a b = 0 \\Rightarrow a = 0 \\ \\text{ou} \\ b = 0"
+    },
+    {
+      "id": "COR",
+      "label": "corps (commutatif, tout élément non nul inversible)",
+      "domaine": "CYL1",
+      "definition": "\\forall a \\ne 0,\\ \\exists b,\\ a b = 1"
+    },
+    {
+      "id": "TSC",
+      "label": "transcendant sur \\mathbb{Q}",
+      "domaine": "REEL",
+      "definition": "x \\text{ non algébrique sur } \\mathbb{Q}"
+    },
+    {
+      "id": "NGT",
+      "label": "négatif",
+      "domaine": "REEL",
+      "definition": "x < 0"
+    },
+    {
+      "id": "NNR",
+      "label": "non nul",
+      "domaine": "REEL",
+      "definition": "x \\ne 0"
+    },
+    {
+      "id": "AUTO",
+      "label": "automorphisme linéaire (endomorphisme bijectif)",
+      "domaine": "EV",
+      "definition": "E = F \\ \\text{et} \\ f \\text{ bijective}"
+    },
+    {
+      "id": "BIM",
+      "label": "image de borné bornée (bornée sur les bornés)",
+      "domaine": "FMET",
+      "definition": "\\forall A \\subseteq X \\text{ bornée},\\ f(A) \\text{ bornée dans } Y"
+    },
+    {
+      "id": "ADM",
+      "label": "admet une primitive",
+      "domaine": "F",
+      "definition": "\\exists F : \\mathbb{R} \\to \\mathbb{R},\\ F' = f"
+    },
+    {
+      "id": "INR",
+      "label": "intégrable au sens de Riemann sur tout segment",
+      "domaine": "F",
+      "definition": "\\forall [a, b] \\subseteq \\mathbb{R},\\ f \\in \\mathcal{R}([a, b])"
+    },
+    {
+      "id": "NEG",
+      "label": "négative",
+      "domaine": "F",
+      "definition": "\\forall x \\in \\mathbb{R},\\ f(x) \\le 0"
+    },
+    {
+      "id": "BNC",
+      "label": "bornée",
+      "domaine": "FNC",
+      "definition": "\\exists M \\ge 0,\\ \\forall z \\in \\mathbb{C},\\ |f(z)| \\le M"
+    },
+    {
+      "id": "PERF",
+      "label": "périodique (de période non nulle)",
+      "domaine": "FNC",
+      "definition": "\\exists T \\ne 0,\\ \\forall z \\in \\mathbb{C},\\ f(z + T) = f(z)"
+    },
+    {
+      "id": "RCN",
+      "label": "à valeurs réelles sur \\mathbb{R}",
+      "domaine": "FNC",
+      "definition": "\\forall x \\in \\mathbb{R},\\ f(x) \\in \\mathbb{R}"
+    },
+    {
+      "id": "IMG",
+      "label": "imaginaire pur (partie réelle nulle)",
+      "domaine": "CMLX",
+      "definition": "\\mathrm{Re}(z) = 0"
+    },
+    {
+      "id": "MOD1",
+      "label": "de module 1",
+      "domaine": "CMLX",
+      "definition": "|z| = 1"
+    },
+    {
+      "id": "ARG0",
+      "label": "d'argument nul (réel strictement positif)",
+      "domaine": "CMLX",
+      "definition": "z \\in \\mathbb{R}_{>0}"
+    },
+    {
+      "id": "DBO",
+      "label": "dans le disque unité ouvert",
+      "domaine": "CMLX",
+      "definition": "|z| < 1"
     }
   ],
   "alias": {
@@ -13010,6 +13262,105 @@
       "kind": "inclusion",
       "theoreme": "Équilatéral implique isocèle",
       "statement": "Si \\( AB = BC = CA \\), alors \\( AB = AC \\).",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v1",
+      "gauche": "FMET#LIP",
+      "droite": "FMET#UNI",
+      "kind": "inclusion",
+      "theoreme": "Lipschitzienne ⇒ uniformément continue",
+      "statement": "Si f est k-lipschitzienne, prendre δ = ε/k.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v2",
+      "gauche": "FMET#LIP",
+      "droite": "FMET#CM",
+      "kind": "inclusion",
+      "theoreme": "Lipschitzienne ⇒ continue",
+      "statement": "La continuité uniforme implique la continuité.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v3",
+      "gauche": "FMET#ISME",
+      "droite": "FMET#LIP",
+      "kind": "inclusion",
+      "theoreme": "Isométrie ⇒ 1-lipschitzienne",
+      "statement": "d(f(x),f(y)) = d(x,y) ≤ 1·d(x,y).",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v4",
+      "gauche": "FMET#HME",
+      "droite": "FMET#RCT",
+      "kind": "inclusion",
+      "theoreme": "Homéomorphisme ⇒ réciproque continue",
+      "statement": "Par définition de l'homéomorphisme.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v5",
+      "gauche": "FMET#HME",
+      "droite": "FMET#OUV",
+      "kind": "inclusion",
+      "theoreme": "Homéomorphisme ⇒ application ouverte",
+      "statement": "L'image d'un ouvert est un ouvert.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v6",
+      "gauche": "APP#INV",
+      "droite": "APP#BIJ",
+      "kind": "inclusion",
+      "theoreme": "Inversible ⇒ bijective",
+      "statement": "Un inverse à gauche et à droite assure injectivité et surjectivité.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v7",
+      "gauche": "APP#INJ+SUR",
+      "droite": "APP#BIJ",
+      "kind": "inclusion",
+      "theoreme": "Injective + surjective ⇒ bijective",
+      "statement": "Une application injective et surjective est bijective.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v8",
+      "gauche": "FNC#ENT",
+      "droite": "FNC#HOLO",
+      "kind": "inclusion",
+      "theoreme": "Entière ⇒ holomorphe",
+      "statement": "Holomorphe sur C tout entier.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v11",
+      "gauche": "METR#RCP",
+      "droite": "METR#TBO",
+      "kind": "inclusion",
+      "theoreme": "Relativement compact ⇒ totalement borné",
+      "statement": "L'adhérence compacte d'une partie bornée la rend totalement bornée.",
+      "depth": "classique"
+    },
+    {
+      "id": "v13",
+      "gauche": "GRAP#TRE",
+      "droite": "GRAP#FOR",
+      "kind": "inclusion",
+      "theoreme": "Arbre ⇒ forêt",
+      "statement": "Un arbre est une forêt connexe.",
+      "depth": "immédiat"
+    },
+    {
+      "id": "v14",
+      "gauche": "EV#AUTO",
+      "droite": "APP#BIJ",
+      "kind": "inclusion",
+      "theoreme": "Automorphisme linéaire ⇒ bijectif",
+      "statement": "Un automorphisme est un endomorphisme bijectif.",
       "depth": "immédiat"
     }
   ]

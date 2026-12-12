@@ -1995,6 +1995,7 @@ window.previewStart = function (kind, id) {
   if (CTX_MODE || !cy) { return; }
   var c = cy.getElementById(id), is3d = window.__hover3d && window.__hover3d.active();
   if (!c.length || c.hasClass("ctxobj") || c.hasClass("ctxedge")) { return; }
+  if (c.hasClass("dim") || c.hasClass("faded")) { return; }   // nœuds et arêtes grisés : pas d'aperçu au survol
   clearTimeout(PREV_TIMER);
   PREVIEWING = true;
   try {

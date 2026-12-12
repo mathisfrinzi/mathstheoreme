@@ -193,6 +193,23 @@
   #sopen { display: none; }
   #chargement { position: fixed; inset: 0; z-index: 99; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; background: var(--bg); color: var(--muted); font-size: 14px; }
   #chargement.erreur { color: var(--pink); }
+  #onglets { display: flex; gap: 4px; margin-right: 8px; }
+  #onglets button { background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 6px 12px; font-size: 14px; color: var(--muted); }
+  #onglets button.active { color: var(--ink); border-bottom-color: var(--accent); background: transparent; }
+  #preuves { flex: 1; min-height: 0; display: flex; }
+  #plist { width: 340px; border-right: 1px solid var(--line); padding: 12px; overflow-y: auto; box-sizing: border-box; }
+  #plist input { width: 100%; box-sizing: border-box; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: #1a1e25; color: var(--ink); }
+  #pcount { font-size: 11px; color: var(--muted); margin: 8px 2px; }
+  .pit { padding: 8px 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  .pit:hover { background: #232a34; } .pit.sel { border-color: var(--accent); background: #232a34; }
+  .pit .t { font-weight: 600; font-size: 13px; } .pit .s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  #pview { flex: 1; padding: 20px 28px; overflow-y: auto; }
+  #pview h2 { margin: 0 0 4px; font-size: 20px; } #pview .enonce { background: #1a1e25; border-left: 3px solid var(--accent); padding: 10px 14px; margin: 12px 0; border-radius: 6px; }
+  #pview ol.etapes { padding-left: 22px; } #pview ol.etapes li { margin: 10px 0; } #pview .just { font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; background: #2a303a; color: var(--muted); margin-right: 6px; }
+  .badge.ok { background: #1f4d3a; color: #9be3c0; } .badge.auto { background: #3a3a1f; color: #e3d99b; }
+  #echelles { position: absolute; right: 12px; bottom: 28px; z-index: 5; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  #echelles > div { width: 236px; box-sizing: border-box; justify-content: space-between; }
   #tcount { position: absolute; right: 14px; bottom: 10px; font-size: 11px; color: var(--muted); pointer-events: none; z-index: 4; }
   .leg { display: inline-flex; align-items: center; gap: 6px; }
   .dot { width: 11px; height: 11px; border-radius: 50%; background: #f8cbd8; display: inline-block; }
@@ -207,6 +224,7 @@
 <body>
 <div id="chargement">Chargement du graphe…</div>
 <header>
+  <nav id="onglets"><button type="button" data-vue="graphe" class="active">Graphe</button><button type="button" data-vue="preuves">Preuves</button></nav>
   <div class="controls">
     <input type="text" id="search" placeholder="Rechercher un ensemble ou un théorème…  ( / )" style="min-width:260px"/>
     <select id="colormode"><option value="domaine">Couleur : domaine</option><option value="card">Couleur : dénombrabilité</option><option value="date">Couleur : date du théorème</option></select>
@@ -275,9 +293,14 @@
       <details id="filter"><summary>Filtre</summary><div class="hudbody" id="filterbody"></div></details>
       <div id="crumbwin"></div>
     </div>
+    <div id="echelles"></div>
     <div id="tcount"></div></div>
   <aside id="side"><button id="pclose" title="Fermer le panneau">✕</button><div id="panel"></div></aside>
 </main>
+<section id="preuves" style="display:none">
+  <div id="plist"><input type="text" id="psearch" placeholder="Rechercher une preuve…"/><div id="pcount"></div><div id="pitems"></div></div>
+  <div id="pview"><p class="muted">Choisis une preuve dans la liste.</p></div>
+</section>
 <script>
 /* Démarrage : charge les données (data/*.json) puis le code (app.js, vue3d.js), dans cet ordre.
    Les données ne sont plus copiées dans cette page : data/ est la seule source de vérité.
@@ -315,13 +338,14 @@
     json("data/positions.json", true),   // facultatif : sans positions, la disposition est recalculée
     json("data/etiquettes.json", true),  // facultatif : sans lui, pas d'onglet « Propriétés » dans les fiches
     json("data/exemples.json", true),    // facultatif : sans lui, pas de points (exemples = éléments)
-    json("data/exemples_deduits.json", true)   // facultatif : appartenances déduites des exemples (sinon, relations stockées seules)
+    json("data/exemples_deduits.json", true),  // facultatif : appartenances déduites des exemples (sinon, relations stockées seules)
+    json("data/preuves.json", true)      // facultatif : sans lui, l'onglet « Preuves » est vide
   ]).then(function (d) {
     window.GRAPH = d[0]; window.CONTEXTES = d[1]; window.FORMULES = d[2]; window.POSITIONS = d[3]; window.ETIQUETTES = d[4];
-    window.EXEMPLES = d[5]; window.EXEMPLES_DEDUITS = d[6];
+    window.EXEMPLES = d[5]; window.EXEMPLES_DEDUITS = d[6]; window.PREUVES = d[7];
     if (!GRAPH.nodes || !GRAPH.edges) { throw new Error("data/graphe_engendre.json invalide (nodes/edges attendus)"); }
     return script("app.js");
-  }).then(function () { return script("vue3d.js"); })
+  }).then(function () { return script("vue3d.js"); }).then(function () { return script("preuves.js"); })
     .then(function () { zone.remove(); })
     .catch(echec);
 })();
