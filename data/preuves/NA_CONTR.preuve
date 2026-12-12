@@ -1,0 +1,14 @@
+titre    NA_CONTR : si u ≠ v et u = v alors u est vide (explosion)
+variable u : ZRM1
+variable v : ZRM1
+hyp      h1 : u.NA(v)
+hyp      h2 : EGAL(u,v)
+etape 1 : EGAL(SEP(PAIRE(v,v), EGALA, u), VIDE)    par NA [h1]
+etape 2 : EGAL(SEP(PAIRE(v,v), EGALA, v), VIDE)    par SUBST [h2, 1]
+etape 3 : v.PAIRE(v,v)    par ZF_PAIRE
+etape 4 : EGAL(v, v)    par LOG_REFL
+etape 5 : v.EGALA(v)    par EGALA [4]
+etape 6 : v.SEP(PAIRE(v,v), EGALA, v)    par SEP [3, 5]
+etape 7 : v.VIDE    par SUBST [2, 6]
+etape 8 : u.VIDE    par SUBST [h2, 7]
+sortie   : u.VIDE    par 8

@@ -1,0 +1,6 @@
+titre    ESTM(m,n,a) : (n, m) ∈ f_a
+variable m : ZRM1
+variable n : ZRM1
+variable a : ZRM1
+hyp      h : m.ESTM(n,a)
+sortie   : COUPLE(n,m).REC_F(a)

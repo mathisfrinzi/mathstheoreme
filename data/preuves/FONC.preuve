@@ -1,0 +1,6 @@
+titre    FONC(n,a) : la fibre M_n = {m | (n,m) ∈ f_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ f_a
+variable n : ZRM1
+variable a : ZRM1
+hyp      h : n.FONC(a)
+sortie   : SEP(OMEGA, ESTM, n, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTM, n, a)), UNION(SEP(OMEGA, ESTM, n, a))))
+sortie   : COUPLE(n, UNION(SEP(OMEGA, ESTM, n, a))).REC_F(a)

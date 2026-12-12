@@ -1,0 +1,4 @@
+titre    NAS(p) : la première projection de p n'est pas 0
+variable p : ZRM1
+hyp      h : p.NAS
+sortie   : PROJ1(p).NA(VIDE)

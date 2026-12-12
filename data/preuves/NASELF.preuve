@@ -1,0 +1,4 @@
+titre    NASELF(n) : n ≠ S(n)
+variable n : ZRM1
+hyp      h : n.NASELF
+sortie   : EGAL(SEP(PAIRE(SUCC(n),SUCC(n)), EGALA, n), VIDE)

@@ -1357,6 +1357,95 @@
    ]
   },
   {
+   "id": "EGALC",
+   "titre": "EGALC(p,a) : p = (0, a)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    EGALC(p,a) : p = (0, a)\nvariable p : ZRM1\nvariable a : ZRM1\nhyp      h : p.EGALC(a)\nsortie   : EGAL(p, COUPLE(VIDE,a))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='EGALC'>EGALC</a> \\(\\left(a\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(p = \\left(\\varnothing, a\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "EGALC"
+   ],
+   "definitions_utilisees": [
+    "COUPLE"
+   ]
+  },
+  {
+   "id": "EGALCS",
+   "titre": "EGALCS(p,k,u) : p = (S(k), S(u))",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    EGALCS(p,k,u) : p = (S(k), S(u))\nvariable p : ZRM1\nvariable k : ZRM1\nvariable u : ZRM1\nhyp      h : p.EGALCS(k,u)\nsortie   : EGAL(p, COUPLE(SUCC(k), SUCC(u)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(k\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(u\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='EGALCS'>EGALCS</a> \\(\\left(k, u\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(p = \\left(S\\left(k\\right), S\\left(u\\right)\\right)\\)."
+    }
+   ],
+   "a_valider": [
+    "EGALCS"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "SUCC"
+   ]
+  },
+  {
    "id": "EGAL_INCL",
    "titre": "Égalité entraîne inclusion : A = B ⇒ A ⊆ B",
    "genre": "theoreme",
@@ -2080,6 +2169,51 @@
    ]
   },
   {
+   "id": "ESTM",
+   "titre": "ESTM(m,n,a) : (n, m) ∈ f_a",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    ESTM(m,n,a) : (n, m) ∈ f_a\nvariable m : ZRM1\nvariable n : ZRM1\nvariable a : ZRM1\nhyp      h : m.ESTM(n,a)\nsortie   : COUPLE(n,m).REC_F(a)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(m\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(m\\) est « <a class='plien' data-p='ESTM'>ESTM</a> \\(\\left(n, a\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\left(n, m\\right) \\in \\operatorname{REC_F}\\left(a\\right)\\)."
+    }
+   ],
+   "a_valider": [
+    "ESTM",
+    "PRODUIT",
+    "REC_F"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "PRODUIT",
+    "REC_F"
+   ]
+  },
+  {
    "id": "EXD=2",
    "titre": "Groupe d'exposant 2",
    "genre": "definition",
@@ -2326,6 +2460,68 @@
    ],
    "axiomes": [
     "LOG_REFL"
+   ]
+  },
+  {
+   "id": "FONC",
+   "titre": "FONC(n,a) : la fibre M_n = {m | (n,m) ∈ f_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ f_a",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    FONC(n,a) : la fibre M_n = {m | (n,m) ∈ f_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ f_a\nvariable n : ZRM1\nvariable a : ZRM1\nhyp      h : n.FONC(a)\nsortie   : SEP(OMEGA, ESTM, n, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTM, n, a)), UNION(SEP(OMEGA, ESTM, n, a))))\nsortie   : COUPLE(n, UNION(SEP(OMEGA, ESTM, n, a))).REC_F(a)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(n\\) est « <a class='plien' data-p='FONC'>FONC</a> \\(\\left(a\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right), \\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\}\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\left(n, \\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\right) \\in \\operatorname{REC_F}\\left(a\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "FONC",
+    "PRODUIT",
+    "REC_F"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "PRODUIT",
+    "REC_F"
    ]
   },
   {
@@ -4202,6 +4398,135 @@
    ],
    "a_valider": [
     "NA"
+   ]
+  },
+  {
+   "id": "NAS",
+   "titre": "NAS(p) : la première projection de p n'est pas 0",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    NAS(p) : la première projection de p n'est pas 0\nvariable p : ZRM1\nhyp      h : p.NAS\nsortie   : PROJ1(p).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='NAS'>NAS</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\pi_1\\left(p\\right)\\) est « <a class='plien' data-p='NA'>NA</a> \\(\\left(\\varnothing\\right)\\) »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "NAS",
+    "PROJ1"
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1"
+   ]
+  },
+  {
+   "id": "NAS2",
+   "titre": "NAS2(p,k) : la première projection de p n'est pas S(k)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    NAS2(p,k) : la première projection de p n'est pas S(k)\nvariable p : ZRM1\nvariable k : ZRM1\nhyp      h : p.NAS2(k)\nsortie   : PROJ1(p).NA(SUCC(k))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(k\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='NAS2'>NAS2</a> \\(\\left(k\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\pi_1\\left(p\\right)\\) est « <a class='plien' data-p='NA'>NA</a> \\(\\left(S\\left(k\\right)\\right)\\) »."
+    }
+   ],
+   "a_valider": [
+    "NAS2",
+    "PROJ1"
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1",
+    "SUCC"
+   ]
+  },
+  {
+   "id": "NASELF",
+   "titre": "NASELF(n) : n ≠ S(n)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    NASELF(n) : n ≠ S(n)\nvariable n : ZRM1\nhyp      h : n.NASELF\nsortie   : EGAL(SEP(PAIRE(SUCC(n),SUCC(n)), EGALA, n), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(n\\) est « <a class='plien' data-p='NASELF'>NASELF</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\operatorname{SEP}\\left(\\{S\\left(n\\right), S\\left(n\\right)\\}, EGALA, n\\right) = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "NASELF"
+   ],
+   "definitions_utilisees": [
+    "SUCC"
    ]
   },
   {
@@ -6916,6 +7241,428 @@
    "axiomes": [
     "ZF_PAIRE",
     "ZF_REUNION_D"
+   ]
+  },
+  {
+   "id": "NA_CONTR",
+   "titre": "NA_CONTR : si u ≠ v et u = v alors u est vide (explosion)",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    NA_CONTR : si u ≠ v et u = v alors u est vide (explosion)\nvariable u : ZRM1\nvariable v : ZRM1\nhyp      h1 : u.NA(v)\nhyp      h2 : EGAL(u,v)\netape 1 : EGAL(SEP(PAIRE(v,v), EGALA, u), VIDE)    par NA [h1]\netape 2 : EGAL(SEP(PAIRE(v,v), EGALA, v), VIDE)    par SUBST [h2, 1]\netape 3 : v.PAIRE(v,v)    par ZF_PAIRE\netape 4 : EGAL(v, v)    par LOG_REFL\netape 5 : v.EGALA(v)    par EGALA [4]\netape 6 : v.SEP(PAIRE(v,v), EGALA, v)    par SEP [3, 5]\netape 7 : v.VIDE    par SUBST [2, 6]\netape 8 : u.VIDE    par SUBST [h2, 7]\nsortie   : u.VIDE    par 8\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(u\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(v\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(u\\) est « <a class='plien' data-p='NA'>NA</a> \\(\\left(v\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(u = v\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "(1) \\(\\operatorname{SEP}\\left(\\{v, v\\}, EGALA, u\\right) = \\varnothing\\), d'après <a class='plien' data-p='NA'>Différence de a : les u tels que u ≠ a</a> (h1)"
+    },
+    {
+     "ligne": 7,
+     "html": "(2) \\(\\operatorname{SEP}\\left(\\{v, v\\}, EGALA, v\\right) = \\varnothing\\), en remplaçant grâce à \\(u = v\\)"
+    },
+    {
+     "ligne": 8,
+     "html": "(3) \\(v \\in \\{v, v\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
+    },
+    {
+     "ligne": 9,
+     "html": "(4) \\(v = v\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
+    },
+    {
+     "ligne": 10,
+     "html": "(5) \\(v\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(v\\right)\\) », d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (4)"
+    },
+    {
+     "ligne": 11,
+     "html": "(6) \\(v \\in \\operatorname{SEP}\\left(\\{v, v\\}, EGALA, v\\right)\\)"
+    },
+    {
+     "ligne": 12,
+     "html": "(7) \\(v \\in \\varnothing\\), en remplaçant grâce à \\(\\operatorname{SEP}\\left(\\{v, v\\}, EGALA, v\\right) = \\varnothing\\)"
+    },
+    {
+     "ligne": 13,
+     "html": "(8) \\(u \\in \\varnothing\\), en remplaçant grâce à \\(u = v\\)"
+    },
+    {
+     "ligne": 14,
+     "html": "Donc \\(u \\in \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "EGALA",
+    "NA"
+   ],
+   "definitions_utilisees": [
+    "EGALA",
+    "NA"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "ZF_PAIRE"
+   ]
+  },
+  {
+   "id": "NA_SUCC",
+   "titre": "NA_SUCC : S(x) ≠ ∅",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    NA_SUCC : S(x) ≠ ∅\nvariable x : ZRM1\nvariable z : SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x))\netape 1 : z.SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x))    par TYPE\netape 2 : z.PAIRE(VIDE,VIDE)    par SEP [1]\netape 3 : z.EGALA(SUCC(x))    par SEP [1]\netape 4 : EGAL(z, SUCC(x))    par EGALA [3]\netape 5 : VIDE.PAIRE(VIDE,VIDE)    par ZF_PAIRE\netape 6 : EGAL(VIDE, VIDE)    par LOG_REFL\netape 7 : VIDE.EGALA(VIDE)    par EGALA [6]\netape 8 : VIDE.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par SEP [5, 7]\netape 9 : z.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par ZF_PAIRE_MIN [2, 8, 8]\netape 10 : z.EGALA(VIDE)    par SEP [9]\netape 11 : EGAL(z, VIDE)    par EGALA [10]\netape 12 : EGAL(VIDE, z)    par EG_SYM [11]\netape 13 : EGAL(VIDE, SUCC(x))    par EG_TRANS [12, 4]\netape 14 : EGAL(SUCC(x), VIDE)    par EG_SYM [13]\netape 15 : x.VIDE    par SUCC_NON_VIDE [14]\netape 16 : x.PAIRE(z,z)    par ZF_VIDE_MIN [15]\netape 17 : z.PAIRE(z,z)    par ZF_PAIRE\netape 18 : EGAL(z, z)    par LOG_REFL\netape 19 : z.EGALA(z)    par EGALA [18]\netape 20 : z.SEP(PAIRE(z,z), EGALA, z)    par SEP [17, 19]\netape 21 : x.SEP(PAIRE(z,z), EGALA, z)    par ZF_PAIRE_MIN [16, 20, 20]\netape 22 : x.EGALA(z)    par SEP [21]\netape 23 : EGAL(x, z)    par EGALA [22]\netape 24 : EGAL(z, x)    par EG_SYM [23]\netape 25 : z.VIDE    par SUBST [24, 15]\netape 26 : SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x)).INCL(VIDE)    par INCL [25]\netape 27 : VIDE.INCL(SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x)))    par INCL_VIDE\netape 28 : EGAL(SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x)), VIDE)    par ZF_EXT [26, 27]\nsortie   : EGAL(SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x)), VIDE)    par 28\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(z\\) un élément de \\(SEP(PAIRE(VIDE,VIDE),EGALA,SUCC(x))\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "(1) \\(z \\in \\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EGALA, S\\left(x\\right)\\right)\\)"
+    },
+    {
+     "ligne": 5,
+     "html": "(2) \\(z \\in \\{\\varnothing, \\varnothing\\}\\)"
+    },
+    {
+     "ligne": 6,
+     "html": "(3) \\(z\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(S\\left(x\\right)\\right)\\) »"
+    },
+    {
+     "ligne": 7,
+     "html": "(4) \\(z = S\\left(x\\right)\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (3)"
+    },
+    {
+     "ligne": 8,
+     "html": "(5) \\(\\varnothing \\in \\{\\varnothing, \\varnothing\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
+    },
+    {
+     "ligne": 9,
+     "html": "(6) \\(\\varnothing = \\varnothing\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
+    },
+    {
+     "ligne": 10,
+     "html": "(7) \\(\\varnothing\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\varnothing\\right)\\) », d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (6)"
+    },
+    {
+     "ligne": 11,
+     "html": "(8) \\(\\varnothing \\in \\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EGALA, \\varnothing\\right)\\)"
+    },
+    {
+     "ligne": 12,
+     "html": "(9) \\(z \\in \\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EGALA, \\varnothing\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (2, 8, 8)"
+    },
+    {
+     "ligne": 13,
+     "html": "(10) \\(z\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\varnothing\\right)\\) »"
+    },
+    {
+     "ligne": 14,
+     "html": "(11) \\(z = \\varnothing\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (10)"
+    },
+    {
+     "ligne": 15,
+     "html": "(12) \\(\\varnothing = z\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (11)"
+    },
+    {
+     "ligne": 16,
+     "html": "(13) \\(\\varnothing = S\\left(x\\right)\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (12, 4)"
+    },
+    {
+     "ligne": 17,
+     "html": "(14) \\(S\\left(x\\right) = \\varnothing\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (13)"
+    },
+    {
+     "ligne": 18,
+     "html": "(15) \\(x \\in \\varnothing\\), d'après <a class='plien' data-p='SUCC_NON_VIDE'>S(x) n&#x27;est jamais vide</a> (14)"
+    },
+    {
+     "ligne": 19,
+     "html": "(16) \\(x \\in \\{z, z\\}\\), d'après <a class='plien' data-p='ZF_VIDE_MIN'>Axiome de l&#x27;ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n&#x27;a donc aucun élément</a> (15)"
+    },
+    {
+     "ligne": 20,
+     "html": "(17) \\(z \\in \\{z, z\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
+    },
+    {
+     "ligne": 21,
+     "html": "(18) \\(z = z\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
+    },
+    {
+     "ligne": 22,
+     "html": "(19) \\(z\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(z\\right)\\) », d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (18)"
+    },
+    {
+     "ligne": 23,
+     "html": "(20) \\(z \\in \\operatorname{SEP}\\left(\\{z, z\\}, EGALA, z\\right)\\)"
+    },
+    {
+     "ligne": 24,
+     "html": "(21) \\(x \\in \\operatorname{SEP}\\left(\\{z, z\\}, EGALA, z\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (16, 20, 20)"
+    },
+    {
+     "ligne": 25,
+     "html": "(22) \\(x\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(z\\right)\\) »"
+    },
+    {
+     "ligne": 26,
+     "html": "(23) \\(x = z\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (22)"
+    },
+    {
+     "ligne": 27,
+     "html": "(24) \\(z = x\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (23)"
+    },
+    {
+     "ligne": 28,
+     "html": "(25) \\(z \\in \\varnothing\\), en remplaçant grâce à \\(z = x\\)"
+    },
+    {
+     "ligne": 29,
+     "html": "(26) \\(\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EGALA, S\\left(x\\right)\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\varnothing\\right)\\) », d'après <a class='plien' data-p='INCL'>Inclusion : A ⊆ B (tout élément de A est dans B)</a> (25)"
+    },
+    {
+     "ligne": 30,
+     "html": "(27) \\(\\varnothing\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EGALA, S\\left(x\\right)\\right)\\right)\\) », d'après <a class='plien' data-p='INCL_VIDE'>Minimalité du vide : ∅ ⊆ A</a>"
+    },
+    {
+     "ligne": 31,
+     "html": "(28) \\(\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EGALA, S\\left(x\\right)\\right) = \\varnothing\\), d'après <a class='plien' data-p='ZF_EXT'>Axiome d&#x27;extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux</a> (26, 27)"
+    },
+    {
+     "ligne": 32,
+     "html": "Donc \\(\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EGALA, S\\left(x\\right)\\right) = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "EGALA"
+   ],
+   "definitions_utilisees": [
+    "EGALA",
+    "INCL",
+    "SUCC"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "ZF_EXT",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_REUNION_D",
+    "ZF_VIDE_MIN"
+   ]
+  },
+  {
+   "id": "NA_VIDE_SUCC",
+   "titre": "NA_VIDE_SUCC : ∅ ≠ S(k)",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    NA_VIDE_SUCC : ∅ ≠ S(k)\nvariable k : ZRM1\nvariable z : SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE)\netape 1 : z.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE)    par TYPE\netape 2 : z.PAIRE(SUCC(k),SUCC(k))    par SEP [1]\netape 3 : z.EGALA(VIDE)    par SEP [1]\netape 4 : EGAL(z, VIDE)    par EGALA [3]\netape 5 : SUCC(k).PAIRE(SUCC(k),SUCC(k))    par ZF_PAIRE\netape 6 : EGAL(SUCC(k), SUCC(k))    par LOG_REFL\netape 7 : SUCC(k).EGALA(SUCC(k))    par EGALA [6]\netape 8 : SUCC(k).SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(k))    par SEP [5, 7]\netape 9 : z.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(k))    par ZF_PAIRE_MIN [2, 8, 8]\netape 10 : z.EGALA(SUCC(k))    par SEP [9]\netape 11 : EGAL(z, SUCC(k))    par EGALA [10]\netape 12 : EGAL(VIDE, z)    par EG_SYM [4]\netape 13 : EGAL(VIDE, SUCC(k))    par EG_TRANS [12, 11]\netape 14 : EGAL(SUCC(k), VIDE)    par EG_SYM [13]\netape 15 : k.VIDE    par SUCC_NON_VIDE [14]\netape 16 : k.PAIRE(z,z)    par ZF_VIDE_MIN [15]\netape 17 : z.PAIRE(z,z)    par ZF_PAIRE\netape 18 : EGAL(z, z)    par LOG_REFL\netape 19 : z.EGALA(z)    par EGALA [18]\netape 20 : z.SEP(PAIRE(z,z), EGALA, z)    par SEP [17, 19]\netape 21 : k.SEP(PAIRE(z,z), EGALA, z)    par ZF_PAIRE_MIN [16, 20, 20]\netape 22 : k.EGALA(z)    par SEP [21]\netape 23 : EGAL(k, z)    par EGALA [22]\netape 24 : EGAL(z, k)    par EG_SYM [23]\netape 25 : z.VIDE    par SUBST [24, 15]\netape 26 : SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE).INCL(VIDE)    par INCL [25]\netape 27 : VIDE.INCL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE))    par INCL_VIDE\netape 28 : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE), VIDE)    par ZF_EXT [26, 27]\nsortie   : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE), VIDE)    par 28\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(k\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(z\\) un élément de \\(SEP(PAIRE(SUCC(k),SUCC(k)),EGALA,VIDE)\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "(1) \\(z \\in \\operatorname{SEP}\\left(\\{S\\left(k\\right), S\\left(k\\right)\\}, EGALA, \\varnothing\\right)\\)"
+    },
+    {
+     "ligne": 5,
+     "html": "(2) \\(z \\in \\{S\\left(k\\right), S\\left(k\\right)\\}\\)"
+    },
+    {
+     "ligne": 6,
+     "html": "(3) \\(z\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\varnothing\\right)\\) »"
+    },
+    {
+     "ligne": 7,
+     "html": "(4) \\(z = \\varnothing\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (3)"
+    },
+    {
+     "ligne": 8,
+     "html": "(5) \\(S\\left(k\\right) \\in \\{S\\left(k\\right), S\\left(k\\right)\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
+    },
+    {
+     "ligne": 9,
+     "html": "(6) \\(S\\left(k\\right) = S\\left(k\\right)\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
+    },
+    {
+     "ligne": 10,
+     "html": "(7) \\(S\\left(k\\right)\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(S\\left(k\\right)\\right)\\) », d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (6)"
+    },
+    {
+     "ligne": 11,
+     "html": "(8) \\(S\\left(k\\right) \\in \\operatorname{SEP}\\left(\\{S\\left(k\\right), S\\left(k\\right)\\}, EGALA, S\\left(k\\right)\\right)\\)"
+    },
+    {
+     "ligne": 12,
+     "html": "(9) \\(z \\in \\operatorname{SEP}\\left(\\{S\\left(k\\right), S\\left(k\\right)\\}, EGALA, S\\left(k\\right)\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (2, 8, 8)"
+    },
+    {
+     "ligne": 13,
+     "html": "(10) \\(z\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(S\\left(k\\right)\\right)\\) »"
+    },
+    {
+     "ligne": 14,
+     "html": "(11) \\(z = S\\left(k\\right)\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (10)"
+    },
+    {
+     "ligne": 15,
+     "html": "(12) \\(\\varnothing = z\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (4)"
+    },
+    {
+     "ligne": 16,
+     "html": "(13) \\(\\varnothing = S\\left(k\\right)\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (12, 11)"
+    },
+    {
+     "ligne": 17,
+     "html": "(14) \\(S\\left(k\\right) = \\varnothing\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (13)"
+    },
+    {
+     "ligne": 18,
+     "html": "(15) \\(k \\in \\varnothing\\), d'après <a class='plien' data-p='SUCC_NON_VIDE'>S(x) n&#x27;est jamais vide</a> (14)"
+    },
+    {
+     "ligne": 19,
+     "html": "(16) \\(k \\in \\{z, z\\}\\), d'après <a class='plien' data-p='ZF_VIDE_MIN'>Axiome de l&#x27;ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n&#x27;a donc aucun élément</a> (15)"
+    },
+    {
+     "ligne": 20,
+     "html": "(17) \\(z \\in \\{z, z\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
+    },
+    {
+     "ligne": 21,
+     "html": "(18) \\(z = z\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
+    },
+    {
+     "ligne": 22,
+     "html": "(19) \\(z\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(z\\right)\\) », d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (18)"
+    },
+    {
+     "ligne": 23,
+     "html": "(20) \\(z \\in \\operatorname{SEP}\\left(\\{z, z\\}, EGALA, z\\right)\\)"
+    },
+    {
+     "ligne": 24,
+     "html": "(21) \\(k \\in \\operatorname{SEP}\\left(\\{z, z\\}, EGALA, z\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (16, 20, 20)"
+    },
+    {
+     "ligne": 25,
+     "html": "(22) \\(k\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(z\\right)\\) »"
+    },
+    {
+     "ligne": 26,
+     "html": "(23) \\(k = z\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (22)"
+    },
+    {
+     "ligne": 27,
+     "html": "(24) \\(z = k\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (23)"
+    },
+    {
+     "ligne": 28,
+     "html": "(25) \\(z \\in \\varnothing\\), en remplaçant grâce à \\(z = k\\)"
+    },
+    {
+     "ligne": 29,
+     "html": "(26) \\(\\operatorname{SEP}\\left(\\{S\\left(k\\right), S\\left(k\\right)\\}, EGALA, \\varnothing\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\varnothing\\right)\\) », d'après <a class='plien' data-p='INCL'>Inclusion : A ⊆ B (tout élément de A est dans B)</a> (25)"
+    },
+    {
+     "ligne": 30,
+     "html": "(27) \\(\\varnothing\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\operatorname{SEP}\\left(\\{S\\left(k\\right), S\\left(k\\right)\\}, EGALA, \\varnothing\\right)\\right)\\) », d'après <a class='plien' data-p='INCL_VIDE'>Minimalité du vide : ∅ ⊆ A</a>"
+    },
+    {
+     "ligne": 31,
+     "html": "(28) \\(\\operatorname{SEP}\\left(\\{S\\left(k\\right), S\\left(k\\right)\\}, EGALA, \\varnothing\\right) = \\varnothing\\), d'après <a class='plien' data-p='ZF_EXT'>Axiome d&#x27;extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux</a> (26, 27)"
+    },
+    {
+     "ligne": 32,
+     "html": "Donc \\(\\operatorname{SEP}\\left(\\{S\\left(k\\right), S\\left(k\\right)\\}, EGALA, \\varnothing\\right) = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "EGALA"
+   ],
+   "definitions_utilisees": [
+    "EGALA",
+    "INCL",
+    "SUCC"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "ZF_EXT",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_REUNION_D",
+    "ZF_VIDE_MIN"
    ]
   },
   {
@@ -10336,6 +11083,110 @@
     "ZF_REUNION_G",
     "ZF_REUNION_MIN",
     "ZF_VIDE_MIN"
+   ]
+  },
+  {
+   "id": "RS",
+   "titre": "RS(k,u) = {p ∈ ω×ω | proj1(p) ≠ S(k) ou p = (S(k), S(u))}",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    RS(k,u) = {p ∈ ω×ω | proj1(p) ≠ S(k) ou p = (S(k), S(u))}\nvariable k : ZRM1\nvariable u : ZRM1\nhyp      h : RS(k,u).ZRM1\nsortie   : EGAL(RS(k,u), REUNION(SEP(PRODUIT(OMEGA,OMEGA), NAS2, k), SEP(PRODUIT(OMEGA,OMEGA), EGALCS, k, u)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(k\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(u\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Introduisons la notation \\(\\operatorname{RS}\\left(k, u\\right)\\), un ensemble défini comme suit."
+    },
+    {
+     "ligne": 5,
+     "html": "Posons : \\(\\operatorname{RS}\\left(k, u\\right) = \\operatorname{SEP}\\left(\\operatorname{PRODUIT}\\left(\\omega, \\omega\\right), NAS2, k\\right) \\cup \\operatorname{SEP}\\left(\\operatorname{PRODUIT}\\left(\\omega, \\omega\\right), EGALCS, k, u\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "PRODUIT",
+    "RS"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "RZ",
+   "titre": "RZ(a) = {p ∈ ω×ω | p = (0,a) ou proj1(p) ≠ 0}",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    RZ(a) = {p ∈ ω×ω | p = (0,a) ou proj1(p) ≠ 0}\nvariable a : ZRM1\nhyp      h : RZ(a).ZRM1\nsortie   : EGAL(RZ(a), REUNION(SEP(PRODUIT(OMEGA,OMEGA), EGALC, a), SEP(PRODUIT(OMEGA,OMEGA), NAS)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Introduisons la notation \\(\\operatorname{RZ}\\left(a\\right)\\), un ensemble défini comme suit."
+    },
+    {
+     "ligne": 4,
+     "html": "Posons : \\(\\operatorname{RZ}\\left(a\\right) = \\operatorname{SEP}\\left(\\operatorname{PRODUIT}\\left(\\omega, \\omega\\right), EGALC, a\\right) \\cup \\operatorname{SEP}\\left(\\operatorname{PRODUIT}\\left(\\omega, \\omega\\right), NAS\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "PRODUIT",
+    "RZ"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
    ]
   },
   {

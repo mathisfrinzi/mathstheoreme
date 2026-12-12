@@ -1,0 +1,32 @@
+titre    NA_SUCC : S(x) ≠ ∅
+variable x : ZRM1
+variable z : SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x))
+etape 1 : z.SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x))    par TYPE
+etape 2 : z.PAIRE(VIDE,VIDE)    par SEP [1]
+etape 3 : z.EGALA(SUCC(x))    par SEP [1]
+etape 4 : EGAL(z, SUCC(x))    par EGALA [3]
+etape 5 : VIDE.PAIRE(VIDE,VIDE)    par ZF_PAIRE
+etape 6 : EGAL(VIDE, VIDE)    par LOG_REFL
+etape 7 : VIDE.EGALA(VIDE)    par EGALA [6]
+etape 8 : VIDE.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par SEP [5, 7]
+etape 9 : z.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par ZF_PAIRE_MIN [2, 8, 8]
+etape 10 : z.EGALA(VIDE)    par SEP [9]
+etape 11 : EGAL(z, VIDE)    par EGALA [10]
+etape 12 : EGAL(VIDE, z)    par EG_SYM [11]
+etape 13 : EGAL(VIDE, SUCC(x))    par EG_TRANS [12, 4]
+etape 14 : EGAL(SUCC(x), VIDE)    par EG_SYM [13]
+etape 15 : x.VIDE    par SUCC_NON_VIDE [14]
+etape 16 : x.PAIRE(z,z)    par ZF_VIDE_MIN [15]
+etape 17 : z.PAIRE(z,z)    par ZF_PAIRE
+etape 18 : EGAL(z, z)    par LOG_REFL
+etape 19 : z.EGALA(z)    par EGALA [18]
+etape 20 : z.SEP(PAIRE(z,z), EGALA, z)    par SEP [17, 19]
+etape 21 : x.SEP(PAIRE(z,z), EGALA, z)    par ZF_PAIRE_MIN [16, 20, 20]
+etape 22 : x.EGALA(z)    par SEP [21]
+etape 23 : EGAL(x, z)    par EGALA [22]
+etape 24 : EGAL(z, x)    par EG_SYM [23]
+etape 25 : z.VIDE    par SUBST [24, 15]
+etape 26 : SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x)).INCL(VIDE)    par INCL [25]
+etape 27 : VIDE.INCL(SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x)))    par INCL_VIDE
+etape 28 : EGAL(SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x)), VIDE)    par ZF_EXT [26, 27]
+sortie   : EGAL(SEP(PAIRE(VIDE,VIDE), EGALA, SUCC(x)), VIDE)    par 28

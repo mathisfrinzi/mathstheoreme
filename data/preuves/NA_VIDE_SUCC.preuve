@@ -1,0 +1,32 @@
+titre    NA_VIDE_SUCC : ∅ ≠ S(k)
+variable k : ZRM1
+variable z : SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE)
+etape 1 : z.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE)    par TYPE
+etape 2 : z.PAIRE(SUCC(k),SUCC(k))    par SEP [1]
+etape 3 : z.EGALA(VIDE)    par SEP [1]
+etape 4 : EGAL(z, VIDE)    par EGALA [3]
+etape 5 : SUCC(k).PAIRE(SUCC(k),SUCC(k))    par ZF_PAIRE
+etape 6 : EGAL(SUCC(k), SUCC(k))    par LOG_REFL
+etape 7 : SUCC(k).EGALA(SUCC(k))    par EGALA [6]
+etape 8 : SUCC(k).SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(k))    par SEP [5, 7]
+etape 9 : z.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(k))    par ZF_PAIRE_MIN [2, 8, 8]
+etape 10 : z.EGALA(SUCC(k))    par SEP [9]
+etape 11 : EGAL(z, SUCC(k))    par EGALA [10]
+etape 12 : EGAL(VIDE, z)    par EG_SYM [4]
+etape 13 : EGAL(VIDE, SUCC(k))    par EG_TRANS [12, 11]
+etape 14 : EGAL(SUCC(k), VIDE)    par EG_SYM [13]
+etape 15 : k.VIDE    par SUCC_NON_VIDE [14]
+etape 16 : k.PAIRE(z,z)    par ZF_VIDE_MIN [15]
+etape 17 : z.PAIRE(z,z)    par ZF_PAIRE
+etape 18 : EGAL(z, z)    par LOG_REFL
+etape 19 : z.EGALA(z)    par EGALA [18]
+etape 20 : z.SEP(PAIRE(z,z), EGALA, z)    par SEP [17, 19]
+etape 21 : k.SEP(PAIRE(z,z), EGALA, z)    par ZF_PAIRE_MIN [16, 20, 20]
+etape 22 : k.EGALA(z)    par SEP [21]
+etape 23 : EGAL(k, z)    par EGALA [22]
+etape 24 : EGAL(z, k)    par EG_SYM [23]
+etape 25 : z.VIDE    par SUBST [24, 15]
+etape 26 : SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE).INCL(VIDE)    par INCL [25]
+etape 27 : VIDE.INCL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE))    par INCL_VIDE
+etape 28 : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE), VIDE)    par ZF_EXT [26, 27]
+sortie   : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE), VIDE)    par 28
