@@ -1,0 +1,17 @@
+{
+ "meta": {
+  "description": "Preuves rattachées aux théorèmes (arêtes) du graphe. Chaque étape cite sa justification ; le formalisme est destiné à être engendré à partir du graphe et des propriétés.",
+  "format": {
+   "id": "identifiant de la preuve",
+   "arete": "id d'une arête de data/graphe_engendre.json",
+   "titre": "titre affiché",
+   "statut": "redigee | automatique | a_faire",
+   "auteur": "qui a rédigé",
+   "hypotheses": "liste de textes",
+   "etapes": "liste de {id, texte (LaTeX avec \\\\( \\\\)), justification (texte ou liens)}",
+   "conclusion": "texte",
+   "note": "remarque libre"
+  }
+ },
+ "preuves": []
+}

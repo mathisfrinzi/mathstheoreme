@@ -1,0 +1,63 @@
+/* Onglets de l'interface (Graphe / Preuves) et vue « Preuves » : data/preuves.json.
+   Une preuve est rattachée à une arête (théorème) du graphe ; ses étapes citent leur justification. */
+(function () {
+  var onglets = document.getElementById("onglets"), main = document.querySelector("main"), vue = document.getElementById("preuves");
+  var controls = document.querySelector("header .controls"), P = (window.PREUVES && window.PREUVES.preuves) || [];
+  var edges = {}; GRAPH.edges.forEach(function (e) { edges[e.id] = e; });
+  var nodes = {}; GRAPH.nodes.forEach(function (n) { nodes[n.id] = n; });
+  var STAT = { redigee: ["rédigée", "ok"], automatique: ["automatique", "auto"], a_faire: ["à rédiger", ""] };
+  var courant = null;
+
+  function lab(id) { return nodes[id] ? nodes[id].label : id; }
+  function enonceDe(p) {
+    var e = edges[p.arete]; if (!e) { return p.enonce || ""; }
+    return "<b>" + esc(lab(e.from)) + "</b> ⊆ <b>" + esc(lab(e.to)) + "</b>" + (e.statement ? "<div style='margin-top:6px'>" + esc(e.statement) + "</div>" : "");
+  }
+  function liste() {
+    var q = (document.getElementById("psearch").value || "").toLowerCase(), h = [], n = 0;
+    P.forEach(function (p) {
+      var e = edges[p.arete] || {}, txt = (p.titre + " " + lab(e.from) + " " + lab(e.to) + " " + (e.theorem || "")).toLowerCase();
+      if (q && txt.indexOf(q) < 0) { return; }
+      n++;
+      var s = STAT[p.statut] || STAT.a_faire;
+      h.push("<div class='pit" + (courant === p.id ? " sel" : "") + "' data-id='" + esc(p.id) + "'><div class='t'>" + esc(p.titre) + "</div><div class='s'><span class='badge " + s[1] + "'>" + s[0] + "</span>" + esc(lab(e.from)) + " ⊆ " + esc(lab(e.to)) + "</div></div>");
+    });
+    var kinds = GRAPH.edges.filter(function (e) { return e.kind === "inclusion"; }).length, avec = {};
+    P.forEach(function (p) { avec[p.arete] = 1; });
+    document.getElementById("pcount").textContent = n + " preuve" + (n > 1 ? "s" : "") + " · " + Object.keys(avec).length + " théorèmes d'inclusion couverts sur " + kinds;
+    document.getElementById("pitems").innerHTML = h.join("") || "<p class='muted'>Aucune preuve" + (P.length ? " ne correspond." : " dans data/preuves.json.") + "</p>";
+  }
+  function montre(id) {
+    var p = P.filter(function (x) { return x.id === id; })[0]; if (!p) { return; }
+    courant = id;
+    var s = STAT[p.statut] || STAT.a_faire, h = ["<h2>" + esc(p.titre) + "</h2><div><span class='badge " + s[1] + "'>" + s[0] + "</span>" + (p.auteur ? "<span class='badge'>" + esc(p.auteur) + "</span>" : "") + "</div>"];
+    h.push("<div class='enonce'>" + enonceDe(p) + "</div>");
+    if (p.hypotheses && p.hypotheses.length) { h.push("<p><b>Hypothèses.</b> " + p.hypotheses.map(esc).join(" ; ") + "</p>"); }
+    h.push("<ol class='etapes'>");
+    (p.etapes || []).forEach(function (st) {
+      h.push("<li id='st" + esc(st.id) + "'>" + st.texte + (st.justification ? " <span class='just'>— " + st.justification + "</span>" : "") + "</li>");
+    });
+    h.push("</ol>");
+    if (p.conclusion) { h.push("<p><b>Conclusion.</b> " + p.conclusion + "</p>"); }
+    if (p.note) { h.push("<p class='muted'>" + esc(p.note) + "</p>"); }
+    if (edges[p.arete]) { h.push("<p><button type='button' id='pvoir'>Voir ce théorème dans le graphe</button></p>"); }
+    var el = document.getElementById("pview"); el.innerHTML = h.join("");
+    mathifyEl(el);
+    var b = document.getElementById("pvoir");
+    if (b) { b.addEventListener("click", function () { aller("graphe"); var e = edges[p.arete]; if (window.goToNode) { window.goToNode(e.from); } showPanel(edgeHtml(e)); }); }
+    liste();
+  }
+  function aller(v) {
+    var graphe = v === "graphe";
+    main.style.display = graphe ? "" : "none"; vue.style.display = graphe ? "none" : "flex";
+    if (controls) { controls.style.display = graphe ? "" : "none"; }
+    Array.prototype.forEach.call(onglets.querySelectorAll("button"), function (b) { b.classList.toggle("active", b.getAttribute("data-vue") === v); });
+    if (graphe) { if (window.cy) { cy.resize(); } window.dispatchEvent(new Event("resize")); } else { liste(); if (!courant && P.length) { montre(P[0].id); } }
+    try { history.replaceState(null, "", graphe ? location.pathname + location.search : "#preuves"); } catch (e) { /* file:// */ }
+  }
+  onglets.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-vue]"); if (b) { aller(b.getAttribute("data-vue")); } });
+  document.getElementById("pitems").addEventListener("click", function (ev) { var it = ev.target.closest(".pit"); if (it) { montre(it.getAttribute("data-id")); } });
+  document.getElementById("psearch").addEventListener("input", liste);
+  window.ouvrirPreuve = function (arete) { var p = P.filter(function (x) { return x.arete === arete; })[0]; aller("preuves"); if (p) { montre(p.id); } };
+  if (location.hash === "#preuves") { aller("preuves"); }
+})();
