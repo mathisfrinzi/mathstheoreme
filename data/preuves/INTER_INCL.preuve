@@ -1,0 +1,12 @@
+titre    Si y ∈ X alors ⋂X ⊆ y
+variable X : ZRM1
+variable y : X
+variable z : INTER(X)
+etape 1 : z.INTER(X)    par TYPE
+etape 2 : EGAL(INTER(X), SEP(UNION(X), DANSX, X))    par INTER
+etape 3 : z.SEP(UNION(X), DANSX, X)    par SUBST [2, 1]
+etape 4 : z.DANSX(X)    par SEP [3]
+etape 5 : y.ADE(z)    par DANSX [4]
+etape 6 : z.y    par ADE [5]
+etape 7 : INTER(X).INCL(y)    par INCL [6]
+sortie   : INTER(X).INCL(y)    par 7

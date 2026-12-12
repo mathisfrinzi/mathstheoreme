@@ -1,0 +1,4 @@
+titre    Tiers exclu : a = b ou a ≠ b, codé par a ∈ {b} ∪ {x ∈ {a} | x ≠ b}
+variable a : ZRM1
+variable b : ZRM1
+axiome   : a.REUNION(PAIRE(b,b), SEP(PAIRE(a,a), NA, b))

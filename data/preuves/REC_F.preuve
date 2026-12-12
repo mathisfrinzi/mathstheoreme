@@ -1,0 +1,4 @@
+titre    Définition de f_a : f_a = ⋂{R ∈ P(ω × ω) | R est close pour a}
+variable a : ZRM1
+hyp      h : REC_F(a).ZRM1
+sortie   : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))

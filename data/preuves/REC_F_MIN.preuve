@@ -1,0 +1,8 @@
+titre    f_a ⊆ R pour toute partie close R de ω × ω
+variable a : ZRM1
+variable R : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)
+etape 1 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F
+etape 2 : R.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par TYPE
+etape 3 : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)).INCL(R)    par INTER_INCL
+etape 4 : REC_F(a).INCL(R)    par SUBST [1, 3]
+sortie   : REC_F(a).INCL(R)    par 4

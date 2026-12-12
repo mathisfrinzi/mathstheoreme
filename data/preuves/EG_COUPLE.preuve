@@ -1,0 +1,32 @@
+titre    Congruence pour le couple : si a = c et b = d alors (a, b) = (c, d)
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+variable d : ZRM1
+hyp      h1 : EGAL(a, c)
+hyp      h2 : EGAL(b, d)
+etape 1 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE
+etape 2 : EGAL(COUPLE(c,d), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par COUPLE
+etape 3 : EGAL(PAIRE(a,b), PAIRE(c,b))    par EG_PAIRE [h1]
+etape 4 : EGAL(PAIRE(c,b), PAIRE(b,c))    par PAIRE_COMM
+etape 5 : EGAL(PAIRE(b,c), PAIRE(d,c))    par EG_PAIRE [h2]
+etape 6 : EGAL(PAIRE(d,c), PAIRE(c,d))    par PAIRE_COMM
+etape 7 : EGAL(PAIRE(a,b), PAIRE(b,c))    par EG_TRANS [3, 4]
+etape 8 : EGAL(PAIRE(a,b), PAIRE(d,c))    par EG_TRANS [7, 5]
+etape 9 : EGAL(PAIRE(a,b), PAIRE(c,d))    par EG_TRANS [8, 6]
+etape 10 : EGAL(PAIRE(a,a), PAIRE(c,a))    par EG_PAIRE [h1]
+etape 11 : EGAL(PAIRE(c,a), PAIRE(a,c))    par PAIRE_COMM
+etape 12 : EGAL(PAIRE(a,c), PAIRE(c,c))    par EG_PAIRE [h1]
+etape 13 : EGAL(PAIRE(a,a), PAIRE(a,c))    par EG_TRANS [10, 11]
+etape 14 : EGAL(PAIRE(a,a), PAIRE(c,c))    par EG_TRANS [13, 12]
+etape 15 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), PAIRE(PAIRE(c,c),PAIRE(a,b)))    par EG_PAIRE [14]
+etape 16 : EGAL(PAIRE(PAIRE(c,c),PAIRE(a,b)), PAIRE(PAIRE(a,b),PAIRE(c,c)))    par PAIRE_COMM
+etape 17 : EGAL(PAIRE(PAIRE(a,b),PAIRE(c,c)), PAIRE(PAIRE(c,d),PAIRE(c,c)))    par EG_PAIRE [9]
+etape 18 : EGAL(PAIRE(PAIRE(c,d),PAIRE(c,c)), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par PAIRE_COMM
+etape 19 : EGAL(PAIRE(PAIRE(c,c),PAIRE(a,b)), PAIRE(PAIRE(c,d),PAIRE(c,c)))    par EG_TRANS [16, 17]
+etape 20 : EGAL(PAIRE(PAIRE(c,c),PAIRE(a,b)), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par EG_TRANS [19, 18]
+etape 21 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par EG_TRANS [15, 20]
+etape 22 : EGAL(COUPLE(a,b), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par EG_TRANS [1, 21]
+etape 23 : EGAL(PAIRE(PAIRE(c,c),PAIRE(c,d)), COUPLE(c,d))    par EG_SYM [2]
+etape 24 : EGAL(COUPLE(a,b), COUPLE(c,d))    par EG_TRANS [22, 23]
+sortie   : EGAL(COUPLE(a,b), COUPLE(c,d))    par 24

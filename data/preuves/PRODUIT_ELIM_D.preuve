@@ -1,0 +1,13 @@
+titre    Si (a, b) ∈ A × B alors b ∈ B
+variable a : ZRM1
+variable b : ZRM1
+variable A : ZRM1
+variable B : ZRM1
+hyp      h : COUPLE(a,b).PRODUIT(A,B)
+etape 1 : EGAL(PRODUIT(A,B), SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B))    par PRODUIT
+etape 2 : COUPLE(a,b).SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B)    par SUBST [1, h]
+etape 3 : COUPLE(a,b).ESCOU(A,B)    par SEP [2]
+etape 4 : PROJ2(COUPLE(a,b)).B    par ESCOU [3]
+etape 5 : EGAL(PROJ2(COUPLE(a,b)), b)    par PROJ2_COUPLE
+etape 6 : b.B    par SUBST [5, 4]
+sortie   : b.B    par 6

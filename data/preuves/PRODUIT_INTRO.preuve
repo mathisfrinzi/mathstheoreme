@@ -1,0 +1,20 @@
+titre    Si a ∈ A et b ∈ B alors (a, b) ∈ A × B
+variable a : ZRM1
+variable b : ZRM1
+variable A : ZRM1
+variable B : ZRM1
+hyp      h1 : a.A
+hyp      h2 : b.B
+etape 1 : COUPLE(a,b).PARTIES(PARTIES(REUNION(A,B)))    par COUPLE_DANS_PP [h1, h2]
+etape 2 : EGAL(PRODUIT(A,B), SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B))    par PRODUIT
+etape 3 : EGAL(PROJ1(COUPLE(a,b)), a)    par PROJ1_COUPLE
+etape 4 : PROJ1(COUPLE(a,b)).A    par SUBST [3, h1]
+etape 5 : EGAL(PROJ2(COUPLE(a,b)), b)    par PROJ2_COUPLE
+etape 6 : PROJ2(COUPLE(a,b)).B    par SUBST [5, h2]
+etape 7 : EGAL(a, PROJ1(COUPLE(a,b)))    par EG_SYM [3]
+etape 8 : EGAL(b, PROJ2(COUPLE(a,b)))    par EG_SYM [5]
+etape 9 : EGAL(COUPLE(a,b), COUPLE(PROJ1(COUPLE(a,b)), PROJ2(COUPLE(a,b))))    par EG_COUPLE [7, 8]
+etape 10 : COUPLE(a,b).ESCOU(A,B)    par ESCOU [4, 6, 9]
+etape 11 : COUPLE(a,b).SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B)    par SEP [1, 10]
+etape 12 : COUPLE(a,b).PRODUIT(A,B)    par SUBST [2, 11]
+sortie   : COUPLE(a,b).PRODUIT(A,B)    par 12

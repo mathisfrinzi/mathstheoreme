@@ -4,7 +4,7 @@ contexte loi = LOI(s)
 contexte e = NEU(s)
 contexte inv = INV(s)
 variable a : s
-hyp      h : inv.INVS
+hyp      h : inv.@INVS
 sortie   : inv.APP(s, s)
 sortie   : EGAL(loi(inv(a),a), e)
 sortie   : EGAL(loi(a,inv(a)), e)

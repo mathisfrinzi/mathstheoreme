@@ -1,0 +1,7 @@
+titre    « R est close pour a » : R contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p)) sur R
+variable R : ZRM1
+variable a : ZRM1
+variable p : R
+hyp      h : R.REC_CLOS(a)
+sortie   : COUPLE(VIDE,a).R
+sortie   : COUPLE(SUCC(PROJ1(p)), SUCC(PROJ2(p))).R

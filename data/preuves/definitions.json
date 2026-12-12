@@ -67,22 +67,6 @@
     "\\(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\) est « ADE \\(\\left(n\\right)\\) »"
    ]
   },
-  "COMM": {
-   "fichier": "COMM.preuve",
-   "titre": "Commutativité : c vérifie a + c = c + a",
-   "nom": "Séries commutativement convergentes",
-   "verifie": true,
-   "structure": "ZRM1",
-   "sujet": "c",
-   "parametres": [
-    "a"
-   ],
-   "formules_latex": [
-    "a + c = c + a"
-   ],
-   "latex_complet": "a + c = c + a",
-   "appartenances": []
-  },
   "COUP": {
    "fichier": "COUP.preuve",
    "titre": "Couples : z est un couple si z = (proj1(z), proj2(z)), c'est-à-dire s'il existe x, y avec z = (x, y)",
@@ -357,6 +341,22 @@
     "\\(z \\in n\\)"
    ]
   },
+  "PLUSCOMM": {
+   "fichier": "PLUSCOMM.preuve",
+   "titre": "Commutativité : c vérifie a + c = c + a",
+   "nom": "PLUSCOMM",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [
+    "a + c = c + a"
+   ],
+   "latex_complet": "a + c = c + a",
+   "appartenances": []
+  },
   "PLUSDANS": {
    "fichier": "PLUSDANS.preuve",
    "titre": "Les c tels que a + c ∈ ω",
@@ -400,6 +400,23 @@
    ],
    "latex_complet": "\\forall a, b,\\ a \\cdot b = b \\cdot a",
    "appartenances": []
+  },
+  "REC_CLOS": {
+   "fichier": "REC_CLOS.preuve",
+   "titre": "« R est close pour a » : R contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p)) sur R",
+   "nom": "REC_CLOS",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "R",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\forall p \\in R,\\ \\left(\\varnothing, a\\right) \\in R,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in R",
+   "appartenances": [
+    "\\(\\left(\\varnothing, a\\right) \\in R\\)",
+    "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in R\\)"
+   ]
   },
   "STABLE": {
    "fichier": "STABLE.preuve",
