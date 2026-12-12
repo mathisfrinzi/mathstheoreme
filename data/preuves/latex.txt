@@ -9,6 +9,7 @@ sortie   = Donc #p.
 definit  = Alors #p.
 axiome   = Admis : #p.
 pose     = Posons : #p.
+symbole  = Introduisons la notation \(#t\), un ensemble défini comme suit.
 est      = \(#x\) est « #m »
 car      = , d'après #r
 defn     = , par définition de « #m »

@@ -475,8 +475,8 @@ function activeTab(kind, tabs) {
 function nodeKindLabel(n) { return n.nature === "classe" ? "Classe" : "Ensemble"; }
 // Preuves formelles (onglet Preuves) rattachées à un nœud ou à un exemple : définitions, axiomes, théorèmes.
 function preuvesDe(type, id) {
-  var P = (window.PREUVES && window.PREUVES.preuves) || [], ROLE = { "définit": "définition", "déclare": "axiome qui l'introduit", "énonce": "énoncé qui en parle" };
-  var RANG = { "définit": 0, "déclare": 1, "énonce": 2 };
+  var P = (window.PREUVES && window.PREUVES.preuves) || [], ROLE = { "définit": "définition", "sert à définir": "utilisé dans la définition", "contient": "symbole à valeurs ici", "déclare": "axiome qui l'introduit", "énonce": "énoncé qui en parle" };
+  var RANG = { "définit": 0, "sert à définir": 1, "contient": 2, "déclare": 3, "énonce": 4 };
   function role(p) { return p.graphe.filter(function (x) { return x.type === type && x.id === id; })[0].role; }
   var l = P.filter(function (p) { return (p.graphe || []).some(function (g) { return g.type === type && g.id === id; }); })
     .sort(function (a, b) { return (RANG[role(a)] - RANG[role(b)]) || (a.id < b.id ? -1 : 1); });
@@ -488,11 +488,19 @@ function preuvesDe(type, id) {
       esc(p.id) + " (" + esc(ROLE[g.role] || g.role) + etat + ")</button>";
   }).join("") + "</div>";
 }
+// D'où vient une formule affichée : un fichier .preuve (bouton), ou le texte écrit à la main dans proprietes.json.
+function sourceFormule(fichier) {
+  if (!fichier) { return ""; }
+  var id = fichier.replace(/\.preuve$/, "");
+  return "<p class='note'>Formule tirée de la définition formelle <button type='button' class='voirpreuve' data-preuve-id='" + esc(id) + "'>" + esc(fichier) + "</button></p>";
+}
 function nodeDescHtml(n) {
   var h = [];
   var pf = preuvesDe("noeud", n.id);
   h.push("<div class='statement'>" + esc(n.description || "") + "</div>");
   h.push("<div class='prop'>\\(" + n.property + "\\)</div>");
+  var I = nodePropsInfo(n), srcs = I ? (I.jetons || []).filter(function (j) { return j.source; }) : [];
+  srcs.forEach(function (j) { h.push(sourceFormule(j.source)); });
   if (n.example) { h.push("<div class='card'><b>Exemple type.</b> " + esc(n.example) + "</div>"); }
   if (n.notes && !provNote(n.notes)) { h.push("<p class='note'>" + esc(n.notes) + "</p>"); }
   if (pf) { h.push(pf); }
@@ -560,6 +568,7 @@ function propHtml(id) {
   h.push("<span data-sel='p:" + esc(id) + "' hidden></span>");
   h.push("<div class='body'>");
   if (p.definition) { h.push("<div class='prop'>\\(" + p.definition + "\\)</div>"); }
+  h.push(sourceFormule(p.source));
   if (p.operateur && p.operateur.modele) { h.push("<div class='statement'>" + esc(p.operateur.modele.replace("§", "P")) + "</div>"); }
   if (dn) {
     h.push(sousTitre("Définie sur"));

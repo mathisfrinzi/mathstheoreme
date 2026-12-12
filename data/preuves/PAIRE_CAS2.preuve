@@ -1,0 +1,31 @@
+titre    Si x ∈ {a, b} et a ∈ C et b ∈ C alors x ∈ C (par disjonction de cas)
+variable a : ZRM1
+variable b : ZRM1
+variable C : ZRM1
+variable x : PAIRE(a,b)
+hyp      h1 : a.C
+hyp      h2 : b.C
+etape 1 : x.PAIRE(a,b)    par TYPE
+etape 2 : EGAL(PAIRE(a,b), REUNION(PAIRE(a,a),PAIRE(b,b)))    par PAIRE_REUNION
+sous-hyp-condition 3 : x.REUNION(PAIRE(a,a),PAIRE(b,b))    par SUBST [2, 1]
+sous-hyp  h : x.PAIRE(a,a)
+etape 4 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 5 : EGAL(a,a)      par LOG_REFL
+etape 6 : a.EGALA(a)     par EGALA [5]
+etape 7 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [4, 6]
+etape 8 : x.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [h, 7, 7]
+etape 9 : x.EGALA(a)     par SEP [8]
+etape 10 : EGAL(x, a)     par EGALA [9]
+etape 11 : x.C           par SUBST [10, h1]
+sous-sortie 12 : x.C        par 11
+sous-hyp  h3 : x.PAIRE(b,b)
+etape 13 : b.PAIRE(b,b)   par ZF_PAIRE
+etape 14 : EGAL(b,b)     par LOG_REFL
+etape 15 : b.EGALA(b)    par EGALA [14]
+etape 16 : b.SEP(PAIRE(b,b), EGALA, b)    par SEP [13, 15]
+etape 17 : x.SEP(PAIRE(b,b), EGALA, b)    par ZF_PAIRE_MIN [h3, 16, 16]
+etape 18 : x.EGALA(b)    par SEP [17]
+etape 19 : EGAL(x, b)    par EGALA [18]
+etape 20 : x.C           par SUBST [19, h2]
+sous-sortie 12 : x.C        par 20
+sortie   : x.C            par 12

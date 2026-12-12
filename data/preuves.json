@@ -155,6 +155,16 @@
      "type": "noeud",
      "id": "APP",
      "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "INVS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "LCI",
+     "role": "sert à définir"
     }
    ],
    "aretes_def": [
@@ -205,6 +215,62 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
+   ]
+  },
+  {
+   "id": "CAS",
+   "titre": "Les n tels que n ∈ {∅} ∪ {x ∈ ω | x successeur} (n est ∅ ou un successeur)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Les n tels que n ∈ {∅} ∪ {x ∈ ω | x successeur} (n est ∅ ou un successeur)\nvariable n : ZRM1\nhyp      h : n.CAS\nsortie   : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(n)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(n\\) est « <a class='plien' data-p='CAS'>CAS</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\) est « <a class='plien' data-p='ADE'>ADE</a> \\(\\left(n\\right)\\) »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "CAS"
    ]
   },
   {
@@ -259,6 +325,55 @@
    ]
   },
   {
+   "id": "COUP",
+   "titre": "Couples : z est un couple si z = (proj1(z), proj2(z)), c'est-à-dire s'il existe x, y avec z = (x, y)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Couples : z est un couple si z = (proj1(z), proj2(z)), c'est-à-dire s'il existe x, y avec z = (x, y)\nvariable z : ZRM1\nhyp      h : z.COUP\nsortie   : EGAL(z, COUPLE(PROJ1(z), PROJ2(z)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(z\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(z\\) est « <a class='plien' data-p='COUP'>Couples</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(z = \\left(\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "COUP",
+     "role": "définit"
+    }
+   ],
+   "aretes_def": [
+    "e497"
+   ],
+   "a_valider": [
+    "COUP",
+    "COUPLE",
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
    "id": "COUPLE",
    "titre": "Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}",
    "genre": "definition",
@@ -268,7 +383,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}\nvariable a : ZRM1\nvariable b : ZRM1\naxiome   : COUPLE(a,b).ZRM1\naxiome   : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a), PAIRE(a,b)))\n",
+   "source": "titre    Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}\nvariable a : ZRM1\nvariable b : ZRM1\nhyp      h : COUPLE(a,b).ZRM1\nsortie   : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a), PAIRE(a,b)))\n",
    "latex": [
     {
      "ligne": 2,
@@ -280,12 +395,22 @@
     },
     {
      "ligne": 4,
-     "html": "Posons : \\(\\left(a, b\\right)\\) est « Ensembles »."
+     "html": "Introduisons la notation \\(\\left(a, b\\right)\\), un ensemble défini comme suit."
     },
     {
      "ligne": 5,
      "html": "Posons : \\(\\left(a, b\\right) = \\{\\{a, a\\}, \\{a, b\\}\\}\\)."
     }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "COUP",
+     "role": "sert à définir"
+    }
+   ],
+   "a_valider": [
+    "COUPLE"
    ]
   },
   {
@@ -369,6 +494,9 @@
      "html": "Donc \\(\\left(a, b\\right) \\in \\mathcal{P}\\left(\\mathcal{P}\\left(A \\cup B\\right)\\right)\\)."
     }
    ],
+   "a_valider": [
+    "COUPLE"
+   ],
    "definitions_utilisees": [
     "COUPLE",
     "INCL"
@@ -417,6 +545,9 @@
      "html": "Donc \\(\\{a, a\\} \\in \\left(a, b\\right)\\)."
     }
    ],
+   "a_valider": [
+    "COUPLE"
+   ],
    "definitions_utilisees": [
     "COUPLE"
    ],
@@ -461,11 +592,497 @@
      "html": "Donc \\(\\{a, b\\} \\in \\left(a, b\\right)\\)."
     }
    ],
+   "a_valider": [
+    "COUPLE"
+   ],
    "definitions_utilisees": [
     "COUPLE"
    ],
    "axiomes": [
     "ZF_PAIRE"
+   ]
+  },
+  {
+   "id": "COUPLE_INJ_D",
+   "titre": "Si (a, b) = (c, d) alors b = d (par disjonction de cas)",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Si (a, b) = (c, d) alors b = d (par disjonction de cas)\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nvariable d : ZRM1\nhyp      h : EGAL(COUPLE(a,b), COUPLE(c,d))\netape 1 : EGAL(a, c)    par COUPLE_INJ_G [h]\netape 2 : EGAL(COUPLE(c,d), COUPLE(a,b))    par EG_SYM [h]\netape 3 : PAIRE(c,d).COUPLE(c,d)    par COUPLE_ELEM_D\netape 4 : PAIRE(c,d).COUPLE(a,b)    par SUBST [2, 3]\netape 5 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE\netape 6 : PAIRE(c,d).PAIRE(PAIRE(a,a),PAIRE(a,b))    par SUBST [5, 4]\netape 7 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,b),PAIRE(a,b))))    par PAIRE_REUNION\netape 8 : PAIRE(c,d).REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,b),PAIRE(a,b)))    par SUBST [7, 6]\nsous-hyp-condition 9 : PAIRE(c,d).REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,b),PAIRE(a,b)))    par SUBST [7, 6]\nsous-hyp  hA : PAIRE(c,d).PAIRE(PAIRE(a,a),PAIRE(a,a))\netape 10 : PAIRE(a,a).PAIRE(PAIRE(a,a),PAIRE(a,a))    par ZF_PAIRE\netape 11 : EGAL(PAIRE(a,a), PAIRE(a,a))    par LOG_REFL\netape 12 : PAIRE(a,a).EGALA(PAIRE(a,a))    par EGALA [11]\netape 13 : PAIRE(a,a).SEP(PAIRE(PAIRE(a,a),PAIRE(a,a)), EGALA, PAIRE(a,a))    par SEP [10, 12]\netape 14 : PAIRE(c,d).SEP(PAIRE(PAIRE(a,a),PAIRE(a,a)), EGALA, PAIRE(a,a))    par ZF_PAIRE_MIN [hA, 13, 13]\netape 15 : PAIRE(c,d).EGALA(PAIRE(a,a))    par SEP [14]\netape 16 : EGAL(PAIRE(c,d), PAIRE(a,a))    par EGALA [15]\netape 17 : d.PAIRE(c,d)    par ZF_PAIRE\netape 18 : d.PAIRE(a,a)    par SUBST [16, 17]\netape 19 : a.PAIRE(a,a)    par ZF_PAIRE\netape 20 : EGAL(a,a)    par LOG_REFL\netape 21 : a.EGALA(a)    par EGALA [20]\netape 22 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [19, 21]\netape 23 : d.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [18, 22, 22]\netape 24 : d.EGALA(a)    par SEP [23]\netape 25 : EGAL(d, a)    par EGALA [24]\netape 26 : PAIRE(a,b).COUPLE(a,b)    par COUPLE_ELEM_D\netape 27 : PAIRE(a,b).COUPLE(c,d)    par SUBST [2, 26]\netape 28 : EGAL(COUPLE(c,d), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par COUPLE\netape 29 : PAIRE(a,b).PAIRE(PAIRE(c,c),PAIRE(c,d))    par SUBST [28, 27]\netape 30 : PAIRE(a,b).PAIRE(PAIRE(c,c),PAIRE(a,a))    par SUBST [16, 29]\netape 31 : PAIRE(a,b).PAIRE(PAIRE(a,a),PAIRE(a,a))    par SUBST [1, 30]\netape 32 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,a)), REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,a),PAIRE(a,a))))    par PAIRE_REUNION\netape 33 : PAIRE(a,b).REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,a),PAIRE(a,a)))    par SUBST [32, 31]\nsous-hyp-condition 34 : PAIRE(a,b).REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,a),PAIRE(a,a)))    par SUBST [32, 31]\nsous-hyp  hA1 : PAIRE(a,b).PAIRE(PAIRE(a,a),PAIRE(a,a))\netape 35 : PAIRE(a,b).SEP(PAIRE(PAIRE(a,a),PAIRE(a,a)), EGALA, PAIRE(a,a))    par ZF_PAIRE_MIN [hA1, 13, 13]\netape 36 : PAIRE(a,b).EGALA(PAIRE(a,a))    par SEP [35]\netape 37 : EGAL(PAIRE(a,b), PAIRE(a,a))    par EGALA [36]\netape 38 : b.PAIRE(a,b)    par ZF_PAIRE\netape 39 : b.PAIRE(a,a)    par SUBST [37, 38]\netape 40 : b.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [39, 22, 22]\netape 41 : b.EGALA(a)    par SEP [40]\netape 42 : EGAL(b, a)    par EGALA [41]\netape 43 : EGAL(a, d)    par EG_SYM [25]\netape 44 : EGAL(b, d)    par EG_TRANS [42, 43]\nsous-sortie 890 : EGAL(b, d)    par 44\nsous-hyp  hA2 : PAIRE(a,b).PAIRE(PAIRE(a,a),PAIRE(a,a))\netape 45 : PAIRE(a,b).SEP(PAIRE(PAIRE(a,a),PAIRE(a,a)), EGALA, PAIRE(a,a))    par ZF_PAIRE_MIN [hA2, 13, 13]\netape 46 : PAIRE(a,b).EGALA(PAIRE(a,a))    par SEP [45]\netape 47 : EGAL(PAIRE(a,b), PAIRE(a,a))    par EGALA [46]\netape 48 : b.PAIRE(a,b)    par ZF_PAIRE\netape 49 : b.PAIRE(a,a)    par SUBST [47, 48]\netape 50 : b.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [49, 22, 22]\netape 51 : b.EGALA(a)    par SEP [50]\netape 52 : EGAL(b, a)    par EGALA [51]\netape 53 : EGAL(a, d)    par EG_SYM [25]\netape 54 : EGAL(b, d)    par EG_TRANS [52, 53]\nsous-sortie 890 : EGAL(b, d)    par 54\nsous-sortie 900 : EGAL(b, d)    par 890\nsous-hyp  hB : PAIRE(c,d).PAIRE(PAIRE(a,b),PAIRE(a,b))\netape 55 : PAIRE(a,b).PAIRE(PAIRE(a,b),PAIRE(a,b))    par ZF_PAIRE\netape 56 : EGAL(PAIRE(a,b), PAIRE(a,b))    par LOG_REFL\netape 57 : PAIRE(a,b).EGALA(PAIRE(a,b))    par EGALA [56]\netape 58 : PAIRE(a,b).SEP(PAIRE(PAIRE(a,b),PAIRE(a,b)), EGALA, PAIRE(a,b))    par SEP [55, 57]\netape 59 : PAIRE(c,d).SEP(PAIRE(PAIRE(a,b),PAIRE(a,b)), EGALA, PAIRE(a,b))    par ZF_PAIRE_MIN [hB, 58, 58]\netape 60 : PAIRE(c,d).EGALA(PAIRE(a,b))    par SEP [59]\netape 61 : EGAL(PAIRE(c,d), PAIRE(a,b))    par EGALA [60]\netape 62 : EGAL(PAIRE(a,b), PAIRE(c,d))    par EG_SYM [61]\netape 63 : b.PAIRE(a,b)    par ZF_PAIRE\netape 64 : b.PAIRE(c,d)    par SUBST [62, 63]\netape 65 : EGAL(PAIRE(c,d), REUNION(PAIRE(c,c), PAIRE(d,d)))    par PAIRE_REUNION\netape 66 : b.REUNION(PAIRE(c,c), PAIRE(d,d))    par SUBST [65, 64]\nsous-hyp-condition 67 : b.REUNION(PAIRE(c,c), PAIRE(d,d))    par SUBST [65, 64]\nsous-hyp  hB1 : b.PAIRE(c,c)\netape 68 : c.PAIRE(c,c)    par ZF_PAIRE\netape 69 : EGAL(c,c)    par LOG_REFL\netape 70 : c.EGALA(c)    par EGALA [69]\netape 71 : c.SEP(PAIRE(c,c), EGALA, c)    par SEP [68, 70]\netape 72 : b.SEP(PAIRE(c,c), EGALA, c)    par ZF_PAIRE_MIN [hB1, 71, 71]\netape 73 : b.EGALA(c)    par SEP [72]\netape 74 : EGAL(b, c)    par EGALA [73]\netape 75 : EGAL(c, a)    par EG_SYM [1]\netape 76 : EGAL(b, a)    par EG_TRANS [74, 75]\netape 77 : d.PAIRE(c,d)    par ZF_PAIRE\netape 78 : d.PAIRE(a,b)    par SUBST [61, 77]\netape 79 : d.PAIRE(a,a)    par SUBST [76, 78]\netape 80 : a.PAIRE(a,a)    par ZF_PAIRE\netape 81 : EGAL(a,a)    par LOG_REFL\netape 82 : a.EGALA(a)    par EGALA [81]\netape 83 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [80, 82]\netape 84 : d.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [79, 83, 83]\netape 85 : d.EGALA(a)    par SEP [84]\netape 86 : EGAL(d, a)    par EGALA [85]\netape 87 : EGAL(a, d)    par EG_SYM [86]\netape 88 : EGAL(b, d)    par EG_TRANS [76, 87]\nsous-sortie 860 : EGAL(b, d)    par 88\nsous-hyp  hB2 : b.PAIRE(d,d)\netape 89 : d.PAIRE(d,d)    par ZF_PAIRE\netape 90 : EGAL(d,d)    par LOG_REFL\netape 91 : d.EGALA(d)    par EGALA [90]\netape 92 : d.SEP(PAIRE(d,d), EGALA, d)    par SEP [89, 91]\netape 93 : b.SEP(PAIRE(d,d), EGALA, d)    par ZF_PAIRE_MIN [hB2, 92, 92]\netape 94 : b.EGALA(d)    par SEP [93]\netape 95 : EGAL(b, d)    par EGALA [94]\nsous-sortie 860 : EGAL(b, d)    par 95\nsous-sortie 900 : EGAL(b, d)    par 860\nsortie   : EGAL(b, d)    par 900\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(c\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(d\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(\\left(a, b\\right) = \\left(c, d\\right)\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "(1) \\(a = c\\), d'après <a class='plien' data-p='COUPLE_INJ_G'>COUPLE_INJ_G</a> (h)"
+    },
+    {
+     "ligne": 8,
+     "html": "(2) \\(\\left(c, d\\right) = \\left(a, b\\right)\\), d'après <a class='plien' data-p='EG_SYM'>EG_SYM</a> (h)"
+    },
+    {
+     "ligne": 9,
+     "html": "(3) \\(\\{c, d\\} \\in \\left(c, d\\right)\\), d'après <a class='plien' data-p='COUPLE_ELEM_D'>COUPLE_ELEM_D</a>"
+    },
+    {
+     "ligne": 10,
+     "html": "(4) \\(\\{c, d\\} \\in \\left(a, b\\right)\\), en remplaçant grâce à \\(\\left(c, d\\right) = \\left(a, b\\right)\\)"
+    },
+    {
+     "ligne": 11,
+     "html": "(5) \\(\\left(a, b\\right) = \\{\\{a, a\\}, \\{a, b\\}\\}\\), d'après <a class='plien' data-p='COUPLE'>COUPLE</a>"
+    },
+    {
+     "ligne": 12,
+     "html": "(6) \\(\\{c, d\\} \\in \\{\\{a, a\\}, \\{a, b\\}\\}\\), en remplaçant grâce à \\(\\left(a, b\\right) = \\{\\{a, a\\}, \\{a, b\\}\\}\\)"
+    },
+    {
+     "ligne": 13,
+     "html": "(7) \\(\\{\\{a, a\\}, \\{a, b\\}\\} = \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, b\\}, \\{a, b\\}\\}\\), d'après <a class='plien' data-p='PAIRE_REUNION'>PAIRE_REUNION</a>"
+    },
+    {
+     "ligne": 14,
+     "html": "(8) \\(\\{c, d\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, b\\}, \\{a, b\\}\\}\\), en remplaçant grâce à \\(\\{\\{a, a\\}, \\{a, b\\}\\} = \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, b\\}, \\{a, b\\}\\}\\)"
+    },
+    {
+     "ligne": 15,
+     "html": "(9) \\(\\{c, d\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, b\\}, \\{a, b\\}\\}\\), en remplaçant grâce à \\(\\{\\{a, a\\}, \\{a, b\\}\\} = \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, b\\}, \\{a, b\\}\\}\\); distinguons deux cas"
+    },
+    {
+     "ligne": 16,
+     "html": "Cas : supposons que \\(\\{c, d\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\}\\)."
+    },
+    {
+     "ligne": 17,
+     "html": "(10) \\(\\{a, a\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 18,
+     "html": "(11) \\(\\{a, a\\} = \\{a, a\\}\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 19,
+     "html": "(12) \\(\\{a, a\\}\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\{a, a\\}\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (11)"
+    },
+    {
+     "ligne": 20,
+     "html": "(13) \\(\\{a, a\\} \\in \\operatorname{SEP}\\left(\\{\\{a, a\\}, \\{a, a\\}\\}, EGALA, \\{a, a\\}\\right)\\)"
+    },
+    {
+     "ligne": 21,
+     "html": "(14) \\(\\{c, d\\} \\in \\operatorname{SEP}\\left(\\{\\{a, a\\}, \\{a, a\\}\\}, EGALA, \\{a, a\\}\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (hA, 13, 13)"
+    },
+    {
+     "ligne": 22,
+     "html": "(15) \\(\\{c, d\\}\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\{a, a\\}\\right)\\) »"
+    },
+    {
+     "ligne": 23,
+     "html": "(16) \\(\\{c, d\\} = \\{a, a\\}\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (15)"
+    },
+    {
+     "ligne": 24,
+     "html": "(17) \\(d \\in \\{c, d\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 25,
+     "html": "(18) \\(d \\in \\{a, a\\}\\), en remplaçant grâce à \\(\\{c, d\\} = \\{a, a\\}\\)"
+    },
+    {
+     "ligne": 26,
+     "html": "(19) \\(a \\in \\{a, a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 27,
+     "html": "(20) \\(a = a\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 28,
+     "html": "(21) \\(a\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (20)"
+    },
+    {
+     "ligne": 29,
+     "html": "(22) \\(a \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\)"
+    },
+    {
+     "ligne": 30,
+     "html": "(23) \\(d \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (18, 22, 22)"
+    },
+    {
+     "ligne": 31,
+     "html": "(24) \\(d\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) »"
+    },
+    {
+     "ligne": 32,
+     "html": "(25) \\(d = a\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (24)"
+    },
+    {
+     "ligne": 33,
+     "html": "(26) \\(\\{a, b\\} \\in \\left(a, b\\right)\\), d'après <a class='plien' data-p='COUPLE_ELEM_D'>COUPLE_ELEM_D</a>"
+    },
+    {
+     "ligne": 34,
+     "html": "(27) \\(\\{a, b\\} \\in \\left(c, d\\right)\\), en remplaçant grâce à \\(\\left(c, d\\right) = \\left(a, b\\right)\\)"
+    },
+    {
+     "ligne": 35,
+     "html": "(28) \\(\\left(c, d\\right) = \\{\\{c, c\\}, \\{c, d\\}\\}\\), d'après <a class='plien' data-p='COUPLE'>COUPLE</a>"
+    },
+    {
+     "ligne": 36,
+     "html": "(29) \\(\\{a, b\\} \\in \\{\\{c, c\\}, \\{c, d\\}\\}\\), en remplaçant grâce à \\(\\left(c, d\\right) = \\{\\{c, c\\}, \\{c, d\\}\\}\\)"
+    },
+    {
+     "ligne": 37,
+     "html": "(30) \\(\\{a, b\\} \\in \\{\\{c, c\\}, \\{a, a\\}\\}\\), en remplaçant grâce à \\(\\{c, d\\} = \\{a, a\\}\\)"
+    },
+    {
+     "ligne": 38,
+     "html": "(31) \\(\\{a, b\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\}\\), en remplaçant grâce à \\(a = c\\)"
+    },
+    {
+     "ligne": 39,
+     "html": "(32) \\(\\{\\{a, a\\}, \\{a, a\\}\\} = \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, a\\}, \\{a, a\\}\\}\\), d'après <a class='plien' data-p='PAIRE_REUNION'>PAIRE_REUNION</a>"
+    },
+    {
+     "ligne": 40,
+     "html": "(33) \\(\\{a, b\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, a\\}, \\{a, a\\}\\}\\), en remplaçant grâce à \\(\\{\\{a, a\\}, \\{a, a\\}\\} = \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, a\\}, \\{a, a\\}\\}\\)"
+    },
+    {
+     "ligne": 41,
+     "html": "(34) \\(\\{a, b\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, a\\}, \\{a, a\\}\\}\\), en remplaçant grâce à \\(\\{\\{a, a\\}, \\{a, a\\}\\} = \\{\\{a, a\\}, \\{a, a\\}\\} \\cup \\{\\{a, a\\}, \\{a, a\\}\\}\\); distinguons deux cas"
+    },
+    {
+     "ligne": 42,
+     "html": "Cas : supposons que \\(\\{a, b\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\}\\)."
+    },
+    {
+     "ligne": 43,
+     "html": "(35) \\(\\{a, b\\} \\in \\operatorname{SEP}\\left(\\{\\{a, a\\}, \\{a, a\\}\\}, EGALA, \\{a, a\\}\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (hA1, 13, 13)"
+    },
+    {
+     "ligne": 44,
+     "html": "(36) \\(\\{a, b\\}\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\{a, a\\}\\right)\\) »"
+    },
+    {
+     "ligne": 45,
+     "html": "(37) \\(\\{a, b\\} = \\{a, a\\}\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (36)"
+    },
+    {
+     "ligne": 46,
+     "html": "(38) \\(b \\in \\{a, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 47,
+     "html": "(39) \\(b \\in \\{a, a\\}\\), en remplaçant grâce à \\(\\{a, b\\} = \\{a, a\\}\\)"
+    },
+    {
+     "ligne": 48,
+     "html": "(40) \\(b \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (39, 22, 22)"
+    },
+    {
+     "ligne": 49,
+     "html": "(41) \\(b\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) »"
+    },
+    {
+     "ligne": 50,
+     "html": "(42) \\(b = a\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (41)"
+    },
+    {
+     "ligne": 51,
+     "html": "(43) \\(a = d\\), d'après <a class='plien' data-p='EG_SYM'>EG_SYM</a> (25)"
+    },
+    {
+     "ligne": 52,
+     "html": "(44) \\(b = d\\), d'après <a class='plien' data-p='EG_TRANS'>EG_TRANS</a> (42, 43)"
+    },
+    {
+     "ligne": 53,
+     "html": "Dans ce cas, \\(b = d\\). (890)"
+    },
+    {
+     "ligne": 54,
+     "html": "Cas : supposons que \\(\\{a, b\\} \\in \\{\\{a, a\\}, \\{a, a\\}\\}\\)."
+    },
+    {
+     "ligne": 55,
+     "html": "(45) \\(\\{a, b\\} \\in \\operatorname{SEP}\\left(\\{\\{a, a\\}, \\{a, a\\}\\}, EGALA, \\{a, a\\}\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (hA2, 13, 13)"
+    },
+    {
+     "ligne": 56,
+     "html": "(46) \\(\\{a, b\\}\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\{a, a\\}\\right)\\) »"
+    },
+    {
+     "ligne": 57,
+     "html": "(47) \\(\\{a, b\\} = \\{a, a\\}\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (46)"
+    },
+    {
+     "ligne": 58,
+     "html": "(48) \\(b \\in \\{a, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 59,
+     "html": "(49) \\(b \\in \\{a, a\\}\\), en remplaçant grâce à \\(\\{a, b\\} = \\{a, a\\}\\)"
+    },
+    {
+     "ligne": 60,
+     "html": "(50) \\(b \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (49, 22, 22)"
+    },
+    {
+     "ligne": 61,
+     "html": "(51) \\(b\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) »"
+    },
+    {
+     "ligne": 62,
+     "html": "(52) \\(b = a\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (51)"
+    },
+    {
+     "ligne": 63,
+     "html": "(53) \\(a = d\\), d'après <a class='plien' data-p='EG_SYM'>EG_SYM</a> (25)"
+    },
+    {
+     "ligne": 64,
+     "html": "(54) \\(b = d\\), d'après <a class='plien' data-p='EG_TRANS'>EG_TRANS</a> (52, 53)"
+    },
+    {
+     "ligne": 65,
+     "html": "Dans ce cas, \\(b = d\\). (890)"
+    },
+    {
+     "ligne": 66,
+     "html": "Dans ce cas, \\(b = d\\). (900)"
+    },
+    {
+     "ligne": 67,
+     "html": "Cas : supposons que \\(\\{c, d\\} \\in \\{\\{a, b\\}, \\{a, b\\}\\}\\)."
+    },
+    {
+     "ligne": 68,
+     "html": "(55) \\(\\{a, b\\} \\in \\{\\{a, b\\}, \\{a, b\\}\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 69,
+     "html": "(56) \\(\\{a, b\\} = \\{a, b\\}\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 70,
+     "html": "(57) \\(\\{a, b\\}\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\{a, b\\}\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (56)"
+    },
+    {
+     "ligne": 71,
+     "html": "(58) \\(\\{a, b\\} \\in \\operatorname{SEP}\\left(\\{\\{a, b\\}, \\{a, b\\}\\}, EGALA, \\{a, b\\}\\right)\\)"
+    },
+    {
+     "ligne": 72,
+     "html": "(59) \\(\\{c, d\\} \\in \\operatorname{SEP}\\left(\\{\\{a, b\\}, \\{a, b\\}\\}, EGALA, \\{a, b\\}\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (hB, 58, 58)"
+    },
+    {
+     "ligne": 73,
+     "html": "(60) \\(\\{c, d\\}\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(\\{a, b\\}\\right)\\) »"
+    },
+    {
+     "ligne": 74,
+     "html": "(61) \\(\\{c, d\\} = \\{a, b\\}\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (60)"
+    },
+    {
+     "ligne": 75,
+     "html": "(62) \\(\\{a, b\\} = \\{c, d\\}\\), d'après <a class='plien' data-p='EG_SYM'>EG_SYM</a> (61)"
+    },
+    {
+     "ligne": 76,
+     "html": "(63) \\(b \\in \\{a, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 77,
+     "html": "(64) \\(b \\in \\{c, d\\}\\), en remplaçant grâce à \\(\\{a, b\\} = \\{c, d\\}\\)"
+    },
+    {
+     "ligne": 78,
+     "html": "(65) \\(\\{c, d\\} = \\{c, c\\} \\cup \\{d, d\\}\\), d'après <a class='plien' data-p='PAIRE_REUNION'>PAIRE_REUNION</a>"
+    },
+    {
+     "ligne": 79,
+     "html": "(66) \\(b \\in \\{c, c\\} \\cup \\{d, d\\}\\), en remplaçant grâce à \\(\\{c, d\\} = \\{c, c\\} \\cup \\{d, d\\}\\)"
+    },
+    {
+     "ligne": 80,
+     "html": "(67) \\(b \\in \\{c, c\\} \\cup \\{d, d\\}\\), en remplaçant grâce à \\(\\{c, d\\} = \\{c, c\\} \\cup \\{d, d\\}\\); distinguons deux cas"
+    },
+    {
+     "ligne": 81,
+     "html": "Cas : supposons que \\(b \\in \\{c, c\\}\\)."
+    },
+    {
+     "ligne": 82,
+     "html": "(68) \\(c \\in \\{c, c\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 83,
+     "html": "(69) \\(c = c\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 84,
+     "html": "(70) \\(c\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(c\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (69)"
+    },
+    {
+     "ligne": 85,
+     "html": "(71) \\(c \\in \\operatorname{SEP}\\left(\\{c, c\\}, EGALA, c\\right)\\)"
+    },
+    {
+     "ligne": 86,
+     "html": "(72) \\(b \\in \\operatorname{SEP}\\left(\\{c, c\\}, EGALA, c\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (hB1, 71, 71)"
+    },
+    {
+     "ligne": 87,
+     "html": "(73) \\(b\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(c\\right)\\) »"
+    },
+    {
+     "ligne": 88,
+     "html": "(74) \\(b = c\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (73)"
+    },
+    {
+     "ligne": 89,
+     "html": "(75) \\(c = a\\), d'après <a class='plien' data-p='EG_SYM'>EG_SYM</a> (1)"
+    },
+    {
+     "ligne": 90,
+     "html": "(76) \\(b = a\\), d'après <a class='plien' data-p='EG_TRANS'>EG_TRANS</a> (74, 75)"
+    },
+    {
+     "ligne": 91,
+     "html": "(77) \\(d \\in \\{c, d\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 92,
+     "html": "(78) \\(d \\in \\{a, b\\}\\), en remplaçant grâce à \\(\\{c, d\\} = \\{a, b\\}\\)"
+    },
+    {
+     "ligne": 93,
+     "html": "(79) \\(d \\in \\{a, a\\}\\), en remplaçant grâce à \\(b = a\\)"
+    },
+    {
+     "ligne": 94,
+     "html": "(80) \\(a \\in \\{a, a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 95,
+     "html": "(81) \\(a = a\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 96,
+     "html": "(82) \\(a\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (81)"
+    },
+    {
+     "ligne": 97,
+     "html": "(83) \\(a \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\)"
+    },
+    {
+     "ligne": 98,
+     "html": "(84) \\(d \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (79, 83, 83)"
+    },
+    {
+     "ligne": 99,
+     "html": "(85) \\(d\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) »"
+    },
+    {
+     "ligne": 100,
+     "html": "(86) \\(d = a\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (85)"
+    },
+    {
+     "ligne": 101,
+     "html": "(87) \\(a = d\\), d'après <a class='plien' data-p='EG_SYM'>EG_SYM</a> (86)"
+    },
+    {
+     "ligne": 102,
+     "html": "(88) \\(b = d\\), d'après <a class='plien' data-p='EG_TRANS'>EG_TRANS</a> (76, 87)"
+    },
+    {
+     "ligne": 103,
+     "html": "Dans ce cas, \\(b = d\\). (860)"
+    },
+    {
+     "ligne": 104,
+     "html": "Cas : supposons que \\(b \\in \\{d, d\\}\\)."
+    },
+    {
+     "ligne": 105,
+     "html": "(89) \\(d \\in \\{d, d\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 106,
+     "html": "(90) \\(d = d\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 107,
+     "html": "(91) \\(d\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(d\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (90)"
+    },
+    {
+     "ligne": 108,
+     "html": "(92) \\(d \\in \\operatorname{SEP}\\left(\\{d, d\\}, EGALA, d\\right)\\)"
+    },
+    {
+     "ligne": 109,
+     "html": "(93) \\(b \\in \\operatorname{SEP}\\left(\\{d, d\\}, EGALA, d\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (hB2, 92, 92)"
+    },
+    {
+     "ligne": 110,
+     "html": "(94) \\(b\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(d\\right)\\) »"
+    },
+    {
+     "ligne": 111,
+     "html": "(95) \\(b = d\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (94)"
+    },
+    {
+     "ligne": 112,
+     "html": "Dans ce cas, \\(b = d\\). (860)"
+    },
+    {
+     "ligne": 113,
+     "html": "Dans ce cas, \\(b = d\\). (900)"
+    },
+    {
+     "ligne": 114,
+     "html": "Donc \\(b = d\\)."
+    }
+   ],
+   "a_valider": [
+    "COUPLE"
+   ],
+   "definitions_utilisees": [
+    "ADE",
+    "COUPLE",
+    "EGALA",
+    "INCL"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "ZF_EXT",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G"
    ]
   },
   {
@@ -608,6 +1225,9 @@
      "ligne": 33,
      "html": "Donc \\(a = c\\)."
     }
+   ],
+   "a_valider": [
+    "COUPLE"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -1012,6 +1632,9 @@
      "html": "Donc \\(S\\left(a\\right) = S\\left(b\\right)\\)."
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -1143,7 +1766,7 @@
     },
     {
      "ligne": 6,
-     "html": "Soit \\(y_{2}\\) un élément de <a class='nlien' data-n='B'>Fonctions réelles bornées</a>."
+     "html": "Soit \\(y_{2}\\) un élément de \\(B\\)."
     },
     {
      "ligne": 7,
@@ -1294,6 +1917,9 @@
      "html": "Alors \\(\\bigcup p = \\operatorname{INTER}\\left(p\\right)\\)."
     }
    ],
+   "a_valider": [
+    "INTER"
+   ],
    "definitions_utilisees": [
     "INTER"
    ]
@@ -1328,16 +1954,22 @@
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\operatorname{PROJ1}\\left(p\\right) \\in A\\)."
+     "html": "Alors \\(\\pi_1\\left(p\\right) \\in A\\)."
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\operatorname{PROJ2}\\left(p\\right) \\in B\\)."
+     "html": "Alors \\(\\pi_2\\left(p\\right) \\in B\\)."
     },
     {
      "ligne": 8,
-     "html": "Alors \\(p = \\left(\\operatorname{PROJ1}\\left(p\\right), \\operatorname{PROJ2}\\left(p\\right)\\right)\\)."
+     "html": "Alors \\(p = \\left(\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right)\\)."
     }
+   ],
+   "a_valider": [
+    "COUPLE",
+    "INTER",
+    "PROJ1",
+    "PROJ2"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -2521,7 +3153,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Définition de l'intersection : ⋂X = {z ∈ ⋃X | z ∈ y pour tout y ∈ X}\nvariable X : ZRM1\naxiome   : INTER(X).ZRM1\naxiome   : EGAL(INTER(X), SEP(UNION(X), DANSX, X))\n",
+   "source": "titre    Définition de l'intersection : ⋂X = {z ∈ ⋃X | z ∈ y pour tout y ∈ X}\nvariable X : ZRM1\nhyp      h : INTER(X).ZRM1\nsortie   : EGAL(INTER(X), SEP(UNION(X), DANSX, X))\n",
    "latex": [
     {
      "ligne": 2,
@@ -2529,12 +3161,15 @@
     },
     {
      "ligne": 3,
-     "html": "Posons : \\(\\operatorname{INTER}\\left(X\\right)\\) est « Ensembles »."
+     "html": "Introduisons la notation \\(\\operatorname{INTER}\\left(X\\right)\\), un ensemble défini comme suit."
     },
     {
      "ligne": 4,
      "html": "Posons : \\(\\operatorname{INTER}\\left(X\\right) = \\operatorname{SEP}\\left(\\bigcup X, DANSX, X\\right)\\)."
     }
+   ],
+   "a_valider": [
+    "INTER"
    ]
   },
   {
@@ -2725,6 +3360,10 @@
      "ligne": 45,
      "html": "Donc \\(\\operatorname{INTER}\\left(\\left(a, b\\right)\\right) = \\{a, a\\}\\)."
     }
+   ],
+   "a_valider": [
+    "COUPLE",
+    "INTER"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -3374,6 +4013,198 @@
    ]
   },
   {
+   "id": "NAT_CAS",
+   "titre": "Tout n ∈ ω est ∅ ou un successeur : ω ⊆ {∅} ∪ {x ∈ ω | x = S(⋃x)} (récurrence)",
+   "genre": "theoreme",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Tout n ∈ ω est ∅ ou un successeur : ω ⊆ {∅} ∪ {x ∈ ω | x = S(⋃x)} (récurrence)\nvariable k : SEP(OMEGA, CAS)\nvariable n : SEP(OMEGA, CAS)\netape 1 : VIDE.OMEGA    par ZF_INFINI\netape 2 : VIDE.PAIRE(VIDE,VIDE)    par ZF_PAIRE\netape 3 : VIDE.REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE))    par ZF_REUNION_G [2]\netape 4 : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(VIDE)    par ADE [3]\netape 5 : VIDE.CAS    par CAS [4]\netape 6 : VIDE.SEP(OMEGA, CAS)    par SEP [1, 5]\netape 7 : k.SEP(OMEGA, CAS)    par TYPE\netape 8 : k.CAS    par SEP [7]\netape 9 : k.OMEGA    par SEP [7]\netape 10 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [9]\netape 11 : EGAL(UNION(SUCC(k)), k)    par UNION_SUCC [9]\netape 12 : EGAL(SUCC(UNION(SUCC(k))), SUCC(UNION(SUCC(k))))    par LOG_REFL\netape 13 : EGAL(SUCC(UNION(SUCC(k))), SUCC(k))    par SUBST [11, 12]\netape 14 : SUCC(k).SUCCDE    par SUCCDE [13]\netape 15 : SUCC(k).SEP(OMEGA, SUCCDE)    par SEP [10, 14]\netape 16 : SUCC(k).REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE))    par ZF_REUNION_D [15]\netape 17 : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(SUCC(k))    par ADE [16]\netape 18 : SUCC(k).CAS    par CAS [17]\netape 19 : SUCC(k).SEP(OMEGA, CAS)    par SEP [10, 18]\netape 20 : SEP(OMEGA, CAS).STABLE    par STABLE [19]\netape 21 : OMEGA.INCL(SEP(OMEGA, CAS))    par ZF_INFINI_REC [6, 20]\netape 22 : n.SEP(OMEGA, CAS)    par TYPE\netape 23 : n.CAS    par SEP [22]\netape 24 : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(n)    par CAS [23]\netape 25 : n.REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE))    par ADE [24]\netape 26 : SEP(OMEGA, CAS).INCL(REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)))    par INCL [25]\netape 27 : OMEGA.INCL(REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)))    par INCL_TRANS [21, 26]\nsortie   : OMEGA.INCL(REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)))    par 27\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(k\\) un élément de \\(SEP(OMEGA,CAS)\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(n\\) un élément de \\(SEP(OMEGA,CAS)\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "(1) \\(\\varnothing \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI'>ZF_INFINI</a>"
+    },
+    {
+     "ligne": 5,
+     "html": "(2) \\(\\varnothing \\in \\{\\varnothing, \\varnothing\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 6,
+     "html": "(3) \\(\\varnothing \\in \\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\), d'après <a class='plien' data-p='ZF_REUNION_G'>ZF_REUNION_G</a> (2)"
+    },
+    {
+     "ligne": 7,
+     "html": "(4) \\(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\) est « <a class='plien' data-p='ADE'>ADE</a> \\(\\left(\\varnothing\\right)\\) », d'après <a class='plien' data-p='ADE'>ADE</a> (3)"
+    },
+    {
+     "ligne": 8,
+     "html": "(5) \\(\\varnothing\\) est « <a class='plien' data-p='CAS'>CAS</a> », d'après <a class='plien' data-p='CAS'>CAS</a> (4)"
+    },
+    {
+     "ligne": 9,
+     "html": "(6) \\(\\varnothing \\in \\operatorname{SEP}\\left(\\omega, CAS\\right)\\)"
+    },
+    {
+     "ligne": 10,
+     "html": "(7) \\(k \\in \\operatorname{SEP}\\left(\\omega, CAS\\right)\\)"
+    },
+    {
+     "ligne": 11,
+     "html": "(8) \\(k\\) est « <a class='plien' data-p='CAS'>CAS</a> »"
+    },
+    {
+     "ligne": 12,
+     "html": "(9) \\(k \\in \\omega\\)"
+    },
+    {
+     "ligne": 13,
+     "html": "(10) \\(S\\left(k\\right) \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI_SUCC'>ZF_INFINI_SUCC</a> (9)"
+    },
+    {
+     "ligne": 14,
+     "html": "(11) \\(\\bigcup S\\left(k\\right) = k\\), d'après <a class='plien' data-p='UNION_SUCC'>UNION_SUCC</a> (9)"
+    },
+    {
+     "ligne": 15,
+     "html": "(12) \\(S\\left(\\bigcup S\\left(k\\right)\\right) = S\\left(\\bigcup S\\left(k\\right)\\right)\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 16,
+     "html": "(13) \\(S\\left(\\bigcup S\\left(k\\right)\\right) = S\\left(k\\right)\\), en remplaçant grâce à \\(\\bigcup S\\left(k\\right) = k\\)"
+    },
+    {
+     "ligne": 17,
+     "html": "(14) \\(S\\left(k\\right)\\) est « <a class='plien' data-p='SUCCDE'>SUCCDE</a> », d'après <a class='plien' data-p='SUCCDE'>SUCCDE</a> (13)"
+    },
+    {
+     "ligne": 18,
+     "html": "(15) \\(S\\left(k\\right) \\in \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\)"
+    },
+    {
+     "ligne": 19,
+     "html": "(16) \\(S\\left(k\\right) \\in \\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\), d'après <a class='plien' data-p='ZF_REUNION_D'>ZF_REUNION_D</a> (15)"
+    },
+    {
+     "ligne": 20,
+     "html": "(17) \\(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\) est « <a class='plien' data-p='ADE'>ADE</a> \\(\\left(S\\left(k\\right)\\right)\\) », d'après <a class='plien' data-p='ADE'>ADE</a> (16)"
+    },
+    {
+     "ligne": 21,
+     "html": "(18) \\(S\\left(k\\right)\\) est « <a class='plien' data-p='CAS'>CAS</a> », d'après <a class='plien' data-p='CAS'>CAS</a> (17)"
+    },
+    {
+     "ligne": 22,
+     "html": "(19) \\(S\\left(k\\right) \\in \\operatorname{SEP}\\left(\\omega, CAS\\right)\\)"
+    },
+    {
+     "ligne": 23,
+     "html": "(20) \\(\\operatorname{SEP}\\left(\\omega, CAS\\right)\\) est « <a class='plien' data-p='STABLE'>STABLE</a> », d'après <a class='plien' data-p='STABLE'>STABLE</a> (19)"
+    },
+    {
+     "ligne": 24,
+     "html": "(21) \\(\\omega\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\operatorname{SEP}\\left(\\omega, CAS\\right)\\right)\\) », d'après <a class='plien' data-p='ZF_INFINI_REC'>ZF_INFINI_REC</a> (6, 20)"
+    },
+    {
+     "ligne": 25,
+     "html": "(22) \\(n \\in \\operatorname{SEP}\\left(\\omega, CAS\\right)\\)"
+    },
+    {
+     "ligne": 26,
+     "html": "(23) \\(n\\) est « <a class='plien' data-p='CAS'>CAS</a> »"
+    },
+    {
+     "ligne": 27,
+     "html": "(24) \\(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\) est « <a class='plien' data-p='ADE'>ADE</a> \\(\\left(n\\right)\\) », d'après <a class='plien' data-p='CAS'>CAS</a> (23)"
+    },
+    {
+     "ligne": 28,
+     "html": "(25) \\(n \\in \\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\), d'après <a class='plien' data-p='ADE'>ADE</a> (24)"
+    },
+    {
+     "ligne": 29,
+     "html": "(26) \\(\\operatorname{SEP}\\left(\\omega, CAS\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (25)"
+    },
+    {
+     "ligne": 30,
+     "html": "(27) \\(\\omega\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\right)\\) », d'après <a class='plien' data-p='INCL_TRANS'>INCL_TRANS</a> (21, 26)"
+    },
+    {
+     "ligne": 31,
+     "html": "Donc \\(\\omega\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\right)\\) »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "CAS",
+    "SUCC",
+    "SUCCDE"
+   ],
+   "definitions_utilisees": [
+    "ADE",
+    "CAS",
+    "INCL",
+    "MAJORE",
+    "STABLE",
+    "SUCC",
+    "SUCCDE",
+    "TRANS"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "ZF_EXT",
+    "ZF_INFINI",
+    "ZF_INFINI_REC",
+    "ZF_INFINI_SUCC",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_PARTIES_ELIM",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G",
+    "ZF_REUNION_MIN",
+    "ZF_UNION_INTRO",
+    "ZF_UNION_MIN",
+    "ZF_VIDE_MIN"
+   ]
+  },
+  {
    "id": "NAT_DEUX",
    "titre": "2 = {0, 1} (entiers de von Neumann), par extensionnalité",
    "genre": "theoreme",
@@ -3550,6 +4381,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "SUCC"
@@ -3642,6 +4476,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -3885,6 +4722,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "MSG",
@@ -4050,6 +4890,11 @@
     }
    ],
    "graphe": [
+    {
+     "type": "noeud",
+     "id": "COMM",
+     "role": "sert à définir"
+    },
     {
      "type": "exemple",
      "id": "NAT_PLUS",
@@ -4223,6 +5068,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "ASSOC3",
     "INCL",
@@ -4391,6 +5239,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "COMM",
     "INCL",
@@ -4552,6 +5403,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "PLUSDANS",
@@ -4642,6 +5496,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -4738,6 +5595,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "MSG",
@@ -4817,6 +5677,9 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -4983,6 +5846,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -5064,6 +5930,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -5265,6 +6134,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -5453,6 +6325,9 @@
      "html": "Donc \\(m\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(n\\right)\\) »."
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -5504,6 +6379,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -5606,6 +6484,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "SUCC"
@@ -5649,6 +6530,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -5717,6 +6601,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -5772,6 +6659,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -5825,6 +6715,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -6135,6 +7028,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -6234,6 +7130,152 @@
    ],
    "axiomes": [
     "ZF_PAIRE_MIN"
+   ]
+  },
+  {
+   "id": "PAIRE_CAS2",
+   "titre": "Si x ∈ {a, b} et a ∈ C et b ∈ C alors x ∈ C (par disjonction de cas)",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Si x ∈ {a, b} et a ∈ C et b ∈ C alors x ∈ C (par disjonction de cas)\nvariable a : ZRM1\nvariable b : ZRM1\nvariable C : ZRM1\nvariable x : PAIRE(a,b)\nhyp      h1 : a.C\nhyp      h2 : b.C\netape 1 : x.PAIRE(a,b)    par TYPE\netape 2 : EGAL(PAIRE(a,b), REUNION(PAIRE(a,a),PAIRE(b,b)))    par PAIRE_REUNION\nsous-hyp-condition 3 : x.REUNION(PAIRE(a,a),PAIRE(b,b))    par SUBST [2, 1]\nsous-hyp  h : x.PAIRE(a,a)\netape 4 : a.PAIRE(a,a)    par ZF_PAIRE\netape 5 : EGAL(a,a)      par LOG_REFL\netape 6 : a.EGALA(a)     par EGALA [5]\netape 7 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [4, 6]\netape 8 : x.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [h, 7, 7]\netape 9 : x.EGALA(a)     par SEP [8]\netape 10 : EGAL(x, a)     par EGALA [9]\netape 11 : x.C           par SUBST [10, h1]\nsous-sortie 12 : x.C        par 11\nsous-hyp  h3 : x.PAIRE(b,b)\netape 13 : b.PAIRE(b,b)   par ZF_PAIRE\netape 14 : EGAL(b,b)     par LOG_REFL\netape 15 : b.EGALA(b)    par EGALA [14]\netape 16 : b.SEP(PAIRE(b,b), EGALA, b)    par SEP [13, 15]\netape 17 : x.SEP(PAIRE(b,b), EGALA, b)    par ZF_PAIRE_MIN [h3, 16, 16]\netape 18 : x.EGALA(b)    par SEP [17]\netape 19 : EGAL(x, b)    par EGALA [18]\netape 20 : x.C           par SUBST [19, h2]\nsous-sortie 12 : x.C        par 20\nsortie   : x.C            par 12\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(C\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(x\\) un élément de \\(PAIRE(a,b)\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(a \\in C\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(b \\in C\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "(1) \\(x \\in \\{a, b\\}\\)"
+    },
+    {
+     "ligne": 9,
+     "html": "(2) \\(\\{a, b\\} = \\{a, a\\} \\cup \\{b, b\\}\\), d'après <a class='plien' data-p='PAIRE_REUNION'>PAIRE_REUNION</a>"
+    },
+    {
+     "ligne": 10,
+     "html": "(3) \\(x \\in \\{a, a\\} \\cup \\{b, b\\}\\), en remplaçant grâce à \\(\\{a, b\\} = \\{a, a\\} \\cup \\{b, b\\}\\); distinguons deux cas"
+    },
+    {
+     "ligne": 11,
+     "html": "Cas : supposons que \\(x \\in \\{a, a\\}\\)."
+    },
+    {
+     "ligne": 12,
+     "html": "(4) \\(a \\in \\{a, a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 13,
+     "html": "(5) \\(a = a\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 14,
+     "html": "(6) \\(a\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (5)"
+    },
+    {
+     "ligne": 15,
+     "html": "(7) \\(a \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\)"
+    },
+    {
+     "ligne": 16,
+     "html": "(8) \\(x \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (h, 7, 7)"
+    },
+    {
+     "ligne": 17,
+     "html": "(9) \\(x\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) »"
+    },
+    {
+     "ligne": 18,
+     "html": "(10) \\(x = a\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (9)"
+    },
+    {
+     "ligne": 19,
+     "html": "(11) \\(x \\in C\\), en remplaçant grâce à \\(x = a\\)"
+    },
+    {
+     "ligne": 20,
+     "html": "Dans ce cas, \\(x \\in C\\). (12)"
+    },
+    {
+     "ligne": 21,
+     "html": "Cas : supposons que \\(x \\in \\{b, b\\}\\)."
+    },
+    {
+     "ligne": 22,
+     "html": "(13) \\(b \\in \\{b, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 23,
+     "html": "(14) \\(b = b\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 24,
+     "html": "(15) \\(b\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(b\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (14)"
+    },
+    {
+     "ligne": 25,
+     "html": "(16) \\(b \\in \\operatorname{SEP}\\left(\\{b, b\\}, EGALA, b\\right)\\)"
+    },
+    {
+     "ligne": 26,
+     "html": "(17) \\(x \\in \\operatorname{SEP}\\left(\\{b, b\\}, EGALA, b\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (h3, 16, 16)"
+    },
+    {
+     "ligne": 27,
+     "html": "(18) \\(x\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(b\\right)\\) »"
+    },
+    {
+     "ligne": 28,
+     "html": "(19) \\(x = b\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (18)"
+    },
+    {
+     "ligne": 29,
+     "html": "(20) \\(x \\in C\\), en remplaçant grâce à \\(x = b\\)"
+    },
+    {
+     "ligne": 30,
+     "html": "Dans ce cas, \\(x \\in C\\). (12)"
+    },
+    {
+     "ligne": 31,
+     "html": "Donc \\(x \\in C\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "EGALA",
+    "INCL"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "ZF_EXT",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G"
    ]
   },
   {
@@ -6356,6 +7398,184 @@
    ],
    "axiomes": [
     "ZF_PAIRE_MIN"
+   ]
+  },
+  {
+   "id": "PAIRE_REUNION",
+   "titre": "{a, b} = {a} ∪ {b}",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    {a, b} = {a} ∪ {b}\nvariable a : ZRM1\nvariable b : ZRM1\nvariable z : PAIRE(a,b)\nvariable y : REUNION(PAIRE(a,a),PAIRE(b,b))\netape 1 : z.PAIRE(a,b)    par TYPE\netape 2 : a.PAIRE(a,a)     par ZF_PAIRE\netape 3 : a.REUNION(PAIRE(a,a),PAIRE(b,b))    par ZF_REUNION_G [2]\netape 4 : b.PAIRE(b,b)     par ZF_PAIRE\netape 5 : b.REUNION(PAIRE(a,a),PAIRE(b,b))    par ZF_REUNION_D [4]\netape 6 : z.REUNION(PAIRE(a,a),PAIRE(b,b))    par ZF_PAIRE_MIN [1, 3, 5]\netape 7 : PAIRE(a,b).INCL(REUNION(PAIRE(a,a),PAIRE(b,b)))    par INCL [6]\netape 8 : y.REUNION(PAIRE(a,a),PAIRE(b,b))    par TYPE\nsous-hyp-condition 9 : y.REUNION(PAIRE(a,a),PAIRE(b,b))    par TYPE\nsous-hyp  h1 : y.PAIRE(a,a)\netape 10 : a.PAIRE(a,a)    par ZF_PAIRE\netape 11 : EGAL(a,a)      par LOG_REFL\netape 12 : a.EGALA(a)     par EGALA [11]\netape 13 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [10, 12]\netape 14 : y.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [h1, 13, 13]\netape 15 : y.EGALA(a)     par SEP [14]\netape 16 : EGAL(y, a)     par EGALA [15]\netape 17 : a.PAIRE(a,b)    par ZF_PAIRE\netape 18 : y.PAIRE(a,b)    par SUBST [16, 17]\nsous-sortie 19 : y.PAIRE(a,b)    par 18\nsous-hyp  h2 : y.PAIRE(b,b)\netape 20 : b.PAIRE(b,b)    par ZF_PAIRE\netape 21 : EGAL(b,b)      par LOG_REFL\netape 22 : b.EGALA(b)     par EGALA [21]\netape 23 : b.SEP(PAIRE(b,b), EGALA, b)    par SEP [20, 22]\netape 24 : y.SEP(PAIRE(b,b), EGALA, b)    par ZF_PAIRE_MIN [h2, 23, 23]\netape 25 : y.EGALA(b)     par SEP [24]\netape 26 : EGAL(y, b)     par EGALA [25]\netape 27 : b.PAIRE(a,b)    par ZF_PAIRE\netape 28 : y.PAIRE(a,b)    par SUBST [26, 27]\nsous-sortie 19 : y.PAIRE(a,b)    par 28\netape 29 : REUNION(PAIRE(a,a),PAIRE(b,b)).INCL(PAIRE(a,b))    par INCL [19]\netape 30 : EGAL(PAIRE(a,b), REUNION(PAIRE(a,a),PAIRE(b,b)))    par ZF_EXT [7, 29]\nsortie   : EGAL(PAIRE(a,b), REUNION(PAIRE(a,a),PAIRE(b,b)))    par 30\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(PAIRE(a,b)\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(y\\) un élément de \\(REUNION(PAIRE(a,a),PAIRE(b,b))\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "(1) \\(z \\in \\{a, b\\}\\)"
+    },
+    {
+     "ligne": 7,
+     "html": "(2) \\(a \\in \\{a, a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 8,
+     "html": "(3) \\(a \\in \\{a, a\\} \\cup \\{b, b\\}\\), d'après <a class='plien' data-p='ZF_REUNION_G'>ZF_REUNION_G</a> (2)"
+    },
+    {
+     "ligne": 9,
+     "html": "(4) \\(b \\in \\{b, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 10,
+     "html": "(5) \\(b \\in \\{a, a\\} \\cup \\{b, b\\}\\), d'après <a class='plien' data-p='ZF_REUNION_D'>ZF_REUNION_D</a> (4)"
+    },
+    {
+     "ligne": 11,
+     "html": "(6) \\(z \\in \\{a, a\\} \\cup \\{b, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (1, 3, 5)"
+    },
+    {
+     "ligne": 12,
+     "html": "(7) \\(\\{a, b\\}\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{a, a\\} \\cup \\{b, b\\}\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (6)"
+    },
+    {
+     "ligne": 13,
+     "html": "(8) \\(y \\in \\{a, a\\} \\cup \\{b, b\\}\\)"
+    },
+    {
+     "ligne": 14,
+     "html": "(9) \\(y \\in \\{a, a\\} \\cup \\{b, b\\}\\); distinguons deux cas"
+    },
+    {
+     "ligne": 15,
+     "html": "Cas : supposons que \\(y \\in \\{a, a\\}\\)."
+    },
+    {
+     "ligne": 16,
+     "html": "(10) \\(a \\in \\{a, a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 17,
+     "html": "(11) \\(a = a\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 18,
+     "html": "(12) \\(a\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (11)"
+    },
+    {
+     "ligne": 19,
+     "html": "(13) \\(a \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\)"
+    },
+    {
+     "ligne": 20,
+     "html": "(14) \\(y \\in \\operatorname{SEP}\\left(\\{a, a\\}, EGALA, a\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (h1, 13, 13)"
+    },
+    {
+     "ligne": 21,
+     "html": "(15) \\(y\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(a\\right)\\) »"
+    },
+    {
+     "ligne": 22,
+     "html": "(16) \\(y = a\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (15)"
+    },
+    {
+     "ligne": 23,
+     "html": "(17) \\(a \\in \\{a, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 24,
+     "html": "(18) \\(y \\in \\{a, b\\}\\), en remplaçant grâce à \\(y = a\\)"
+    },
+    {
+     "ligne": 25,
+     "html": "Dans ce cas, \\(y \\in \\{a, b\\}\\). (19)"
+    },
+    {
+     "ligne": 26,
+     "html": "Cas : supposons que \\(y \\in \\{b, b\\}\\)."
+    },
+    {
+     "ligne": 27,
+     "html": "(20) \\(b \\in \\{b, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 28,
+     "html": "(21) \\(b = b\\), d'après <a class='plien' data-p='LOG_REFL'>LOG_REFL</a>"
+    },
+    {
+     "ligne": 29,
+     "html": "(22) \\(b\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(b\\right)\\) », d'après <a class='plien' data-p='EGALA'>EGALA</a> (21)"
+    },
+    {
+     "ligne": 30,
+     "html": "(23) \\(b \\in \\operatorname{SEP}\\left(\\{b, b\\}, EGALA, b\\right)\\)"
+    },
+    {
+     "ligne": 31,
+     "html": "(24) \\(y \\in \\operatorname{SEP}\\left(\\{b, b\\}, EGALA, b\\right)\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (h2, 23, 23)"
+    },
+    {
+     "ligne": 32,
+     "html": "(25) \\(y\\) est « <a class='plien' data-p='EGALA'>EGALA</a> \\(\\left(b\\right)\\) »"
+    },
+    {
+     "ligne": 33,
+     "html": "(26) \\(y = b\\), d'après <a class='plien' data-p='EGALA'>EGALA</a> (25)"
+    },
+    {
+     "ligne": 34,
+     "html": "(27) \\(b \\in \\{a, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 35,
+     "html": "(28) \\(y \\in \\{a, b\\}\\), en remplaçant grâce à \\(y = b\\)"
+    },
+    {
+     "ligne": 36,
+     "html": "Dans ce cas, \\(y \\in \\{a, b\\}\\). (19)"
+    },
+    {
+     "ligne": 37,
+     "html": "(29) \\(\\{a, a\\} \\cup \\{b, b\\}\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{a, b\\}\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (19)"
+    },
+    {
+     "ligne": 38,
+     "html": "(30) \\(\\{a, b\\} = \\{a, a\\} \\cup \\{b, b\\}\\), d'après <a class='plien' data-p='ZF_EXT'>ZF_EXT</a> (7, 29)"
+    },
+    {
+     "ligne": 39,
+     "html": "Donc \\(\\{a, b\\} = \\{a, a\\} \\cup \\{b, b\\}\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "EGALA",
+    "INCL"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "ZF_EXT",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G"
    ]
   },
   {
@@ -6694,7 +7914,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Définition du produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p est un couple d'un élément de A et d'un élément de B}\nvariable A : ZRM1\nvariable B : ZRM1\naxiome   : PRODUIT(A,B).ZRM1\naxiome   : EGAL(PRODUIT(A,B), SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B))\n",
+   "source": "titre    Définition du produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p est un couple d'un élément de A et d'un élément de B}\nvariable A : ZRM1\nvariable B : ZRM1\nhyp      h : PRODUIT(A,B).ZRM1\nsortie   : EGAL(PRODUIT(A,B), SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B))\n",
    "latex": [
     {
      "ligne": 2,
@@ -6706,12 +7926,15 @@
     },
     {
      "ligne": 4,
-     "html": "Posons : \\(\\operatorname{PRODUIT}\\left(A, B\\right)\\) est « Ensembles »."
+     "html": "Introduisons la notation \\(\\operatorname{PRODUIT}\\left(A, B\\right)\\), un ensemble défini comme suit."
     },
     {
      "ligne": 5,
      "html": "Posons : \\(\\operatorname{PRODUIT}\\left(A, B\\right) = \\operatorname{SEP}\\left(\\mathcal{P}\\left(\\mathcal{P}\\left(A \\cup B\\right)\\right), ESCOU, A, B\\right)\\)."
     }
+   ],
+   "a_valider": [
+    "PRODUIT"
    ]
   },
   {
@@ -6760,20 +7983,27 @@
     },
     {
      "ligne": 10,
-     "html": "(4) \\(\\operatorname{PROJ1}\\left(\\left(a, b\\right)\\right) \\in A\\), d'après <a class='plien' data-p='ESCOU'>ESCOU</a> (3)"
+     "html": "(4) \\(\\pi_1\\left(\\left(a, b\\right)\\right) \\in A\\), d'après <a class='plien' data-p='ESCOU'>ESCOU</a> (3)"
     },
     {
      "ligne": 11,
-     "html": "(5) \\(\\operatorname{PROJ1}\\left(\\left(a, b\\right)\\right) = a\\), d'après <a class='plien' data-p='PROJ1_COUPLE'>PROJ1_COUPLE</a>"
+     "html": "(5) \\(\\pi_1\\left(\\left(a, b\\right)\\right) = a\\), d'après <a class='plien' data-p='PROJ1_COUPLE'>PROJ1_COUPLE</a>"
     },
     {
      "ligne": 12,
-     "html": "(6) \\(a \\in A\\), en remplaçant grâce à \\(\\operatorname{PROJ1}\\left(\\left(a, b\\right)\\right) = a\\)"
+     "html": "(6) \\(a \\in A\\), en remplaçant grâce à \\(\\pi_1\\left(\\left(a, b\\right)\\right) = a\\)"
     },
     {
      "ligne": 13,
      "html": "Donc \\(a \\in A\\)."
     }
+   ],
+   "a_valider": [
+    "COUPLE",
+    "INTER",
+    "PRODUIT",
+    "PROJ1",
+    "PROJ2"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -6810,7 +8040,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Définition de la première projection : proj1(p) = ⋃(⋂p)\nvariable p : ZRM1\naxiome   : PROJ1(p).ZRM1\naxiome   : EGAL(PROJ1(p), UNION(INTER(p)))\n",
+   "source": "titre    Définition de la première projection : proj1(p) = ⋃(⋂p)\nvariable p : ZRM1\nhyp      h : PROJ1(p).ZRM1\nsortie   : EGAL(PROJ1(p), UNION(INTER(p)))\n",
    "latex": [
     {
      "ligne": 2,
@@ -6818,12 +8048,23 @@
     },
     {
      "ligne": 3,
-     "html": "Posons : \\(\\operatorname{PROJ1}\\left(p\\right)\\) est « Ensembles »."
+     "html": "Introduisons la notation \\(\\pi_1\\left(p\\right)\\), un ensemble défini comme suit."
     },
     {
      "ligne": 4,
-     "html": "Posons : \\(\\operatorname{PROJ1}\\left(p\\right) = \\bigcup \\operatorname{INTER}\\left(p\\right)\\)."
+     "html": "Posons : \\(\\pi_1\\left(p\\right) = \\bigcup \\operatorname{INTER}\\left(p\\right)\\)."
     }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "COUP",
+     "role": "sert à définir"
+    }
+   ],
+   "a_valider": [
+    "INTER",
+    "PROJ1"
    ],
    "definitions_utilisees": [
     "INTER"
@@ -6851,7 +8092,7 @@
     },
     {
      "ligne": 4,
-     "html": "(1) \\(\\operatorname{PROJ1}\\left(\\left(a, b\\right)\\right) = \\bigcup \\operatorname{INTER}\\left(\\left(a, b\\right)\\right)\\), d'après <a class='plien' data-p='PROJ1'>PROJ1</a>"
+     "html": "(1) \\(\\pi_1\\left(\\left(a, b\\right)\\right) = \\bigcup \\operatorname{INTER}\\left(\\left(a, b\\right)\\right)\\), d'après <a class='plien' data-p='PROJ1'>PROJ1</a>"
     },
     {
      "ligne": 5,
@@ -6871,12 +8112,17 @@
     },
     {
      "ligne": 9,
-     "html": "(6) \\(\\operatorname{PROJ1}\\left(\\left(a, b\\right)\\right) = a\\), d'après <a class='plien' data-p='EG_TRANS'>EG_TRANS</a> (1, 5)"
+     "html": "(6) \\(\\pi_1\\left(\\left(a, b\\right)\\right) = a\\), d'après <a class='plien' data-p='EG_TRANS'>EG_TRANS</a> (1, 5)"
     },
     {
      "ligne": 10,
-     "html": "Donc \\(\\operatorname{PROJ1}\\left(\\left(a, b\\right)\\right) = a\\)."
+     "html": "Donc \\(\\pi_1\\left(\\left(a, b\\right)\\right) = a\\)."
     }
+   ],
+   "a_valider": [
+    "COUPLE",
+    "INTER",
+    "PROJ1"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -6910,7 +8156,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Définition de la seconde projection : proj2(p) = ⋃{u ∈ ⋃p | u ≠ proj1(p) ou ⋃p = ⋂p}\nvariable p : ZRM1\naxiome   : PROJ2(p).ZRM1\naxiome   : EGAL(PROJ2(p), UNION(SEP(UNION(p), NB, p)))\n",
+   "source": "titre    Définition de la seconde projection : proj2(p) = ⋃{u ∈ ⋃p | u ≠ proj1(p) ou ⋃p = ⋂p}\nvariable p : ZRM1\nhyp      h : PROJ2(p).ZRM1\nsortie   : EGAL(PROJ2(p), UNION(SEP(UNION(p), NB, p)))\n",
    "latex": [
     {
      "ligne": 2,
@@ -6918,12 +8164,22 @@
     },
     {
      "ligne": 3,
-     "html": "Posons : \\(\\operatorname{PROJ2}\\left(p\\right)\\) est « Ensembles »."
+     "html": "Introduisons la notation \\(\\pi_2\\left(p\\right)\\), un ensemble défini comme suit."
     },
     {
      "ligne": 4,
-     "html": "Posons : \\(\\operatorname{PROJ2}\\left(p\\right) = \\bigcup \\operatorname{SEP}\\left(\\bigcup p, NB, p\\right)\\)."
+     "html": "Posons : \\(\\pi_2\\left(p\\right) = \\bigcup \\operatorname{SEP}\\left(\\bigcup p, NB, p\\right)\\)."
     }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "COUP",
+     "role": "sert à définir"
+    }
+   ],
+   "a_valider": [
+    "PROJ2"
    ]
   },
   {
@@ -7967,7 +9223,7 @@
     },
     {
      "ligne": 3,
-     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='C'>Fonctions réelles continues</a>."
+     "html": "Soit \\(n\\) un élément de \\(C\\)."
     },
     {
      "ligne": 4,
@@ -7977,6 +9233,9 @@
      "ligne": 5,
      "html": "Alors \\(S\\left(n\\right) \\in C\\)."
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -7992,7 +9251,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Définition du successeur (von Neumann) : S(x) = x ∪ {x}\nvariable x : ZRM1\naxiome   : SUCC(x).ZRM1\naxiome   : EGAL(SUCC(x), REUNION(x,PAIRE(x,x)))\n",
+   "source": "titre    Définition du successeur (von Neumann) : S(x) = x ∪ {x}\nvariable x : ZRM1\nhyp      h : SUCC(x).ZRM1\nsortie   : EGAL(SUCC(x), REUNION(x,PAIRE(x,x)))\n",
    "latex": [
     {
      "ligne": 2,
@@ -8000,12 +9259,48 @@
     },
     {
      "ligne": 3,
-     "html": "Posons : \\(S\\left(x\\right)\\) est « Ensembles »."
+     "html": "Introduisons la notation \\(S\\left(x\\right)\\), un ensemble défini comme suit."
     },
     {
      "ligne": 4,
      "html": "Posons : \\(S\\left(x\\right) = x \\cup \\{x, x\\}\\)."
     }
+   ],
+   "a_valider": [
+    "SUCC"
+   ]
+  },
+  {
+   "id": "SUCCDE",
+   "titre": "Les x tels que x = S(⋃x) (les successeurs)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Les x tels que x = S(⋃x) (les successeurs)\nvariable x : ZRM1\nhyp      h : x.SUCCDE\nsortie   : EGAL(SUCC(UNION(x)), x)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='SUCCDE'>SUCCDE</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(S\\left(\\bigcup x\\right) = x\\)."
+    }
+   ],
+   "a_valider": [
+    "SUCC",
+    "SUCCDE"
+   ],
+   "definitions_utilisees": [
+    "SUCC"
    ]
   },
   {
@@ -8044,6 +9339,9 @@
      "ligne": 7,
      "html": "Donc \\(x \\in S\\left(x\\right)\\)."
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -8097,6 +9395,9 @@
      "ligne": 9,
      "html": "Donc \\(x\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(S\\left(x\\right)\\right)\\) »."
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -8158,6 +9459,9 @@
      "ligne": 11,
      "html": "Donc \\(m = n\\)."
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -8289,6 +9593,9 @@
      "html": "Donc \\(m\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(n\\right)\\) »."
     }
    ],
+   "a_valider": [
+    "SUCC"
+   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -8352,6 +9659,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -8459,6 +9769,9 @@
      "ligne": 15,
      "html": "Donc \\(\\bigcup \\left(a, b\\right) = \\{a, b\\}\\)."
     }
+   ],
+   "a_valider": [
+    "COUPLE"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -8712,6 +10025,240 @@
    ]
   },
   {
+   "id": "UNION_REUNION",
+   "titre": "⋃(a ∪ b) = ⋃a ∪ ⋃b",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    ⋃(a ∪ b) = ⋃a ∪ ⋃b\nvariable a : ZRM1\nvariable b : ZRM1\nvariable z : UNION(REUNION(a,b))\nvariable y : REUNION(a,b)\nvariable w : y\nvariable u : UNION(a)\nvariable v : UNION(b)\nvariable s : a\nvariable t : s\nvariable r : b\nvariable q : r\netape 1 : y.REUNION(a,b)    par TYPE\nsous-hyp-condition 2 : y.REUNION(a, b)    par TYPE\nsous-hyp  h1 : y.a\netape 3 : w.y    par TYPE\netape 4 : w.UNION(a)    par ZF_UNION_INTRO [3, h1]\netape 5 : y.INCL(UNION(a))    par INCL [4]\netape 6 : UNION(a).INCL(REUNION(UNION(a),UNION(b)))    par REUNION_INCL_G\netape 7 : y.INCL(REUNION(UNION(a),UNION(b)))    par INCL_TRANS [5, 6]\nsous-sortie 200 : y.INCL(REUNION(UNION(a),UNION(b)))    par 7\nsous-hyp  h2 : y.b\netape 8 : w.y    par TYPE\netape 9 : w.UNION(b)    par ZF_UNION_INTRO [8, h2]\netape 10 : y.INCL(UNION(b))    par INCL [9]\netape 11 : UNION(b).INCL(REUNION(UNION(a),UNION(b)))    par REUNION_INCL_D\netape 12 : y.INCL(REUNION(UNION(a),UNION(b)))    par INCL_TRANS [10, 11]\nsous-sortie 200 : y.INCL(REUNION(UNION(a),UNION(b)))    par 12\netape 13 : REUNION(a,b).MAJORE(REUNION(UNION(a),UNION(b)))    par MAJORE [200]\netape 14 : z.UNION(REUNION(a,b))    par TYPE\netape 15 : z.REUNION(UNION(a),UNION(b))    par ZF_UNION_MIN [14, 13]\netape 16 : UNION(REUNION(a,b)).INCL(REUNION(UNION(a),UNION(b)))    par INCL [15]\netape 17 : s.a    par TYPE\netape 18 : t.s    par TYPE\netape 19 : s.REUNION(a,b)    par ZF_REUNION_G [17]\netape 20 : t.UNION(REUNION(a,b))    par ZF_UNION_INTRO [18, 19]\netape 21 : s.INCL(UNION(REUNION(a,b)))    par INCL [20]\netape 22 : a.MAJORE(UNION(REUNION(a,b)))    par MAJORE [21]\netape 23 : u.UNION(a)    par TYPE\netape 24 : u.UNION(REUNION(a,b))    par ZF_UNION_MIN [23, 22]\netape 25 : UNION(a).INCL(UNION(REUNION(a,b)))    par INCL [24]\netape 26 : r.b    par TYPE\netape 27 : q.r    par TYPE\netape 28 : r.REUNION(a,b)    par ZF_REUNION_D [26]\netape 29 : q.UNION(REUNION(a,b))    par ZF_UNION_INTRO [27, 28]\netape 30 : r.INCL(UNION(REUNION(a,b)))    par INCL [29]\netape 31 : b.MAJORE(UNION(REUNION(a,b)))    par MAJORE [30]\netape 32 : v.UNION(b)    par TYPE\netape 33 : v.UNION(REUNION(a,b))    par ZF_UNION_MIN [32, 31]\netape 34 : UNION(b).INCL(UNION(REUNION(a,b)))    par INCL [33]\netape 35 : REUNION(UNION(a),UNION(b)).INCL(UNION(REUNION(a,b)))    par REUNION_MAJ [25, 34]\netape 36 : EGAL(UNION(REUNION(a,b)), REUNION(UNION(a),UNION(b)))    par ZF_EXT [16, 35]\nsortie   : EGAL(UNION(REUNION(a,b)), REUNION(UNION(a),UNION(b)))    par 36\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(UNION(REUNION(a,b))\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(y\\) un élément de \\(REUNION(a,b)\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(w\\) un élément de \\(y\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Soit \\(u\\) un élément de \\(UNION(a)\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Soit \\(v\\) un élément de \\(UNION(b)\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Soit \\(s\\) un élément de \\(a\\)."
+    },
+    {
+     "ligne": 10,
+     "html": "Soit \\(t\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 11,
+     "html": "Soit \\(r\\) un élément de \\(b\\)."
+    },
+    {
+     "ligne": 12,
+     "html": "Soit \\(q\\) un élément de \\(r\\)."
+    },
+    {
+     "ligne": 13,
+     "html": "(1) \\(y \\in a \\cup b\\)"
+    },
+    {
+     "ligne": 14,
+     "html": "(2) \\(y \\in a \\cup b\\); distinguons deux cas"
+    },
+    {
+     "ligne": 15,
+     "html": "Cas : supposons que \\(y \\in a\\)."
+    },
+    {
+     "ligne": 16,
+     "html": "(3) \\(w\\) est « y »"
+    },
+    {
+     "ligne": 17,
+     "html": "(4) \\(w \\in \\bigcup a\\), d'après <a class='plien' data-p='ZF_UNION_INTRO'>ZF_UNION_INTRO</a> (3, h1)"
+    },
+    {
+     "ligne": 18,
+     "html": "(5) \\(y\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup a\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (4)"
+    },
+    {
+     "ligne": 19,
+     "html": "(6) \\(\\bigcup a\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup a \\cup \\bigcup b\\right)\\) », d'après <a class='plien' data-p='REUNION_INCL_G'>REUNION_INCL_G</a>"
+    },
+    {
+     "ligne": 20,
+     "html": "(7) \\(y\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup a \\cup \\bigcup b\\right)\\) », d'après <a class='plien' data-p='INCL_TRANS'>INCL_TRANS</a> (5, 6)"
+    },
+    {
+     "ligne": 21,
+     "html": "Dans ce cas, \\(y\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup a \\cup \\bigcup b\\right)\\) ». (200)"
+    },
+    {
+     "ligne": 22,
+     "html": "Cas : supposons que \\(y \\in b\\)."
+    },
+    {
+     "ligne": 23,
+     "html": "(8) \\(w\\) est « y »"
+    },
+    {
+     "ligne": 24,
+     "html": "(9) \\(w \\in \\bigcup b\\), d'après <a class='plien' data-p='ZF_UNION_INTRO'>ZF_UNION_INTRO</a> (8, h2)"
+    },
+    {
+     "ligne": 25,
+     "html": "(10) \\(y\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup b\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (9)"
+    },
+    {
+     "ligne": 26,
+     "html": "(11) \\(\\bigcup b\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup a \\cup \\bigcup b\\right)\\) », d'après <a class='plien' data-p='REUNION_INCL_D'>REUNION_INCL_D</a>"
+    },
+    {
+     "ligne": 27,
+     "html": "(12) \\(y\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup a \\cup \\bigcup b\\right)\\) », d'après <a class='plien' data-p='INCL_TRANS'>INCL_TRANS</a> (10, 11)"
+    },
+    {
+     "ligne": 28,
+     "html": "Dans ce cas, \\(y\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup a \\cup \\bigcup b\\right)\\) ». (200)"
+    },
+    {
+     "ligne": 29,
+     "html": "(13) \\(a \\cup b\\) est « <a class='plien' data-p='MAJORE'>MAJORE</a> \\(\\left(\\bigcup a \\cup \\bigcup b\\right)\\) », d'après <a class='plien' data-p='MAJORE'>MAJORE</a> (200)"
+    },
+    {
+     "ligne": 30,
+     "html": "(14) \\(z \\in \\bigcup \\left(a \\cup b\\right)\\)"
+    },
+    {
+     "ligne": 31,
+     "html": "(15) \\(z \\in \\bigcup a \\cup \\bigcup b\\), d'après <a class='plien' data-p='ZF_UNION_MIN'>ZF_UNION_MIN</a> (14, 13)"
+    },
+    {
+     "ligne": 32,
+     "html": "(16) \\(\\bigcup \\left(a \\cup b\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup a \\cup \\bigcup b\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (15)"
+    },
+    {
+     "ligne": 33,
+     "html": "(17) \\(s \\in a\\)"
+    },
+    {
+     "ligne": 34,
+     "html": "(18) \\(t\\) est « s »"
+    },
+    {
+     "ligne": 35,
+     "html": "(19) \\(s \\in a \\cup b\\), d'après <a class='plien' data-p='ZF_REUNION_G'>ZF_REUNION_G</a> (17)"
+    },
+    {
+     "ligne": 36,
+     "html": "(20) \\(t \\in \\bigcup \\left(a \\cup b\\right)\\), d'après <a class='plien' data-p='ZF_UNION_INTRO'>ZF_UNION_INTRO</a> (18, 19)"
+    },
+    {
+     "ligne": 37,
+     "html": "(21) \\(s\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup \\left(a \\cup b\\right)\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (20)"
+    },
+    {
+     "ligne": 38,
+     "html": "(22) \\(a\\) est « <a class='plien' data-p='MAJORE'>MAJORE</a> \\(\\left(\\bigcup \\left(a \\cup b\\right)\\right)\\) », d'après <a class='plien' data-p='MAJORE'>MAJORE</a> (21)"
+    },
+    {
+     "ligne": 39,
+     "html": "(23) \\(u \\in \\bigcup a\\)"
+    },
+    {
+     "ligne": 40,
+     "html": "(24) \\(u \\in \\bigcup \\left(a \\cup b\\right)\\), d'après <a class='plien' data-p='ZF_UNION_MIN'>ZF_UNION_MIN</a> (23, 22)"
+    },
+    {
+     "ligne": 41,
+     "html": "(25) \\(\\bigcup a\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup \\left(a \\cup b\\right)\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (24)"
+    },
+    {
+     "ligne": 42,
+     "html": "(26) \\(r \\in b\\)"
+    },
+    {
+     "ligne": 43,
+     "html": "(27) \\(q\\) est « r »"
+    },
+    {
+     "ligne": 44,
+     "html": "(28) \\(r \\in a \\cup b\\), d'après <a class='plien' data-p='ZF_REUNION_D'>ZF_REUNION_D</a> (26)"
+    },
+    {
+     "ligne": 45,
+     "html": "(29) \\(q \\in \\bigcup \\left(a \\cup b\\right)\\), d'après <a class='plien' data-p='ZF_UNION_INTRO'>ZF_UNION_INTRO</a> (27, 28)"
+    },
+    {
+     "ligne": 46,
+     "html": "(30) \\(r\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup \\left(a \\cup b\\right)\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (29)"
+    },
+    {
+     "ligne": 47,
+     "html": "(31) \\(b\\) est « <a class='plien' data-p='MAJORE'>MAJORE</a> \\(\\left(\\bigcup \\left(a \\cup b\\right)\\right)\\) », d'après <a class='plien' data-p='MAJORE'>MAJORE</a> (30)"
+    },
+    {
+     "ligne": 48,
+     "html": "(32) \\(v \\in \\bigcup b\\)"
+    },
+    {
+     "ligne": 49,
+     "html": "(33) \\(v \\in \\bigcup \\left(a \\cup b\\right)\\), d'après <a class='plien' data-p='ZF_UNION_MIN'>ZF_UNION_MIN</a> (32, 31)"
+    },
+    {
+     "ligne": 50,
+     "html": "(34) \\(\\bigcup b\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup \\left(a \\cup b\\right)\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (33)"
+    },
+    {
+     "ligne": 51,
+     "html": "(35) \\(\\bigcup a \\cup \\bigcup b\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup \\left(a \\cup b\\right)\\right)\\) », d'après <a class='plien' data-p='REUNION_MAJ'>REUNION_MAJ</a> (25, 34)"
+    },
+    {
+     "ligne": 52,
+     "html": "(36) \\(\\bigcup \\left(a \\cup b\\right) = \\bigcup a \\cup \\bigcup b\\), d'après <a class='plien' data-p='ZF_EXT'>ZF_EXT</a> (16, 35)"
+    },
+    {
+     "ligne": 53,
+     "html": "Donc \\(\\bigcup \\left(a \\cup b\\right) = \\bigcup a \\cup \\bigcup b\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "INCL",
+    "MAJORE"
+   ],
+   "axiomes": [
+    "ZF_EXT",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G",
+    "ZF_REUNION_MIN",
+    "ZF_UNION_INTRO",
+    "ZF_UNION_MIN"
+   ]
+  },
+  {
    "id": "UNION_SINGLETON",
    "titre": "⋃{a} = a",
    "genre": "theoreme",
@@ -8814,6 +10361,142 @@
     "ZF_PAIRE_MIN",
     "ZF_UNION_INTRO",
     "ZF_UNION_MIN"
+   ]
+  },
+  {
+   "id": "UNION_SUCC",
+   "titre": "Si k ∈ ω alors ⋃S(k) = k (car tout élément de k est inclus dans k)",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Si k ∈ ω alors ⋃S(k) = k (car tout élément de k est inclus dans k)\nvariable k : ZRM1\nvariable z : UNION(k)\nvariable y : k\nhyp      hk : k.OMEGA\netape 1 : y.k    par TYPE\netape 2 : y.INCL(k)    par NAT_TRANSITIF [hk]\netape 3 : k.MAJORE(k)    par MAJORE [2]\netape 4 : z.UNION(k)    par TYPE\netape 5 : z.k    par ZF_UNION_MIN [4, 3]\netape 6 : UNION(k).INCL(k)    par INCL [5]\netape 7 : EGAL(SUCC(k), REUNION(k, PAIRE(k,k)))    par SUCC\netape 8 : EGAL(UNION(REUNION(k, PAIRE(k,k))), REUNION(UNION(k), UNION(PAIRE(k,k))))    par UNION_REUNION\netape 9 : EGAL(UNION(PAIRE(k,k)), REUNION(k,k))    par UNION_PAIRE\netape 10 : EGAL(REUNION(k,k), k)    par REUNION_IDEM\netape 11 : EGAL(UNION(PAIRE(k,k)), k)    par EG_TRANS [9, 10]\netape 12 : EGAL(UNION(REUNION(k, PAIRE(k,k))), REUNION(UNION(k), k))    par SUBST [11, 8]\netape 13 : EGAL(UNION(SUCC(k)), REUNION(UNION(k), k))    par SUBST [7, 12]\netape 14 : k.INCL(k)    par INCL_REFL\netape 15 : REUNION(UNION(k), k).INCL(k)    par REUNION_MAJ [6, 14]\netape 16 : UNION(SUCC(k)).INCL(k)    par SUBST [13, 15]\netape 17 : k.INCL(REUNION(UNION(k), k))    par REUNION_INCL_D\netape 18 : k.INCL(UNION(SUCC(k)))    par SUBST [13, 17]\netape 19 : EGAL(UNION(SUCC(k)), k)    par ZF_EXT [16, 18]\nsortie   : EGAL(UNION(SUCC(k)), k)    par 19\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(k\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(z\\) un élément de \\(UNION(k)\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(y\\) un élément de \\(k\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(k \\in \\omega\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "(1) \\(y \\in k\\)"
+    },
+    {
+     "ligne": 7,
+     "html": "(2) \\(y\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(k\\right)\\) », d'après <a class='plien' data-p='NAT_TRANSITIF'>NAT_TRANSITIF</a> (hk)"
+    },
+    {
+     "ligne": 8,
+     "html": "(3) \\(k\\) est « <a class='plien' data-p='MAJORE'>MAJORE</a> \\(\\left(k\\right)\\) », d'après <a class='plien' data-p='MAJORE'>MAJORE</a> (2)"
+    },
+    {
+     "ligne": 9,
+     "html": "(4) \\(z \\in \\bigcup k\\)"
+    },
+    {
+     "ligne": 10,
+     "html": "(5) \\(z \\in k\\), d'après <a class='plien' data-p='ZF_UNION_MIN'>ZF_UNION_MIN</a> (4, 3)"
+    },
+    {
+     "ligne": 11,
+     "html": "(6) \\(\\bigcup k\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(k\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (5)"
+    },
+    {
+     "ligne": 12,
+     "html": "(7) \\(S\\left(k\\right) = k \\cup \\{k, k\\}\\), d'après <a class='plien' data-p='SUCC'>SUCC</a>"
+    },
+    {
+     "ligne": 13,
+     "html": "(8) \\(\\bigcup \\left(k \\cup \\{k, k\\}\\right) = \\bigcup k \\cup \\bigcup \\{k, k\\}\\), d'après <a class='plien' data-p='UNION_REUNION'>UNION_REUNION</a>"
+    },
+    {
+     "ligne": 14,
+     "html": "(9) \\(\\bigcup \\{k, k\\} = k \\cup k\\), d'après <a class='plien' data-p='UNION_PAIRE'>UNION_PAIRE</a>"
+    },
+    {
+     "ligne": 15,
+     "html": "(10) \\(k \\cup k = k\\), d'après <a class='plien' data-p='REUNION_IDEM'>REUNION_IDEM</a>"
+    },
+    {
+     "ligne": 16,
+     "html": "(11) \\(\\bigcup \\{k, k\\} = k\\), d'après <a class='plien' data-p='EG_TRANS'>EG_TRANS</a> (9, 10)"
+    },
+    {
+     "ligne": 17,
+     "html": "(12) \\(\\bigcup \\left(k \\cup \\{k, k\\}\\right) = \\bigcup k \\cup k\\), en remplaçant grâce à \\(\\bigcup \\{k, k\\} = k\\)"
+    },
+    {
+     "ligne": 18,
+     "html": "(13) \\(\\bigcup S\\left(k\\right) = \\bigcup k \\cup k\\), en remplaçant grâce à \\(S\\left(k\\right) = k \\cup \\{k, k\\}\\)"
+    },
+    {
+     "ligne": 19,
+     "html": "(14) \\(k\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(k\\right)\\) », d'après <a class='plien' data-p='INCL_REFL'>INCL_REFL</a>"
+    },
+    {
+     "ligne": 20,
+     "html": "(15) \\(\\bigcup k \\cup k\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(k\\right)\\) », d'après <a class='plien' data-p='REUNION_MAJ'>REUNION_MAJ</a> (6, 14)"
+    },
+    {
+     "ligne": 21,
+     "html": "(16) \\(\\bigcup S\\left(k\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(k\\right)\\) », en remplaçant grâce à \\(\\bigcup S\\left(k\\right) = \\bigcup k \\cup k\\)"
+    },
+    {
+     "ligne": 22,
+     "html": "(17) \\(k\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup k \\cup k\\right)\\) », d'après <a class='plien' data-p='REUNION_INCL_D'>REUNION_INCL_D</a>"
+    },
+    {
+     "ligne": 23,
+     "html": "(18) \\(k\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup S\\left(k\\right)\\right)\\) », en remplaçant grâce à \\(\\bigcup S\\left(k\\right) = \\bigcup k \\cup k\\)"
+    },
+    {
+     "ligne": 24,
+     "html": "(19) \\(\\bigcup S\\left(k\\right) = k\\), d'après <a class='plien' data-p='ZF_EXT'>ZF_EXT</a> (16, 18)"
+    },
+    {
+     "ligne": 25,
+     "html": "Donc \\(\\bigcup S\\left(k\\right) = k\\)."
+    }
+   ],
+   "a_valider": [
+    "SUCC"
+   ],
+   "definitions_utilisees": [
+    "INCL",
+    "MAJORE",
+    "STABLE",
+    "SUCC",
+    "TRANS"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "ZF_EXT",
+    "ZF_INFINI",
+    "ZF_INFINI_REC",
+    "ZF_INFINI_SUCC",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_PARTIES_ELIM",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G",
+    "ZF_REUNION_MIN",
+    "ZF_UNION_INTRO",
+    "ZF_UNION_MIN",
+    "ZF_VIDE_MIN"
    ]
   },
   {
@@ -9135,6 +10818,9 @@
      "id": "NATL",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -9700,6 +11386,9 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"

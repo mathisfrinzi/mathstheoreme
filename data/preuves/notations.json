@@ -1,6 +1,6 @@
 {
  "meta": {
-  "description": "Notations LaTeX des symboles déclarés par les axiomes (#1, #2 = arguments) et liens vers le graphe (`graphe` : nœuds et exemples que le symbole désigne). Présentation seulement : le vérificateur ne lit pas ce fichier. SUCC appliqué n fois à VIDE s'affiche n (entiers de von Neumann)."
+  "description": "Notations LaTeX des symboles déclarés par les axiomes (#1, #2 = arguments) et liens vers le graphe (`graphe` : nœuds et exemples que le symbole désigne). Présentation seulement : le vérificateur ne lit pas ce fichier. SUCC appliqué n fois à VIDE s'affiche n (entiers de von Neumann). `notions` : notation des notions définies (#0 = le sujet, #1… = paramètres), pour l'affichage."
  },
  "symboles": {
   "VIDE": {
@@ -58,6 +58,29 @@
   },
   "UNION": {
    "latex": "\\bigcup #1"
+  },
+  "PROJ1": {
+   "latex": "\\pi_1\\left(#1\\right)"
+  },
+  "PROJ2": {
+   "latex": "\\pi_2\\left(#1\\right)"
+  }
+ },
+ "notions": {
+  "INCL": {
+   "latex": "#0 \\subseteq #1"
+  },
+  "STABLE": {
+   "latex": "#0 \\text{ stable par } S"
+  },
+  "MAJORE": {
+   "latex": "\\forall y \\in #0,\\ y \\subseteq #1"
+  },
+  "TRANS": {
+   "latex": "#0 \\text{ transitif}"
+  },
+  "ORDRE": {
+   "latex": "#0 \\le #1"
   }
  }
 }

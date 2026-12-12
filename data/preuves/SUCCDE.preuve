@@ -1,0 +1,4 @@
+titre    Les x tels que x = S(⋃x) (les successeurs)
+variable x : ZRM1
+hyp      h : x.SUCCDE
+sortie   : EGAL(SUCC(UNION(x)), x)

@@ -1,5 +1,5 @@
 titre    Définition du produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p est un couple d'un élément de A et d'un élément de B}
 variable A : ZRM1
 variable B : ZRM1
-axiome   : PRODUIT(A,B).ZRM1
-axiome   : EGAL(PRODUIT(A,B), SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B))
+hyp      h : PRODUIT(A,B).ZRM1
+sortie   : EGAL(PRODUIT(A,B), SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B))

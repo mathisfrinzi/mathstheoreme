@@ -1,5 +1,5 @@
 titre    Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}
 variable a : ZRM1
 variable b : ZRM1
-axiome   : COUPLE(a,b).ZRM1
-axiome   : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a), PAIRE(a,b)))
+hyp      h : COUPLE(a,b).ZRM1
+sortie   : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a), PAIRE(a,b)))

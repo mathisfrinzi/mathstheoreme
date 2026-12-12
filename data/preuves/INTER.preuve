@@ -1,4 +1,4 @@
 titre    Définition de l'intersection : ⋂X = {z ∈ ⋃X | z ∈ y pour tout y ∈ X}
 variable X : ZRM1
-axiome   : INTER(X).ZRM1
-axiome   : EGAL(INTER(X), SEP(UNION(X), DANSX, X))
+hyp      h : INTER(X).ZRM1
+sortie   : EGAL(INTER(X), SEP(UNION(X), DANSX, X))

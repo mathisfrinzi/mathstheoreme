@@ -1,0 +1,53 @@
+titre    ⋃(a ∪ b) = ⋃a ∪ ⋃b
+variable a : ZRM1
+variable b : ZRM1
+variable z : UNION(REUNION(a,b))
+variable y : REUNION(a,b)
+variable w : y
+variable u : UNION(a)
+variable v : UNION(b)
+variable s : a
+variable t : s
+variable r : b
+variable q : r
+etape 1 : y.REUNION(a,b)    par TYPE
+sous-hyp-condition 2 : y.REUNION(a, b)    par TYPE
+sous-hyp  h1 : y.a
+etape 3 : w.y    par TYPE
+etape 4 : w.UNION(a)    par ZF_UNION_INTRO [3, h1]
+etape 5 : y.INCL(UNION(a))    par INCL [4]
+etape 6 : UNION(a).INCL(REUNION(UNION(a),UNION(b)))    par REUNION_INCL_G
+etape 7 : y.INCL(REUNION(UNION(a),UNION(b)))    par INCL_TRANS [5, 6]
+sous-sortie 200 : y.INCL(REUNION(UNION(a),UNION(b)))    par 7
+sous-hyp  h2 : y.b
+etape 8 : w.y    par TYPE
+etape 9 : w.UNION(b)    par ZF_UNION_INTRO [8, h2]
+etape 10 : y.INCL(UNION(b))    par INCL [9]
+etape 11 : UNION(b).INCL(REUNION(UNION(a),UNION(b)))    par REUNION_INCL_D
+etape 12 : y.INCL(REUNION(UNION(a),UNION(b)))    par INCL_TRANS [10, 11]
+sous-sortie 200 : y.INCL(REUNION(UNION(a),UNION(b)))    par 12
+etape 13 : REUNION(a,b).MAJORE(REUNION(UNION(a),UNION(b)))    par MAJORE [200]
+etape 14 : z.UNION(REUNION(a,b))    par TYPE
+etape 15 : z.REUNION(UNION(a),UNION(b))    par ZF_UNION_MIN [14, 13]
+etape 16 : UNION(REUNION(a,b)).INCL(REUNION(UNION(a),UNION(b)))    par INCL [15]
+etape 17 : s.a    par TYPE
+etape 18 : t.s    par TYPE
+etape 19 : s.REUNION(a,b)    par ZF_REUNION_G [17]
+etape 20 : t.UNION(REUNION(a,b))    par ZF_UNION_INTRO [18, 19]
+etape 21 : s.INCL(UNION(REUNION(a,b)))    par INCL [20]
+etape 22 : a.MAJORE(UNION(REUNION(a,b)))    par MAJORE [21]
+etape 23 : u.UNION(a)    par TYPE
+etape 24 : u.UNION(REUNION(a,b))    par ZF_UNION_MIN [23, 22]
+etape 25 : UNION(a).INCL(UNION(REUNION(a,b)))    par INCL [24]
+etape 26 : r.b    par TYPE
+etape 27 : q.r    par TYPE
+etape 28 : r.REUNION(a,b)    par ZF_REUNION_D [26]
+etape 29 : q.UNION(REUNION(a,b))    par ZF_UNION_INTRO [27, 28]
+etape 30 : r.INCL(UNION(REUNION(a,b)))    par INCL [29]
+etape 31 : b.MAJORE(UNION(REUNION(a,b)))    par MAJORE [30]
+etape 32 : v.UNION(b)    par TYPE
+etape 33 : v.UNION(REUNION(a,b))    par ZF_UNION_MIN [32, 31]
+etape 34 : UNION(b).INCL(UNION(REUNION(a,b)))    par INCL [33]
+etape 35 : REUNION(UNION(a),UNION(b)).INCL(UNION(REUNION(a,b)))    par REUNION_MAJ [25, 34]
+etape 36 : EGAL(UNION(REUNION(a,b)), REUNION(UNION(a),UNION(b)))    par ZF_EXT [16, 35]
+sortie   : EGAL(UNION(REUNION(a,b)), REUNION(UNION(a),UNION(b)))    par 36

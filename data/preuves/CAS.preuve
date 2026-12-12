@@ -1,0 +1,4 @@
+titre    Les n tels que n ∈ {∅} ∪ {x ∈ ω | x successeur} (n est ∅ ou un successeur)
+variable n : ZRM1
+hyp      h : n.CAS
+sortie   : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(n)

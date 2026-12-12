@@ -67,6 +67,7 @@
   var GENRE_LAB = { theoreme: "théorème", definition: "définition", axiome: "axiome" };
   var GENRE_LONG = { theoreme: "théorème", definition: "définition (pose une notion, ne démontre rien)", axiome: "axiome (admis, non démontré)" };
   var GENRE_CLS = { theoreme: "", definition: "def", axiome: "auto" };
+  var ROLE_LAB = { "définit": "Définit le nœud", "sert à définir": "Sert à définir le nœud", "contient": "Ses valeurs sont dans", "énonce": "Énonce une propriété de", "déclare": "Déclare" };
   function genreDe(p) { return GENRE_LAB[p.genre] ? p.genre : "theoreme"; }
   function etatBadge(p, court) {
     if (!p.verifiee) { return "<span class='badge ko'>" + (court ? "erreur" : "rejeté par verifier_preuve.py") + "</span>"; }
@@ -84,8 +85,15 @@
     h.push("<h2>" + esc(p.id) + " — " + esc(p.titre) + "</h2><div><span class='badge " + GENRE_CLS[genreDe(p)] + "'>" + GENRE_LONG[genreDe(p)] + "</span>" + etatBadge(p, false) + "</div>");
     if ((p.aretes_def || []).length) {
       h.push("<div class='parete'>" + p.aretes_def.map(function (id) { var e = edges[id]; return e ? "<button type='button' class='voirarete' data-arete='" + esc(id) + "'>Arête de définition : " + esc(labelArete(e)) + "</button>" : ""; }).join(" ") + "</div>");
-    } else if (genreDe(p) === "definition") {
-      h.push("<div class='parete'><span class='badge'>notion qui n'est pas (encore) un nœud du graphe</span></div>");
+    }
+    var liens = (p.graphe || []).filter(function (g) { return g.role !== "définit" || !(p.aretes_def || []).length; });
+    if (liens.length) {
+      h.push("<div class='parete'>" + liens.map(function (g) {
+        var lab = g.type === "noeud" ? ((typeof nodeById === "function" && nodeById(g.id)) || { label: g.id }).label : g.id;
+        return "<button type='button' class='voirnoeud' data-t='" + esc(g.type) + "' data-n='" + esc(g.id) + "'>" + esc(ROLE_LAB[g.role] || g.role) + " : " + esc(lab) + "</button>";
+      }).join(" ") + "</div>");
+    } else if (genreDe(p) === "definition" && !(p.aretes_def || []).length) {
+      h.push("<div class='parete'><span class='badge'>aucun nœud du graphe n'utilise encore cette définition</span></div>");
     }
     if (p.a_valider && p.a_valider.length) { h.push("<div><span class='badge ko'>à relire et valider (python valider.py) : " + p.a_valider.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
     if (p.definitions_utilisees && p.definitions_utilisees.length) { h.push("<div><span class='badge'>repose sur les définitions : " + p.definitions_utilisees.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
@@ -107,6 +115,9 @@
     mathifyEl(el);
     Array.prototype.forEach.call(el.querySelectorAll(".voirarete"), function (b) {
       b.addEventListener("click", function () { aller("graphe"); if (window.goToEdge) { window.goToEdge(b.getAttribute("data-arete")); } });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll(".voirnoeud"), function (b) {
+      b.addEventListener("click", function () { aller("graphe"); if (window.goToNode) { window.goToNode(b.getAttribute("data-n")); } });
     });
     var bv = document.getElementById("pvoir");
     if (bv) { bv.addEventListener("click", function () { aller("graphe"); var e = edges[p.arete]; if (window.goToEdge) { window.goToEdge(e.id); } else if (window.goToNode) { window.goToNode(e.from); showPanel(edgeHtml(e)); } }); }

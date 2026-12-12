@@ -1,0 +1,4 @@
+titre    Couples : z est un couple si z = (proj1(z), proj2(z)), c'est-à-dire s'il existe x, y avec z = (x, y)
+variable z : ZRM1
+hyp      h : z.COUP
+sortie   : EGAL(z, COUPLE(PROJ1(z), PROJ2(z)))

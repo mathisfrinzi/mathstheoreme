@@ -1,0 +1,25 @@
+titre    Si k ∈ ω alors ⋃S(k) = k (car tout élément de k est inclus dans k)
+variable k : ZRM1
+variable z : UNION(k)
+variable y : k
+hyp      hk : k.OMEGA
+etape 1 : y.k    par TYPE
+etape 2 : y.INCL(k)    par NAT_TRANSITIF [hk]
+etape 3 : k.MAJORE(k)    par MAJORE [2]
+etape 4 : z.UNION(k)    par TYPE
+etape 5 : z.k    par ZF_UNION_MIN [4, 3]
+etape 6 : UNION(k).INCL(k)    par INCL [5]
+etape 7 : EGAL(SUCC(k), REUNION(k, PAIRE(k,k)))    par SUCC
+etape 8 : EGAL(UNION(REUNION(k, PAIRE(k,k))), REUNION(UNION(k), UNION(PAIRE(k,k))))    par UNION_REUNION
+etape 9 : EGAL(UNION(PAIRE(k,k)), REUNION(k,k))    par UNION_PAIRE
+etape 10 : EGAL(REUNION(k,k), k)    par REUNION_IDEM
+etape 11 : EGAL(UNION(PAIRE(k,k)), k)    par EG_TRANS [9, 10]
+etape 12 : EGAL(UNION(REUNION(k, PAIRE(k,k))), REUNION(UNION(k), k))    par SUBST [11, 8]
+etape 13 : EGAL(UNION(SUCC(k)), REUNION(UNION(k), k))    par SUBST [7, 12]
+etape 14 : k.INCL(k)    par INCL_REFL
+etape 15 : REUNION(UNION(k), k).INCL(k)    par REUNION_MAJ [6, 14]
+etape 16 : UNION(SUCC(k)).INCL(k)    par SUBST [13, 15]
+etape 17 : k.INCL(REUNION(UNION(k), k))    par REUNION_INCL_D
+etape 18 : k.INCL(UNION(SUCC(k)))    par SUBST [13, 17]
+etape 19 : EGAL(UNION(SUCC(k)), k)    par ZF_EXT [16, 18]
+sortie   : EGAL(UNION(SUCC(k)), k)    par 19

@@ -1,4 +1,4 @@
 titre    Définition de la seconde projection : proj2(p) = ⋃{u ∈ ⋃p | u ≠ proj1(p) ou ⋃p = ⋂p}
 variable p : ZRM1
-axiome   : PROJ2(p).ZRM1
-axiome   : EGAL(PROJ2(p), UNION(SEP(UNION(p), NB, p)))
+hyp      h : PROJ2(p).ZRM1
+sortie   : EGAL(PROJ2(p), UNION(SEP(UNION(p), NB, p)))

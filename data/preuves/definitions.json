@@ -14,6 +14,7 @@
     "a"
    ],
    "formules_latex": [],
+   "latex_complet": "a \\in u",
    "appartenances": [
     "\\(a \\in u\\)"
    ]
@@ -30,6 +31,7 @@
     "F"
    ],
    "formules_latex": [],
+   "latex_complet": "\\forall x \\in E,\\ f\\left(x\\right) \\in F",
    "appartenances": [
     "\\(f\\left(x\\right) \\in F\\)"
    ]
@@ -48,7 +50,22 @@
    "formules_latex": [
     "\\left(a + b\\right) + c = a + \\left(b + c\\right)"
    ],
+   "latex_complet": "\\left(a + b\\right) + c = a + \\left(b + c\\right)",
    "appartenances": []
+  },
+  "CAS": {
+   "fichier": "CAS.preuve",
+   "titre": "Les n tels que n ∈ {∅} ∪ {x ∈ ω | x successeur} (n est ∅ ou un successeur)",
+   "nom": "CAS",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right) \\in \\mathrm{ADE}\\left(n\\right)",
+   "appartenances": [
+    "\\(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\) est « ADE \\(\\left(n\\right)\\) »"
+   ]
   },
   "COMM": {
    "fichier": "COMM.preuve",
@@ -63,6 +80,21 @@
    "formules_latex": [
     "a + c = c + a"
    ],
+   "latex_complet": "a + c = c + a",
+   "appartenances": []
+  },
+  "COUP": {
+   "fichier": "COUP.preuve",
+   "titre": "Couples : z est un couple si z = (proj1(z), proj2(z)), c'est-à-dire s'il existe x, y avec z = (x, y)",
+   "nom": "Couples",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "z",
+   "parametres": [],
+   "formules_latex": [
+    "z = \\left(\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right)"
+   ],
+   "latex_complet": "z = \\left(\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right)",
    "appartenances": []
   },
   "DANSX": {
@@ -76,6 +108,7 @@
     "X"
    ],
    "formules_latex": [],
+   "latex_complet": "\\forall y \\in X,\\ y \\in \\mathrm{ADE}\\left(z\\right)",
    "appartenances": [
     "\\(y\\) est « ADE \\(\\left(z\\right)\\) »"
    ]
@@ -93,6 +126,7 @@
    "formules_latex": [
     "y = a"
    ],
+   "latex_complet": "y = a",
    "appartenances": []
   },
   "EQINT": {
@@ -108,6 +142,7 @@
    "formules_latex": [
     "\\bigcup p = \\operatorname{INTER}\\left(p\\right)"
    ],
+   "latex_complet": "\\bigcup p = \\operatorname{INTER}\\left(p\\right)",
    "appartenances": []
   },
   "ESCOU": {
@@ -122,11 +157,12 @@
     "B"
    ],
    "formules_latex": [
-    "p = \\left(\\operatorname{PROJ1}\\left(p\\right), \\operatorname{PROJ2}\\left(p\\right)\\right)"
+    "p = \\left(\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right)"
    ],
+   "latex_complet": "\\pi_1\\left(p\\right) \\in A,\\ \\pi_2\\left(p\\right) \\in B,\\ p = \\left(\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right)",
    "appartenances": [
-    "\\(\\operatorname{PROJ1}\\left(p\\right) \\in A\\)",
-    "\\(\\operatorname{PROJ2}\\left(p\\right) \\in B\\)"
+    "\\(\\pi_1\\left(p\\right) \\in A\\)",
+    "\\(\\pi_2\\left(p\\right) \\in B\\)"
    ]
   },
   "EXD:2": {
@@ -140,6 +176,7 @@
    "formules_latex": [
     "x \\cdot x = e"
    ],
+   "latex_complet": "\\forall x,\\ x \\cdot x = e",
    "appartenances": []
   },
   "INCL": {
@@ -153,6 +190,7 @@
     "B"
    ],
    "formules_latex": [],
+   "latex_complet": "\\forall z \\in A,\\ z \\in B",
    "appartenances": [
     "\\(z \\in B\\)"
    ]
@@ -169,6 +207,7 @@
     "a^{-1} \\cdot a = e",
     "a \\cdot a^{-1} = e"
    ],
+   "latex_complet": "\\forall a,\\ a^{-1} \\cdot a = e,\\ a \\cdot a^{-1} = e",
    "appartenances": [
     "\\(x \\mapsto x^{-1}\\) est « Applications \\(\\left(s, s\\right)\\) »"
    ]
@@ -184,6 +223,7 @@
     "X"
    ],
    "formules_latex": [],
+   "latex_complet": "",
    "appartenances": [
     "\\(x \\in X\\)"
    ]
@@ -199,6 +239,7 @@
     "X"
    ],
    "formules_latex": [],
+   "latex_complet": "",
    "appartenances": [
     "\\(f\\) est « Applications \\(\\left(X \\times X, X\\right)\\) »"
    ]
@@ -214,6 +255,7 @@
     "C"
    ],
    "formules_latex": [],
+   "latex_complet": "\\forall y \\in X,\\ y \\subseteq C",
    "appartenances": [
     "\\(y\\) est « INCL \\(\\left(C\\right)\\) »"
    ]
@@ -229,6 +271,7 @@
     "m"
    ],
    "formules_latex": [],
+   "latex_complet": "m \\subseteq m + c",
    "appartenances": [
     "\\(m\\) est « INCL \\(\\left(m + c\\right)\\) »"
    ]
@@ -246,6 +289,7 @@
    "formules_latex": [
     "\\operatorname{SEP}\\left(\\{a, a\\}, EGALA, u\\right) = \\varnothing"
    ],
+   "latex_complet": "\\operatorname{SEP}\\left(\\{a, a\\}, EGALA, u\\right) = \\varnothing",
    "appartenances": []
   },
   "NB": {
@@ -261,6 +305,7 @@
    "formules_latex": [
     "\\operatorname{SEP}\\left(\\{u, u\\}, W, u, p\\right) = \\varnothing"
    ],
+   "latex_complet": "\\operatorname{SEP}\\left(\\{u, u\\}, W, u, p\\right) = \\varnothing",
    "appartenances": []
   },
   "NE": {
@@ -276,6 +321,7 @@
    "formules_latex": [
     "\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing"
    ],
+   "latex_complet": "\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing",
    "appartenances": []
   },
   "NEUT": {
@@ -290,6 +336,7 @@
     "e \\cdot a = a",
     "a \\cdot e = a"
    ],
+   "latex_complet": "\\forall a,\\ e \\cdot a = a,\\ a \\cdot e = a",
    "appartenances": [
     "\\(e \\in s\\)"
    ]
@@ -305,6 +352,7 @@
     "n"
    ],
    "formules_latex": [],
+   "latex_complet": "\\forall z \\in m,\\ z \\in n",
    "appartenances": [
     "\\(z \\in n\\)"
    ]
@@ -320,6 +368,7 @@
     "a"
    ],
    "formules_latex": [],
+   "latex_complet": "a + c \\in \\omega",
    "appartenances": [
     "\\(a + c \\in \\omega\\)"
    ]
@@ -335,6 +384,7 @@
    "formules_latex": [
     "\\left(a \\cdot b\\right) \\cdot c = a \\cdot \\left(b \\cdot c\\right)"
    ],
+   "latex_complet": "\\forall a, b, c,\\ \\left(a \\cdot b\\right) \\cdot c = a \\cdot \\left(b \\cdot c\\right)",
    "appartenances": []
   },
   "RCO": {
@@ -348,6 +398,7 @@
    "formules_latex": [
     "a \\cdot b = b \\cdot a"
    ],
+   "latex_complet": "\\forall a, b,\\ a \\cdot b = b \\cdot a",
    "appartenances": []
   },
   "STABLE": {
@@ -359,9 +410,24 @@
    "sujet": "C",
    "parametres": [],
    "formules_latex": [],
+   "latex_complet": "\\forall n \\in C,\\ S\\left(n\\right) \\in C",
    "appartenances": [
     "\\(S\\left(n\\right) \\in C\\)"
    ]
+  },
+  "SUCCDE": {
+   "fichier": "SUCCDE.preuve",
+   "titre": "Les x tels que x = S(⋃x) (les successeurs)",
+   "nom": "SUCCDE",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "S\\left(\\bigcup x\\right) = x"
+   ],
+   "latex_complet": "S\\left(\\bigcup x\\right) = x",
+   "appartenances": []
   },
   "TRANS": {
    "fichier": "TRANS.preuve",
@@ -372,6 +438,7 @@
    "sujet": "n",
    "parametres": [],
    "formules_latex": [],
+   "latex_complet": "\\forall m \\in n,\\ m \\subseteq n",
    "appartenances": [
     "\\(m\\) est « INCL \\(\\left(n\\right)\\) »"
    ]
@@ -391,6 +458,7 @@
     "x = u",
     "\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing"
    ],
+   "latex_complet": "x = u,\\ \\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing",
    "appartenances": [
     "\\(x \\in \\operatorname{SEP}\\left(\\bigcup p, DANSX, p\\right)\\)"
    ]
@@ -406,6 +474,7 @@
    "formules_latex": [
     "\\varnothing + c = c"
    ],
+   "latex_complet": "\\varnothing + c = c",
    "appartenances": []
   },
   "ZSG": {
@@ -421,6 +490,7 @@
    "formules_latex": [
     "S\\left(a\\right) + c = S\\left(a + c\\right)"
    ],
+   "latex_complet": "S\\left(a\\right) + c = S\\left(a + c\\right)",
    "appartenances": []
   }
  }

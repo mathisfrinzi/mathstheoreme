@@ -1,0 +1,31 @@
+titre    Tout n ∈ ω est ∅ ou un successeur : ω ⊆ {∅} ∪ {x ∈ ω | x = S(⋃x)} (récurrence)
+variable k : SEP(OMEGA, CAS)
+variable n : SEP(OMEGA, CAS)
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : VIDE.PAIRE(VIDE,VIDE)    par ZF_PAIRE
+etape 3 : VIDE.REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE))    par ZF_REUNION_G [2]
+etape 4 : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(VIDE)    par ADE [3]
+etape 5 : VIDE.CAS    par CAS [4]
+etape 6 : VIDE.SEP(OMEGA, CAS)    par SEP [1, 5]
+etape 7 : k.SEP(OMEGA, CAS)    par TYPE
+etape 8 : k.CAS    par SEP [7]
+etape 9 : k.OMEGA    par SEP [7]
+etape 10 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [9]
+etape 11 : EGAL(UNION(SUCC(k)), k)    par UNION_SUCC [9]
+etape 12 : EGAL(SUCC(UNION(SUCC(k))), SUCC(UNION(SUCC(k))))    par LOG_REFL
+etape 13 : EGAL(SUCC(UNION(SUCC(k))), SUCC(k))    par SUBST [11, 12]
+etape 14 : SUCC(k).SUCCDE    par SUCCDE [13]
+etape 15 : SUCC(k).SEP(OMEGA, SUCCDE)    par SEP [10, 14]
+etape 16 : SUCC(k).REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE))    par ZF_REUNION_D [15]
+etape 17 : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(SUCC(k))    par ADE [16]
+etape 18 : SUCC(k).CAS    par CAS [17]
+etape 19 : SUCC(k).SEP(OMEGA, CAS)    par SEP [10, 18]
+etape 20 : SEP(OMEGA, CAS).STABLE    par STABLE [19]
+etape 21 : OMEGA.INCL(SEP(OMEGA, CAS))    par ZF_INFINI_REC [6, 20]
+etape 22 : n.SEP(OMEGA, CAS)    par TYPE
+etape 23 : n.CAS    par SEP [22]
+etape 24 : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(n)    par CAS [23]
+etape 25 : n.REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE))    par ADE [24]
+etape 26 : SEP(OMEGA, CAS).INCL(REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)))    par INCL [25]
+etape 27 : OMEGA.INCL(REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)))    par INCL_TRANS [21, 26]
+sortie   : OMEGA.INCL(REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)))    par 27
