@@ -56,7 +56,7 @@
     },
     {
      "ligne": 9,
-     "html": "(2) \\(b^{-1} \\cdot a^{-1} = a^{-1} \\cdot b^{-1}\\), par définition de « <a class='plien' data-p='RCO'>RCO</a> »"
+     "html": "(2) \\(b^{-1} \\cdot a^{-1} = a^{-1} \\cdot b^{-1}\\), par définition de « <a class='plien' data-p='RCO'>commutative</a> »"
     },
     {
      "ligne": 10,
@@ -70,15 +70,6 @@
      "ligne": 12,
      "html": "Donc \\(a^{-1} \\cdot b^{-1} = \\left(a \\cdot b\\right)^{-1}\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "LOG_REFL",
-    "NEUT",
-    "RAS",
-    "RCO"
    ],
    "definitions_utilisees": [
     "APP",
@@ -120,9 +111,6 @@
      "ligne": 5,
      "html": "Alors \\(a \\in u\\)."
     }
-   ],
-   "a_valider": [
-    "ADE"
    ]
   },
   {
@@ -169,8 +157,8 @@
      "role": "définit"
     }
    ],
-   "a_valider": [
-    "APP"
+   "aretes_def": [
+    "e493"
    ]
   },
   {
@@ -217,9 +205,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ASSOC3"
    ]
   },
   {
@@ -244,7 +229,7 @@
     },
     {
      "ligne": 4,
-     "html": "Supposons que \\(c\\) est « <a class='plien' data-p='COMM'>COMM</a> \\(\\left(a\\right)\\) »."
+     "html": "Supposons que \\(c\\) est « <a class='plien' data-p='COMM'>Séries commutativement convergentes</a> \\(\\left(a\\right)\\) »."
     },
     {
      "ligne": 5,
@@ -252,6 +237,11 @@
     }
    ],
    "graphe": [
+    {
+     "type": "noeud",
+     "id": "COMM",
+     "role": "définit"
+    },
     {
      "type": "exemple",
      "id": "NAT_PLUS",
@@ -263,8 +253,9 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "COMM"
+   "aretes_def": [
+    "e708",
+    "g:COMM>SERI"
    ]
   },
   {
@@ -295,9 +286,6 @@
      "ligne": 5,
      "html": "Posons : \\(\\left(a, b\\right) = \\{\\{a, a\\}, \\{a, b\\}\\}\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE"
    ]
   },
   {
@@ -381,14 +369,6 @@
      "html": "Donc \\(\\left(a, b\\right) \\in \\mathcal{P}\\left(\\mathcal{P}\\left(A \\cup B\\right)\\right)\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "INCL",
-    "ZF_PAIRE_MIN",
-    "ZF_PARTIES_INTRO",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "INCL"
@@ -437,10 +417,6 @@
      "html": "Donc \\(\\{a, a\\} \\in \\left(a, b\\right)\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "ZF_PAIRE"
-   ],
    "definitions_utilisees": [
     "COUPLE"
    ],
@@ -484,10 +460,6 @@
      "ligne": 7,
      "html": "Donc \\(\\{a, b\\} \\in \\left(a, b\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE",
-    "ZF_PAIRE"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -637,14 +609,6 @@
      "html": "Donc \\(a = c\\)."
     }
    ],
-   "a_valider": [
-    "ADE",
-    "COUPLE",
-    "EGALA",
-    "LOG_REFL",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -661,7 +625,7 @@
    "titre": "Un groupe d'exposant 2 est abélien",
    "genre": "theoreme",
    "dans": "CYL1#EXD:2",
-   "dans_label": "Groupes d'exposant divisant 2",
+   "dans_label": "Groupes, d'exposant divisant n (entier n = 2)",
    "statut": "redigee",
    "auteur": "preuve formelle",
    "verifiee": true,
@@ -670,7 +634,7 @@
    "latex": [
     {
      "ligne": 2,
-     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes d&#x27;exposant divisant 2</a>."
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes, d&#x27;exposant divisant n (entier n = 2)</a>."
     },
     {
      "ligne": 3,
@@ -694,7 +658,7 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='plien' data-p='EXD=2'>EXD:2</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 9,
@@ -706,7 +670,7 @@
     },
     {
      "ligne": 11,
-     "html": "(4) \\(a \\cdot a = e\\), par définition de « <a class='plien' data-p='EXD=2'>EXD:2</a> »"
+     "html": "(4) \\(a \\cdot a = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 12,
@@ -714,7 +678,7 @@
     },
     {
      "ligne": 13,
-     "html": "(6) \\(b \\cdot b = e\\), par définition de « <a class='plien' data-p='EXD=2'>EXD:2</a> »"
+     "html": "(6) \\(b \\cdot b = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 14,
@@ -734,21 +698,12 @@
     },
     {
      "ligne": 18,
-     "html": "(11) \\(\\cdot\\) est « <a class='plien' data-p='RCO'>RCO</a> », par définition de « <a class='plien' data-p='RCO'>RCO</a> »"
+     "html": "(11) \\(\\cdot\\) est « <a class='plien' data-p='RCO'>commutative</a> », par définition de « <a class='plien' data-p='RCO'>commutative</a> »"
     },
     {
      "ligne": 19,
-     "html": "Donc \\(\\cdot\\) est « <a class='plien' data-p='RCO'>RCO</a> »."
+     "html": "Donc \\(\\cdot\\) est « <a class='plien' data-p='RCO'>commutative</a> »."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS",
-    "RCO"
    ],
    "definitions_utilisees": [
     "APP",
@@ -759,11 +714,9 @@
     "RAS",
     "RCO"
    ],
-   "arete": "CYL1#EXD=2_ABG1",
-   "arete_ok": false,
-   "arete_erreurs": [
-    "la preuve repose sur des axiomes ou définitions non validés (APP, EXD=2, INVS, LCI, NEUT, RAS, RCO) : l'arête n'est pas démontrée tant qu'ils ne sont pas relus (python valider.py NOM)"
-   ]
+   "arete": "g:CYL1#EXD:2>ABG1",
+   "arete_ok": true,
+   "arete_erreurs": []
   },
   {
    "id": "DANSX",
@@ -797,9 +750,6 @@
      "ligne": 6,
      "html": "Alors \\(y\\) est « <a class='plien' data-p='ADE'>ADE</a> \\(\\left(z\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "DANSX"
    ]
   },
   {
@@ -830,9 +780,6 @@
      "ligne": 5,
      "html": "Alors \\(y = a\\)."
     }
-   ],
-   "a_valider": [
-    "EGALA"
    ]
   },
   {
@@ -879,9 +826,6 @@
      "ligne": 9,
      "html": "Donc \\(A\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(B\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INCL"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -974,9 +918,6 @@
      "html": "Donc \\(\\{a, c\\} = \\{b, c\\}\\)."
     }
    ],
-   "a_valider": [
-    "LOG_REFL"
-   ],
    "axiomes": [
     "LOG_REFL"
    ]
@@ -1026,9 +967,6 @@
      "html": "Donc \\(a \\cup c = b \\cup c\\)."
     }
    ],
-   "a_valider": [
-    "LOG_REFL"
-   ],
    "axiomes": [
     "LOG_REFL"
    ]
@@ -1074,10 +1012,6 @@
      "html": "Donc \\(S\\left(a\\right) = S\\left(b\\right)\\)."
     }
    ],
-   "a_valider": [
-    "LOG_REFL",
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -1121,9 +1055,6 @@
      "ligne": 7,
      "html": "Donc \\(b = a\\)."
     }
-   ],
-   "a_valider": [
-    "LOG_REFL"
    ],
    "axiomes": [
     "LOG_REFL"
@@ -1178,9 +1109,6 @@
      "html": "Donc \\(a = c\\)."
     }
    ],
-   "a_valider": [
-    "LOG_REFL"
-   ],
    "axiomes": [
     "LOG_REFL"
    ]
@@ -1215,7 +1143,7 @@
     },
     {
      "ligne": 6,
-     "html": "Soit \\(y_{2}\\) un élément de \\(B\\)."
+     "html": "Soit \\(y_{2}\\) un élément de <a class='nlien' data-n='B'>Fonctions réelles bornées</a>."
     },
     {
      "ligne": 7,
@@ -1326,14 +1254,6 @@
      "html": "Donc \\(\\bigcup A = \\bigcup B\\)."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "LOG_REFL",
-    "MAJORE",
-    "ZF_EXT",
-    "ZF_UNION_INTRO",
-    "ZF_UNION_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "MAJORE"
@@ -1374,8 +1294,8 @@
      "html": "Alors \\(\\bigcup p = \\operatorname{INTER}\\left(p\\right)\\)."
     }
    ],
-   "a_valider": [
-    "EQINT"
+   "definitions_utilisees": [
+    "INTER"
    ]
   },
   {
@@ -1419,14 +1339,11 @@
      "html": "Alors \\(p = \\left(\\operatorname{PROJ1}\\left(p\\right), \\operatorname{PROJ2}\\left(p\\right)\\right)\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "ESCOU",
-    "PROJ1"
-   ],
    "definitions_utilisees": [
     "COUPLE",
-    "PROJ1"
+    "INTER",
+    "PROJ1",
+    "PROJ2"
    ]
   },
   {
@@ -1459,7 +1376,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>EXD:2</a> »."
+     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »."
     },
     {
      "ligne": 7,
@@ -1473,11 +1390,8 @@
      "role": "définit"
     }
    ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "LCI",
-    "NEUT"
+   "aretes_def": [
+    "g:CYL1#EXD:2>CYL1"
    ],
    "definitions_utilisees": [
     "APP",
@@ -1490,7 +1404,7 @@
    "titre": "Dans un groupe d'exposant 2 : a⁻¹ = a",
    "genre": "theoreme",
    "dans": "CYL1#EXD:2",
-   "dans_label": "Groupes d'exposant divisant 2",
+   "dans_label": "Groupes, d'exposant divisant n (entier n = 2)",
    "statut": "redigee",
    "auteur": "preuve formelle",
    "verifiee": true,
@@ -1499,7 +1413,7 @@
    "latex": [
     {
      "ligne": 2,
-     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes d&#x27;exposant divisant 2</a>."
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes, d&#x27;exposant divisant n (entier n = 2)</a>."
     },
     {
      "ligne": 3,
@@ -1519,11 +1433,11 @@
     },
     {
      "ligne": 7,
-     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>EXD:2</a> »."
+     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »."
     },
     {
      "ligne": 8,
-     "html": "(1) \\(a \\cdot a = e\\), par définition de « <a class='plien' data-p='EXD=2'>EXD:2</a> »"
+     "html": "(1) \\(a \\cdot a = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 9,
@@ -1533,14 +1447,6 @@
      "ligne": 10,
      "html": "Donc \\(a = a^{-1}\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -1556,7 +1462,7 @@
    "titre": "Dans un groupe d'exposant 2 : (a·b)·(a·b) = e",
    "genre": "theoreme",
    "dans": "CYL1#EXD:2",
-   "dans_label": "Groupes d'exposant divisant 2",
+   "dans_label": "Groupes, d'exposant divisant n (entier n = 2)",
    "statut": "redigee",
    "auteur": "preuve formelle",
    "verifiee": true,
@@ -1565,7 +1471,7 @@
    "latex": [
     {
      "ligne": 2,
-     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes d&#x27;exposant divisant 2</a>."
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes, d&#x27;exposant divisant n (entier n = 2)</a>."
     },
     {
      "ligne": 3,
@@ -1589,23 +1495,16 @@
     },
     {
      "ligne": 8,
-     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>EXD:2</a> »."
+     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »."
     },
     {
      "ligne": 9,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='plien' data-p='EXD=2'>EXD:2</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 10,
      "html": "Donc \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "INVS",
-    "LCI",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -1620,7 +1519,7 @@
    "titre": "Dans un groupe d'exposant 2 : a·b·a·b = e",
    "genre": "theoreme",
    "dans": "CYL1#EXD:2",
-   "dans_label": "Groupes d'exposant divisant 2",
+   "dans_label": "Groupes, d'exposant divisant n (entier n = 2)",
    "statut": "redigee",
    "auteur": "preuve formelle",
    "verifiee": true,
@@ -1629,7 +1528,7 @@
    "latex": [
     {
      "ligne": 2,
-     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes d&#x27;exposant divisant 2</a>."
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes, d&#x27;exposant divisant n (entier n = 2)</a>."
     },
     {
      "ligne": 3,
@@ -1653,15 +1552,15 @@
     },
     {
      "ligne": 8,
-     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>EXD:2</a> »."
+     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »."
     },
     {
      "ligne": 9,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='plien' data-p='EXD=2'>EXD:2</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 10,
-     "html": "(2) \\(\\left(\\left(a \\cdot b\\right) \\cdot a\\right) \\cdot b = \\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(\\left(a \\cdot b\\right) \\cdot a\\right) \\cdot b = \\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 11,
@@ -1671,15 +1570,6 @@
      "ligne": 12,
      "html": "Donc \\(\\left(\\left(a \\cdot b\\right) \\cdot a\\right) \\cdot b = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "INVS",
-    "LCI",
-    "LOG_REFL",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -1731,11 +1621,11 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(1) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 9,
-     "html": "(2) \\(\\left(a \\cdot a^{-1}\\right) \\cdot b = a \\cdot \\left(a^{-1} \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(a \\cdot a^{-1}\\right) \\cdot b = a \\cdot \\left(a^{-1} \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 10,
@@ -1743,7 +1633,7 @@
     },
     {
      "ligne": 11,
-     "html": "(4) \\(e \\cdot b = b\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(4) \\(e \\cdot b = b\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 12,
@@ -1761,14 +1651,6 @@
      "ligne": 15,
      "html": "Donc \\(a \\cdot \\left(a^{-1} \\cdot b\\right) = b\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "LOG_REFL",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -1819,11 +1701,11 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(1) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 9,
-     "html": "(2) \\(\\left(a \\cdot a\\right) \\cdot a^{-1} = a \\cdot \\left(a \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(a \\cdot a\\right) \\cdot a^{-1} = a \\cdot \\left(a \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 10,
@@ -1839,7 +1721,7 @@
     },
     {
      "ligne": 13,
-     "html": "(6) \\(a \\cdot e = a\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(6) \\(a \\cdot e = a\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 14,
@@ -1857,14 +1739,6 @@
      "ligne": 17,
      "html": "Donc \\(a = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "LOG_REFL",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -1911,7 +1785,7 @@
     },
     {
      "ligne": 7,
-     "html": "(1) \\(a^{-1} \\cdot a = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(1) \\(a^{-1} \\cdot a = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 8,
@@ -1921,13 +1795,6 @@
      "ligne": 9,
      "html": "Donc \\(a = a^{-1}^{-1}\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -1967,11 +1834,11 @@
     },
     {
      "ligne": 6,
-     "html": "(1) \\(e^{-1} \\cdot e = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(1) \\(e^{-1} \\cdot e = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 7,
-     "html": "(2) \\(e^{-1} \\cdot e = e^{-1}\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(2) \\(e^{-1} \\cdot e = e^{-1}\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 8,
@@ -1985,13 +1852,6 @@
      "ligne": 10,
      "html": "Donc \\(e^{-1} = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "LOG_REFL",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2045,11 +1905,11 @@
     },
     {
      "ligne": 9,
-     "html": "(1) \\(b \\cdot b^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(1) \\(b \\cdot b^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 10,
-     "html": "(2) \\(\\left(a \\cdot b\\right) \\cdot b^{-1} = a \\cdot \\left(b \\cdot b^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(a \\cdot b\\right) \\cdot b^{-1} = a \\cdot \\left(b \\cdot b^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 11,
@@ -2065,7 +1925,7 @@
     },
     {
      "ligne": 14,
-     "html": "(6) \\(a \\cdot e = a\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(6) \\(a \\cdot e = a\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 15,
@@ -2083,14 +1943,6 @@
      "ligne": 18,
      "html": "Donc \\(a = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "LOG_REFL",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2149,11 +2001,11 @@
     },
     {
      "ligne": 10,
-     "html": "(1) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(1) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 11,
-     "html": "(2) \\(\\left(b \\cdot a\\right) \\cdot a^{-1} = b \\cdot \\left(a \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(b \\cdot a\\right) \\cdot a^{-1} = b \\cdot \\left(a \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 12,
@@ -2161,7 +2013,7 @@
     },
     {
      "ligne": 13,
-     "html": "(4) \\(b \\cdot e = b\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(4) \\(b \\cdot e = b\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 14,
@@ -2169,7 +2021,7 @@
     },
     {
      "ligne": 15,
-     "html": "(6) \\(\\left(c \\cdot a\\right) \\cdot a^{-1} = c \\cdot \\left(a \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(6) \\(\\left(c \\cdot a\\right) \\cdot a^{-1} = c \\cdot \\left(a \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 16,
@@ -2177,7 +2029,7 @@
     },
     {
      "ligne": 17,
-     "html": "(8) \\(c \\cdot e = c\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(8) \\(c \\cdot e = c\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 18,
@@ -2199,14 +2051,6 @@
      "ligne": 22,
      "html": "Donc \\(b = c\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "LOG_REFL",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2265,11 +2109,11 @@
     },
     {
      "ligne": 10,
-     "html": "(1) \\(a^{-1} \\cdot a = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(1) \\(a^{-1} \\cdot a = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 11,
-     "html": "(2) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 12,
@@ -2277,7 +2121,7 @@
     },
     {
      "ligne": 13,
-     "html": "(4) \\(e \\cdot b = b\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(4) \\(e \\cdot b = b\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 14,
@@ -2293,7 +2137,7 @@
     },
     {
      "ligne": 17,
-     "html": "(8) \\(\\left(a^{-1} \\cdot a\\right) \\cdot c = a^{-1} \\cdot \\left(a \\cdot c\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(8) \\(\\left(a^{-1} \\cdot a\\right) \\cdot c = a^{-1} \\cdot \\left(a \\cdot c\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 18,
@@ -2301,7 +2145,7 @@
     },
     {
      "ligne": 19,
-     "html": "(10) \\(e \\cdot c = c\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(10) \\(e \\cdot c = c\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 20,
@@ -2323,14 +2167,6 @@
      "ligne": 24,
      "html": "Donc \\(b = c\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "LOG_REFL",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2375,9 +2211,6 @@
      "ligne": 6,
      "html": "Alors \\(z \\in B\\)."
     }
-   ],
-   "a_valider": [
-    "INCL"
    ]
   },
   {
@@ -2420,10 +2253,6 @@
      "ligne": 8,
      "html": "Donc \\(A = B\\)."
     }
-   ],
-   "a_valider": [
-    "LOG_REFL",
-    "ZF_EXT"
    ],
    "axiomes": [
     "LOG_REFL",
@@ -2471,9 +2300,6 @@
      "html": "Donc \\(x \\in B\\)."
     }
    ],
-   "a_valider": [
-    "INCL"
-   ],
    "definitions_utilisees": [
     "INCL"
    ]
@@ -2510,9 +2336,6 @@
      "ligne": 6,
      "html": "Donc \\(A\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(A\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INCL"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -2575,9 +2398,6 @@
      "html": "Donc \\(A\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(C\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "INCL"
-   ],
    "definitions_utilisees": [
     "INCL"
    ]
@@ -2631,10 +2451,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -2687,11 +2503,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_EXT",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -2703,7 +2514,7 @@
   {
    "id": "INTER",
    "titre": "Définition de l'intersection : ⋂X = {z ∈ ⋃X | z ∈ y pour tout y ∈ X}",
-   "genre": "axiome",
+   "genre": "definition",
    "dans": "ZRM1",
    "dans_label": "Ensembles",
    "statut": "redigee",
@@ -2718,15 +2529,12 @@
     },
     {
      "ligne": 3,
-     "html": "Admis : \\(\\operatorname{INTER}\\left(X\\right)\\) est « Ensembles »."
+     "html": "Posons : \\(\\operatorname{INTER}\\left(X\\right)\\) est « Ensembles »."
     },
     {
      "ligne": 4,
-     "html": "Admis : \\(\\operatorname{INTER}\\left(X\\right) = \\operatorname{SEP}\\left(\\bigcup X, DANSX, X\\right)\\)."
+     "html": "Posons : \\(\\operatorname{INTER}\\left(X\\right) = \\operatorname{SEP}\\left(\\bigcup X, DANSX, X\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "INTER"
    ]
   },
   {
@@ -2918,34 +2726,16 @@
      "html": "Donc \\(\\operatorname{INTER}\\left(\\left(a, b\\right)\\right) = \\{a, a\\}\\)."
     }
    ],
-   "a_valider": [
-    "ADE",
-    "COUPLE",
-    "DANSX",
-    "EGALA",
-    "INCL",
-    "INTER",
-    "LOG_REFL",
-    "MAJORE",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_UNION_INTRO",
-    "ZF_UNION_MIN"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
     "DANSX",
     "EGALA",
     "INCL",
+    "INTER",
     "MAJORE"
    ],
    "axiomes": [
-    "INTER",
     "LOG_REFL",
     "ZF_EXT",
     "ZF_PAIRE",
@@ -2995,15 +2785,15 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = a \\cdot \\left(b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = a \\cdot \\left(b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 9,
-     "html": "(2) \\(\\left(b \\cdot b^{-1}\\right) \\cdot a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(b \\cdot b^{-1}\\right) \\cdot a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 10,
-     "html": "(3) \\(b \\cdot b^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(3) \\(b \\cdot b^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 11,
@@ -3011,7 +2801,7 @@
     },
     {
      "ligne": 12,
-     "html": "(5) \\(e \\cdot a^{-1} = a^{-1}\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(5) \\(e \\cdot a^{-1} = a^{-1}\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 13,
@@ -3023,7 +2813,7 @@
     },
     {
      "ligne": 15,
-     "html": "(8) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(8) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 16,
@@ -3037,13 +2827,6 @@
      "ligne": 18,
      "html": "Donc \\(b^{-1} \\cdot a^{-1} = \\left(a \\cdot b\\right)^{-1}\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -3095,15 +2878,15 @@
     },
     {
      "ligne": 9,
-     "html": "(1) \\(e \\cdot b = b\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(1) \\(e \\cdot b = b\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 10,
-     "html": "(2) \\(a^{-1} \\cdot a = e\\), par définition de « <a class='plien' data-p='INVS'>INVS</a> »"
+     "html": "(2) \\(a^{-1} \\cdot a = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 11,
-     "html": "(3) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(3) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 12,
@@ -3119,7 +2902,7 @@
     },
     {
      "ligne": 15,
-     "html": "(7) \\(a^{-1} \\cdot e = a^{-1}\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(7) \\(a^{-1} \\cdot e = a^{-1}\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 16,
@@ -3129,13 +2912,6 @@
      "ligne": 17,
      "html": "Donc \\(b = a^{-1}\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -3179,7 +2955,7 @@
     },
     {
      "ligne": 7,
-     "html": "Supposons que \\(x \\mapsto x^{-1}\\) est « <a class='plien' data-p='INVS'>INVS</a> »."
+     "html": "Supposons que \\(x \\mapsto x^{-1}\\) est « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »."
     },
     {
      "ligne": 8,
@@ -3194,11 +2970,15 @@
      "html": "Alors \\(a \\cdot a^{-1} = e\\)."
     }
    ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT"
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "INVS",
+     "role": "définit"
+    }
+   ],
+   "aretes_def": [
+    "e170006"
    ],
    "definitions_utilisees": [
     "APP",
@@ -3234,9 +3014,6 @@
      "ligne": 5,
      "html": "Alors \\(x \\in X\\)."
     }
-   ],
-   "a_valider": [
-    "INX"
    ]
   },
   {
@@ -3275,8 +3052,8 @@
      "role": "définit"
     }
    ],
-   "a_valider": [
-    "LCI"
+   "aretes_def": [
+    "e170010"
    ]
   },
   {
@@ -3299,9 +3076,6 @@
      "ligne": 3,
      "html": "Admis : \\(x = x\\)."
     }
-   ],
-   "a_valider": [
-    "LOG_REFL"
    ]
   },
   {
@@ -3336,9 +3110,6 @@
      "ligne": 6,
      "html": "Alors \\(y\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(C\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "MAJORE"
    ]
   },
   {
@@ -3379,11 +3150,11 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(c \\cdot d\\right) = a \\cdot \\left(b \\cdot \\left(c \\cdot d\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(c \\cdot d\\right) = a \\cdot \\left(b \\cdot \\left(c \\cdot d\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 9,
-     "html": "(2) \\(\\left(b \\cdot c\\right) \\cdot d = b \\cdot \\left(c \\cdot d\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(b \\cdot c\\right) \\cdot d = b \\cdot \\left(c \\cdot d\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 10,
@@ -3395,7 +3166,7 @@
     },
     {
      "ligne": 12,
-     "html": "(5) \\(b \\cdot c = c \\cdot b\\), par définition de « <a class='plien' data-p='RCO'>RCO</a> »"
+     "html": "(5) \\(b \\cdot c = c \\cdot b\\), par définition de « <a class='plien' data-p='RCO'>commutative</a> »"
     },
     {
      "ligne": 13,
@@ -3415,7 +3186,7 @@
     },
     {
      "ligne": 17,
-     "html": "(10) \\(\\left(c \\cdot b\\right) \\cdot d = c \\cdot \\left(b \\cdot d\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(10) \\(\\left(c \\cdot b\\right) \\cdot d = c \\cdot \\left(b \\cdot d\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 18,
@@ -3427,7 +3198,7 @@
     },
     {
      "ligne": 20,
-     "html": "(13) \\(\\left(a \\cdot c\\right) \\cdot \\left(b \\cdot d\\right) = a \\cdot \\left(c \\cdot \\left(b \\cdot d\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(13) \\(\\left(a \\cdot c\\right) \\cdot \\left(b \\cdot d\\right) = a \\cdot \\left(c \\cdot \\left(b \\cdot d\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 21,
@@ -3441,13 +3212,6 @@
      "ligne": 23,
      "html": "Donc \\(\\left(a \\cdot b\\right) \\cdot \\left(c \\cdot d\\right) = \\left(a \\cdot c\\right) \\cdot \\left(b \\cdot d\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "LOG_REFL",
-    "RAS",
-    "RCO"
    ],
    "definitions_utilisees": [
     "APP",
@@ -3493,15 +3257,15 @@
     },
     {
      "ligne": 7,
-     "html": "Supposons que \\(e\\) est « <a class='plien' data-p='NEUT'>NEUT</a> »."
+     "html": "Supposons que \\(e\\) est « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »."
     },
     {
      "ligne": 8,
-     "html": "(1) \\(e \\cdot e = e\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(1) \\(e \\cdot e = e\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 9,
-     "html": "(2) \\(e \\cdot e = e\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(2) \\(e \\cdot e = e\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 10,
@@ -3515,12 +3279,6 @@
      "ligne": 12,
      "html": "Donc \\(e = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "LOG_REFL",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -3571,9 +3329,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "MSG"
    ]
   },
   {
@@ -3616,9 +3371,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "NA"
    ]
   },
   {
@@ -3798,17 +3550,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "SUCC",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "SUCC"
@@ -3902,14 +3643,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "LOG_REFL",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_SUCC"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -3989,12 +3722,6 @@
      "ligne": 15,
      "html": "Donc \\(m = n\\)."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "LOG_REFL",
-    "ORDRE",
-    "ZF_EXT"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -4158,19 +3885,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "MSG",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "ORDRE",
-    "STABLE",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZF_REUNION_G"
-   ],
    "definitions_utilisees": [
     "INCL",
     "MSG",
@@ -4219,9 +3933,6 @@
      "ligne": 6,
      "html": "Donc \\(m\\) est « <a class='plien' data-p='ORDRE'>ORDRE</a> \\(\\left(m\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "ORDRE"
    ],
    "definitions_utilisees": [
     "ORDRE"
@@ -4308,10 +4019,6 @@
      "html": "Donc \\(m\\) est « <a class='plien' data-p='ORDRE'>ORDRE</a> \\(\\left(p\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ORDRE"
-   ],
    "definitions_utilisees": [
     "INCL",
     "ORDRE"
@@ -4353,9 +4060,6 @@
      "id": "X1_Nplus",
      "role": "déclare"
     }
-   ],
-   "a_valider": [
-    "NAT_PLUS"
    ]
   },
   {
@@ -4519,18 +4223,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "ASSOC3",
-    "INCL",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "PLUSDANS",
-    "STABLE",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC"
-   ],
    "definitions_utilisees": [
     "ASSOC3",
     "INCL",
@@ -4600,7 +4292,7 @@
     },
     {
      "ligne": 12,
-     "html": "(6) \\(\\varnothing\\) est « <a class='plien' data-p='COMM'>COMM</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='COMM'>COMM</a> (5)"
+     "html": "(6) \\(\\varnothing\\) est « <a class='plien' data-p='COMM'>Séries commutativement convergentes</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='COMM'>COMM</a> (5)"
     },
     {
      "ligne": 13,
@@ -4616,7 +4308,7 @@
     },
     {
      "ligne": 16,
-     "html": "(10) \\(n\\) est « <a class='plien' data-p='COMM'>COMM</a> \\(\\left(a\\right)\\) »"
+     "html": "(10) \\(n\\) est « <a class='plien' data-p='COMM'>Séries commutativement convergentes</a> \\(\\left(a\\right)\\) »"
     },
     {
      "ligne": 17,
@@ -4652,7 +4344,7 @@
     },
     {
      "ligne": 25,
-     "html": "(19) \\(S\\left(n\\right)\\) est « <a class='plien' data-p='COMM'>COMM</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='COMM'>COMM</a> (18)"
+     "html": "(19) \\(S\\left(n\\right)\\) est « <a class='plien' data-p='COMM'>Séries commutativement convergentes</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='COMM'>COMM</a> (18)"
     },
     {
      "ligne": 26,
@@ -4676,7 +4368,7 @@
     },
     {
      "ligne": 31,
-     "html": "(25) \\(b\\) est « <a class='plien' data-p='COMM'>COMM</a> \\(\\left(a\\right)\\) »"
+     "html": "(25) \\(b\\) est « <a class='plien' data-p='COMM'>Séries commutativement convergentes</a> \\(\\left(a\\right)\\) »"
     },
     {
      "ligne": 32,
@@ -4698,20 +4390,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "COMM",
-    "INCL",
-    "LOG_REFL",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "STABLE",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZPLUSG",
-    "ZSG"
    ],
    "definitions_utilisees": [
     "COMM",
@@ -4874,17 +4552,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "PLUSDANS",
-    "STABLE",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "PLUSDANS",
@@ -4975,21 +4642,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "MSG",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "ORDRE",
-    "STABLE",
-    "SUCC",
-    "ZF_EXT",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZF_REUNION_G",
-    "ZF_VIDE_MIN"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -5086,23 +4738,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "LOG_REFL",
-    "MSG",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "ORDRE",
-    "STABLE",
-    "SUCC",
-    "ZF_EXT",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZF_REUNION_G",
-    "ZF_VIDE_MIN",
-    "ZPLUSG"
-   ],
    "definitions_utilisees": [
     "INCL",
     "MSG",
@@ -5182,10 +4817,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "NAT_PLUS_SUCC",
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -5352,18 +4983,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "LOG_REFL",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "STABLE",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZSG"
-   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -5446,13 +5065,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "LOG_REFL",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "SUCC",
-    "ZF_INFINI"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -5524,9 +5136,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "NAT_PLUS_ZERO"
    ]
   },
   {
@@ -5655,18 +5264,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "LOG_REFL",
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "STABLE",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZPLUSG"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -5856,22 +5453,6 @@
      "html": "Donc \\(m\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(n\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "STABLE",
-    "SUCC",
-    "TRANS",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_PARTIES_ELIM",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -5923,9 +5504,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -6028,14 +5606,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "SUCC",
-    "ZF_EXT",
-    "ZF_REUNION_D",
-    "ZF_REUNION_MIN",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "SUCC"
@@ -6079,11 +5649,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC",
-    "ZF_PAIRE",
-    "ZF_REUNION_D"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -6152,13 +5717,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "NAT_PLUS_SUCC",
-    "NAT_PLUS_ZERO",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_SUCC"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -6214,12 +5772,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC",
-    "ZF_PAIRE",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -6274,11 +5826,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC",
-    "ZF_PAIRE",
-    "ZF_REUNION_D"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -6327,9 +5874,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "NB"
    ]
   },
   {
@@ -6372,9 +5916,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "NE"
    ]
   },
   {
@@ -6407,7 +5948,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(e\\) est « <a class='plien' data-p='NEUT'>NEUT</a> »."
+     "html": "Supposons que \\(e\\) est « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »."
     },
     {
      "ligne": 7,
@@ -6422,10 +5963,15 @@
      "html": "Alors \\(a \\cdot e = a\\)."
     }
    ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "NEUT"
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "NEUT",
+     "role": "définit"
+    }
+   ],
+   "aretes_def": [
+    "e170005"
    ],
    "definitions_utilisees": [
     "APP",
@@ -6466,7 +6012,7 @@
     },
     {
      "ligne": 7,
-     "html": "(1) \\(x \\cdot e = x\\), par définition de « <a class='plien' data-p='NEUT'>NEUT</a> »"
+     "html": "(1) \\(x \\cdot e = x\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 8,
@@ -6476,11 +6022,6 @@
      "ligne": 9,
      "html": "Donc \\(e = x\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -6594,17 +6135,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "STABLE",
-    "SUCC",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZF_PAIRE_MIN",
-    "ZF_REUNION_MIN",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -6651,9 +6181,6 @@
      "ligne": 6,
      "html": "Alors \\(z \\in n\\)."
     }
-   ],
-   "a_valider": [
-    "ORDRE"
    ]
   },
   {
@@ -6704,9 +6231,6 @@
      "ligne": 10,
      "html": "Donc \\(x \\in C\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_PAIRE_MIN"
    ],
    "axiomes": [
     "ZF_PAIRE_MIN"
@@ -6764,12 +6288,6 @@
      "ligne": 11,
      "html": "Donc \\(\\{a, b\\} = \\{b, a\\}\\)."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -6832,10 +6350,6 @@
      "ligne": 11,
      "html": "Donc \\(\\{a, b\\}\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(C\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "ZF_PAIRE_MIN"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -6953,17 +6467,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "EGALA",
-    "INCL",
-    "LOG_REFL",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_PARTIES_ELIM",
-    "ZF_PARTIES_INTRO",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "EGALA",
     "INCL"
@@ -7031,11 +6534,6 @@
      "html": "Donc \\(\\mathcal{P}\\left(A\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\mathcal{P}\\left(B\\right)\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_PARTIES_ELIM",
-    "ZF_PARTIES_INTRO"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -7072,10 +6570,6 @@
      "ligne": 5,
      "html": "Donc \\(A \\in \\mathcal{P}\\left(A\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "ZF_PARTIES_INTRO"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -7124,11 +6618,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "ZF_PARTIES_INTRO",
-    "ZF_VIDE_MIN"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -7193,15 +6682,12 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "PLUSDANS"
    ]
   },
   {
    "id": "PRODUIT",
    "titre": "Définition du produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p est un couple d'un élément de A et d'un élément de B}",
-   "genre": "axiome",
+   "genre": "definition",
    "dans": "ZRM1",
    "dans_label": "Ensembles",
    "statut": "redigee",
@@ -7220,15 +6706,12 @@
     },
     {
      "ligne": 4,
-     "html": "Admis : \\(\\operatorname{PRODUIT}\\left(A, B\\right)\\) est « Ensembles »."
+     "html": "Posons : \\(\\operatorname{PRODUIT}\\left(A, B\\right)\\) est « Ensembles »."
     },
     {
      "ligne": 5,
-     "html": "Admis : \\(\\operatorname{PRODUIT}\\left(A, B\\right) = \\operatorname{SEP}\\left(\\mathcal{P}\\left(\\mathcal{P}\\left(A \\cup B\\right)\\right), ESCOU, A, B\\right)\\)."
+     "html": "Posons : \\(\\operatorname{PRODUIT}\\left(A, B\\right) = \\operatorname{SEP}\\left(\\mathcal{P}\\left(\\mathcal{P}\\left(A \\cup B\\right)\\right), ESCOU, A, B\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "PRODUIT"
    ]
   },
   {
@@ -7292,27 +6775,6 @@
      "html": "Donc \\(a \\in A\\)."
     }
    ],
-   "a_valider": [
-    "ADE",
-    "COUPLE",
-    "DANSX",
-    "EGALA",
-    "ESCOU",
-    "INCL",
-    "INTER",
-    "LOG_REFL",
-    "MAJORE",
-    "PRODUIT",
-    "PROJ1",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_UNION_INTRO",
-    "ZF_UNION_MIN"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -7320,13 +6782,14 @@
     "EGALA",
     "ESCOU",
     "INCL",
+    "INTER",
     "MAJORE",
-    "PROJ1"
+    "PRODUIT",
+    "PROJ1",
+    "PROJ2"
    ],
    "axiomes": [
-    "INTER",
     "LOG_REFL",
-    "PRODUIT",
     "ZF_EXT",
     "ZF_PAIRE",
     "ZF_PAIRE_MIN",
@@ -7362,8 +6825,8 @@
      "html": "Posons : \\(\\operatorname{PROJ1}\\left(p\\right) = \\bigcup \\operatorname{INTER}\\left(p\\right)\\)."
     }
    ],
-   "a_valider": [
-    "PROJ1"
+   "definitions_utilisees": [
+    "INTER"
    ]
   },
   {
@@ -7415,36 +6878,17 @@
      "html": "Donc \\(\\operatorname{PROJ1}\\left(\\left(a, b\\right)\\right) = a\\)."
     }
    ],
-   "a_valider": [
-    "ADE",
-    "COUPLE",
-    "DANSX",
-    "EGALA",
-    "INCL",
-    "INTER",
-    "LOG_REFL",
-    "MAJORE",
-    "PROJ1",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_UNION_INTRO",
-    "ZF_UNION_MIN"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
     "DANSX",
     "EGALA",
     "INCL",
+    "INTER",
     "MAJORE",
     "PROJ1"
    ],
    "axiomes": [
-    "INTER",
     "LOG_REFL",
     "ZF_EXT",
     "ZF_PAIRE",
@@ -7459,7 +6903,7 @@
   {
    "id": "PROJ2",
    "titre": "Définition de la seconde projection : proj2(p) = ⋃{u ∈ ⋃p | u ≠ proj1(p) ou ⋃p = ⋂p}",
-   "genre": "axiome",
+   "genre": "definition",
    "dans": "ZRM1",
    "dans_label": "Ensembles",
    "statut": "redigee",
@@ -7474,15 +6918,12 @@
     },
     {
      "ligne": 3,
-     "html": "Admis : \\(\\operatorname{PROJ2}\\left(p\\right)\\) est « Ensembles »."
+     "html": "Posons : \\(\\operatorname{PROJ2}\\left(p\\right)\\) est « Ensembles »."
     },
     {
      "ligne": 4,
-     "html": "Admis : \\(\\operatorname{PROJ2}\\left(p\\right) = \\bigcup \\operatorname{SEP}\\left(\\bigcup p, NB, p\\right)\\)."
+     "html": "Posons : \\(\\operatorname{PROJ2}\\left(p\\right) = \\bigcup \\operatorname{SEP}\\left(\\bigcup p, NB, p\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "PROJ2"
    ]
   },
   {
@@ -7519,7 +6960,7 @@
     },
     {
      "ligne": 7,
-     "html": "Supposons que \\(\\cdot\\) est « <a class='plien' data-p='RAS'>RAS</a> »."
+     "html": "Supposons que \\(\\cdot\\) est « <a class='plien' data-p='RAS'>associative</a> »."
     },
     {
      "ligne": 8,
@@ -7533,10 +6974,8 @@
      "role": "définit"
     }
    ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "RAS"
+   "aretes_def": [
+    "g:LCI#RAS>LCI"
    ],
    "definitions_utilisees": [
     "APP",
@@ -7573,7 +7012,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(\\cdot\\) est « <a class='plien' data-p='RCO'>RCO</a> »."
+     "html": "Supposons que \\(\\cdot\\) est « <a class='plien' data-p='RCO'>commutative</a> »."
     },
     {
      "ligne": 7,
@@ -7587,10 +7026,8 @@
      "role": "définit"
     }
    ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "RCO"
+   "aretes_def": [
+    "g:LCI#RCO>LCI"
    ],
    "definitions_utilisees": [
     "APP",
@@ -7694,13 +7131,6 @@
      "html": "Donc \\(\\left(a \\cup b\\right) \\cup c = a \\cup \\left(b \\cup c\\right)\\)."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_EXT",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -7764,13 +7194,6 @@
      "html": "Donc \\(a \\cup b = b \\cup a\\)."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_EXT",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -7817,12 +7240,6 @@
      "ligne": 7,
      "html": "Donc \\(a \\cup a = a\\)."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "ZF_EXT",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -7874,10 +7291,6 @@
      "html": "Donc \\(b\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(a \\cup b\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_REUNION_D"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -7925,10 +7338,6 @@
      "ligne": 8,
      "html": "Donc \\(a\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(a \\cup b\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "ZF_REUNION_G"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -7990,10 +7399,6 @@
      "html": "Donc \\(a \\cup b\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(C\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_REUNION_MIN"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -8054,13 +7459,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_EXT",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -8107,9 +7505,6 @@
      "ligne": 7,
      "html": "Donc \\(\\operatorname{SEP}\\left(A, STABLE\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(A\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INCL"
    ],
    "definitions_utilisees": [
     "INCL"
@@ -8168,11 +7563,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "ZF_EXT",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL"
    ],
@@ -8186,7 +7576,7 @@
    "titre": "Dans un semigroupe : ((a·b)·c)·d = a·(b·(c·d))",
    "genre": "theoreme",
    "dans": "SGRP",
-   "dans_label": "Semigroupes",
+   "dans_label": "Semigroupes (demi-groupes)",
    "statut": "redigee",
    "auteur": "preuve formelle",
    "verifiee": true,
@@ -8195,7 +7585,7 @@
    "latex": [
     {
      "ligne": 2,
-     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='SGRP'>Semigroupes</a>."
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='SGRP'>Semigroupes (demi-groupes)</a>."
     },
     {
      "ligne": 3,
@@ -8219,11 +7609,11 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(\\left(\\left(a \\cdot b\\right) \\cdot c\\right) \\cdot d = \\left(a \\cdot b\\right) \\cdot \\left(c \\cdot d\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(1) \\(\\left(\\left(a \\cdot b\\right) \\cdot c\\right) \\cdot d = \\left(a \\cdot b\\right) \\cdot \\left(c \\cdot d\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 9,
-     "html": "(2) \\(\\left(a \\cdot b\\right) \\cdot \\left(c \\cdot d\\right) = a \\cdot \\left(b \\cdot \\left(c \\cdot d\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>RAS</a> »"
+     "html": "(2) \\(\\left(a \\cdot b\\right) \\cdot \\left(c \\cdot d\\right) = a \\cdot \\left(b \\cdot \\left(c \\cdot d\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 10,
@@ -8233,12 +7623,6 @@
      "ligne": 11,
      "html": "Donc \\(\\left(\\left(a \\cdot b\\right) \\cdot c\\right) \\cdot d = a \\cdot \\left(b \\cdot \\left(c \\cdot d\\right)\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "LOG_REFL",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -8305,12 +7689,6 @@
      "ligne": 12,
      "html": "Donc \\(x = a\\)."
     }
-   ],
-   "a_valider": [
-    "EGALA",
-    "LOG_REFL",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN"
    ],
    "definitions_utilisees": [
     "EGALA"
@@ -8389,12 +7767,6 @@
      "ligne": 15,
      "html": "Donc \\(a = b\\)."
     }
-   ],
-   "a_valider": [
-    "EGALA",
-    "LOG_REFL",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN"
    ],
    "definitions_utilisees": [
     "EGALA"
@@ -8482,12 +7854,6 @@
      "html": "Donc \\(a = c\\)."
     }
    ],
-   "a_valider": [
-    "EGALA",
-    "LOG_REFL",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN"
-   ],
    "definitions_utilisees": [
     "EGALA"
    ],
@@ -8574,12 +7940,6 @@
      "html": "Donc \\(a = b\\)."
     }
    ],
-   "a_valider": [
-    "EGALA",
-    "LOG_REFL",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN"
-   ],
    "definitions_utilisees": [
     "EGALA"
    ],
@@ -8607,7 +7967,7 @@
     },
     {
      "ligne": 3,
-     "html": "Soit \\(n\\) un élément de \\(C\\)."
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='C'>Fonctions réelles continues</a>."
     },
     {
      "ligne": 4,
@@ -8617,10 +7977,6 @@
      "ligne": 5,
      "html": "Alors \\(S\\left(n\\right) \\in C\\)."
     }
-   ],
-   "a_valider": [
-    "STABLE",
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -8650,9 +8006,6 @@
      "ligne": 4,
      "html": "Posons : \\(S\\left(x\\right) = x \\cup \\{x, x\\}\\)."
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ]
   },
   {
@@ -8691,11 +8044,6 @@
      "ligne": 7,
      "html": "Donc \\(x \\in S\\left(x\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "SUCC",
-    "ZF_PAIRE",
-    "ZF_REUNION_D"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -8749,11 +8097,6 @@
      "ligne": 9,
      "html": "Donc \\(x\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(S\\left(x\\right)\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "SUCC",
-    "ZF_REUNION_G"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -8815,24 +8158,6 @@
      "ligne": 11,
      "html": "Donc \\(m = n\\)."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "LOG_REFL",
-    "STABLE",
-    "SUCC",
-    "TRANS",
-    "ZF_EXT",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_PARTIES_ELIM",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_VIDE_MIN"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -8964,22 +8289,6 @@
      "html": "Donc \\(m\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(n\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "STABLE",
-    "SUCC",
-    "TRANS",
-    "ZF_INFINI",
-    "ZF_INFINI_REC",
-    "ZF_INFINI_SUCC",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_PARTIES_ELIM",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -9044,11 +8353,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC",
-    "ZF_PAIRE",
-    "ZF_REUNION_D"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -9085,9 +8389,6 @@
      "ligne": 5,
      "html": "Alors \\(m\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(n\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "TRANS"
    ]
   },
   {
@@ -9158,20 +8459,6 @@
      "ligne": 15,
      "html": "Donc \\(\\bigcup \\left(a, b\\right) = \\{a, b\\}\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE",
-    "INCL",
-    "LOG_REFL",
-    "MAJORE",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_UNION_INTRO",
-    "ZF_UNION_MIN"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -9266,12 +8553,6 @@
      "ligne": 17,
      "html": "Donc \\(\\bigcup X\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\bigcup Y\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INCL",
-    "MAJORE",
-    "ZF_UNION_INTRO",
-    "ZF_UNION_MIN"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -9415,18 +8696,6 @@
      "html": "Donc \\(\\bigcup \\{a, b\\} = a \\cup b\\)."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "MAJORE",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_REUNION_D",
-    "ZF_REUNION_G",
-    "ZF_REUNION_MIN",
-    "ZF_UNION_INTRO",
-    "ZF_UNION_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "MAJORE"
@@ -9535,15 +8804,6 @@
      "html": "Donc \\(\\bigcup \\{a, a\\} = a\\)."
     }
    ],
-   "a_valider": [
-    "INCL",
-    "MAJORE",
-    "ZF_EXT",
-    "ZF_PAIRE",
-    "ZF_PAIRE_MIN",
-    "ZF_UNION_INTRO",
-    "ZF_UNION_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "MAJORE"
@@ -9629,14 +8889,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "INCL",
-    "MAJORE",
-    "ZF_EXT",
-    "ZF_PARTIES_ELIM",
-    "ZF_UNION_MIN",
-    "ZF_VIDE_MIN"
-   ],
    "definitions_utilisees": [
     "INCL",
     "MAJORE"
@@ -9700,9 +8952,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "W"
    ]
   },
   {
@@ -9737,9 +8986,6 @@
      "ligne": 6,
      "html": "Admis : \\(A = B\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_EXT"
    ]
   },
   {
@@ -9789,9 +9035,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZF_INFINI"
    ]
   },
   {
@@ -9849,9 +9092,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZF_INFINI_REC"
    ]
   },
   {
@@ -9896,10 +9136,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC",
-    "ZF_INFINI_SUCC"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ]
@@ -9936,9 +9172,6 @@
      "ligne": 6,
      "html": "Admis : \\(b \\in \\{a, b\\}\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_PAIRE"
    ]
   },
   {
@@ -9985,9 +9218,6 @@
      "ligne": 9,
      "html": "Admis : \\(z \\in C\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_PAIRE_MIN"
    ]
   },
   {
@@ -10010,9 +9240,6 @@
      "ligne": 3,
      "html": "Admis : \\(\\mathcal{P}\\left(A\\right)\\) est « Ensembles »."
     }
-   ],
-   "a_valider": [
-    "ZF_PARTIES"
    ]
   },
   {
@@ -10043,9 +9270,6 @@
      "ligne": 5,
      "html": "Admis : \\(X\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(A\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "ZF_PARTIES_ELIM"
    ]
   },
   {
@@ -10076,9 +9300,6 @@
      "ligne": 5,
      "html": "Admis : \\(X \\in \\mathcal{P}\\left(A\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_PARTIES_INTRO"
    ]
   },
   {
@@ -10105,9 +9326,6 @@
      "ligne": 4,
      "html": "Admis : \\(a \\cup b\\) est « Ensembles »."
     }
-   ],
-   "a_valider": [
-    "ZF_REUNION"
    ]
   },
   {
@@ -10142,9 +9360,6 @@
      "ligne": 6,
      "html": "Admis : \\(z \\in a \\cup b\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_REUNION_D"
    ]
   },
   {
@@ -10179,9 +9394,6 @@
      "ligne": 6,
      "html": "Admis : \\(z \\in a \\cup b\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_REUNION_G"
    ]
   },
   {
@@ -10228,9 +9440,6 @@
      "ligne": 9,
      "html": "Admis : \\(z \\in C\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_REUNION_MIN"
    ]
   },
   {
@@ -10253,9 +9462,6 @@
      "ligne": 3,
      "html": "Admis : \\(\\bigcup X\\) est « Ensembles »."
     }
-   ],
-   "a_valider": [
-    "ZF_UNION"
    ]
   },
   {
@@ -10294,9 +9500,6 @@
      "ligne": 7,
      "html": "Admis : \\(z \\in \\bigcup X\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_UNION_INTRO"
    ]
   },
   {
@@ -10335,9 +9538,6 @@
      "ligne": 7,
      "html": "Admis : \\(z \\in C\\)."
     }
-   ],
-   "a_valider": [
-    "ZF_UNION_MIN"
    ]
   },
   {
@@ -10368,9 +9568,6 @@
      "id": "AXV1",
      "role": "déclare"
     }
-   ],
-   "a_valider": [
-    "ZF_VIDE"
    ]
   },
   {
@@ -10413,9 +9610,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZF_VIDE_MIN"
    ]
   },
   {
@@ -10464,9 +9658,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZPLUSG"
    ]
   },
   {
@@ -10509,10 +9700,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC",
-    "ZSG"
    ],
    "definitions_utilisees": [
     "SUCC"

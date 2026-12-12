@@ -13,3 +13,6 @@ est      = \(#x\) est « #m »
 car      = , d'après #r
 defn     = , par définition de « #m »
 subst    = , en remplaçant grâce à \(#eq\)
+cas_condition = ; distinguons deux cas
+cas_hyp  = Cas : supposons que #p.
+cas_sortie = Dans ce cas, #p.

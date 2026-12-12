@@ -53,7 +53,7 @@
   "COMM": {
    "fichier": "COMM.preuve",
    "titre": "Commutativité : c vérifie a + c = c + a",
-   "nom": "COMM",
+   "nom": "Séries commutativement convergentes",
    "verifie": true,
    "structure": "ZRM1",
    "sujet": "c",
@@ -132,7 +132,7 @@
   "EXD:2": {
    "fichier": "EXD=2.preuve",
    "titre": "Groupe d'exposant divisant 2",
-   "nom": "EXD:2",
+   "nom": "d'exposant divisant n (entier n = 2)",
    "verifie": true,
    "structure": "CYL1",
    "sujet": "s",
@@ -160,7 +160,7 @@
   "INVS": {
    "fichier": "INVS.preuve",
    "titre": "Inverse pour une loi",
-   "nom": "INVS",
+   "nom": "Inversions d'une loi",
    "verifie": true,
    "structure": "CYL1",
    "sujet": "x \\mapsto x^{-1}",
@@ -281,7 +281,7 @@
   "NEUT": {
    "fichier": "NEUT.preuve",
    "titre": "Élément neutre d'une loi",
-   "nom": "NEUT",
+   "nom": "Éléments neutres d'une loi",
    "verifie": true,
    "structure": "MONO",
    "sujet": "e",
@@ -327,7 +327,7 @@
   "RAS": {
    "fichier": "RAS.preuve",
    "titre": "Loi associative",
-   "nom": "RAS",
+   "nom": "associative",
    "verifie": true,
    "structure": "MAGM",
    "sujet": "\\cdot",
@@ -340,7 +340,7 @@
   "RCO": {
    "fichier": "RCO.preuve",
    "titre": "Loi commutative",
-   "nom": "RCO",
+   "nom": "commutative",
    "verifie": true,
    "structure": "MAGM",
    "sujet": "\\cdot",
