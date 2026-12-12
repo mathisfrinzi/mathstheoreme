@@ -1,27 +1,168 @@
 {
  "meta": {
-  "description": "Ce que la définition d'un nœud autorise dans une preuve. Une règle « alias.nom » d'une .preuve (ex. loi.RAS ; quand la règle est une propriété de data/proprietes.json, son nom est l'id de la propriété). Une règle « structure » est une propriété de la structure elle-même (ex. s.EXD:2 : s est d'exposant divisant 2) : utilisable dès que s appartient au nœud `noeud`, sans arête de contexte est lue ici : elle n'est utilisable que si l'objet de contexte `objet` est relié au nœud `noeud` par une arête définitoire d'un contexte dont l'ensemble requis contient la structure de la preuve (voir data/contextes.json). `objets` donne l'arité et la notation LaTeX de chaque objet de contexte (#1, #2 = arguments).",
-  "enonce": "termes : EGAL(…), et les objets de contexte appliqués à leurs arguments (la structure est implicite) ; variables universelles listées dans `variables`"
+  "description": "Engendré par latex_preuve.py --ecrire à partir des fichiers de définition data/preuves/M.preuve (une hyp « x.M », des sorties sans « par ») : ne pas éditer, ne sert pas au vérificateur."
  },
- "objets": {
-  "LOI": {"arite": 2, "latex": "#1 \\cdot #2", "infixe": true, "notation": "\\cdot"},
-  "NEU": {"arite": 0, "latex": "e", "notation": "e"},
-  "INV": {"arite": 1, "latex": "#1^{-1}", "notation": "x \\mapsto x^{-1}"}
- },
- "regles": [
-  {"nom": "RAS", "objet": "LOI", "noeud": "LCI#RAS", "variables": ["a", "b", "c"],
-   "enonce": "EGAL(LOI(LOI(a,b),c),LOI(a,LOI(b,c)))"},
-  {"nom": "neutre_gauche", "objet": "NEU", "noeud": "NEUT", "variables": ["a"],
-   "enonce": "EGAL(LOI(NEU,a),a)"},
-  {"nom": "neutre_droit", "objet": "NEU", "noeud": "NEUT", "variables": ["a"],
-   "enonce": "EGAL(LOI(a,NEU),a)"},
-  {"nom": "inverse_gauche", "objet": "INV", "noeud": "INVS", "variables": ["a"],
-   "enonce": "EGAL(LOI(INV(a),a),NEU)"},
-  {"nom": "inverse_droit", "objet": "INV", "noeud": "INVS", "variables": ["a"],
-   "enonce": "EGAL(LOI(a,INV(a)),NEU)"},
-  {"nom": "RCO", "objet": "LOI", "noeud": "LCI#RCO", "variables": ["a", "b"],
-   "enonce": "EGAL(LOI(a,b),LOI(b,a))"},
-  {"nom": "EXD:2", "structure": true, "noeud": "CYL1#EXD:2", "variables": ["x"],
-   "enonce": "EGAL(LOI(x,x),NEU)"}
- ]
+ "definitions": {
+  "APP": {
+   "fichier": "APP.preuve",
+   "titre": "Application",
+   "nom": "Applications",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(f\\left(x\\right) \\in F\\)"
+   ]
+  },
+  "ASSOC3": {
+   "fichier": "ASSOC3.preuve",
+   "titre": "Les c tels que (a + b) + c = a + (b + c)",
+   "nom": "ASSOC3",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [
+    "a",
+    "b"
+   ],
+   "formules_latex": [
+    "\\left(a + b\\right) + c = a + \\left(b + c\\right)"
+   ],
+   "appartenances": []
+  },
+  "EXD:2": {
+   "fichier": "EXD=2.preuve",
+   "titre": "Groupe d'exposant divisant 2",
+   "nom": "d'exposant divisant n (entier n = 2)",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "s",
+   "parametres": [],
+   "formules_latex": [
+    "x \\cdot x = e"
+   ],
+   "appartenances": []
+  },
+  "INCL": {
+   "fichier": "INCL.preuve",
+   "titre": "Inclusion : A ⊆ B (tout élément de A est dans B)",
+   "nom": "INCL",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "A",
+   "parametres": [
+    "B"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(z \\in B\\)"
+   ]
+  },
+  "INVS": {
+   "fichier": "INVS.preuve",
+   "titre": "Inverse pour une loi",
+   "nom": "Inversions d'une loi",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "x \\mapsto x^{-1}",
+   "parametres": [],
+   "formules_latex": [
+    "a^{-1} \\cdot a = e",
+    "a \\cdot a^{-1} = e"
+   ],
+   "appartenances": [
+    "\\(x \\mapsto x^{-1}\\) est « Applications \\(\\left(s, s\\right)\\) »"
+   ]
+  },
+  "LCI": {
+   "fichier": "LCI.preuve",
+   "titre": "Loi de composition interne",
+   "nom": "Lois de composition interne",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "X"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(f\\) est « Applications \\(\\left(X \\times X, X\\right)\\) »"
+   ]
+  },
+  "NEUT": {
+   "fichier": "NEUT.preuve",
+   "titre": "Élément neutre d'une loi",
+   "nom": "Éléments neutres d'une loi",
+   "verifie": true,
+   "structure": "MONO",
+   "sujet": "e",
+   "parametres": [],
+   "formules_latex": [
+    "e \\cdot a = a",
+    "a \\cdot e = a"
+   ],
+   "appartenances": [
+    "\\(e \\in s\\)"
+   ]
+  },
+  "PLUSDANS": {
+   "fichier": "PLUSDANS.preuve",
+   "titre": "Les c tels que a + c ∈ ω",
+   "nom": "PLUSDANS",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(a + c \\in \\omega\\)"
+   ]
+  },
+  "RAS": {
+   "fichier": "RAS.preuve",
+   "titre": "Loi associative",
+   "nom": "associative",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "\\cdot",
+   "parametres": [],
+   "formules_latex": [
+    "\\left(a \\cdot b\\right) \\cdot c = a \\cdot \\left(b \\cdot c\\right)"
+   ],
+   "appartenances": []
+  },
+  "RCO": {
+   "fichier": "RCO.preuve",
+   "titre": "Loi commutative",
+   "nom": "commutative",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "\\cdot",
+   "parametres": [],
+   "formules_latex": [
+    "a \\cdot b = b \\cdot a"
+   ],
+   "appartenances": []
+  },
+  "STABLE": {
+   "fichier": "STABLE.preuve",
+   "titre": "Ensemble stable par successeur : le successeur de tout élément de C est dans C",
+   "nom": "STABLE",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "C",
+   "parametres": [],
+   "formules_latex": [],
+   "appartenances": [
+    "\\(S\\left(n\\right) \\in C\\)"
+   ]
+  }
+ }
 }

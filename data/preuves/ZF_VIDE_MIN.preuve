@@ -1,0 +1,5 @@
+titre    Axiome de l'ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n'a donc aucun élément
+variable C : ZRM1
+variable z : ZRM1
+hyp      h : z.VIDE
+axiome   : z.C

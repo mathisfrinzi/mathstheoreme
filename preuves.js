@@ -66,7 +66,9 @@
     courant = p.id;
     var src = p.source.split("\n"), lat = {}, h = [];
     p.latex.forEach(function (l) { (lat[l.ligne] = lat[l.ligne] || []).push(l.html); });
-    h.push("<h2>" + esc(p.id) + " — " + esc(p.titre) + "</h2><div><span class='badge " + (p.genre === "axiome" ? "auto" : "") + "'>" + (p.genre === "axiome" ? "axiome (admis)" : "théorème") + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifié par verifier_preuve.py ✓</span>" : "<span class='badge ko'>non vérifié</span>") + "</div>");
+    h.push("<h2>" + esc(p.id) + " — " + esc(p.titre) + "</h2><div><span class='badge " + (p.genre === "axiome" ? "auto" : "") + "'>" + (p.genre === "axiome" ? "axiome (admis)" : p.genre === "definition" ? "définition" : "théorème") + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifié par verifier_preuve.py ✓</span>" : "<span class='badge ko'>non vérifié</span>") + "</div>");
+    if (p.a_valider && p.a_valider.length) { h.push("<div><span class='badge ko'>à relire et valider (python valider.py) : " + p.a_valider.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
+    if (p.definitions_utilisees && p.definitions_utilisees.length) { h.push("<div><span class='badge'>repose sur les définitions : " + p.definitions_utilisees.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
     if (p.aretes_utilisees && p.aretes_utilisees.length) { h.push("<div><span class='badge'>utilise les arêtes démontrées : " + p.aretes_utilisees.map(function (x) { return "<a class='plien' data-p='" + esc(x) + "'>" + esc(x) + "</a>"; }).join(", ") + "</span></div>"); }
     if (p.axiomes && p.axiomes.length) { h.push("<div><span class='badge auto'>vérifié sous les axiomes admis : " + p.axiomes.map(esc).join(", ") + "</span></div>"); }
     if (p.arete) {
@@ -109,6 +111,7 @@
     if (n) { aller("graphe"); if (window.goToNode) { window.goToNode(n.getAttribute("data-n")); } }
     else if (q) { montre(q.getAttribute("data-p")); }
   });
+  window.ouvrirPreuveId = function (id) { aller("preuves"); montre(id); };
   window.ouvrirPreuve = function (arete) { var p = P.filter(function (x) { return x.arete === arete; })[0]; aller("preuves"); if (p) { montre(p.id); } };
   if (location.hash === "#preuves") { aller("preuves"); }
 })();

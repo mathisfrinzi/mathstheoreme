@@ -1,0 +1,7 @@
+titre    1 + 1 = 2 (entiers de von Neumann : 0 = ∅, 1 = S(0), 2 = S(1))
+etape 1 : VIDE.OMEGA                                                       par ZF_INFINI
+etape 2 : SUCC(VIDE).OMEGA                                                 par ZF_INFINI_SUCC [1]
+etape 3 : EGAL(PLUS(SUCC(VIDE),VIDE), SUCC(VIDE))                          par NAT_PLUS_ZERO [2]
+etape 4 : EGAL(PLUS(SUCC(VIDE),SUCC(VIDE)), SUCC(PLUS(SUCC(VIDE),VIDE)))   par NAT_PLUS_SUCC [2, 1]
+etape 5 : EGAL(PLUS(SUCC(VIDE),SUCC(VIDE)), SUCC(SUCC(VIDE)))              par SUBST [3, 4]
+sortie   : EGAL(PLUS(SUCC(VIDE),SUCC(VIDE)), SUCC(SUCC(VIDE)))             par 5

@@ -15,4 +15,5 @@ etape 7 : EGAL(b, inv(b))                                par INVERSE_UNIQUE [6]
 etape 8 : EGAL(loi(inv(b),a), inv(loi(a,b)))             par SUBST [5, 3]
 etape 9 : EGAL(loi(b,a), inv(loi(a,b)))                  par SUBST [7, 8]
 etape 10 : EGAL(loi(b,a), loi(a,b))                      par SUBST [2, 9]
-sortie   : EGAL(loi(b,a), loi(a,b))                      par 10
+etape 11 : loi.RCO                                       par loi.RCO [10]
+sortie   : loi.RCO                                       par 11

@@ -1,0 +1,5 @@
+titre    Loi de composition interne
+variable X : ZRM1
+variable f : LCI
+hyp      h : f.LCI(X)
+sortie   : f.APP(X*X, X)

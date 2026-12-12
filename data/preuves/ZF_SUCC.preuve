@@ -1,0 +1,4 @@
+titre    Successeur de von Neumann (abréviation) : S(x) = x ∪ {x}
+variable x : ZRM1
+axiome   : SUCC(x).ZRM1
+axiome   : EGAL(SUCC(x), REUNION(x,PAIRE(x,x)))

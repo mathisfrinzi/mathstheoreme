@@ -1,0 +1,5 @@
+titre    Axiome de l'infini (suite) : ω est le plus petit ensemble qui contient ∅ et est stable par successeur (récurrence)
+variable C : ZRM1
+hyp      h1 : VIDE.C
+hyp      h2 : C.STABLE
+axiome   : OMEGA.INCL(C)

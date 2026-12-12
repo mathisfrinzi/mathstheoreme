@@ -1,0 +1,7 @@
+titre    Loi commutative
+variable s : MAGM
+contexte loi = LOI(s)
+variable a : s
+variable b : s
+hyp      h : loi.RCO
+sortie   : EGAL(loi(a,b), loi(b,a))

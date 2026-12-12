@@ -473,12 +473,29 @@ function activeTab(kind, tabs) {
   return tabs.some(function (t) { return t[0] === cur; }) ? cur : tabs[0][0];
 }
 function nodeKindLabel(n) { return n.nature === "classe" ? "Classe" : "Ensemble"; }
+// Preuves formelles (onglet Preuves) rattachées à un nœud ou à un exemple : définitions, axiomes, théorèmes.
+function preuvesDe(type, id) {
+  var P = (window.PREUVES && window.PREUVES.preuves) || [], ROLE = { "définit": "définition", "déclare": "axiome qui l'introduit", "énonce": "énoncé qui en parle" };
+  var RANG = { "définit": 0, "déclare": 1, "énonce": 2 };
+  function role(p) { return p.graphe.filter(function (x) { return x.type === type && x.id === id; })[0].role; }
+  var l = P.filter(function (p) { return (p.graphe || []).some(function (g) { return g.type === type && g.id === id; }); })
+    .sort(function (a, b) { return (RANG[role(a)] - RANG[role(b)]) || (a.id < b.id ? -1 : 1); });
+  if (!l.length) { return ""; }
+  return "<div class='sub'>Preuves formelles</div><div class='chips'>" + l.map(function (p) {
+    var g = p.graphe.filter(function (x) { return x.type === type && x.id === id; })[0];
+    var etat = p.verifiee ? (p.a_valider && p.a_valider.length ? " · vérifiée, à valider" : " · vérifiée ✓") : " · non vérifiée";
+    return "<button type='button' class='voirpreuve" + (p.verifiee && !(p.a_valider && p.a_valider.length) ? " active" : "") + "' data-preuve-id='" + esc(p.id) + "' title='" + esc(p.titre) + "'>" +
+      esc(p.id) + " (" + esc(ROLE[g.role] || g.role) + etat + ")</button>";
+  }).join("") + "</div>";
+}
 function nodeDescHtml(n) {
   var h = [];
+  var pf = preuvesDe("noeud", n.id);
   h.push("<div class='statement'>" + esc(n.description || "") + "</div>");
   h.push("<div class='prop'>\\(" + n.property + "\\)</div>");
   if (n.example) { h.push("<div class='card'><b>Exemple type.</b> " + esc(n.example) + "</div>"); }
   if (n.notes && !provNote(n.notes)) { h.push("<p class='note'>" + esc(n.notes) + "</p>"); }
+  if (pf) { h.push(pf); }
   return h.join("");
 }
 // ---------- Listes des onglets : un seul format (celui de l'onglet « Contexte ») ----------
@@ -840,11 +857,18 @@ function thmCardHtml(x, hit) {
   if (x.kind === "isomorphisme" && x.structure) { h.push("<div class='card'><b>Structure.</b> " + esc(x.structure) + "</div>"); }
   if (x.notes && !provNote(x.notes)) { h.push("<p class='note'>" + esc(x.notes) + "</p>"); }
   if (x.annee !== null && x.annee !== undefined) { h.push("<p class='note'>vers " + dateFmt(x.annee) + "</p>"); }
+  // arête de définition A ⊆ B : le fichier .preuve qui définit A (LCI.preuve pour « Lois de composition interne ⊆ Applications »)
+  if (def) {
+    var pd = ((window.PREUVES && window.PREUVES.preuves) || []).filter(function (p) { return (p.graphe || []).some(function (g) { return g.type === "noeud" && g.id === x.from && g.role === "définit"; }); });
+    if (pd.length) {
+      h.push("<div class='chips'>" + pd.map(function (p) { return "<button type='button' class='voirpreuve" + (p.verifiee ? " active" : "") + "' data-preuve-id='" + esc(p.id) + "'>Définition formelle de A : " + esc(p.id) + "</button>"; }).join("") + "</div>");
+    }
+  }
   // preuve formelle (data/preuves/A_B.preuve) : bouton vers l'onglet Preuves
   var fp = ((window.PREUVES && window.PREUVES.preuves) || []).filter(function (p) { return p.arete === x.id; })[0];
   if (fp) {
     h.push("<div class='chips'><button type='button' class='voirpreuve" + (fp.arete_ok ? " active" : "") + "' data-preuve-arete='" + esc(x.id) + "'>" +
-      (fp.arete_ok ? "✓ Preuve formelle vérifiée : la voir" : "Preuve formelle (non vérifiée) : la voir") + "</button></div>");
+      (fp.arete_ok ? "✓ Preuve formelle vérifiée : la voir" : fp.verifiee ? "Preuve formelle vérifiée, en attente de validation : la voir" : "Preuve formelle (non vérifiée) : la voir") + "</button></div>");
   }
   h.push("<details class='preuve'><summary><b>Preuve</b></summary>" + proofHtml(x) + "</details>");
   h.push("</div>");
@@ -1365,6 +1389,8 @@ window.goToEdge = function (id) {
   if (e) { markNav("e", id); showPanel(edgeHtml(ctxEdgeData(e))); hideFormulas(); }
 };
 document.addEventListener("click", function (ev) {
+  var vi = ev.target.closest && ev.target.closest("[data-preuve-id]");
+  if (vi) { if (window.ouvrirPreuveId) { window.ouvrirPreuveId(vi.getAttribute("data-preuve-id")); } return; }
   var vp = ev.target.closest && ev.target.closest("[data-preuve-arete]");
   if (vp) { if (window.ouvrirPreuve) { window.ouvrirPreuve(vp.getAttribute("data-preuve-arete")); } return; }
   var t = ev.target.closest && ev.target.closest("#panel .ptab");
@@ -1610,6 +1636,8 @@ function exempleHtml(id) {
   if (x.explication) { h.push("<div class='statement'>" + esc(x.explication) + "</div>"); }
   if (x.latex) { h.push("<div class='prop'>\\(" + x.latex + "\\)</div>"); }
   h.push("<p class='note'>Dans " + nl(x.base) + "</p>");
+  var pfx = preuvesDe("exemple", id);
+  if (pfx) { h.push(pfx); }
   var rels = (x.relations || []).filter(function (r) { return EX_REL[r.kind]; }), stored = {};
   if (rels.length) {
     h.push("<div class='sub'>Théorèmes</div><ul>");

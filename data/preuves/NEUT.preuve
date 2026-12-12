@@ -1,0 +1,9 @@
+titre    Élément neutre d'une loi
+variable s : MONO
+contexte loi = LOI(s)
+contexte e = NEU(s)
+variable a : s
+hyp      h : e.NEUT
+sortie   : e.s
+sortie   : EGAL(loi(e,a), a)
+sortie   : EGAL(loi(a,e), a)

@@ -1,0 +1,35 @@
+titre    L'addition des entiers est associative : (a + b) + c = a + (b + c) (récurrence sur c)
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+variable n : SEP(OMEGA, ASSOC3, a, b)
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+hyp      hc : c.OMEGA
+etape 1 : PLUS(a,b).OMEGA                                                  par NAT_PLUS_DANS [ha, hb]
+etape 2 : EGAL(PLUS(PLUS(a,b),VIDE), PLUS(a,b))                            par NAT_PLUS_ZERO [1]
+etape 3 : EGAL(PLUS(b,VIDE), b)                                            par NAT_PLUS_ZERO [hb]
+etape 4 : EGAL(PLUS(PLUS(a,b),VIDE), PLUS(a,PLUS(b,VIDE)))                 par SUBST [3, 2]
+etape 5 : VIDE.ASSOC3(a,b)                                                 par ASSOC3 [4]
+etape 6 : VIDE.OMEGA                                                       par ZF_INFINI
+etape 7 : VIDE.SEP(OMEGA, ASSOC3, a, b)                                    par SEP [6, 5]
+etape 8 : n.SEP(OMEGA, ASSOC3, a, b)                                       par TYPE
+etape 9 : n.OMEGA                                                          par SEP [8]
+etape 10 : n.ASSOC3(a,b)                                                   par SEP [8]
+etape 11 : EGAL(PLUS(PLUS(a,b),n), PLUS(a,PLUS(b,n)))                      par ASSOC3 [10]
+etape 12 : EGAL(PLUS(PLUS(a,b),SUCC(n)), SUCC(PLUS(PLUS(a,b),n)))          par NAT_PLUS_SUCC [1, 9]
+etape 13 : EGAL(PLUS(PLUS(a,b),SUCC(n)), SUCC(PLUS(a,PLUS(b,n))))          par SUBST [11, 12]
+etape 14 : PLUS(b,n).OMEGA                                                 par NAT_PLUS_DANS [hb, 9]
+etape 15 : EGAL(PLUS(a,SUCC(PLUS(b,n))), SUCC(PLUS(a,PLUS(b,n))))          par NAT_PLUS_SUCC [ha, 14]
+etape 16 : EGAL(PLUS(b,SUCC(n)), SUCC(PLUS(b,n)))                          par NAT_PLUS_SUCC [hb, 9]
+etape 17 : EGAL(PLUS(a,PLUS(b,SUCC(n))), SUCC(PLUS(a,PLUS(b,n))))          par SUBST [16, 15]
+etape 18 : EGAL(PLUS(PLUS(a,b),SUCC(n)), PLUS(a,PLUS(b,SUCC(n))))          par SUBST [17, 13]
+etape 19 : SUCC(n).ASSOC3(a,b)                                             par ASSOC3 [18]
+etape 20 : SUCC(n).OMEGA                                                   par ZF_INFINI_SUCC [9]
+etape 21 : SUCC(n).SEP(OMEGA, ASSOC3, a, b)                                par SEP [20, 19]
+etape 22 : SEP(OMEGA, ASSOC3, a, b).STABLE                                 par STABLE [21]
+etape 23 : OMEGA.INCL(SEP(OMEGA, ASSOC3, a, b))                            par ZF_INFINI_REC [7, 22]
+etape 24 : c.SEP(OMEGA, ASSOC3, a, b)                                      par INCL [23]
+etape 25 : c.ASSOC3(a,b)                                                   par SEP [24]
+etape 26 : EGAL(PLUS(PLUS(a,b),c), PLUS(a,PLUS(b,c)))                      par ASSOC3 [25]
+sortie   : EGAL(PLUS(PLUS(a,b),c), PLUS(a,PLUS(b,c)))                      par 26

@@ -1,0 +1,4 @@
+titre    Axiome de la réunion (Zermelo), pour deux ensembles : a ∪ b est un ensemble qui contient les éléments de a et de b
+variable a : ZRM1
+variable b : ZRM1
+axiome   : REUNION(a,b).ZRM1

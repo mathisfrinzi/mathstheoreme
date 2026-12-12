@@ -1,0 +1,6 @@
+titre    Inclusion : A ⊆ B (tout élément de A est dans B)
+variable A : ZRM1
+variable B : ZRM1
+variable z : A
+hyp      h : A.INCL(B)
+sortie   : z.B

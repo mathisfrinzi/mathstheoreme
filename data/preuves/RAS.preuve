@@ -1,0 +1,8 @@
+titre    Loi associative
+variable s : MAGM
+contexte loi = LOI(s)
+variable a : s
+variable b : s
+variable c : s
+hyp      h : loi.RAS
+sortie   : EGAL(loi(loi(a,b),c), loi(a,loi(b,c)))

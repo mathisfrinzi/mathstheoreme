@@ -1,0 +1,27 @@
+titre    a + c est un entier : si a, c ∈ ω alors a + c ∈ ω (récurrence sur c)
+variable a : ZRM1
+variable c : ZRM1
+variable n : SEP(OMEGA, PLUSDANS, a)
+hyp      ha : a.OMEGA
+hyp      hc : c.OMEGA
+etape 1 : VIDE.OMEGA                                   par ZF_INFINI
+etape 2 : EGAL(PLUS(a,VIDE), a)                        par NAT_PLUS_ZERO [ha]
+etape 3 : PLUS(a,VIDE).OMEGA                           par SUBST [2, ha]
+etape 4 : VIDE.PLUSDANS(a)                             par PLUSDANS [3]
+etape 5 : VIDE.SEP(OMEGA, PLUSDANS, a)                 par SEP [1, 4]
+etape 6 : n.SEP(OMEGA, PLUSDANS, a)                    par TYPE
+etape 7 : n.OMEGA                                      par SEP [6]
+etape 8 : n.PLUSDANS(a)                                par SEP [6]
+etape 9 : PLUS(a,n).OMEGA                              par PLUSDANS [8]
+etape 10 : SUCC(PLUS(a,n)).OMEGA                       par ZF_INFINI_SUCC [9]
+etape 11 : EGAL(PLUS(a,SUCC(n)), SUCC(PLUS(a,n)))      par NAT_PLUS_SUCC [ha, 7]
+etape 12 : PLUS(a,SUCC(n)).OMEGA                       par SUBST [11, 10]
+etape 13 : SUCC(n).OMEGA                               par ZF_INFINI_SUCC [7]
+etape 14 : SUCC(n).PLUSDANS(a)                         par PLUSDANS [12]
+etape 15 : SUCC(n).SEP(OMEGA, PLUSDANS, a)             par SEP [13, 14]
+etape 16 : SEP(OMEGA, PLUSDANS, a).STABLE              par STABLE [15]
+etape 17 : OMEGA.INCL(SEP(OMEGA, PLUSDANS, a))         par ZF_INFINI_REC [5, 16]
+etape 18 : c.SEP(OMEGA, PLUSDANS, a)                   par INCL [17]
+etape 19 : c.PLUSDANS(a)                               par SEP [18]
+etape 20 : PLUS(a,c).OMEGA                             par PLUSDANS [19]
+sortie   : PLUS(a,c).OMEGA                             par 20

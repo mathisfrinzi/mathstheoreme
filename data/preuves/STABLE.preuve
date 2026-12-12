@@ -1,0 +1,5 @@
+titre    Ensemble stable par successeur : le successeur de tout élément de C est dans C
+variable C : ZRM1
+variable n : C
+hyp      h : C.STABLE
+sortie   : SUCC(n).C

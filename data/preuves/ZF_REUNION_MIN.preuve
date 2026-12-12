@@ -1,0 +1,9 @@
+titre    Axiome de la réunion (suite) : a ∪ b est le plus petit ensemble qui contient a et b
+variable a : ZRM1
+variable b : ZRM1
+variable C : ZRM1
+variable z : ZRM1
+hyp      h1 : z.REUNION(a,b)
+hyp      h2 : a.INCL(C)
+hyp      h3 : b.INCL(C)
+axiome   : z.C

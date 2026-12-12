@@ -1,0 +1,5 @@
+titre    Les c tels que a + c ∈ ω
+variable a : ZRM1
+variable c : ZRM1
+hyp      h : c.PLUSDANS(a)
+sortie   : PLUS(a,c).OMEGA

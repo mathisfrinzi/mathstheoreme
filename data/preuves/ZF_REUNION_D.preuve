@@ -1,0 +1,6 @@
+titre    Axiome de la réunion (suite) : tout élément de b est dans a ∪ b
+variable a : ZRM1
+variable b : ZRM1
+variable z : ZRM1
+hyp      h : z.b
+axiome   : z.REUNION(a,b)

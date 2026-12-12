@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "description": "Notations LaTeX des symboles déclarés par les axiomes (#1, #2 = arguments) et liens vers le graphe (`graphe` : nœuds et exemples que le symbole désigne). Présentation seulement : le vérificateur ne lit pas ce fichier. SUCC appliqué n fois à VIDE s'affiche n (entiers de von Neumann)."
+ },
+ "symboles": {
+  "VIDE": {
+   "latex": "\\varnothing",
+   "graphe": [
+    {
+     "exemple": "X10_ENS_VIDE"
+    },
+    {
+     "noeud": "AXV1"
+    }
+   ]
+  },
+  "OMEGA": {
+   "latex": "\\omega",
+   "graphe": [
+    {
+     "exemple": "X10_ENS_N"
+    },
+    {
+     "exemple": "X4_Nens"
+    },
+    {
+     "noeud": "NATL"
+    }
+   ]
+  },
+  "PAIRE": {
+   "latex": "\\{#1, #2\\}"
+  },
+  "REUNION": {
+   "latex": "#1 \\cup #2",
+   "infixe": true
+  },
+  "SUCC": {
+   "latex": "S\\left(#1\\right)"
+  },
+  "PLUS": {
+   "latex": "#1 + #2",
+   "infixe": true,
+   "graphe": [
+    {
+     "exemple": "NAT_PLUS"
+    },
+    {
+     "exemple": "X1_Nplus"
+    }
+   ]
+  }
+ }
+}

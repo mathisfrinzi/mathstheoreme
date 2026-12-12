@@ -1,0 +1,6 @@
+titre    Les c tels que (a + b) + c = a + (b + c)
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+hyp      h : c.ASSOC3(a,b)
+sortie   : EGAL(PLUS(PLUS(a,b),c), PLUS(a,PLUS(b,c)))

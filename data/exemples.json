@@ -43251,6 +43251,19 @@
       ],
       "explication": "Entière, nulle en \\( 0 \\) ; sa dérivée \\( (1+z)e^z \\) s'annule en \\( -1 \\), point critique : elle n'est pas injective ; non bornée, non polynomiale.",
       "relations": []
+    },
+    {
+      "id": "NAT_PLUS",
+      "label": "L'addition des entiers naturels",
+      "latex": "+ : \\mathbb{N} \\times \\mathbb{N} \\to \\mathbb{N}",
+      "base": "LCI",
+      "verifie": [
+        "RAS",
+        "RCO"
+      ],
+      "ne_verifie_pas": [],
+      "explication": "Construite en théorie des ensembles (onglet Preuves) : 0 = ∅, n + 1 = S(n) = n ∪ {n} (von Neumann), et a + 0 = a, a + S(b) = S(a + b) (NAT_PLUS_ZERO, NAT_PLUS_SUCC). Démontré à partir des axiomes de Zermelo : 1 + 1 = 2 (NAT_UN_PLUS_UN), 2 = {0, 1} (NAT_DEUX), a + b ∈ ℕ (NAT_PLUS_DANS) et l'associativité (NAT_PLUS_ASSOC, par récurrence). La commutativité est vraie mais pas encore démontrée en .preuve.",
+      "relations": []
     }
   ]
 }

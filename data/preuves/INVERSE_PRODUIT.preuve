@@ -7,12 +7,12 @@ variable a : s
 variable b : s
 etape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.RAS
 etape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.RAS
-etape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.inverse_droit
+etape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.INVS
 etape 4 : EGAL(loi(e,inv(a)), loi(b,loi(inv(b),inv(a))))                              par SUBST [3, 2]
-etape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.neutre_gauche
+etape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.NEUT
 etape 6 : EGAL(inv(a), loi(b,loi(inv(b),inv(a))))                                     par SUBST [5, 4]
 etape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                       par SUBST [6, 1]
-etape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.inverse_droit
+etape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.INVS
 etape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]
 etape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]
 sortie   : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par 10

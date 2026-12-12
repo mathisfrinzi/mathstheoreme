@@ -1,0 +1,6 @@
+titre    Axiome d'extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux
+variable A : ZRM1
+variable B : ZRM1
+hyp      h1 : A.INCL(B)
+hyp      h2 : B.INCL(A)
+axiome   : EGAL(A, B)

@@ -4,6 +4,6 @@ contexte loi = LOI(s)
 contexte e = NEU(s)
 variable x : s
 hyp      h : EGAL(loi(x,e), e)
-etape 1 : EGAL(loi(x,e), x)    par e.neutre_droit
+etape 1 : EGAL(loi(x,e), x)    par e.NEUT
 etape 2 : EGAL(e, x)           par SUBST [h, 1]
 sortie   : EGAL(e, x)          par 2

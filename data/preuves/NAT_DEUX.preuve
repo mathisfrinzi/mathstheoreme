@@ -1,0 +1,39 @@
+titre    2 = {0, 1} (entiers de von Neumann), par extensionnalité
+variable z : PAIRE(VIDE,SUCC(VIDE))
+variable y : VIDE
+variable v : PAIRE(VIDE,VIDE)
+variable u : SUCC(VIDE)
+variable w : PAIRE(SUCC(VIDE),SUCC(VIDE))
+variable t : SUCC(SUCC(VIDE))
+etape 1 : EGAL(SUCC(VIDE), REUNION(VIDE,PAIRE(VIDE,VIDE)))                                    par ZF_SUCC
+etape 2 : EGAL(SUCC(SUCC(VIDE)), REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE))))            par ZF_SUCC
+etape 3 : VIDE.SUCC(VIDE)                                                                      par NAT_ZERO_DANS_UN
+etape 4 : VIDE.REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE)))                                par ZF_REUNION_G [3]
+etape 5 : VIDE.SUCC(SUCC(VIDE))                                                                par SUBST [2, 4]
+etape 6 : SUCC(VIDE).PAIRE(SUCC(VIDE),SUCC(VIDE))                                              par ZF_PAIRE
+etape 7 : SUCC(VIDE).REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE)))                          par ZF_REUNION_D [6]
+etape 8 : SUCC(VIDE).SUCC(SUCC(VIDE))                                                          par SUBST [2, 7]
+etape 9 : z.PAIRE(VIDE,SUCC(VIDE))                                                             par TYPE
+etape 10 : z.SUCC(SUCC(VIDE))                                                                  par ZF_PAIRE_MIN [9, 5, 8]
+etape 11 : PAIRE(VIDE,SUCC(VIDE)).INCL(SUCC(SUCC(VIDE)))                                       par INCL [10]
+etape 12 : y.VIDE                                                                              par TYPE
+etape 13 : y.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_VIDE_MIN [12]
+etape 14 : VIDE.INCL(PAIRE(VIDE,SUCC(VIDE)))                                                   par INCL [13]
+etape 15 : VIDE.PAIRE(VIDE,SUCC(VIDE))                                                         par ZF_PAIRE
+etape 16 : v.PAIRE(VIDE,VIDE)                                                                  par TYPE
+etape 17 : v.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_PAIRE_MIN [16, 15, 15]
+etape 18 : PAIRE(VIDE,VIDE).INCL(PAIRE(VIDE,SUCC(VIDE)))                                       par INCL [17]
+etape 19 : u.SUCC(VIDE)                                                                        par TYPE
+etape 20 : u.REUNION(VIDE,PAIRE(VIDE,VIDE))                                                    par SUBST [1, 19]
+etape 21 : u.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_REUNION_MIN [20, 14, 18]
+etape 22 : SUCC(VIDE).INCL(PAIRE(VIDE,SUCC(VIDE)))                                             par INCL [21]
+etape 23 : SUCC(VIDE).PAIRE(VIDE,SUCC(VIDE))                                                   par ZF_PAIRE
+etape 24 : w.PAIRE(SUCC(VIDE),SUCC(VIDE))                                                      par TYPE
+etape 25 : w.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_PAIRE_MIN [24, 23, 23]
+etape 26 : PAIRE(SUCC(VIDE),SUCC(VIDE)).INCL(PAIRE(VIDE,SUCC(VIDE)))                           par INCL [25]
+etape 27 : t.SUCC(SUCC(VIDE))                                                                  par TYPE
+etape 28 : t.REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE)))                                  par SUBST [2, 27]
+etape 29 : t.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_REUNION_MIN [28, 22, 26]
+etape 30 : SUCC(SUCC(VIDE)).INCL(PAIRE(VIDE,SUCC(VIDE)))                                       par INCL [29]
+etape 31 : EGAL(SUCC(SUCC(VIDE)), PAIRE(VIDE,SUCC(VIDE)))                                      par ZF_EXT [30, 11]
+sortie   : EGAL(SUCC(SUCC(VIDE)), PAIRE(VIDE,SUCC(VIDE)))                                      par 31

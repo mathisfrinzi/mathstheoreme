@@ -1,0 +1,4 @@
+titre    Addition des entiers, cas de base : a + 0 = a
+variable a : ZRM1
+hyp      h : a.OMEGA
+axiome   : EGAL(PLUS(a,VIDE), a)

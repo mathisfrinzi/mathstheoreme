@@ -1,0 +1,7 @@
+titre    Groupe d'exposant divisant 2
+variable s : CYL1
+contexte loi = LOI(s)
+contexte e = NEU(s)
+variable x : s
+hyp      h : s.EXD:2
+sortie   : EGAL(loi(x,x), e)

@@ -1,0 +1,7 @@
+titre    Application
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+variable x : E
+hyp      h : f.APP(E, F)
+sortie   : f(x).F

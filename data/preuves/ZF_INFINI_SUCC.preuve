@@ -1,0 +1,4 @@
+titre    Axiome de l'infini (suite) : ω contient le successeur de chacun de ses éléments
+variable n : ZRM1
+hyp      h : n.OMEGA
+axiome   : SUCC(n).OMEGA

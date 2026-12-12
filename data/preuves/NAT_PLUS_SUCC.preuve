@@ -1,0 +1,6 @@
+titre    Addition des entiers, récurrence : a + S(b) = S(a + b)
+variable a : ZRM1
+variable b : ZRM1
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+axiome   : EGAL(PLUS(a,SUCC(b)), SUCC(PLUS(a,b)))

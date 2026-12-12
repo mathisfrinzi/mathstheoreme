@@ -1,0 +1,4 @@
+titre    Addition des entiers : a + b est un ensemble (définie par récurrence, voir NAT_PLUS_ZERO et NAT_PLUS_SUCC)
+variable a : ZRM1
+variable b : ZRM1
+axiome   : PLUS(a,b).ZRM1

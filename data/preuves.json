@@ -4,7 +4,7 @@
   "format": {
    "id": "nom du fichier .preuve",
    "titre": "titre",
-   "genre": "theoreme | axiome",
+   "genre": "theoreme | axiome | definition",
    "dans": "nœud de la première « variable x : NOEUD »",
    "verifiee": "vérifié par verifier_preuve.py (récursivement)",
    "arete": "id de l'arête A ⊆ B que le fichier démontre (nommé A_B ou id)",
@@ -15,6 +15,103 @@
  },
  "preuves": [
   {
+   "id": "APP",
+   "titre": "Application",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nvariable x : E\nhyp      h : f.APP(E, F)\nsortie   : f(x).F\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(x\\) un élément de \\(E\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(f\\) est « <a class='plien' data-p='APP'>Applications</a> \\(\\left(E, F\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(f\\left(x\\right) \\in F\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP",
+     "role": "définit"
+    }
+   ],
+   "a_valider": [
+    "APP"
+   ]
+  },
+  {
+   "id": "ASSOC3",
+   "titre": "Les c tels que (a + b) + c = a + (b + c)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Les c tels que (a + b) + c = a + (b + c)\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nhyp      h : c.ASSOC3(a,b)\nsortie   : EGAL(PLUS(PLUS(a,b),c), PLUS(a,PLUS(b,c)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(c\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(c\\) est « <a class='plien' data-p='ASSOC3'>ASSOC3</a> \\(\\left(a, b\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\left(a + b\\right) + c = a + \\left(b + c\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "ASSOC3"
+   ]
+  },
+  {
    "id": "CYL1#EXD=2_ABG1",
    "titre": "Un groupe d'exposant 2 est abélien",
    "genre": "theoreme",
@@ -24,7 +121,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Un groupe d'exposant 2 est abélien\nvariable s : CYL1#EXD:2\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(a,b)), e)                par s.EXD:2\netape 2 : EGAL(loi(a,b), inv(loi(a,b)))                  par INVERSE_UNIQUE [1]\netape 3 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))        par INVERSE_PRODUIT\netape 4 : EGAL(loi(a,a), e)                              par s.EXD:2\netape 5 : EGAL(a, inv(a))                                par INVERSE_UNIQUE [4]\netape 6 : EGAL(loi(b,b), e)                              par s.EXD:2\netape 7 : EGAL(b, inv(b))                                par INVERSE_UNIQUE [6]\netape 8 : EGAL(loi(inv(b),a), inv(loi(a,b)))             par SUBST [5, 3]\netape 9 : EGAL(loi(b,a), inv(loi(a,b)))                  par SUBST [7, 8]\netape 10 : EGAL(loi(b,a), loi(a,b))                      par SUBST [2, 9]\nsortie   : EGAL(loi(b,a), loi(a,b))                      par 10\n",
+   "source": "titre    Un groupe d'exposant 2 est abélien\nvariable s : CYL1#EXD:2\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(a,b)), e)                par s.EXD:2\netape 2 : EGAL(loi(a,b), inv(loi(a,b)))                  par INVERSE_UNIQUE [1]\netape 3 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))        par INVERSE_PRODUIT\netape 4 : EGAL(loi(a,a), e)                              par s.EXD:2\netape 5 : EGAL(a, inv(a))                                par INVERSE_UNIQUE [4]\netape 6 : EGAL(loi(b,b), e)                              par s.EXD:2\netape 7 : EGAL(b, inv(b))                                par INVERSE_UNIQUE [6]\netape 8 : EGAL(loi(inv(b),a), inv(loi(a,b)))             par SUBST [5, 3]\netape 9 : EGAL(loi(b,a), inv(loi(a,b)))                  par SUBST [7, 8]\netape 10 : EGAL(loi(b,a), loi(a,b))                      par SUBST [2, 9]\netape 11 : loi.RCO                                       par loi.RCO [10]\nsortie   : loi.RCO                                       par 11\n",
    "latex": [
     {
      "ligne": 2,
@@ -52,7 +149,7 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='nlien' data-n='CYL1#EXD:2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 9,
@@ -64,7 +161,7 @@
     },
     {
      "ligne": 11,
-     "html": "(4) \\(a \\cdot a = e\\), par définition de « <a class='nlien' data-n='CYL1#EXD:2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
+     "html": "(4) \\(a \\cdot a = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 12,
@@ -72,7 +169,7 @@
     },
     {
      "ligne": 13,
-     "html": "(6) \\(b \\cdot b = e\\), par définition de « <a class='nlien' data-n='CYL1#EXD:2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
+     "html": "(6) \\(b \\cdot b = e\\), par définition de « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »"
     },
     {
      "ligne": 14,
@@ -92,12 +189,129 @@
     },
     {
      "ligne": 18,
-     "html": "Donc \\(b \\cdot a = a \\cdot b\\)."
+     "html": "(11) \\(\\cdot\\) est « <a class='plien' data-p='RCO'>commutative</a> », par définition de « <a class='plien' data-p='RCO'>commutative</a> »"
+    },
+    {
+     "ligne": 19,
+     "html": "Donc \\(\\cdot\\) est « <a class='plien' data-p='RCO'>commutative</a> »."
     }
    ],
+   "a_valider": [
+    "APP",
+    "EXD=2",
+    "INVS",
+    "LCI",
+    "NEUT",
+    "RAS",
+    "RCO"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "EXD=2",
+    "INVS",
+    "LCI",
+    "NEUT",
+    "RAS",
+    "RCO"
+   ],
    "arete": "g:CYL1#EXD:2>ABG1",
-   "arete_ok": true,
-   "arete_erreurs": []
+   "arete_ok": false,
+   "arete_erreurs": [
+    "la preuve repose sur des axiomes ou définitions non validés (APP, EXD=2, INVS, LCI, NEUT, RAS, RCO) : l'arête n'est pas démontrée tant qu'ils ne sont pas relus (python valider.py NOM)"
+   ]
+  },
+  {
+   "id": "EXD=2",
+   "titre": "Groupe d'exposant divisant 2",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Groupe d'exposant divisant 2\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\nvariable x : s\nhyp      h : s.EXD:2\nsortie   : EGAL(loi(x,x), e)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(s\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(x\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(s\\) est « <a class='plien' data-p='EXD=2'>d&#x27;exposant divisant n (entier n = 2)</a> »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(x \\cdot x = e\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#EXD:2",
+     "role": "définit"
+    }
+   ],
+   "a_valider": [
+    "APP",
+    "EXD=2",
+    "LCI",
+    "NEUT"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI",
+    "NEUT"
+   ]
+  },
+  {
+   "id": "INCL",
+   "titre": "Inclusion : A ⊆ B (tout élément de A est dans B)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Inclusion : A ⊆ B (tout élément de A est dans B)\nvariable A : ZRM1\nvariable B : ZRM1\nvariable z : A\nhyp      h : A.INCL(B)\nsortie   : z.B\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(A\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(B\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(A\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(A\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(B\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(z \\in B\\)."
+    }
+   ],
+   "a_valider": [
+    "INCL"
+   ]
   },
   {
    "id": "INVERSE_PRODUIT",
@@ -109,7 +323,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.RAS\netape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.RAS\netape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.inverse_droit\netape 4 : EGAL(loi(e,inv(a)), loi(b,loi(inv(b),inv(a))))                              par SUBST [3, 2]\netape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.neutre_gauche\netape 6 : EGAL(inv(a), loi(b,loi(inv(b),inv(a))))                                     par SUBST [5, 4]\netape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                       par SUBST [6, 1]\netape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.inverse_droit\netape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]\netape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]\nsortie   : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par 10\n",
+   "source": "titre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.RAS\netape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.RAS\netape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.INVS\netape 4 : EGAL(loi(e,inv(a)), loi(b,loi(inv(b),inv(a))))                              par SUBST [3, 2]\netape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.NEUT\netape 6 : EGAL(inv(a), loi(b,loi(inv(b),inv(a))))                                     par SUBST [5, 4]\netape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                       par SUBST [6, 1]\netape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.INVS\netape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]\netape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]\nsortie   : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par 10\n",
    "latex": [
     {
      "ligne": 2,
@@ -137,15 +351,15 @@
     },
     {
      "ligne": 8,
-     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = a \\cdot \\left(b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\right)\\), par définition de « <a class='nlien' data-n='LCI#RAS'>associative</a> »"
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = a \\cdot \\left(b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 9,
-     "html": "(2) \\(\\left(b \\cdot b^{-1}\\right) \\cdot a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), par définition de « <a class='nlien' data-n='LCI#RAS'>associative</a> »"
+     "html": "(2) \\(\\left(b \\cdot b^{-1}\\right) \\cdot a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 10,
-     "html": "(3) \\(b \\cdot b^{-1} = e\\), par définition de « <a class='nlien' data-n='INVS'>Inversions d&#x27;une loi</a> »"
+     "html": "(3) \\(b \\cdot b^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 11,
@@ -153,7 +367,7 @@
     },
     {
      "ligne": 12,
-     "html": "(5) \\(e \\cdot a^{-1} = a^{-1}\\), par définition de « <a class='nlien' data-n='NEUT'>Éléments neutres d&#x27;une loi</a> »"
+     "html": "(5) \\(e \\cdot a^{-1} = a^{-1}\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 13,
@@ -165,7 +379,7 @@
     },
     {
      "ligne": 15,
-     "html": "(8) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='nlien' data-n='INVS'>Inversions d&#x27;une loi</a> »"
+     "html": "(8) \\(a \\cdot a^{-1} = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 16,
@@ -179,6 +393,20 @@
      "ligne": 18,
      "html": "Donc \\(b^{-1} \\cdot a^{-1} = \\left(a \\cdot b\\right)^{-1}\\)."
     }
+   ],
+   "a_valider": [
+    "APP",
+    "INVS",
+    "LCI",
+    "NEUT",
+    "RAS"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "INVS",
+    "LCI",
+    "NEUT",
+    "RAS"
    ]
   },
   {
@@ -191,7 +419,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    L'inverse est unique : si ab = e alors b = a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\nhyp      h : EGAL(loi(a,b), e)\netape 1 : EGAL(loi(e,b), b)                                   par e.neutre_gauche\netape 2 : EGAL(loi(inv(a),a), e)                              par inv.inverse_gauche\netape 3 : EGAL(loi(loi(inv(a),a),b), loi(inv(a),loi(a,b)))    par loi.RAS\netape 4 : EGAL(loi(e,b), loi(inv(a),loi(a,b)))                par SUBST [2, 3]\netape 5 : EGAL(b, loi(inv(a),loi(a,b)))                       par SUBST [1, 4]\netape 6 : EGAL(b, loi(inv(a),e))                              par SUBST [h, 5]\netape 7 : EGAL(loi(inv(a),e), inv(a))                         par e.neutre_droit\netape 8 : EGAL(b, inv(a))                                     par SUBST [7, 6]\nsortie   : EGAL(b, inv(a))                                    par 8\n",
+   "source": "titre    L'inverse est unique : si ab = e alors b = a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\nhyp      h : EGAL(loi(a,b), e)\netape 1 : EGAL(loi(e,b), b)                                   par e.NEUT\netape 2 : EGAL(loi(inv(a),a), e)                              par inv.INVS\netape 3 : EGAL(loi(loi(inv(a),a),b), loi(inv(a),loi(a,b)))    par loi.RAS\netape 4 : EGAL(loi(e,b), loi(inv(a),loi(a,b)))                par SUBST [2, 3]\netape 5 : EGAL(b, loi(inv(a),loi(a,b)))                       par SUBST [1, 4]\netape 6 : EGAL(b, loi(inv(a),e))                              par SUBST [h, 5]\netape 7 : EGAL(loi(inv(a),e), inv(a))                         par e.NEUT\netape 8 : EGAL(b, inv(a))                                     par SUBST [7, 6]\nsortie   : EGAL(b, inv(a))                                    par 8\n",
    "latex": [
     {
      "ligne": 2,
@@ -223,15 +451,15 @@
     },
     {
      "ligne": 9,
-     "html": "(1) \\(e \\cdot b = b\\), par définition de « <a class='nlien' data-n='NEUT'>Éléments neutres d&#x27;une loi</a> »"
+     "html": "(1) \\(e \\cdot b = b\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 10,
-     "html": "(2) \\(a^{-1} \\cdot a = e\\), par définition de « <a class='nlien' data-n='INVS'>Inversions d&#x27;une loi</a> »"
+     "html": "(2) \\(a^{-1} \\cdot a = e\\), par définition de « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »"
     },
     {
      "ligne": 11,
-     "html": "(3) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='nlien' data-n='LCI#RAS'>associative</a> »"
+     "html": "(3) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), par définition de « <a class='plien' data-p='RAS'>associative</a> »"
     },
     {
      "ligne": 12,
@@ -247,7 +475,7 @@
     },
     {
      "ligne": 15,
-     "html": "(7) \\(a^{-1} \\cdot e = a^{-1}\\), par définition de « <a class='nlien' data-n='NEUT'>Éléments neutres d&#x27;une loi</a> »"
+     "html": "(7) \\(a^{-1} \\cdot e = a^{-1}\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 16,
@@ -257,6 +485,1044 @@
      "ligne": 17,
      "html": "Donc \\(b = a^{-1}\\)."
     }
+   ],
+   "a_valider": [
+    "APP",
+    "INVS",
+    "LCI",
+    "NEUT",
+    "RAS"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "INVS",
+    "LCI",
+    "NEUT",
+    "RAS"
+   ]
+  },
+  {
+   "id": "INVS",
+   "titre": "Inverse pour une loi",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Inverse pour une loi\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nhyp      h : inv.INVS\nsortie   : inv.APP(s, s)\nsortie   : EGAL(loi(inv(a),a), e)\nsortie   : EGAL(loi(a,inv(a)), e)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(s\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Dans \\(s\\), notons \\(x \\mapsto x^{-1}\\) : <a class='nlien' data-n='CYL1'>Inversion de G</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(a\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(x \\mapsto x^{-1}\\) est « <a class='plien' data-p='INVS'>Inversions d&#x27;une loi</a> »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(x \\mapsto x^{-1}\\) est « <a class='plien' data-p='APP'>Applications</a> \\(\\left(s, s\\right)\\) »."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(a^{-1} \\cdot a = e\\)."
+    },
+    {
+     "ligne": 10,
+     "html": "Alors \\(a \\cdot a^{-1} = e\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "INVS",
+     "role": "définit"
+    }
+   ],
+   "a_valider": [
+    "APP",
+    "INVS",
+    "LCI",
+    "NEUT"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI",
+    "NEUT"
+   ]
+  },
+  {
+   "id": "LCI",
+   "titre": "Loi de composition interne",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Loi de composition interne\nvariable X : ZRM1\nvariable f : LCI\nhyp      h : f.LCI(X)\nsortie   : f.APP(X*X, X)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(X\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='LCI'>Lois de composition interne</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(f\\) est « <a class='plien' data-p='LCI'>Lois de composition interne</a> \\(\\left(X\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(f\\) est « <a class='plien' data-p='APP'>Applications</a> \\(\\left(X \\times X, X\\right)\\) »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "LCI",
+     "role": "définit"
+    }
+   ],
+   "a_valider": [
+    "LCI"
+   ]
+  },
+  {
+   "id": "NAT_DEUX",
+   "titre": "2 = {0, 1} (entiers de von Neumann), par extensionnalité",
+   "genre": "theoreme",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    2 = {0, 1} (entiers de von Neumann), par extensionnalité\nvariable z : PAIRE(VIDE,SUCC(VIDE))\nvariable y : VIDE\nvariable v : PAIRE(VIDE,VIDE)\nvariable u : SUCC(VIDE)\nvariable w : PAIRE(SUCC(VIDE),SUCC(VIDE))\nvariable t : SUCC(SUCC(VIDE))\netape 1 : EGAL(SUCC(VIDE), REUNION(VIDE,PAIRE(VIDE,VIDE)))                                    par ZF_SUCC\netape 2 : EGAL(SUCC(SUCC(VIDE)), REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE))))            par ZF_SUCC\netape 3 : VIDE.SUCC(VIDE)                                                                      par NAT_ZERO_DANS_UN\netape 4 : VIDE.REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE)))                                par ZF_REUNION_G [3]\netape 5 : VIDE.SUCC(SUCC(VIDE))                                                                par SUBST [2, 4]\netape 6 : SUCC(VIDE).PAIRE(SUCC(VIDE),SUCC(VIDE))                                              par ZF_PAIRE\netape 7 : SUCC(VIDE).REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE)))                          par ZF_REUNION_D [6]\netape 8 : SUCC(VIDE).SUCC(SUCC(VIDE))                                                          par SUBST [2, 7]\netape 9 : z.PAIRE(VIDE,SUCC(VIDE))                                                             par TYPE\netape 10 : z.SUCC(SUCC(VIDE))                                                                  par ZF_PAIRE_MIN [9, 5, 8]\netape 11 : PAIRE(VIDE,SUCC(VIDE)).INCL(SUCC(SUCC(VIDE)))                                       par INCL [10]\netape 12 : y.VIDE                                                                              par TYPE\netape 13 : y.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_VIDE_MIN [12]\netape 14 : VIDE.INCL(PAIRE(VIDE,SUCC(VIDE)))                                                   par INCL [13]\netape 15 : VIDE.PAIRE(VIDE,SUCC(VIDE))                                                         par ZF_PAIRE\netape 16 : v.PAIRE(VIDE,VIDE)                                                                  par TYPE\netape 17 : v.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_PAIRE_MIN [16, 15, 15]\netape 18 : PAIRE(VIDE,VIDE).INCL(PAIRE(VIDE,SUCC(VIDE)))                                       par INCL [17]\netape 19 : u.SUCC(VIDE)                                                                        par TYPE\netape 20 : u.REUNION(VIDE,PAIRE(VIDE,VIDE))                                                    par SUBST [1, 19]\netape 21 : u.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_REUNION_MIN [20, 14, 18]\netape 22 : SUCC(VIDE).INCL(PAIRE(VIDE,SUCC(VIDE)))                                             par INCL [21]\netape 23 : SUCC(VIDE).PAIRE(VIDE,SUCC(VIDE))                                                   par ZF_PAIRE\netape 24 : w.PAIRE(SUCC(VIDE),SUCC(VIDE))                                                      par TYPE\netape 25 : w.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_PAIRE_MIN [24, 23, 23]\netape 26 : PAIRE(SUCC(VIDE),SUCC(VIDE)).INCL(PAIRE(VIDE,SUCC(VIDE)))                           par INCL [25]\netape 27 : t.SUCC(SUCC(VIDE))                                                                  par TYPE\netape 28 : t.REUNION(SUCC(VIDE),PAIRE(SUCC(VIDE),SUCC(VIDE)))                                  par SUBST [2, 27]\netape 29 : t.PAIRE(VIDE,SUCC(VIDE))                                                            par ZF_REUNION_MIN [28, 22, 26]\netape 30 : SUCC(SUCC(VIDE)).INCL(PAIRE(VIDE,SUCC(VIDE)))                                       par INCL [29]\netape 31 : EGAL(SUCC(SUCC(VIDE)), PAIRE(VIDE,SUCC(VIDE)))                                      par ZF_EXT [30, 11]\nsortie   : EGAL(SUCC(SUCC(VIDE)), PAIRE(VIDE,SUCC(VIDE)))                                      par 31\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(z\\) un élément de \\(PAIRE(VIDE,SUCC(VIDE))\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de \\(VIDE\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(v\\) un élément de \\(PAIRE(VIDE,VIDE)\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(u\\) un élément de \\(SUCC(VIDE)\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(w\\) un élément de \\(PAIRE(SUCC(VIDE),SUCC(VIDE))\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Soit \\(t\\) un élément de \\(SUCC(SUCC(VIDE))\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "(1) \\(1 = \\varnothing \\cup \\{\\varnothing, \\varnothing\\}\\), d'après <a class='plien' data-p='ZF_SUCC'>ZF_SUCC</a>"
+    },
+    {
+     "ligne": 9,
+     "html": "(2) \\(2 = 1 \\cup \\{1, 1\\}\\), d'après <a class='plien' data-p='ZF_SUCC'>ZF_SUCC</a>"
+    },
+    {
+     "ligne": 10,
+     "html": "(3) \\(\\varnothing \\in 1\\), d'après <a class='plien' data-p='NAT_ZERO_DANS_UN'>NAT_ZERO_DANS_UN</a>"
+    },
+    {
+     "ligne": 11,
+     "html": "(4) \\(\\varnothing \\in 1 \\cup \\{1, 1\\}\\), d'après <a class='plien' data-p='ZF_REUNION_G'>ZF_REUNION_G</a> (3)"
+    },
+    {
+     "ligne": 12,
+     "html": "(5) \\(\\varnothing \\in 2\\), en remplaçant grâce à \\(2 = 1 \\cup \\{1, 1\\}\\)"
+    },
+    {
+     "ligne": 13,
+     "html": "(6) \\(1 \\in \\{1, 1\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 14,
+     "html": "(7) \\(1 \\in 1 \\cup \\{1, 1\\}\\), d'après <a class='plien' data-p='ZF_REUNION_D'>ZF_REUNION_D</a> (6)"
+    },
+    {
+     "ligne": 15,
+     "html": "(8) \\(1 \\in 2\\), en remplaçant grâce à \\(2 = 1 \\cup \\{1, 1\\}\\)"
+    },
+    {
+     "ligne": 16,
+     "html": "(9) \\(z \\in \\{\\varnothing, 1\\}\\)"
+    },
+    {
+     "ligne": 17,
+     "html": "(10) \\(z \\in 2\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (9, 5, 8)"
+    },
+    {
+     "ligne": 18,
+     "html": "(11) \\(\\{\\varnothing, 1\\}\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(2\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (10)"
+    },
+    {
+     "ligne": 19,
+     "html": "(12) \\(y \\in \\varnothing\\)"
+    },
+    {
+     "ligne": 20,
+     "html": "(13) \\(y \\in \\{\\varnothing, 1\\}\\), d'après <a class='plien' data-p='ZF_VIDE_MIN'>ZF_VIDE_MIN</a> (12)"
+    },
+    {
+     "ligne": 21,
+     "html": "(14) \\(\\varnothing\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\varnothing, 1\\}\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (13)"
+    },
+    {
+     "ligne": 22,
+     "html": "(15) \\(\\varnothing \\in \\{\\varnothing, 1\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 23,
+     "html": "(16) \\(v \\in \\{\\varnothing, \\varnothing\\}\\)"
+    },
+    {
+     "ligne": 24,
+     "html": "(17) \\(v \\in \\{\\varnothing, 1\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (16, 15, 15)"
+    },
+    {
+     "ligne": 25,
+     "html": "(18) \\(\\{\\varnothing, \\varnothing\\}\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\varnothing, 1\\}\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (17)"
+    },
+    {
+     "ligne": 26,
+     "html": "(19) \\(u \\in 1\\)"
+    },
+    {
+     "ligne": 27,
+     "html": "(20) \\(u \\in \\varnothing \\cup \\{\\varnothing, \\varnothing\\}\\), en remplaçant grâce à \\(1 = \\varnothing \\cup \\{\\varnothing, \\varnothing\\}\\)"
+    },
+    {
+     "ligne": 28,
+     "html": "(21) \\(u \\in \\{\\varnothing, 1\\}\\), d'après <a class='plien' data-p='ZF_REUNION_MIN'>ZF_REUNION_MIN</a> (20, 14, 18)"
+    },
+    {
+     "ligne": 29,
+     "html": "(22) \\(1\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\varnothing, 1\\}\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (21)"
+    },
+    {
+     "ligne": 30,
+     "html": "(23) \\(1 \\in \\{\\varnothing, 1\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 31,
+     "html": "(24) \\(w \\in \\{1, 1\\}\\)"
+    },
+    {
+     "ligne": 32,
+     "html": "(25) \\(w \\in \\{\\varnothing, 1\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>ZF_PAIRE_MIN</a> (24, 23, 23)"
+    },
+    {
+     "ligne": 33,
+     "html": "(26) \\(\\{1, 1\\}\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\varnothing, 1\\}\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (25)"
+    },
+    {
+     "ligne": 34,
+     "html": "(27) \\(t \\in 2\\)"
+    },
+    {
+     "ligne": 35,
+     "html": "(28) \\(t \\in 1 \\cup \\{1, 1\\}\\), en remplaçant grâce à \\(2 = 1 \\cup \\{1, 1\\}\\)"
+    },
+    {
+     "ligne": 36,
+     "html": "(29) \\(t \\in \\{\\varnothing, 1\\}\\), d'après <a class='plien' data-p='ZF_REUNION_MIN'>ZF_REUNION_MIN</a> (28, 22, 26)"
+    },
+    {
+     "ligne": 37,
+     "html": "(30) \\(2\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\{\\varnothing, 1\\}\\right)\\) », d'après <a class='plien' data-p='INCL'>INCL</a> (29)"
+    },
+    {
+     "ligne": 38,
+     "html": "(31) \\(2 = \\{\\varnothing, 1\\}\\), d'après <a class='plien' data-p='ZF_EXT'>ZF_EXT</a> (30, 11)"
+    },
+    {
+     "ligne": 39,
+     "html": "Donc \\(2 = \\{\\varnothing, 1\\}\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "INCL",
+    "ZF_EXT",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G",
+    "ZF_REUNION_MIN",
+    "ZF_SUCC",
+    "ZF_VIDE_MIN"
+   ],
+   "definitions_utilisees": [
+    "INCL"
+   ],
+   "axiomes": [
+    "ZF_EXT",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G",
+    "ZF_REUNION_MIN",
+    "ZF_SUCC",
+    "ZF_VIDE_MIN"
+   ]
+  },
+  {
+   "id": "NAT_PLUS",
+   "titre": "Addition des entiers : a + b est un ensemble (définie par récurrence, voir NAT_PLUS_ZERO et NAT_PLUS_SUCC)",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Addition des entiers : a + b est un ensemble (définie par récurrence, voir NAT_PLUS_ZERO et NAT_PLUS_SUCC)\nvariable a : ZRM1\nvariable b : ZRM1\naxiome   : PLUS(a,b).ZRM1\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Admis : \\(a + b\\) est « Ensembles »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "déclare"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "déclare"
+    }
+   ],
+   "a_valider": [
+    "NAT_PLUS"
+   ]
+  },
+  {
+   "id": "NAT_PLUS_ASSOC",
+   "titre": "L'addition des entiers est associative : (a + b) + c = a + (b + c) (récurrence sur c)",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    L'addition des entiers est associative : (a + b) + c = a + (b + c) (récurrence sur c)\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nvariable n : SEP(OMEGA, ASSOC3, a, b)\nhyp      ha : a.OMEGA\nhyp      hb : b.OMEGA\nhyp      hc : c.OMEGA\netape 1 : PLUS(a,b).OMEGA                                                  par NAT_PLUS_DANS [ha, hb]\netape 2 : EGAL(PLUS(PLUS(a,b),VIDE), PLUS(a,b))                            par NAT_PLUS_ZERO [1]\netape 3 : EGAL(PLUS(b,VIDE), b)                                            par NAT_PLUS_ZERO [hb]\netape 4 : EGAL(PLUS(PLUS(a,b),VIDE), PLUS(a,PLUS(b,VIDE)))                 par SUBST [3, 2]\netape 5 : VIDE.ASSOC3(a,b)                                                 par ASSOC3 [4]\netape 6 : VIDE.OMEGA                                                       par ZF_INFINI\netape 7 : VIDE.SEP(OMEGA, ASSOC3, a, b)                                    par SEP [6, 5]\netape 8 : n.SEP(OMEGA, ASSOC3, a, b)                                       par TYPE\netape 9 : n.OMEGA                                                          par SEP [8]\netape 10 : n.ASSOC3(a,b)                                                   par SEP [8]\netape 11 : EGAL(PLUS(PLUS(a,b),n), PLUS(a,PLUS(b,n)))                      par ASSOC3 [10]\netape 12 : EGAL(PLUS(PLUS(a,b),SUCC(n)), SUCC(PLUS(PLUS(a,b),n)))          par NAT_PLUS_SUCC [1, 9]\netape 13 : EGAL(PLUS(PLUS(a,b),SUCC(n)), SUCC(PLUS(a,PLUS(b,n))))          par SUBST [11, 12]\netape 14 : PLUS(b,n).OMEGA                                                 par NAT_PLUS_DANS [hb, 9]\netape 15 : EGAL(PLUS(a,SUCC(PLUS(b,n))), SUCC(PLUS(a,PLUS(b,n))))          par NAT_PLUS_SUCC [ha, 14]\netape 16 : EGAL(PLUS(b,SUCC(n)), SUCC(PLUS(b,n)))                          par NAT_PLUS_SUCC [hb, 9]\netape 17 : EGAL(PLUS(a,PLUS(b,SUCC(n))), SUCC(PLUS(a,PLUS(b,n))))          par SUBST [16, 15]\netape 18 : EGAL(PLUS(PLUS(a,b),SUCC(n)), PLUS(a,PLUS(b,SUCC(n))))          par SUBST [17, 13]\netape 19 : SUCC(n).ASSOC3(a,b)                                             par ASSOC3 [18]\netape 20 : SUCC(n).OMEGA                                                   par ZF_INFINI_SUCC [9]\netape 21 : SUCC(n).SEP(OMEGA, ASSOC3, a, b)                                par SEP [20, 19]\netape 22 : SEP(OMEGA, ASSOC3, a, b).STABLE                                 par STABLE [21]\netape 23 : OMEGA.INCL(SEP(OMEGA, ASSOC3, a, b))                            par ZF_INFINI_REC [7, 22]\netape 24 : c.SEP(OMEGA, ASSOC3, a, b)                                      par INCL [23]\netape 25 : c.ASSOC3(a,b)                                                   par SEP [24]\netape 26 : EGAL(PLUS(PLUS(a,b),c), PLUS(a,PLUS(b,c)))                      par ASSOC3 [25]\nsortie   : EGAL(PLUS(PLUS(a,b),c), PLUS(a,PLUS(b,c)))                      par 26\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(c\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(n\\) un élément de \\(SEP(OMEGA,ASSOC3,a,b)\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(a \\in \\omega\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(b \\in \\omega\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Supposons que \\(c \\in \\omega\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "(1) \\(a + b \\in \\omega\\), d'après <a class='plien' data-p='NAT_PLUS_DANS'>NAT_PLUS_DANS</a> (ha, hb)"
+    },
+    {
+     "ligne": 10,
+     "html": "(2) \\(\\left(a + b\\right) + \\varnothing = a + b\\), d'après <a class='plien' data-p='NAT_PLUS_ZERO'>NAT_PLUS_ZERO</a> (1)"
+    },
+    {
+     "ligne": 11,
+     "html": "(3) \\(b + \\varnothing = b\\), d'après <a class='plien' data-p='NAT_PLUS_ZERO'>NAT_PLUS_ZERO</a> (hb)"
+    },
+    {
+     "ligne": 12,
+     "html": "(4) \\(\\left(a + b\\right) + \\varnothing = a + \\left(b + \\varnothing\\right)\\), en remplaçant grâce à \\(b + \\varnothing = b\\)"
+    },
+    {
+     "ligne": 13,
+     "html": "(5) \\(\\varnothing\\) est « <a class='plien' data-p='ASSOC3'>ASSOC3</a> \\(\\left(a, b\\right)\\) », d'après <a class='plien' data-p='ASSOC3'>ASSOC3</a> (4)"
+    },
+    {
+     "ligne": 14,
+     "html": "(6) \\(\\varnothing \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI'>ZF_INFINI</a>"
+    },
+    {
+     "ligne": 15,
+     "html": "(7) \\(\\varnothing \\in \\operatorname{SEP}\\left(\\omega, ASSOC3, a, b\\right)\\)"
+    },
+    {
+     "ligne": 16,
+     "html": "(8) \\(n \\in \\operatorname{SEP}\\left(\\omega, ASSOC3, a, b\\right)\\)"
+    },
+    {
+     "ligne": 17,
+     "html": "(9) \\(n \\in \\omega\\)"
+    },
+    {
+     "ligne": 18,
+     "html": "(10) \\(n\\) est « <a class='plien' data-p='ASSOC3'>ASSOC3</a> \\(\\left(a, b\\right)\\) »"
+    },
+    {
+     "ligne": 19,
+     "html": "(11) \\(\\left(a + b\\right) + n = a + \\left(b + n\\right)\\), d'après <a class='plien' data-p='ASSOC3'>ASSOC3</a> (10)"
+    },
+    {
+     "ligne": 20,
+     "html": "(12) \\(\\left(a + b\\right) + S\\left(n\\right) = S\\left(\\left(a + b\\right) + n\\right)\\), d'après <a class='plien' data-p='NAT_PLUS_SUCC'>NAT_PLUS_SUCC</a> (1, 9)"
+    },
+    {
+     "ligne": 21,
+     "html": "(13) \\(\\left(a + b\\right) + S\\left(n\\right) = S\\left(a + \\left(b + n\\right)\\right)\\), en remplaçant grâce à \\(\\left(a + b\\right) + n = a + \\left(b + n\\right)\\)"
+    },
+    {
+     "ligne": 22,
+     "html": "(14) \\(b + n \\in \\omega\\), d'après <a class='plien' data-p='NAT_PLUS_DANS'>NAT_PLUS_DANS</a> (hb, 9)"
+    },
+    {
+     "ligne": 23,
+     "html": "(15) \\(a + S\\left(b + n\\right) = S\\left(a + \\left(b + n\\right)\\right)\\), d'après <a class='plien' data-p='NAT_PLUS_SUCC'>NAT_PLUS_SUCC</a> (ha, 14)"
+    },
+    {
+     "ligne": 24,
+     "html": "(16) \\(b + S\\left(n\\right) = S\\left(b + n\\right)\\), d'après <a class='plien' data-p='NAT_PLUS_SUCC'>NAT_PLUS_SUCC</a> (hb, 9)"
+    },
+    {
+     "ligne": 25,
+     "html": "(17) \\(a + \\left(b + S\\left(n\\right)\\right) = S\\left(a + \\left(b + n\\right)\\right)\\), en remplaçant grâce à \\(b + S\\left(n\\right) = S\\left(b + n\\right)\\)"
+    },
+    {
+     "ligne": 26,
+     "html": "(18) \\(\\left(a + b\\right) + S\\left(n\\right) = a + \\left(b + S\\left(n\\right)\\right)\\), en remplaçant grâce à \\(a + \\left(b + S\\left(n\\right)\\right) = S\\left(a + \\left(b + n\\right)\\right)\\)"
+    },
+    {
+     "ligne": 27,
+     "html": "(19) \\(S\\left(n\\right)\\) est « <a class='plien' data-p='ASSOC3'>ASSOC3</a> \\(\\left(a, b\\right)\\) », d'après <a class='plien' data-p='ASSOC3'>ASSOC3</a> (18)"
+    },
+    {
+     "ligne": 28,
+     "html": "(20) \\(S\\left(n\\right) \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI_SUCC'>ZF_INFINI_SUCC</a> (9)"
+    },
+    {
+     "ligne": 29,
+     "html": "(21) \\(S\\left(n\\right) \\in \\operatorname{SEP}\\left(\\omega, ASSOC3, a, b\\right)\\)"
+    },
+    {
+     "ligne": 30,
+     "html": "(22) \\(\\operatorname{SEP}\\left(\\omega, ASSOC3, a, b\\right)\\) est « <a class='plien' data-p='STABLE'>STABLE</a> », d'après <a class='plien' data-p='STABLE'>STABLE</a> (21)"
+    },
+    {
+     "ligne": 31,
+     "html": "(23) \\(\\omega\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\operatorname{SEP}\\left(\\omega, ASSOC3, a, b\\right)\\right)\\) », d'après <a class='plien' data-p='ZF_INFINI_REC'>ZF_INFINI_REC</a> (7, 22)"
+    },
+    {
+     "ligne": 32,
+     "html": "(24) \\(c \\in \\operatorname{SEP}\\left(\\omega, ASSOC3, a, b\\right)\\), d'après <a class='plien' data-p='INCL'>INCL</a> (23)"
+    },
+    {
+     "ligne": 33,
+     "html": "(25) \\(c\\) est « <a class='plien' data-p='ASSOC3'>ASSOC3</a> \\(\\left(a, b\\right)\\) »"
+    },
+    {
+     "ligne": 34,
+     "html": "(26) \\(\\left(a + b\\right) + c = a + \\left(b + c\\right)\\), d'après <a class='plien' data-p='ASSOC3'>ASSOC3</a> (25)"
+    },
+    {
+     "ligne": 35,
+     "html": "Donc \\(\\left(a + b\\right) + c = a + \\left(b + c\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "ASSOC3",
+    "INCL",
+    "NAT_PLUS_SUCC",
+    "NAT_PLUS_ZERO",
+    "PLUSDANS",
+    "STABLE",
+    "ZF_INFINI",
+    "ZF_INFINI_REC",
+    "ZF_INFINI_SUCC"
+   ],
+   "definitions_utilisees": [
+    "ASSOC3",
+    "INCL",
+    "PLUSDANS",
+    "STABLE"
+   ],
+   "axiomes": [
+    "NAT_PLUS_SUCC",
+    "NAT_PLUS_ZERO",
+    "ZF_INFINI",
+    "ZF_INFINI_REC",
+    "ZF_INFINI_SUCC"
+   ]
+  },
+  {
+   "id": "NAT_PLUS_DANS",
+   "titre": "a + c est un entier : si a, c ∈ ω alors a + c ∈ ω (récurrence sur c)",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    a + c est un entier : si a, c ∈ ω alors a + c ∈ ω (récurrence sur c)\nvariable a : ZRM1\nvariable c : ZRM1\nvariable n : SEP(OMEGA, PLUSDANS, a)\nhyp      ha : a.OMEGA\nhyp      hc : c.OMEGA\netape 1 : VIDE.OMEGA                                   par ZF_INFINI\netape 2 : EGAL(PLUS(a,VIDE), a)                        par NAT_PLUS_ZERO [ha]\netape 3 : PLUS(a,VIDE).OMEGA                           par SUBST [2, ha]\netape 4 : VIDE.PLUSDANS(a)                             par PLUSDANS [3]\netape 5 : VIDE.SEP(OMEGA, PLUSDANS, a)                 par SEP [1, 4]\netape 6 : n.SEP(OMEGA, PLUSDANS, a)                    par TYPE\netape 7 : n.OMEGA                                      par SEP [6]\netape 8 : n.PLUSDANS(a)                                par SEP [6]\netape 9 : PLUS(a,n).OMEGA                              par PLUSDANS [8]\netape 10 : SUCC(PLUS(a,n)).OMEGA                       par ZF_INFINI_SUCC [9]\netape 11 : EGAL(PLUS(a,SUCC(n)), SUCC(PLUS(a,n)))      par NAT_PLUS_SUCC [ha, 7]\netape 12 : PLUS(a,SUCC(n)).OMEGA                       par SUBST [11, 10]\netape 13 : SUCC(n).OMEGA                               par ZF_INFINI_SUCC [7]\netape 14 : SUCC(n).PLUSDANS(a)                         par PLUSDANS [12]\netape 15 : SUCC(n).SEP(OMEGA, PLUSDANS, a)             par SEP [13, 14]\netape 16 : SEP(OMEGA, PLUSDANS, a).STABLE              par STABLE [15]\netape 17 : OMEGA.INCL(SEP(OMEGA, PLUSDANS, a))         par ZF_INFINI_REC [5, 16]\netape 18 : c.SEP(OMEGA, PLUSDANS, a)                   par INCL [17]\netape 19 : c.PLUSDANS(a)                               par SEP [18]\netape 20 : PLUS(a,c).OMEGA                             par PLUSDANS [19]\nsortie   : PLUS(a,c).OMEGA                             par 20\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(c\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(n\\) un élément de \\(SEP(OMEGA,PLUSDANS,a)\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(a \\in \\omega\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(c \\in \\omega\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "(1) \\(\\varnothing \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI'>ZF_INFINI</a>"
+    },
+    {
+     "ligne": 8,
+     "html": "(2) \\(a + \\varnothing = a\\), d'après <a class='plien' data-p='NAT_PLUS_ZERO'>NAT_PLUS_ZERO</a> (ha)"
+    },
+    {
+     "ligne": 9,
+     "html": "(3) \\(a + \\varnothing \\in \\omega\\), en remplaçant grâce à \\(a + \\varnothing = a\\)"
+    },
+    {
+     "ligne": 10,
+     "html": "(4) \\(\\varnothing\\) est « <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> (3)"
+    },
+    {
+     "ligne": 11,
+     "html": "(5) \\(\\varnothing \\in \\operatorname{SEP}\\left(\\omega, PLUSDANS, a\\right)\\)"
+    },
+    {
+     "ligne": 12,
+     "html": "(6) \\(n \\in \\operatorname{SEP}\\left(\\omega, PLUSDANS, a\\right)\\)"
+    },
+    {
+     "ligne": 13,
+     "html": "(7) \\(n \\in \\omega\\)"
+    },
+    {
+     "ligne": 14,
+     "html": "(8) \\(n\\) est « <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> \\(\\left(a\\right)\\) »"
+    },
+    {
+     "ligne": 15,
+     "html": "(9) \\(a + n \\in \\omega\\), d'après <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> (8)"
+    },
+    {
+     "ligne": 16,
+     "html": "(10) \\(S\\left(a + n\\right) \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI_SUCC'>ZF_INFINI_SUCC</a> (9)"
+    },
+    {
+     "ligne": 17,
+     "html": "(11) \\(a + S\\left(n\\right) = S\\left(a + n\\right)\\), d'après <a class='plien' data-p='NAT_PLUS_SUCC'>NAT_PLUS_SUCC</a> (ha, 7)"
+    },
+    {
+     "ligne": 18,
+     "html": "(12) \\(a + S\\left(n\\right) \\in \\omega\\), en remplaçant grâce à \\(a + S\\left(n\\right) = S\\left(a + n\\right)\\)"
+    },
+    {
+     "ligne": 19,
+     "html": "(13) \\(S\\left(n\\right) \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI_SUCC'>ZF_INFINI_SUCC</a> (7)"
+    },
+    {
+     "ligne": 20,
+     "html": "(14) \\(S\\left(n\\right)\\) est « <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> \\(\\left(a\\right)\\) », d'après <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> (12)"
+    },
+    {
+     "ligne": 21,
+     "html": "(15) \\(S\\left(n\\right) \\in \\operatorname{SEP}\\left(\\omega, PLUSDANS, a\\right)\\)"
+    },
+    {
+     "ligne": 22,
+     "html": "(16) \\(\\operatorname{SEP}\\left(\\omega, PLUSDANS, a\\right)\\) est « <a class='plien' data-p='STABLE'>STABLE</a> », d'après <a class='plien' data-p='STABLE'>STABLE</a> (15)"
+    },
+    {
+     "ligne": 23,
+     "html": "(17) \\(\\omega\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(\\operatorname{SEP}\\left(\\omega, PLUSDANS, a\\right)\\right)\\) », d'après <a class='plien' data-p='ZF_INFINI_REC'>ZF_INFINI_REC</a> (5, 16)"
+    },
+    {
+     "ligne": 24,
+     "html": "(18) \\(c \\in \\operatorname{SEP}\\left(\\omega, PLUSDANS, a\\right)\\), d'après <a class='plien' data-p='INCL'>INCL</a> (17)"
+    },
+    {
+     "ligne": 25,
+     "html": "(19) \\(c\\) est « <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> \\(\\left(a\\right)\\) »"
+    },
+    {
+     "ligne": 26,
+     "html": "(20) \\(a + c \\in \\omega\\), d'après <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> (19)"
+    },
+    {
+     "ligne": 27,
+     "html": "Donc \\(a + c \\in \\omega\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "INCL",
+    "NAT_PLUS_SUCC",
+    "NAT_PLUS_ZERO",
+    "PLUSDANS",
+    "STABLE",
+    "ZF_INFINI",
+    "ZF_INFINI_REC",
+    "ZF_INFINI_SUCC"
+   ],
+   "definitions_utilisees": [
+    "INCL",
+    "PLUSDANS",
+    "STABLE"
+   ],
+   "axiomes": [
+    "NAT_PLUS_SUCC",
+    "NAT_PLUS_ZERO",
+    "ZF_INFINI",
+    "ZF_INFINI_REC",
+    "ZF_INFINI_SUCC"
+   ]
+  },
+  {
+   "id": "NAT_PLUS_SUCC",
+   "titre": "Addition des entiers, récurrence : a + S(b) = S(a + b)",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Addition des entiers, récurrence : a + S(b) = S(a + b)\nvariable a : ZRM1\nvariable b : ZRM1\nhyp      ha : a.OMEGA\nhyp      hb : b.OMEGA\naxiome   : EGAL(PLUS(a,SUCC(b)), SUCC(PLUS(a,b)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(a \\in \\omega\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(b \\in \\omega\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Admis : \\(a + S\\left(b\\right) = S\\left(a + b\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "NAT_PLUS_SUCC"
+   ]
+  },
+  {
+   "id": "NAT_PLUS_ZERO",
+   "titre": "Addition des entiers, cas de base : a + 0 = a",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Addition des entiers, cas de base : a + 0 = a\nvariable a : ZRM1\nhyp      h : a.OMEGA\naxiome   : EGAL(PLUS(a,VIDE), a)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(a \\in \\omega\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Admis : \\(a + \\varnothing = a\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "NAT_PLUS_ZERO"
+   ]
+  },
+  {
+   "id": "NAT_UN_PLUS_UN",
+   "titre": "1 + 1 = 2 (entiers de von Neumann : 0 = ∅, 1 = S(0), 2 = S(1))",
+   "genre": "theoreme",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    1 + 1 = 2 (entiers de von Neumann : 0 = ∅, 1 = S(0), 2 = S(1))\netape 1 : VIDE.OMEGA                                                       par ZF_INFINI\netape 2 : SUCC(VIDE).OMEGA                                                 par ZF_INFINI_SUCC [1]\netape 3 : EGAL(PLUS(SUCC(VIDE),VIDE), SUCC(VIDE))                          par NAT_PLUS_ZERO [2]\netape 4 : EGAL(PLUS(SUCC(VIDE),SUCC(VIDE)), SUCC(PLUS(SUCC(VIDE),VIDE)))   par NAT_PLUS_SUCC [2, 1]\netape 5 : EGAL(PLUS(SUCC(VIDE),SUCC(VIDE)), SUCC(SUCC(VIDE)))              par SUBST [3, 4]\nsortie   : EGAL(PLUS(SUCC(VIDE),SUCC(VIDE)), SUCC(SUCC(VIDE)))             par 5\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "(1) \\(\\varnothing \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI'>ZF_INFINI</a>"
+    },
+    {
+     "ligne": 3,
+     "html": "(2) \\(1 \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI_SUCC'>ZF_INFINI_SUCC</a> (1)"
+    },
+    {
+     "ligne": 4,
+     "html": "(3) \\(1 + \\varnothing = 1\\), d'après <a class='plien' data-p='NAT_PLUS_ZERO'>NAT_PLUS_ZERO</a> (2)"
+    },
+    {
+     "ligne": 5,
+     "html": "(4) \\(1 + 1 = S\\left(1 + \\varnothing\\right)\\), d'après <a class='plien' data-p='NAT_PLUS_SUCC'>NAT_PLUS_SUCC</a> (2, 1)"
+    },
+    {
+     "ligne": 6,
+     "html": "(5) \\(1 + 1 = 2\\), en remplaçant grâce à \\(1 + \\varnothing = 1\\)"
+    },
+    {
+     "ligne": 7,
+     "html": "Donc \\(1 + 1 = 2\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "NAT_PLUS_SUCC",
+    "NAT_PLUS_ZERO",
+    "ZF_INFINI",
+    "ZF_INFINI_SUCC"
+   ],
+   "axiomes": [
+    "NAT_PLUS_SUCC",
+    "NAT_PLUS_ZERO",
+    "ZF_INFINI",
+    "ZF_INFINI_SUCC"
+   ]
+  },
+  {
+   "id": "NAT_ZERO_DANS_UN",
+   "titre": "0 ∈ 1",
+   "genre": "theoreme",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    0 ∈ 1\netape 1 : EGAL(SUCC(VIDE), REUNION(VIDE,PAIRE(VIDE,VIDE)))     par ZF_SUCC\netape 2 : VIDE.PAIRE(VIDE,VIDE)                                 par ZF_PAIRE\netape 3 : VIDE.REUNION(VIDE,PAIRE(VIDE,VIDE))                   par ZF_REUNION_D [2]\netape 4 : VIDE.SUCC(VIDE)                                       par SUBST [1, 3]\nsortie   : VIDE.SUCC(VIDE)                                      par 4\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "(1) \\(1 = \\varnothing \\cup \\{\\varnothing, \\varnothing\\}\\), d'après <a class='plien' data-p='ZF_SUCC'>ZF_SUCC</a>"
+    },
+    {
+     "ligne": 3,
+     "html": "(2) \\(\\varnothing \\in \\{\\varnothing, \\varnothing\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>ZF_PAIRE</a>"
+    },
+    {
+     "ligne": 4,
+     "html": "(3) \\(\\varnothing \\in \\varnothing \\cup \\{\\varnothing, \\varnothing\\}\\), d'après <a class='plien' data-p='ZF_REUNION_D'>ZF_REUNION_D</a> (2)"
+    },
+    {
+     "ligne": 5,
+     "html": "(4) \\(\\varnothing \\in 1\\), en remplaçant grâce à \\(1 = \\varnothing \\cup \\{\\varnothing, \\varnothing\\}\\)"
+    },
+    {
+     "ligne": 6,
+     "html": "Donc \\(\\varnothing \\in 1\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "ZF_PAIRE",
+    "ZF_REUNION_D",
+    "ZF_SUCC"
+   ],
+   "axiomes": [
+    "ZF_PAIRE",
+    "ZF_REUNION_D",
+    "ZF_SUCC"
+   ]
+  },
+  {
+   "id": "NEUT",
+   "titre": "Élément neutre d'une loi",
+   "genre": "definition",
+   "dans": "MONO",
+   "dans_label": "Monoïdes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Élément neutre d'une loi\nvariable s : MONO\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\nvariable a : s\nhyp      h : e.NEUT\nsortie   : e.s\nsortie   : EGAL(loi(e,a), a)\nsortie   : EGAL(loi(a,e), a)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='MONO'>Monoïdes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(s\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(a\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(e\\) est « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(e \\in s\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(e \\cdot a = a\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(a \\cdot e = a\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "NEUT",
+     "role": "définit"
+    }
+   ],
+   "a_valider": [
+    "APP",
+    "LCI",
+    "NEUT"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI"
    ]
   },
   {
@@ -269,7 +1535,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Un élément x tel que x·e = e vaut e\nvariable s : MONO\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\nvariable x : s\nhyp      h : EGAL(loi(x,e), e)\netape 1 : EGAL(loi(x,e), x)    par e.neutre_droit\netape 2 : EGAL(e, x)           par SUBST [h, 1]\nsortie   : EGAL(e, x)          par 2\n",
+   "source": "titre    Un élément x tel que x·e = e vaut e\nvariable s : MONO\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\nvariable x : s\nhyp      h : EGAL(loi(x,e), e)\netape 1 : EGAL(loi(x,e), x)    par e.NEUT\netape 2 : EGAL(e, x)           par SUBST [h, 1]\nsortie   : EGAL(e, x)          par 2\n",
    "latex": [
     {
      "ligne": 2,
@@ -293,7 +1559,7 @@
     },
     {
      "ligne": 7,
-     "html": "(1) \\(x \\cdot e = x\\), par définition de « <a class='nlien' data-n='NEUT'>Éléments neutres d&#x27;une loi</a> »"
+     "html": "(1) \\(x \\cdot e = x\\), par définition de « <a class='plien' data-p='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
      "ligne": 8,
@@ -303,6 +1569,761 @@
      "ligne": 9,
      "html": "Donc \\(e = x\\)."
     }
+   ],
+   "a_valider": [
+    "APP",
+    "LCI",
+    "NEUT"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI",
+    "NEUT"
+   ]
+  },
+  {
+   "id": "PLUSDANS",
+   "titre": "Les c tels que a + c ∈ ω",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Les c tels que a + c ∈ ω\nvariable a : ZRM1\nvariable c : ZRM1\nhyp      h : c.PLUSDANS(a)\nsortie   : PLUS(a,c).OMEGA\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(c\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(c\\) est « <a class='plien' data-p='PLUSDANS'>PLUSDANS</a> \\(\\left(a\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(a + c \\in \\omega\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "PLUSDANS"
+   ]
+  },
+  {
+   "id": "RAS",
+   "titre": "Loi associative",
+   "genre": "definition",
+   "dans": "MAGM",
+   "dans_label": "Magmas",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Loi associative\nvariable s : MAGM\ncontexte loi = LOI(s)\nvariable a : s\nvariable b : s\nvariable c : s\nhyp      h : loi.RAS\nsortie   : EGAL(loi(loi(a,b),c), loi(a,loi(b,c)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='MAGM'>Magmas</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(a\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(b\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(c\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(\\cdot\\) est « <a class='plien' data-p='RAS'>associative</a> »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\left(a \\cdot b\\right) \\cdot c = a \\cdot \\left(b \\cdot c\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "LCI#RAS",
+     "role": "définit"
+    }
+   ],
+   "a_valider": [
+    "APP",
+    "LCI",
+    "RAS"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI"
+   ]
+  },
+  {
+   "id": "RCO",
+   "titre": "Loi commutative",
+   "genre": "definition",
+   "dans": "MAGM",
+   "dans_label": "Magmas",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Loi commutative\nvariable s : MAGM\ncontexte loi = LOI(s)\nvariable a : s\nvariable b : s\nhyp      h : loi.RCO\nsortie   : EGAL(loi(a,b), loi(b,a))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='MAGM'>Magmas</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(a\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(b\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(\\cdot\\) est « <a class='plien' data-p='RCO'>commutative</a> »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(a \\cdot b = b \\cdot a\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "LCI#RCO",
+     "role": "définit"
+    }
+   ],
+   "a_valider": [
+    "APP",
+    "LCI",
+    "RCO"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI"
+   ]
+  },
+  {
+   "id": "STABLE",
+   "titre": "Ensemble stable par successeur : le successeur de tout élément de C est dans C",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Ensemble stable par successeur : le successeur de tout élément de C est dans C\nvariable C : ZRM1\nvariable n : C\nhyp      h : C.STABLE\nsortie   : SUCC(n).C\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(C\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='C'>Fonctions réelles continues</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(C\\) est « <a class='plien' data-p='STABLE'>STABLE</a> »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(S\\left(n\\right) \\in C\\)."
+    }
+   ],
+   "a_valider": [
+    "STABLE"
+   ]
+  },
+  {
+   "id": "ZF_EXT",
+   "titre": "Axiome d'extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome d'extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux\nvariable A : ZRM1\nvariable B : ZRM1\nhyp      h1 : A.INCL(B)\nhyp      h2 : B.INCL(A)\naxiome   : EGAL(A, B)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(A\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(B\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(A\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(B\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(B\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(A\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Admis : \\(A = B\\)."
+    }
+   ],
+   "a_valider": [
+    "ZF_EXT"
+   ]
+  },
+  {
+   "id": "ZF_INFINI",
+   "titre": "Axiome de l'infini (Zermelo) : il existe un ensemble ω qui contient ∅",
+   "genre": "axiome",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de l'infini (Zermelo) : il existe un ensemble ω qui contient ∅\naxiome   : OMEGA.ZRM1\naxiome   : VIDE.OMEGA\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Admis : \\(\\omega\\) est « Ensembles »."
+    },
+    {
+     "ligne": 3,
+     "html": "Admis : \\(\\varnothing \\in \\omega\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "déclare"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "déclare"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "déclare"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "ZF_INFINI"
+   ]
+  },
+  {
+   "id": "ZF_INFINI_REC",
+   "titre": "Axiome de l'infini (suite) : ω est le plus petit ensemble qui contient ∅ et est stable par successeur (récurrence)",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de l'infini (suite) : ω est le plus petit ensemble qui contient ∅ et est stable par successeur (récurrence)\nvariable C : ZRM1\nhyp      h1 : VIDE.C\nhyp      h2 : C.STABLE\naxiome   : OMEGA.INCL(C)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(C\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(\\varnothing \\in C\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(C\\) est « <a class='plien' data-p='STABLE'>STABLE</a> »."
+    },
+    {
+     "ligne": 5,
+     "html": "Admis : \\(\\omega\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(C\\right)\\) »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "ZF_INFINI_REC"
+   ]
+  },
+  {
+   "id": "ZF_INFINI_SUCC",
+   "titre": "Axiome de l'infini (suite) : ω contient le successeur de chacun de ses éléments",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de l'infini (suite) : ω contient le successeur de chacun de ses éléments\nvariable n : ZRM1\nhyp      h : n.OMEGA\naxiome   : SUCC(n).OMEGA\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(n \\in \\omega\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Admis : \\(S\\left(n\\right) \\in \\omega\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "ZF_INFINI_SUCC"
+   ]
+  },
+  {
+   "id": "ZF_PAIRE",
+   "titre": "Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b\nvariable a : ZRM1\nvariable b : ZRM1\naxiome   : PAIRE(a,b).ZRM1\naxiome   : a.PAIRE(a,b)\naxiome   : b.PAIRE(a,b)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Admis : \\(\\{a, b\\}\\) est « Ensembles »."
+    },
+    {
+     "ligne": 5,
+     "html": "Admis : \\(a \\in \\{a, b\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Admis : \\(b \\in \\{a, b\\}\\)."
+    }
+   ],
+   "a_valider": [
+    "ZF_PAIRE"
+   ]
+  },
+  {
+   "id": "ZF_PAIRE_MIN",
+   "titre": "Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b\nvariable a : ZRM1\nvariable b : ZRM1\nvariable C : ZRM1\nvariable z : ZRM1\nhyp      h1 : z.PAIRE(a,b)\nhyp      h2 : a.C\nhyp      h3 : b.C\naxiome   : z.C\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(C\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(z\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(z \\in \\{a, b\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(a \\in C\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Supposons que \\(b \\in C\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Admis : \\(z \\in C\\)."
+    }
+   ],
+   "a_valider": [
+    "ZF_PAIRE_MIN"
+   ]
+  },
+  {
+   "id": "ZF_REUNION",
+   "titre": "Axiome de la réunion (Zermelo), pour deux ensembles : a ∪ b est un ensemble qui contient les éléments de a et de b",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de la réunion (Zermelo), pour deux ensembles : a ∪ b est un ensemble qui contient les éléments de a et de b\nvariable a : ZRM1\nvariable b : ZRM1\naxiome   : REUNION(a,b).ZRM1\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Admis : \\(a \\cup b\\) est « Ensembles »."
+    }
+   ],
+   "a_valider": [
+    "ZF_REUNION"
+   ]
+  },
+  {
+   "id": "ZF_REUNION_D",
+   "titre": "Axiome de la réunion (suite) : tout élément de b est dans a ∪ b",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de la réunion (suite) : tout élément de b est dans a ∪ b\nvariable a : ZRM1\nvariable b : ZRM1\nvariable z : ZRM1\nhyp      h : z.b\naxiome   : z.REUNION(a,b)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(z \\in b\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Admis : \\(z \\in a \\cup b\\)."
+    }
+   ],
+   "a_valider": [
+    "ZF_REUNION_D"
+   ]
+  },
+  {
+   "id": "ZF_REUNION_G",
+   "titre": "Axiome de la réunion (suite) : tout élément de a est dans a ∪ b",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de la réunion (suite) : tout élément de a est dans a ∪ b\nvariable a : ZRM1\nvariable b : ZRM1\nvariable z : ZRM1\nhyp      h : z.a\naxiome   : z.REUNION(a,b)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(z \\in a\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Admis : \\(z \\in a \\cup b\\)."
+    }
+   ],
+   "a_valider": [
+    "ZF_REUNION_G"
+   ]
+  },
+  {
+   "id": "ZF_REUNION_MIN",
+   "titre": "Axiome de la réunion (suite) : a ∪ b est le plus petit ensemble qui contient a et b",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de la réunion (suite) : a ∪ b est le plus petit ensemble qui contient a et b\nvariable a : ZRM1\nvariable b : ZRM1\nvariable C : ZRM1\nvariable z : ZRM1\nhyp      h1 : z.REUNION(a,b)\nhyp      h2 : a.INCL(C)\nhyp      h3 : b.INCL(C)\naxiome   : z.C\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(C\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(z\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(z \\in a \\cup b\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(a\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(C\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Supposons que \\(b\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(C\\right)\\) »."
+    },
+    {
+     "ligne": 9,
+     "html": "Admis : \\(z \\in C\\)."
+    }
+   ],
+   "a_valider": [
+    "ZF_REUNION_MIN"
+   ]
+  },
+  {
+   "id": "ZF_SUCC",
+   "titre": "Successeur de von Neumann (abréviation) : S(x) = x ∪ {x}",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Successeur de von Neumann (abréviation) : S(x) = x ∪ {x}\nvariable x : ZRM1\naxiome   : SUCC(x).ZRM1\naxiome   : EGAL(SUCC(x), REUNION(x,PAIRE(x,x)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Admis : \\(S\\left(x\\right)\\) est « Ensembles »."
+    },
+    {
+     "ligne": 4,
+     "html": "Admis : \\(S\\left(x\\right) = x \\cup \\{x, x\\}\\)."
+    }
+   ],
+   "a_valider": [
+    "ZF_SUCC"
+   ]
+  },
+  {
+   "id": "ZF_VIDE",
+   "titre": "Axiome de l'ensemble vide (Zermelo) : ∅ est un ensemble",
+   "genre": "axiome",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de l'ensemble vide (Zermelo) : ∅ est un ensemble\naxiome   : VIDE.ZRM1\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Admis : \\(\\varnothing\\) est « Ensembles »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "déclare"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "déclare"
+    }
+   ],
+   "a_valider": [
+    "ZF_VIDE"
+   ]
+  },
+  {
+   "id": "ZF_VIDE_MIN",
+   "titre": "Axiome de l'ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n'a donc aucun élément",
+   "genre": "axiome",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Axiome de l'ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n'a donc aucun élément\nvariable C : ZRM1\nvariable z : ZRM1\nhyp      h : z.VIDE\naxiome   : z.C\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(C\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(z\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(z \\in \\varnothing\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Admis : \\(z \\in C\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "ZF_VIDE_MIN"
    ]
   }
  ]

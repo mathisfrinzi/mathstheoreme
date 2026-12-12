@@ -1,0 +1,9 @@
+titre    Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b
+variable a : ZRM1
+variable b : ZRM1
+variable C : ZRM1
+variable z : ZRM1
+hyp      h1 : z.PAIRE(a,b)
+hyp      h2 : a.C
+hyp      h3 : b.C
+axiome   : z.C

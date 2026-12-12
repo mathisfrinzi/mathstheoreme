@@ -2042,7 +2042,10 @@
           "domain": "théorie des groupes",
           "property": "\\cdot : M \\times M \\to M",
           "description": "La loi interne du magma M fixé.",
-          "example": "dans (ℤ, −) : (a, b) ↦ a − b"
+          "example": "dans (ℤ, −) : (a, b) ↦ a − b",
+          "latex": "#1 \\cdot #2",
+          "infixe": true,
+          "notation": "\\cdot"
         }
       ],
       "edges": [
@@ -2105,7 +2108,9 @@
           "domain": "théorie des groupes",
           "property": "e \\in M,\\ \\forall a,\\ e \\cdot a = a \\cdot e = a",
           "description": "L'élément neutre du monoïde M fixé.",
-          "example": "dans (ℤ, +) : 0"
+          "example": "dans (ℤ, +) : 0",
+          "latex": "e",
+          "notation": "e"
         }
       ],
       "edges": [
@@ -2141,7 +2146,9 @@
           "domain": "théorie des groupes",
           "property": "x \\mapsto x^{-1} : G \\to G",
           "description": "L'application qui envoie chaque élément de G sur son inverse.",
-          "example": "dans (ℤ, +) : x ↦ −x"
+          "example": "dans (ℤ, +) : x ↦ −x",
+          "latex": "#1^{-1}",
+          "notation": "x \\mapsto x^{-1}"
         }
       ],
       "edges": [

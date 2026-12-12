@@ -1,0 +1,6 @@
+titre    Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b
+variable a : ZRM1
+variable b : ZRM1
+axiome   : PAIRE(a,b).ZRM1
+axiome   : a.PAIRE(a,b)
+axiome   : b.PAIRE(a,b)

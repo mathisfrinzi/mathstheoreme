@@ -1,11 +1,14 @@
 # Phrases fixes de la rédaction. #x = variable, #n = ensemble (lien vers le nœud ou variable), #s = structure, #a = notation,
-# #o = objet de contexte, #p = énoncé, #r = théorème cité (lien), #eq = égalité utilisée. Les symboles viennent de definitions.json.
+# #o = objet de contexte, #p = énoncé (déjà mis en forme), #m = ce qui est défini (lien), #r = théorème cité (lien),
+# #eq = égalité utilisée. Les notations viennent de data/contextes.json.
 variable = Soit \(#x\) un élément de #n.
 contexte = Dans \(#s\), notons \(#a\) : #o.
-hyp      = Supposons que \(#p\).
-etape    = \(#p\)
-sortie   = Donc \(#p\).
-axiome   = Admis : \(#p\).
+hyp      = Supposons que #p.
+etape    = #p
+sortie   = Donc #p.
+definit  = Alors #p.
+axiome   = Admis : #p.
+est      = \(#x\) est « #m »
 car      = , d'après #r
-defn     = , par définition de « #n »
+defn     = , par définition de « #m »
 subst    = , en remplaçant grâce à \(#eq\)
