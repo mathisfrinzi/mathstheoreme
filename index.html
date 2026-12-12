@@ -20,6 +20,11 @@
   label.opt { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink); cursor: pointer; user-select: none; }
   label.opt input { accent-color: var(--pink); margin: 0; }
   .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-left: auto; }
+  #explo { position: relative; }
+  #explobtn { background: #11141a; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; font: 500 12px var(--sans); cursor: pointer; white-space: nowrap; }
+  #explomenu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 60; background: #11141a; border: 1px solid var(--line); border-radius: 10px; padding: 6px 4px; min-width: 210px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  #explomenu label { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font: 500 12px var(--sans); color: var(--ink); cursor: pointer; border-radius: 6px; }
+  #explomenu label:hover { background: rgba(255,255,255,.06); }
   input[type=text], select { background: #11141a; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; font: 500 12px var(--sans); }
   input[type=text]:focus, select:focus { outline: none; border-color: #4a5668; }
   input[type=file] { font-size: 11px; color: var(--muted); max-width: 180px; }
@@ -239,6 +244,7 @@
   <div class="controls">
     <input type="text" id="search" placeholder="Rechercher un ensemble ou un théorème…  ( / )" style="min-width:260px"/>
     <select id="colormode"><option value="domaine">Couleur : domaine</option><option value="card">Couleur : dénombrabilité</option><option value="date">Couleur : date du théorème</option></select>
+    <div id="explo" title="Exploration : quels ensembles restent éclairés autour de l'ensemble cliqué (plusieurs choix possibles)"><button type="button" id="explobtn">Exploration : sous-ensembles ▾</button><div id="explomenu" hidden></div></div>
     <label class="opt" title="Afficher ou masquer les exemples (éléments : un point chacun)"><input type="checkbox" id="optExemples" checked/> Exemples</label>
     <button id="ctxmode" title="Mode contexte : cliquer sur des ensembles pour les placer dans le contexte">Contexte</button>
     <button id="ctxclear" style="display:none">Effacer le contexte</button>

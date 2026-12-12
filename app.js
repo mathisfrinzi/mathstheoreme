@@ -1183,26 +1183,87 @@ window.edgeDataById = function (id) { return ensureEdge(id) ? cy.getElementById(
 // Clic sur un ensemble : lui-même et tous ses sous-ensembles (chemins d'inclusions, d'équivalences ou de liens orange « partie de »
 // arrivant sur lui) restent éclairés, tout le reste s'assombrit. Au clic (pas au survol), les flèches définitoires pures
 // adjacentes, puis celles de ses sous-ensembles, apparaissent par vagues.
+// ---------- Exploration : quels ensembles restent éclairés autour du nœud cliqué (2D et 3D) ----------
+// Plusieurs modes peuvent être cochés à la fois (liste « Exploration » de l'en-tête) ; on éclaire la réunion.
+// POUR AJOUTER UN MODE : une entrée dans EXPLO_MODES, rien d'autre (la liste, la 2D et la 3D la prennent toutes seules).
+//   id       identifiant court (mémorisé dans le navigateur)
+//   nom      libellé dans la liste
+//   noeuds   function (id) -> { idNoeud: valeur } : les ensembles éclairés (la valeur est libre : distance, rang…)
+//   arete    function (a, b, kind, N, id) -> true si l'arête a—b (de type kind) est éclairée ; N = résultat de noeuds(id)
+function estInclusion(k) { return k === "inclusion" || k === "equivalence" || k === "partie"; }
+function voisinsPar(filtre, sens) {   // index { nœud: [voisins] } calculé une fois par version du graphe
+  var v = {};
+  GRAPH.edges.forEach(function (e) {
+    if (!filtre(e)) { return; }
+    if (sens !== "bas") { (v[e.from] = v[e.from] || []).push(e.to); }
+    if (sens !== "haut" || e.kind === "equivalence") { (v[e.to] = v[e.to] || []).push(e.from); }
+  });
+  return v;
+}
+var EXPLO_INDEX = { key: "" };
+function exploIndex(nom, fab) {
+  var key = GRAPH.nodes.length + ":" + GRAPH.edges.length;
+  if (EXPLO_INDEX.key !== key) { EXPLO_INDEX = { key: key }; }
+  return EXPLO_INDEX[nom] || (EXPLO_INDEX[nom] = fab());
+}
+function parcours(id, v, max) {   // distances depuis id dans l'index v (max : profondeur, illimitée si absent)
+  var dist = {}, q = [id], i; dist[id] = 0;
+  for (i = 0; i < q.length; i++) {
+    if (max !== undefined && dist[q[i]] >= max) { continue; }
+    (v[q[i]] || []).forEach(function (p) { if (dist[p] === undefined) { dist[p] = dist[q[i]] + 1; q.push(p); } });
+  }
+  return dist;
+}
+var EXPLO_MODES = [
+  { id: "sous", nom: "sous-ensembles",
+    noeuds: function (id) { return focusDist(id); },
+    arete: function (a, b, k, N) { return estInclusion(k) && N[a] !== undefined && N[b] !== undefined; } },
+  { id: "sur", nom: "sur-ensembles",
+    noeuds: function (id) { return parcours(id, exploIndex("haut", function () { return voisinsPar(function (e) { return estInclusion(e.kind); }, "haut"); })); },
+    arete: function (a, b, k, N) { return estInclusion(k) && N[a] !== undefined && N[b] !== undefined; } },
+  { id: "adj", nom: "adjacents",
+    noeuds: function (id) { return parcours(id, exploIndex("tous", function () { return voisinsPar(function () { return true; }); }), 1); },
+    arete: function (a, b, k, N, id) { return a === id || b === id; } },
+  { id: "adj2", nom: "deux fois adjacents",
+    noeuds: function (id) { return parcours(id, exploIndex("tous", function () { return voisinsPar(function () { return true; }); }), 2); },
+    arete: function (a, b, k, N, id) { return a === id || b === id || (N[a] === 1 && N[b] !== undefined) || (N[b] === 1 && N[a] !== undefined); } },
+  { id: "crumb", nom: "fil d'Ariane",
+    noeuds: function (id) { var N = {}; crumbPath(id).forEach(function (c, i) { N[c] = i; }); N[id] = N[id] === undefined ? 0 : N[id]; return N; },
+    arete: function (a, b, k, N) { return N[a] !== undefined && N[b] !== undefined && Math.abs(N[a] - N[b]) === 1; } }
+];
+var EXPLO = (function () {
+  try { var v = JSON.parse(localStorage.getItem("exploration")); if (Array.isArray(v)) { return v.filter(function (m) { return EXPLO_MODES.some(function (x) { return x.id === m; }); }); } } catch (e) {}
+  return ["sous"];
+})();
+function explo(m) { return EXPLO.indexOf(m) >= 0; }
+// Résultat commun à la 2D et à la 3D : { noeuds: {id: true}, arete(a, b, kind), parMode: {mode: N} }
+window.exploration = function (id) {
+  var noeuds = {}, parMode = {}, actifs = EXPLO_MODES.filter(function (m) { return explo(m.id); });
+  noeuds[id] = true;
+  actifs.forEach(function (m) { var N = m.noeuds(id); parMode[m.id] = N; for (var n in N) { noeuds[n] = true; } });
+  return { noeuds: noeuds, parMode: parMode,
+    arete: function (a, b, k) { return actifs.some(function (m) { return m.arete(a, b, k, parMode[m.id], id); }); } };
+};
 function focusSubsets(node) {
   if (node.hasClass("exemple")) { focusExemple(node); return; }
   if (!PREVIEWING) { COMMIT.focus = node.id(); }
-  var id = node.id(), dist = focusDist(id), keep = {};
-  for (var k in dist) { keep[k] = true; }
-  if (cy.edges(".ctxedge").length) {   // objets de contexte : arêtes présentes dans cy seulement
+  var id = node.id(), X = window.exploration(id), keep = X.noeuds, dist = X.parMode.sous || null, ctxKeep = {};
+  if (dist && cy.edges(".ctxedge").length) {   // objets de contexte (2D seulement) : sous-ensembles par les arêtes de contexte
     var pile = [node];
     while (pile.length) {
       var x = pile.pop();
       x.incomers("edge.ctxedge").forEach(function (e) {
-        var kk = e.data("kind");
-        if (kk !== "inclusion" && kk !== "equivalence" && kk !== "partie") { return; }
+        if (!estInclusion(e.data("kind"))) { return; }
         var s = e.source();
-        if (!keep[s.id()]) { keep[s.id()] = true; pile.push(s); }
+        if (!keep[s.id()]) { keep[s.id()] = true; ctxKeep[s.id()] = true; pile.push(s); }
       });
     }
   }
   var rv = null;
-  if (!PREVIEWING) { rv = planReveal(id, dist); DEF.rv = rv; }
-  else if (DEF.rv && DEF.rv.node === id) { rv = DEF.rv; }
+  if (dist) {
+    if (!PREVIEWING) { rv = planReveal(id, dist); DEF.rv = rv; }
+    else if (DEF.rv && DEF.rv.node === id) { rv = DEF.rv; }
+  } else if (!PREVIEWING) { cancelReveal(); DEF.rv = null; }
   cy.batch(function () {
     cy.nodes().forEach(function (n) {
       // un exemple reste éclairé quand l'un des ensembles qu'il relie l'est
@@ -1210,17 +1271,40 @@ function focusSubsets(node) {
       n.toggleClass("dim", !on);
     });
     cy.edges().forEach(function (e) {
-      var k = e.data("kind");
-      var on = keep[e.source().id()] && keep[e.target().id()] && (k === "inclusion" || k === "equivalence" || k === "partie");
-      if (k === "anti" && !PREVIEWING && (e.source().id() === id || e.target().id() === id)) { on = true; }
+      var k = e.data("kind"), a = e.source().id(), b = e.target().id();
+      var on = X.arete(a, b, k) || (estInclusion(k) && ctxKeep[a] && keep[b]);
+      if (k === "anti" && !PREVIEWING && (a === id || b === id)) { on = true; }
       if (rv && rv.ids[e.id()]) { on = true; }
-      if (e.hasClass("exedge")) { on = !e.source().hasClass("dim") && keep[e.target().id()] !== undefined; }
+      if (e.hasClass("exedge")) { on = !e.source().hasClass("dim") && keep[b] !== undefined; }
       e.toggleClass("dim", !on);
     });
   });
   if (!PREVIEWING) { antiVis(id); }
   if (rv && !PREVIEWING) { runReveal(rv); }
 }
+// Liste « Exploration » de l'en-tête : cases à cocher, plusieurs modes à la fois.
+(function () {
+  var btn = document.getElementById("explobtn"), menu = document.getElementById("explomenu");
+  if (!btn || !menu) { return; }
+  function libelle() {
+    var noms = EXPLO_MODES.filter(function (m) { return explo(m.id); }).map(function (m) { return m.nom; });
+    btn.textContent = "Exploration : " + (noms.length ? noms.join(" + ") : "aucune") + " ▾";
+  }
+  menu.innerHTML = EXPLO_MODES.map(function (m) {
+    return "<label><input type='checkbox' data-explo='" + m.id + "'" + (explo(m.id) ? " checked" : "") + "/> " + m.nom + "</label>";
+  }).join("");
+  libelle();
+  btn.addEventListener("click", function (ev) { ev.stopPropagation(); menu.hidden = !menu.hidden; });
+  menu.addEventListener("click", function (ev) { ev.stopPropagation(); });
+  menu.addEventListener("change", function () {
+    EXPLO = Array.prototype.filter.call(menu.querySelectorAll("input[data-explo]"), function (i) { return i.checked; }).map(function (i) { return i.getAttribute("data-explo"); });
+    try { localStorage.setItem("exploration", JSON.stringify(EXPLO)); } catch (e) {}
+    libelle();
+    if (window.__hover3d && window.__hover3d.active()) { window.__hover3d.reexplore(); }
+    else if (cy && typeof cy.getElementById === "function" && COMMIT.focus && cy.getElementById(COMMIT.focus).length) { focusSubsets(cy.getElementById(COMMIT.focus)); }
+  });
+  document.addEventListener("click", function () { menu.hidden = true; });
+})();
 
 var NAV_SILENT = false;
 function markNav(k, id) {

@@ -115,17 +115,9 @@
   function loop() { if (!active) { return; } updateLabels(); raf = requestAnimationFrame(loop); }
 
   // ---------- sélection ----------
-  function focusSet(id) {
-    var preds = {};
-    GRAPH.edges.forEach(function (e) {
-      if (e.kind !== "inclusion" && e.kind !== "equivalence" && e.kind !== "partie") { return; }
-      (preds[e.to] = preds[e.to] || []).push(e.from);
-      if (e.kind === "equivalence") { (preds[e.from] = preds[e.from] || []).push(e.to); }
-    });
-    var k = {}, pile = [id]; k[id] = true;
-    while (pile.length) { var x = pile.pop(); (preds[x] || []).forEach(function (p) { if (!k[p]) { k[p] = true; pile.push(p); } }); }
-    return k;
-  }
+  // Exploration : la même que la 2D (window.exploration, app.js, liste « Exploration »).
+  var X = null, cX = null;
+  function focusSet(id) { X = window.exploration(id); return X.noeuds; }
   function refreshStyle() {
     if (!G) { return; }
     G.nodeColor(function (n) { return hoverIds[n.id] ? "rgba(238,92,133,1)" : rgba(n.color, keep && !keep[n.id] ? 0.06 : baseAlpha(n)); });
@@ -133,7 +125,14 @@
     G.nodeVisibility(nodeVisible).linkVisibility(linkVisible);
     repaintBic();
   }
-  function endpointsKept(l) { return keep && keep[idOf(l.source)] && keep[idOf(l.target)]; }
+  var INC_KEYS = { theoreme: 1, definition: 1, equivalence: 1, partie: 1 };
+  function endpointsKept(l) {   // arête éclairée selon les modes d'exploration (une liaison bicolore : l'un de ses types suffit)
+    if (!keep || !X) { return false; }
+    var a = idOf(l.source), b = idOf(l.target), k = l.kind;
+    if (l.keys && !estInc(k) && l.keys.some(function (x) { return INC_KEYS[x]; })) { k = "inclusion"; }
+    return X.arete(a, b, k);
+  }
+  function estInc(k) { return k === "inclusion" || k === "equivalence" || k === "partie"; }
   function idOf(x) { return typeof x === "object" ? x.id : x; }
   function linkColor(l) {
     var c = EDGE_COL[edgeKeyOf(l)] || "#888";
@@ -150,7 +149,7 @@
     return nodeVisible(nodesById[idOf(l.source)]) && nodeVisible(nodesById[idOf(l.target)]);
   }
   function select(n, fly) {
-    selId = n.id; keep = focusSet(n.id); cSelId = selId; cKeep = keep;
+    selId = n.id; keep = focusSet(n.id); cSelId = selId; cKeep = keep; cX = X;
     if (window.markNav) { markNav("n", n.id); }
     refreshStyle();
     showPanel(nodeHtml(cy.getElementById(n.id).data()));
@@ -162,7 +161,7 @@
       G.cameraPosition({ x: n.x + dx * k, y: n.y + dy * k, z: n.z + dz * k }, { x: n.x, y: n.y, z: n.z }, 900);
     }
   }
-  function clearSel() { selId = null; keep = null; cSelId = null; cKeep = null; refreshStyle(); showPanel(defaultPanel()); hideFormulas(); if (window.clearNav) { clearNav(); } }
+  function clearSel() { selId = null; keep = null; X = null; cSelId = null; cKeep = null; cX = null; refreshStyle(); showPanel(defaultPanel()); hideFormulas(); if (window.clearNav) { clearNav(); } }
 
   // ---------- forces ----------
   function collideForce() {
@@ -429,7 +428,10 @@
     var rb = window.rebuild;
     window.rebuild = function () { rb.apply(this, arguments); window.__espace.reset(); if (active && G) { rebuildData(); } };
   }
-  window.__hover3d = { screen: function (id) { var n = nodesById[id], c = G && n && G.graph2ScreenCoords(n.x, n.y, n.z), r = host.getBoundingClientRect(); return c ? [r.left + c.x, r.top + c.y] : null; }, focus: function (id) { selId = id; keep = focusSet(id); refreshStyle(); }, unfocus: function () { selId = cSelId; keep = cKeep; refreshStyle(); }, active: function () { return active && !!G; }, set: function (ids) { hoverIds = {}; ids.forEach(function (i) { hoverIds[i] = true; }); refreshStyle(); } };
+  window.__hover3d = { screen: function (id) { var n = nodesById[id], c = G && n && G.graph2ScreenCoords(n.x, n.y, n.z), r = host.getBoundingClientRect(); return c ? [r.left + c.x, r.top + c.y] : null; }, focus: function (id) { selId = id; keep = focusSet(id); refreshStyle(); }, unfocus: function () { selId = cSelId; keep = cKeep; X = cX; refreshStyle(); },
+    selectionner: function (id) { if (nodesById[id]) { select(nodesById[id], false); } },
+    eclaires: function () { return keep ? Object.keys(keep).length : 0; },
+    reexplore: function () { if (cSelId) { selId = cSelId; keep = cKeep = focusSet(cSelId); cX = X; refreshStyle(); } }, active: function () { return active && !!G; }, set: function (ids) { hoverIds = {}; ids.forEach(function (i) { hoverIds[i] = true; }); refreshStyle(); } };
   var cs2d = window.clearSelection;
   window.clearSelection = function () { if (active && G) { clearSel(); } else { cs2d(); } };
   window.__g3d = function () { return graphData; };
