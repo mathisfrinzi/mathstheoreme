@@ -1,10 +1,9 @@
-theoreme
 titre    Un élément x tel que x·e = e vaut e
-soit     s : MONO
+variable s : MONO
 contexte loi = LOI(s)
 contexte e = NEU(s)
-variables x
+variable x : s
 hyp      h : EGAL(loi(x,e), e)
 etape 1 : EGAL(loi(x,e), x)    par e.neutre_droit
 etape 2 : EGAL(e, x)           par SUBST [h, 1]
-conclu   EGAL(e, x)            par 2
+sortie   : EGAL(e, x)          par 2

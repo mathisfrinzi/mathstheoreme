@@ -695,6 +695,9 @@ function ctxTheorems() {
 function nodeCtxHtml(n) {
   var h = [], all = ctxTheorems(), mine = {};
   activeContextsFor([n.id]).forEach(function (a) { mine[a.ctx.id] = true; });
+  var dans = CTX_MODE && ctxSel.indexOf(n.id) >= 0;
+  h.push("<div class='chips'><button type='button' class='ctxnode" + (dans ? " active" : "") + "' data-ctxnode='" + esc(n.id) + "'>" +
+    (dans ? "▢ Retirer ce nœud du contexte" : "▢ Mettre ce nœud dans le contexte") + "</button></div>");
   h.push("<input type='search' class='cxq' data-nid='" + esc(n.id) + "' placeholder='Chercher un théorème du contexte…' autocomplete='off'/>");
   if (!all.length) { h.push("<p class='pempty'>Aucun contexte défini.</p>"); return h.join(""); }
   var sorted = all.slice().sort(function (a, b) { return (mine[b.c.id] ? 1 : 0) - (mine[a.c.id] ? 1 : 0); });
@@ -705,6 +708,13 @@ function nodeCtxHtml(n) {
   }), { search: false }));
   return h.join("");
 }
+// Bouton de l'onglet « Contexte » d'une fiche : met le nœud dans le contexte (ou l'en retire), en activant le mode contexte.
+window.toggleNodeContext = function (nid) {
+  if (!cy || !cy.getElementById(nid).length) { return; }
+  if (!CTX_MODE) { CTX_MODE = true; document.getElementById("ctxmode").classList.add("active"); }
+  toggleCtx(nid);
+  var n = nodeById(nid); if (n) { showPanel(nodeHtml(n)); }
+};
 window.addToContext = function (cxid, nid) {
   var c = ((CONTEXTES && CONTEXTES.contexts) || []).filter(function (x) { return x.id === cxid; })[0];
   if (!c || !cy) { return; }
@@ -1279,6 +1289,8 @@ document.addEventListener("click", function (ev) {
     return;
   }
   var cr = ev.target.closest && ev.target.closest("#panel .cxrow");
+  var cn = ev.target.closest && ev.target.closest("[data-ctxnode]");
+  if (cn) { window.toggleNodeContext(cn.getAttribute("data-ctxnode")); return; }
   if (cr && cr.getAttribute("data-cx")) { window.addToContext(cr.getAttribute("data-cx"), cr.getAttribute("data-nid")); return; }
   if (cr && cr.getAttribute("data-go")) {
     var go = cr.getAttribute("data-go"), gid = cr.getAttribute("data-id");

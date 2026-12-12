@@ -4,8 +4,8 @@
   "format": {
    "id": "nom du fichier .preuve",
    "titre": "titre",
-   "genre": "theoreme",
-   "dans": "id du nœud de la structure (soit s : NOEUD)",
+   "genre": "theoreme | axiome",
+   "dans": "nœud de la première « variable x : NOEUD »",
    "verifiee": "vérifié par verifier_preuve.py (récursivement)",
    "source": "texte du fichier",
    "latex": "liste {ligne (n° dans source), html}"
@@ -22,27 +22,31 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "theoreme\ntitre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹\nsoit     s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariables a, b\netape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.associative\netape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.associative\netape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.inverse_droit\netape 4 : EGAL(loi(e,inv(a)), loi(b,loi(inv(b),inv(a))))                              par SUBST [3, 2]\netape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.neutre_gauche\netape 6 : EGAL(inv(a), loi(b,loi(inv(b),inv(a))))                                     par SUBST [5, 4]\netape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                       par SUBST [6, 1]\netape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.inverse_droit\netape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]\netape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]\nconclu   EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                      par 10\n",
+   "source": "titre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.associative\netape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.associative\netape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.inverse_droit\netape 4 : EGAL(loi(e,inv(a)), loi(b,loi(inv(b),inv(a))))                              par SUBST [3, 2]\netape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.neutre_gauche\netape 6 : EGAL(inv(a), loi(b,loi(inv(b),inv(a))))                                     par SUBST [5, 4]\netape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                       par SUBST [6, 1]\netape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.inverse_droit\netape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]\netape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]\nsortie   : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par 10\n",
    "latex": [
     {
-     "ligne": 3,
-     "html": "Soit \\(s\\) un objet de « <a class='nlien' data-n='CYL1'>Groupes</a> »."
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
     },
     {
-     "ligne": 4,
+     "ligne": 3,
      "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
     },
     {
-     "ligne": 5,
+     "ligne": 4,
      "html": "Dans \\(s\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
     },
     {
-     "ligne": 6,
+     "ligne": 5,
      "html": "Dans \\(s\\), notons \\(x \\mapsto x^{-1}\\) : <a class='nlien' data-n='CYL1'>Inversion de G</a>."
     },
     {
+     "ligne": 6,
+     "html": "Soit \\(a\\) un élément de \\(s\\)."
+    },
+    {
      "ligne": 7,
-     "html": "Soient \\(a, b\\) des éléments de \\(s\\)."
+     "html": "Soit \\(b\\) un élément de \\(s\\)."
     },
     {
      "ligne": 8,
@@ -100,27 +104,31 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "theoreme\ntitre    L'inverse est unique : si ab = e alors b = a⁻¹\nsoit     s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariables a, b\nhyp      h : EGAL(loi(a,b), e)\netape 1 : EGAL(loi(e,b), b)                                   par e.neutre_gauche\netape 2 : EGAL(loi(inv(a),a), e)                              par inv.inverse_gauche\netape 3 : EGAL(loi(loi(inv(a),a),b), loi(inv(a),loi(a,b)))    par loi.associative\netape 4 : EGAL(loi(e,b), loi(inv(a),loi(a,b)))                par SUBST [2, 3]\netape 5 : EGAL(b, loi(inv(a),loi(a,b)))                       par SUBST [1, 4]\netape 6 : EGAL(b, loi(inv(a),e))                              par SUBST [h, 5]\netape 7 : EGAL(loi(inv(a),e), inv(a))                         par e.neutre_droit\netape 8 : EGAL(b, inv(a))                                     par SUBST [7, 6]\nconclu   EGAL(b, inv(a))                                      par 8\n",
+   "source": "titre    L'inverse est unique : si ab = e alors b = a⁻¹\nvariable s : CYL1\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\nhyp      h : EGAL(loi(a,b), e)\netape 1 : EGAL(loi(e,b), b)                                   par e.neutre_gauche\netape 2 : EGAL(loi(inv(a),a), e)                              par inv.inverse_gauche\netape 3 : EGAL(loi(loi(inv(a),a),b), loi(inv(a),loi(a,b)))    par loi.associative\netape 4 : EGAL(loi(e,b), loi(inv(a),loi(a,b)))                par SUBST [2, 3]\netape 5 : EGAL(b, loi(inv(a),loi(a,b)))                       par SUBST [1, 4]\netape 6 : EGAL(b, loi(inv(a),e))                              par SUBST [h, 5]\netape 7 : EGAL(loi(inv(a),e), inv(a))                         par e.neutre_droit\netape 8 : EGAL(b, inv(a))                                     par SUBST [7, 6]\nsortie   : EGAL(b, inv(a))                                    par 8\n",
    "latex": [
     {
-     "ligne": 3,
-     "html": "Soit \\(s\\) un objet de « <a class='nlien' data-n='CYL1'>Groupes</a> »."
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
     },
     {
-     "ligne": 4,
+     "ligne": 3,
      "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
     },
     {
-     "ligne": 5,
+     "ligne": 4,
      "html": "Dans \\(s\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
     },
     {
-     "ligne": 6,
+     "ligne": 5,
      "html": "Dans \\(s\\), notons \\(x \\mapsto x^{-1}\\) : <a class='nlien' data-n='CYL1'>Inversion de G</a>."
     },
     {
+     "ligne": 6,
+     "html": "Soit \\(a\\) un élément de \\(s\\)."
+    },
+    {
      "ligne": 7,
-     "html": "Soient \\(a, b\\) des éléments de \\(s\\)."
+     "html": "Soit \\(b\\) un élément de \\(s\\)."
     },
     {
      "ligne": 8,
@@ -174,38 +182,38 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "theoreme\ntitre    Un élément x tel que x·e = e vaut e\nsoit     s : MONO\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\nvariables x\nhyp      h : EGAL(loi(x,e), e)\netape 1 : EGAL(loi(x,e), x)    par e.neutre_droit\netape 2 : EGAL(e, x)           par SUBST [h, 1]\nconclu   EGAL(e, x)            par 2\n",
+   "source": "titre    Un élément x tel que x·e = e vaut e\nvariable s : MONO\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\nvariable x : s\nhyp      h : EGAL(loi(x,e), e)\netape 1 : EGAL(loi(x,e), x)    par e.neutre_droit\netape 2 : EGAL(e, x)           par SUBST [h, 1]\nsortie   : EGAL(e, x)          par 2\n",
    "latex": [
     {
-     "ligne": 3,
-     "html": "Soit \\(s\\) un objet de « <a class='nlien' data-n='MONO'>Monoïdes</a> »."
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='MONO'>Monoïdes</a>."
     },
     {
-     "ligne": 4,
+     "ligne": 3,
      "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
     },
     {
-     "ligne": 5,
+     "ligne": 4,
      "html": "Dans \\(s\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
     },
     {
-     "ligne": 6,
-     "html": "Soient \\(x\\) des éléments de \\(s\\)."
+     "ligne": 5,
+     "html": "Soit \\(x\\) un élément de \\(s\\)."
     },
     {
-     "ligne": 7,
+     "ligne": 6,
      "html": "Supposons que \\(x \\cdot e = e\\)."
     },
     {
-     "ligne": 8,
+     "ligne": 7,
      "html": "(1) \\(x \\cdot e = x\\), par définition de « <a class='nlien' data-n='NEUT'>Éléments neutres d&#x27;une loi</a> »"
     },
     {
-     "ligne": 9,
+     "ligne": 8,
      "html": "(2) \\(e = x\\), en remplaçant grâce à \\(x \\cdot e = e\\)"
     },
     {
-     "ligne": 10,
+     "ligne": 9,
      "html": "Donc \\(e = x\\)."
     }
    ]

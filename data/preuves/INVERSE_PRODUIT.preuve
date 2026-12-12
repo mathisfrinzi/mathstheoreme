@@ -1,10 +1,10 @@
-theoreme
 titre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹
-soit     s : CYL1
+variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)
 contexte inv = INV(s)
-variables a, b
+variable a : s
+variable b : s
 etape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.associative
 etape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.associative
 etape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.inverse_droit
@@ -15,4 +15,4 @@ etape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                 
 etape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.inverse_droit
 etape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]
 etape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]
-conclu   EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                      par 10
+sortie   : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par 10
