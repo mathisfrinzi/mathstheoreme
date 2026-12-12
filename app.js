@@ -840,6 +840,12 @@ function thmCardHtml(x, hit) {
   if (x.kind === "isomorphisme" && x.structure) { h.push("<div class='card'><b>Structure.</b> " + esc(x.structure) + "</div>"); }
   if (x.notes && !provNote(x.notes)) { h.push("<p class='note'>" + esc(x.notes) + "</p>"); }
   if (x.annee !== null && x.annee !== undefined) { h.push("<p class='note'>vers " + dateFmt(x.annee) + "</p>"); }
+  // preuve formelle (data/preuves/A_B.preuve) : bouton vers l'onglet Preuves
+  var fp = ((window.PREUVES && window.PREUVES.preuves) || []).filter(function (p) { return p.arete === x.id; })[0];
+  if (fp) {
+    h.push("<div class='chips'><button type='button' class='voirpreuve" + (fp.arete_ok ? " active" : "") + "' data-preuve-arete='" + esc(x.id) + "'>" +
+      (fp.arete_ok ? "✓ Preuve formelle vérifiée : la voir" : "Preuve formelle (non vérifiée) : la voir") + "</button></div>");
+  }
   h.push("<details class='preuve'><summary><b>Preuve</b></summary>" + proofHtml(x) + "</details>");
   h.push("</div>");
   return h.join("");
@@ -1275,6 +1281,8 @@ window.goToEdge = function (id) {
   if (e) { markNav("e", id); showPanel(edgeHtml(ctxEdgeData(e))); hideFormulas(); }
 };
 document.addEventListener("click", function (ev) {
+  var vp = ev.target.closest && ev.target.closest("[data-preuve-arete]");
+  if (vp) { if (window.ouvrirPreuve) { window.ouvrirPreuve(vp.getAttribute("data-preuve-arete")); } return; }
   var t = ev.target.closest && ev.target.closest("#panel .ptab");
   if (t) {
     var bar = t.parentNode, k = bar.getAttribute("data-k"), m = /^(n|e|r|x):(.*)$/.exec((document.querySelector("#panel [data-sel]") || { getAttribute: function () { return ""; } }).getAttribute("data-sel") || "");

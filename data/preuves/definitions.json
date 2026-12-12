@@ -18,6 +18,10 @@
   {"nom": "inverse_gauche", "objet": "INV", "noeud": "INVS", "variables": ["a"],
    "enonce": "EGAL(LOI(INV(a),a),NEU)"},
   {"nom": "inverse_droit", "objet": "INV", "noeud": "INVS", "variables": ["a"],
-   "enonce": "EGAL(LOI(a,INV(a)),NEU)"}
+   "enonce": "EGAL(LOI(a,INV(a)),NEU)"},
+  {"nom": "commutative", "objet": "LOI", "noeud": "RCOM", "variables": ["a", "b"],
+   "enonce": "EGAL(LOI(a,b),LOI(b,a))"},
+  {"nom": "exposant2", "objet": "LOI", "noeud": "LEX2", "variables": ["x"],
+   "enonce": "EGAL(LOI(x,x),NEU)"}
  ]
 }

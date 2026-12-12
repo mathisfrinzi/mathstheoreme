@@ -1,0 +1,18 @@
+titre    Un groupe d'exposant 2 est abélien
+variable s : CYL1#EXD:2
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
+variable a : s
+variable b : s
+etape 1 : EGAL(loi(loi(a,b),loi(a,b)), e)                par loi.exposant2
+etape 2 : EGAL(loi(a,b), inv(loi(a,b)))                  par INVERSE_UNIQUE [1]
+etape 3 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))        par INVERSE_PRODUIT
+etape 4 : EGAL(loi(a,a), e)                              par loi.exposant2
+etape 5 : EGAL(a, inv(a))                                par INVERSE_UNIQUE [4]
+etape 6 : EGAL(loi(b,b), e)                              par loi.exposant2
+etape 7 : EGAL(b, inv(b))                                par INVERSE_UNIQUE [6]
+etape 8 : EGAL(loi(inv(b),a), inv(loi(a,b)))             par SUBST [5, 3]
+etape 9 : EGAL(loi(b,a), inv(loi(a,b)))                  par SUBST [7, 8]
+etape 10 : EGAL(loi(b,a), loi(a,b))                      par SUBST [2, 9]
+sortie   : EGAL(loi(b,a), loi(a,b))                      par 10

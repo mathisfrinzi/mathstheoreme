@@ -67,6 +67,12 @@
     var src = p.source.split("\n"), lat = {}, h = [];
     p.latex.forEach(function (l) { (lat[l.ligne] = lat[l.ligne] || []).push(l.html); });
     h.push("<h2>" + esc(p.id) + " — " + esc(p.titre) + "</h2><div><span class='badge " + (p.genre === "axiome" ? "auto" : "") + "'>" + (p.genre === "axiome" ? "axiome (admis)" : "théorème") + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifié par verifier_preuve.py ✓</span>" : "<span class='badge ko'>non vérifié</span>") + "</div>");
+    if (p.arete) {
+      var ea = edges[p.arete];
+      h.push("<div class='parete'>" + (p.arete_ok ? "<span class='badge ok'>démontre l'arête du graphe ✓</span>" : "<span class='badge ko'>ne démontre pas encore l'arête</span>") +
+        (ea ? " <button type='button' id='pvoir'>" + esc(ea.theorem || p.arete) + " : voir dans le graphe</button>" : "") + "</div>");
+      if (!p.arete_ok && p.arete_erreurs && p.arete_erreurs.length) { h.push("<pre class='perr'>" + esc(p.arete_erreurs.join("\n")) + "</pre>"); }
+    }
     if (!p.verifiee && p.erreurs) { h.push("<pre class='perr'>" + esc(p.erreurs.join("\n")) + "</pre>"); }
     h.push("<div class='pdouble'><div class='pcode'><div class='pcap'>Code <code>.preuve</code></div>");
     src.forEach(function (l, i) { h.push("<div class='lg" + (lat[i + 1] ? " lie" : "") + "' data-l='" + (i + 1) + "'><span class='ln'>" + (i + 1) + "</span><span class='tx'>" + lienCode(l) + "</span></div>"); });
@@ -75,6 +81,8 @@
     h.push("</div></div>");
     var el = document.getElementById("pview"); el.innerHTML = h.join("");
     mathifyEl(el);
+    var bv = document.getElementById("pvoir");
+    if (bv) { bv.addEventListener("click", function () { aller("graphe"); var e = edges[p.arete]; if (window.goToEdge) { window.goToEdge(e.id); } else if (window.goToNode) { window.goToNode(e.from); showPanel(edgeHtml(e)); } }); }
     function surligne(ev, on) {
       var t = ev.target.closest && ev.target.closest(".lg.lie"); if (!t) { return; }
       Array.prototype.forEach.call(el.querySelectorAll(".lg[data-l='" + t.getAttribute("data-l") + "']"), function (x) { x.classList.toggle("hl", on); });

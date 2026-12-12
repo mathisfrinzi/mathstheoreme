@@ -7,11 +7,98 @@
    "genre": "theoreme | axiome",
    "dans": "nœud de la première « variable x : NOEUD »",
    "verifiee": "vérifié par verifier_preuve.py (récursivement)",
+   "arete": "id de l'arête A ⊆ B que le fichier démontre (nommé A_B ou id)",
+   "arete_ok": "arête démontrée",
    "source": "texte du fichier",
    "latex": "liste {ligne (n° dans source), html}"
   }
  },
  "preuves": [
+  {
+   "id": "CYL1#EXD=2_ABG1",
+   "titre": "Un groupe d'exposant 2 est abélien",
+   "genre": "theoreme",
+   "dans": "CYL1#EXD:2",
+   "dans_label": "Groupes, d'exposant divisant n (entier n = 2)",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Un groupe d'exposant 2 est abélien\nvariable s : CYL1#EXD:2\ncontexte loi = LOI(s)\ncontexte e = NEU(s)\ncontexte inv = INV(s)\nvariable a : s\nvariable b : s\netape 1 : EGAL(loi(loi(a,b),loi(a,b)), e)                par loi.exposant2\netape 2 : EGAL(loi(a,b), inv(loi(a,b)))                  par INVERSE_UNIQUE [1]\netape 3 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))        par INVERSE_PRODUIT\netape 4 : EGAL(loi(a,a), e)                              par loi.exposant2\netape 5 : EGAL(a, inv(a))                                par INVERSE_UNIQUE [4]\netape 6 : EGAL(loi(b,b), e)                              par loi.exposant2\netape 7 : EGAL(b, inv(b))                                par INVERSE_UNIQUE [6]\netape 8 : EGAL(loi(inv(b),a), inv(loi(a,b)))             par SUBST [5, 3]\netape 9 : EGAL(loi(b,a), inv(loi(a,b)))                  par SUBST [7, 8]\netape 10 : EGAL(loi(b,a), loi(a,b))                      par SUBST [2, 9]\nsortie   : EGAL(loi(b,a), loi(a,b))                      par 10\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='CYL1#EXD:2'>Groupes, d&#x27;exposant divisant n (entier n = 2)</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(s\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Dans \\(s\\), notons \\(x \\mapsto x^{-1}\\) : <a class='nlien' data-n='CYL1'>Inversion de G</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(a\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Soit \\(b\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\), par définition de « <a class='nlien' data-n='LEX2'>Lois de groupe d&#x27;exposant 2</a> »"
+    },
+    {
+     "ligne": 9,
+     "html": "(2) \\(a \\cdot b = \\left(a \\cdot b\\right)^{-1}\\), d'après <a class='plien' data-p='INVERSE_UNIQUE'>INVERSE_UNIQUE</a> (1)"
+    },
+    {
+     "ligne": 10,
+     "html": "(3) \\(b^{-1} \\cdot a^{-1} = \\left(a \\cdot b\\right)^{-1}\\), d'après <a class='plien' data-p='INVERSE_PRODUIT'>INVERSE_PRODUIT</a>"
+    },
+    {
+     "ligne": 11,
+     "html": "(4) \\(a \\cdot a = e\\), par définition de « <a class='nlien' data-n='LEX2'>Lois de groupe d&#x27;exposant 2</a> »"
+    },
+    {
+     "ligne": 12,
+     "html": "(5) \\(a = a^{-1}\\), d'après <a class='plien' data-p='INVERSE_UNIQUE'>INVERSE_UNIQUE</a> (4)"
+    },
+    {
+     "ligne": 13,
+     "html": "(6) \\(b \\cdot b = e\\), par définition de « <a class='nlien' data-n='LEX2'>Lois de groupe d&#x27;exposant 2</a> »"
+    },
+    {
+     "ligne": 14,
+     "html": "(7) \\(b = b^{-1}\\), d'après <a class='plien' data-p='INVERSE_UNIQUE'>INVERSE_UNIQUE</a> (6)"
+    },
+    {
+     "ligne": 15,
+     "html": "(8) \\(b^{-1} \\cdot a = \\left(a \\cdot b\\right)^{-1}\\), en remplaçant grâce à \\(a = a^{-1}\\)"
+    },
+    {
+     "ligne": 16,
+     "html": "(9) \\(b \\cdot a = \\left(a \\cdot b\\right)^{-1}\\), en remplaçant grâce à \\(b = b^{-1}\\)"
+    },
+    {
+     "ligne": 17,
+     "html": "(10) \\(b \\cdot a = a \\cdot b\\), en remplaçant grâce à \\(a \\cdot b = \\left(a \\cdot b\\right)^{-1}\\)"
+    },
+    {
+     "ligne": 18,
+     "html": "Donc \\(b \\cdot a = a \\cdot b\\)."
+    }
+   ],
+   "arete": "g:CYL1#EXD:2>ABG1",
+   "arete_ok": true,
+   "arete_erreurs": []
+  },
   {
    "id": "INVERSE_PRODUIT",
    "titre": "L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹",
