@@ -1,140 +1,310 @@
 {
  "meta": {
-  "description": "Engendré par latex_preuve.py --ecrire à partir de data/preuves/*.preuve et latex.txt ; ne pas éditer.",
+  "description": "Engendré par latex_preuve.py --ecrire à partir de data/preuves/*.preuve ; ne pas éditer.",
   "format": {
    "id": "nom du fichier .preuve",
-   "titre": "titre affiché",
-   "statut": "redigee | automatique | a_faire",
-   "objet/noeud": "ids du graphe (exemple ∈ nœud)",
-   "verifiee": "vérifiée par verifier_preuve.py",
-   "source": "texte du fichier .preuve",
-   "latex": "liste {ligne (n° dans source), html}",
-   "arete": "(facultatif) id d'une arête du graphe"
+   "titre": "titre",
+   "genre": "axiome | theoreme",
+   "dans": "id du nœud du graphe",
+   "verifiee": "vérifié par verifier_preuve.py (récursivement)",
+   "source": "texte du fichier",
+   "latex": "liste {ligne (n° dans source), html}"
   }
  },
  "preuves": [
   {
-   "id": "racine_C",
-   "titre": "x ↦ √x sur [0, 1] ∈ Fonctions réelles continues",
+   "id": "ASSOC",
+   "titre": "Associativité de la loi",
+   "genre": "axiome",
+   "dans": "SGRP",
+   "dans_label": "Semigroupes (demi-groupes)",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "objet": "racine",
-   "noeud": "C",
    "verifiee": true,
    "erreurs": [],
-   "source": "# Preuve : x ↦ √x sur [0, 1] ∈ C   (la preuve donne même un η indépendant de x0 : donc aussi dans UC)\n# Fichier <id de la fonction>_<id du nœud>.preuve ; vérifier avec :  python verifier_preuve.py data/preuves/racine_C.preuve\n# Faits automatiques des entrées : x0.1 = LE(0,x0), x0.2 = LE(x0,1), eps.1 = SPOS(eps) ; sortie eta : eta_def = EGAL(eta, expression).\nenonce  racine ∈ C\nsuit    C.preuve\nsoit    f = SQRT\n\nentree  x0  : INTERVALLE[0,1]\nentree  eps : REELS#POS\nsortie  eta = CARRE(eps)\nentree  y   : INTERVALLE[0,1]\nhyp     h   : LT(ABS(MOINS(y,x0)), eta)\n\netape 1  : SPOS(CARRE(eps))                                    par CARRE_SPOS [eps.1]\netape 2  : POS(eps)                                            par SPOS_POS [eps.1]\netape 3  : POS(x0)                                             par POS_DEF [x0.1]\netape 4  : POS(y)                                              par POS_DEF [y.1]\netape 5  : POS(SQRT(x0))                                       par SQRT_POS [3]\netape 6  : POS(SQRT(y))                                        par SQRT_POS [4]\netape 7  : LE(ABS(MOINS(SQRT(y),SQRT(x0))), PLUS(SQRT(y),SQRT(x0)))   par ABS_MOINS_LE_PLUS [6, 5]\netape 8  : POS(ABS(MOINS(SQRT(y),SQRT(x0))))                   par ABS_POS\netape 9  : LE(MUL(ABS(MOINS(SQRT(y),SQRT(x0))),ABS(MOINS(SQRT(y),SQRT(x0)))), MUL(ABS(MOINS(SQRT(y),SQRT(x0))),PLUS(SQRT(y),SQRT(x0))))   par MONO_MUL_LE [7, 8]\netape 10 : EGAL(MUL(ABS(MOINS(SQRT(y),SQRT(x0))),PLUS(SQRT(y),SQRT(x0))), ABS(MOINS(CARRE(SQRT(y)),CARRE(SQRT(x0)))))   par ABS_DIFF_CARRES [6, 5]\netape 11 : EGAL(CARRE(SQRT(y)), y)                             par SQRT_CARRE [4]\netape 12 : EGAL(CARRE(SQRT(x0)), x0)                           par SQRT_CARRE [3]\netape 13 : EGAL(MUL(ABS(MOINS(SQRT(y),SQRT(x0))),PLUS(SQRT(y),SQRT(x0))), ABS(MOINS(y,CARRE(SQRT(x0)))))   par SUBST [11, 10]\netape 14 : EGAL(MUL(ABS(MOINS(SQRT(y),SQRT(x0))),PLUS(SQRT(y),SQRT(x0))), ABS(MOINS(y,x0)))   par SUBST [12, 13]\netape 15 : LE(MUL(ABS(MOINS(SQRT(y),SQRT(x0))),ABS(MOINS(SQRT(y),SQRT(x0)))), ABS(MOINS(y,x0)))   par SUBST [14, 9]\netape 16 : LT(ABS(MOINS(y,x0)), CARRE(eps))                    par SUBST [eta_def, h]\netape 17 : LT(MUL(ABS(MOINS(SQRT(y),SQRT(x0))),ABS(MOINS(SQRT(y),SQRT(x0)))), CARRE(eps))   par TRANS_LE_LT [15, 16]\netape 18 : EGAL(CARRE(ABS(MOINS(SQRT(y),SQRT(x0)))), MUL(ABS(MOINS(SQRT(y),SQRT(x0))),ABS(MOINS(SQRT(y),SQRT(x0)))))   par CARRE_DEF\netape 19 : LT(CARRE(ABS(MOINS(SQRT(y),SQRT(x0)))), CARRE(eps))   par SUBST [18, 17]\netape 20 : LT(ABS(MOINS(SQRT(y),SQRT(x0))), eps)               par CARRE_LT_REV [19, 8, 2]\nconclu  LT(ABS(MOINS(f(y),f(x0))), eps)                        par 20",
+   "source": "axiome\ntitre    Associativité de la loi\ndans     SGRP\nsymbole  OP infixe : #1 \\cdot #2\nvariables a, b, c\nenonce   EGAL(OP(OP(a,b),c), OP(a,OP(b,c)))\n",
    "latex": [
     {
+     "ligne": 3,
+     "html": "Dans un objet de « <a class='nlien' data-n='SGRP'>Semigroupes (demi-groupes)</a> »."
+    },
+    {
+     "ligne": 5,
+     "html": "Soient \\(a, b, c\\)."
+    },
+    {
      "ligne": 6,
-     "html": "Notons \\(f\\) la fonction \\(x \\mapsto \\sqrt{x}\\)."
+     "html": "Axiome (admis) : \\(\\left(a \\cdot b\\right) \\cdot c = a \\cdot \\left(b \\cdot c\\right)\\)."
+    }
+   ]
+  },
+  {
+   "id": "INV_D",
+   "titre": "L'inverse à droite",
+   "genre": "axiome",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "axiome\ntitre    L'inverse à droite\ndans     CYL1\nvariables a\nenonce   EGAL(OP(a,INV(a)), E)\n",
+   "latex": [
+    {
+     "ligne": 3,
+     "html": "Dans un objet de « <a class='nlien' data-n='CYL1'>Groupes</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Soient \\(a\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Axiome (admis) : \\(a \\cdot a^{-1} = e\\)."
+    }
+   ]
+  },
+  {
+   "id": "INV_G",
+   "titre": "L'inverse à gauche",
+   "genre": "axiome",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "axiome\ntitre    L'inverse à gauche\ndans     CYL1\nsymbole  INV : #1^{-1}\nvariables a\nenonce   EGAL(OP(INV(a),a), E)\n",
+   "latex": [
+    {
+     "ligne": 3,
+     "html": "Dans un objet de « <a class='nlien' data-n='CYL1'>Groupes</a> »."
+    },
+    {
+     "ligne": 5,
+     "html": "Soient \\(a\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Axiome (admis) : \\(a^{-1} \\cdot a = e\\)."
+    }
+   ]
+  },
+  {
+   "id": "NEUTRE_D",
+   "titre": "L'élément neutre est neutre à droite",
+   "genre": "axiome",
+   "dans": "MONO",
+   "dans_label": "Monoïdes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "axiome\ntitre    L'élément neutre est neutre à droite\ndans     MONO\nvariables a\nenonce   EGAL(OP(a,E), a)\n",
+   "latex": [
+    {
+     "ligne": 3,
+     "html": "Dans un objet de « <a class='nlien' data-n='MONO'>Monoïdes</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Soient \\(a\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Axiome (admis) : \\(a \\cdot e = a\\)."
+    }
+   ]
+  },
+  {
+   "id": "NEUTRE_G",
+   "titre": "L'élément neutre est neutre à gauche",
+   "genre": "axiome",
+   "dans": "MONO",
+   "dans_label": "Monoïdes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "axiome\ntitre    L'élément neutre est neutre à gauche\ndans     MONO\nsymbole  E : e\nvariables a\nenonce   EGAL(OP(E,a), a)\n",
+   "latex": [
+    {
+     "ligne": 3,
+     "html": "Dans un objet de « <a class='nlien' data-n='MONO'>Monoïdes</a> »."
+    },
+    {
+     "ligne": 5,
+     "html": "Soient \\(a\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Axiome (admis) : \\(e \\cdot a = a\\)."
+    }
+   ]
+  },
+  {
+   "id": "INVERSE_PRODUIT",
+   "titre": "L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹",
+   "genre": "theoreme",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "theoreme\ntitre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹\ndans     CYL1\nvariables a, b\netape 1 : EGAL(OP(OP(a,b),OP(INV(b),INV(a))), OP(a,OP(b,OP(INV(b),INV(a)))))   par ASSOC\netape 2 : EGAL(OP(OP(b,INV(b)),INV(a)), OP(b,OP(INV(b),INV(a))))               par ASSOC\netape 3 : EGAL(OP(b,INV(b)), E)                                                 par INV_D\netape 4 : EGAL(OP(E,INV(a)), OP(b,OP(INV(b),INV(a))))                           par SUBST [3, 2]\netape 5 : EGAL(OP(E,INV(a)), INV(a))                                            par NEUTRE_G\netape 6 : EGAL(INV(a), OP(b,OP(INV(b),INV(a))))                                 par SUBST [5, 4]\netape 7 : EGAL(OP(OP(a,b),OP(INV(b),INV(a))), OP(a,INV(a)))                     par SUBST [6, 1]\netape 8 : EGAL(OP(a,INV(a)), E)                                                 par INV_D\netape 9 : EGAL(OP(OP(a,b),OP(INV(b),INV(a))), E)                                par SUBST [8, 7]\netape 10 : EGAL(OP(INV(b),INV(a)), INV(OP(a,b)))                                par INVERSE_UNIQUE [9]\nconclu   EGAL(OP(INV(b),INV(a)), INV(OP(a,b)))                                  par 10\n",
+   "latex": [
+    {
+     "ligne": 3,
+     "html": "Dans un objet de « <a class='nlien' data-n='CYL1'>Groupes</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Soient \\(a, b\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "(1) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = a \\cdot \\left(b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\right)\\), d'après <a class='plien' data-p='ASSOC'>ASSOC</a>"
+    },
+    {
+     "ligne": 6,
+     "html": "(2) \\(\\left(b \\cdot b^{-1}\\right) \\cdot a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), d'après <a class='plien' data-p='ASSOC'>ASSOC</a>"
+    },
+    {
+     "ligne": 7,
+     "html": "(3) \\(b \\cdot b^{-1} = e\\), d'après <a class='plien' data-p='INV_D'>INV_D</a>"
     },
     {
      "ligne": 8,
-     "html": "Soit \\(x_{0}\\) un réel de l'intervalle \\([0, 1]\\)."
+     "html": "(4) \\(e \\cdot a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), en remplaçant grâce à \\(b \\cdot b^{-1} = e\\)"
     },
     {
      "ligne": 9,
-     "html": "Soit \\(\\varepsilon\\) un réel strictement positif."
+     "html": "(5) \\(e \\cdot a^{-1} = a^{-1}\\), d'après <a class='plien' data-p='NEUTRE_G'>NEUTRE_G</a>"
     },
     {
      "ligne": 10,
-     "html": "Posons \\(\\eta = \\varepsilon^{2}\\)."
+     "html": "(6) \\(a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\), en remplaçant grâce à \\(e \\cdot a^{-1} = a^{-1}\\)"
     },
     {
      "ligne": 11,
-     "html": "Soit \\(y\\) un réel de l'intervalle \\([0, 1]\\)."
+     "html": "(7) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = a \\cdot a^{-1}\\), en remplaçant grâce à \\(a^{-1} = b \\cdot \\left(b^{-1} \\cdot a^{-1}\\right)\\)"
     },
     {
      "ligne": 12,
-     "html": "Supposons que \\(\\left|y - x_{0}\\right| < \\eta\\)."
+     "html": "(8) \\(a \\cdot a^{-1} = e\\), d'après <a class='plien' data-p='INV_D'>INV_D</a>"
+    },
+    {
+     "ligne": 13,
+     "html": "(9) \\(\\left(a \\cdot b\\right) \\cdot \\left(b^{-1} \\cdot a^{-1}\\right) = e\\), en remplaçant grâce à \\(a \\cdot a^{-1} = e\\)"
     },
     {
      "ligne": 14,
-     "html": "(1) \\(\\varepsilon^{2} > 0\\), car le carré d'un réel strictement positif est strictement positif"
+     "html": "(10) \\(b^{-1} \\cdot a^{-1} = \\left(a \\cdot b\\right)^{-1}\\), d'après <a class='plien' data-p='INVERSE_UNIQUE'>INVERSE_UNIQUE</a> (9)"
     },
     {
      "ligne": 15,
-     "html": "(2) \\(\\varepsilon \\ge 0\\), car un réel strictement positif est positif"
+     "html": "Donc \\(b^{-1} \\cdot a^{-1} = \\left(a \\cdot b\\right)^{-1}\\)."
+    }
+   ]
+  },
+  {
+   "id": "INVERSE_UNIQUE",
+   "titre": "L'inverse est unique : si ab = e alors b = a⁻¹",
+   "genre": "theoreme",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "theoreme\ntitre    L'inverse est unique : si ab = e alors b = a⁻¹\ndans     CYL1\nvariables a, b\nhyp      h : EGAL(OP(a,b), E)\netape 1 : EGAL(OP(E,b), b)                                       par NEUTRE_G\netape 2 : EGAL(OP(INV(a),a), E)                                  par INV_G\netape 3 : EGAL(OP(OP(INV(a),a),b), OP(INV(a),OP(a,b)))           par ASSOC\netape 4 : EGAL(OP(E,b), OP(INV(a),OP(a,b)))                      par SUBST [2, 3]\netape 5 : EGAL(b, OP(INV(a),OP(a,b)))                            par SUBST [1, 4]\netape 6 : EGAL(b, OP(INV(a),E))                                  par SUBST [h, 5]\netape 7 : EGAL(OP(INV(a),E), INV(a))                             par NEUTRE_D\netape 8 : EGAL(b, INV(a))                                        par SUBST [7, 6]\nconclu   EGAL(b, INV(a))                                         par 8\n",
+   "latex": [
+    {
+     "ligne": 3,
+     "html": "Dans un objet de « <a class='nlien' data-n='CYL1'>Groupes</a> »."
     },
     {
-     "ligne": 16,
-     "html": "(3) \\(x_{0} \\ge 0\\), car \\(a \\ge 0\\) équivaut à \\(0 \\le a\\)"
+     "ligne": 4,
+     "html": "Soient \\(a, b\\)."
     },
     {
-     "ligne": 17,
-     "html": "(4) \\(y \\ge 0\\), car \\(a \\ge 0\\) équivaut à \\(0 \\le a\\)"
+     "ligne": 5,
+     "html": "Supposons que \\(a \\cdot b = e\\)."
     },
     {
-     "ligne": 18,
-     "html": "(5) \\(\\sqrt{x_{0}} \\ge 0\\), car la racine carrée d'un réel positif est positive (d'après (3))"
+     "ligne": 6,
+     "html": "(1) \\(e \\cdot b = b\\), d'après <a class='plien' data-p='NEUTRE_G'>NEUTRE_G</a>"
     },
     {
-     "ligne": 19,
-     "html": "(6) \\(\\sqrt{y} \\ge 0\\), car la racine carrée d'un réel positif est positive (d'après (4))"
+     "ligne": 7,
+     "html": "(2) \\(a^{-1} \\cdot a = e\\), d'après <a class='plien' data-p='INV_G'>INV_G</a>"
     },
     {
-     "ligne": 20,
-     "html": "(7) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\le \\sqrt{y} + \\sqrt{x_{0}}\\), car \\(\\lvert a-b\\rvert \\le a+b\\) pour \\(a,b\\ge 0\\) (d'après (6) et (5))"
+     "ligne": 8,
+     "html": "(3) \\(\\left(a^{-1} \\cdot a\\right) \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), d'après <a class='plien' data-p='ASSOC'>ASSOC</a>"
     },
     {
-     "ligne": 21,
-     "html": "(8) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\ge 0\\), car une valeur absolue est positive"
+     "ligne": 9,
+     "html": "(4) \\(e \\cdot b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), en remplaçant grâce à \\(a^{-1} \\cdot a = e\\)"
     },
     {
-     "ligne": 22,
-     "html": "(9) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\le \\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left(\\sqrt{y} + \\sqrt{x_{0}}\\right)\\), car multiplier par un réel positif conserve l'inégalité large (d'après (7) et (8))"
+     "ligne": 10,
+     "html": "(5) \\(b = a^{-1} \\cdot \\left(a \\cdot b\\right)\\), en remplaçant grâce à \\(e \\cdot b = b\\)"
     },
     {
-     "ligne": 23,
-     "html": "(10) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left(\\sqrt{y} + \\sqrt{x_{0}}\\right) = \\left|\\sqrt{y}^{2} - \\sqrt{x_{0}}^{2}\\right|\\), car \\(\\lvert a-b\\rvert(a+b) = \\lvert a^2-b^2\\rvert\\) pour \\(a,b\\ge 0\\) (d'après (6) et (5))"
+     "ligne": 11,
+     "html": "(6) \\(b = a^{-1} \\cdot e\\), en remplaçant grâce à \\(a \\cdot b = e\\)"
     },
     {
-     "ligne": 24,
-     "html": "(11) \\(\\sqrt{y}^{2} = y\\), car le carré de la racine carrée d'un réel positif est ce réel (d'après (4))"
+     "ligne": 12,
+     "html": "(7) \\(a^{-1} \\cdot e = a^{-1}\\), d'après <a class='plien' data-p='NEUTRE_D'>NEUTRE_D</a>"
     },
     {
-     "ligne": 25,
-     "html": "(12) \\(\\sqrt{x_{0}}^{2} = x_{0}\\), car le carré de la racine carrée d'un réel positif est ce réel (d'après (3))"
+     "ligne": 13,
+     "html": "(8) \\(b = a^{-1}\\), en remplaçant grâce à \\(a^{-1} \\cdot e = a^{-1}\\)"
     },
     {
-     "ligne": 26,
-     "html": "(13) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left(\\sqrt{y} + \\sqrt{x_{0}}\\right) = \\left|y - \\sqrt{x_{0}}^{2}\\right|\\) en remplaçant à l'aide de \\(\\sqrt{y}^{2} = y\\) (d'après (11) et (10))"
+     "ligne": 14,
+     "html": "Donc \\(b = a^{-1}\\)."
+    }
+   ]
+  },
+  {
+   "id": "NEUTRE_UNIQUE",
+   "titre": "Un élément qui vaut e lorsqu'on le multiplie par e est e",
+   "genre": "theoreme",
+   "dans": "MONO",
+   "dans_label": "Monoïdes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "theoreme\ntitre    Un élément qui vaut e lorsqu'on le multiplie par e est e\ndans     MONO\nvariables x\nhyp      h : EGAL(OP(x,E), E)\netape 1 : EGAL(OP(x,E), x)    par NEUTRE_D\netape 2 : EGAL(E, x)          par SUBST [h, 1]\nconclu   EGAL(E, x)           par 2\n",
+   "latex": [
+    {
+     "ligne": 3,
+     "html": "Dans un objet de « <a class='nlien' data-n='MONO'>Monoïdes</a> »."
     },
     {
-     "ligne": 27,
-     "html": "(14) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left(\\sqrt{y} + \\sqrt{x_{0}}\\right) = \\left|y - x_{0}\\right|\\) en remplaçant à l'aide de \\(\\sqrt{x_{0}}^{2} = x_{0}\\) (d'après (12) et (13))"
+     "ligne": 4,
+     "html": "Soient \\(x\\)."
     },
     {
-     "ligne": 28,
-     "html": "(15) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\le \\left|y - x_{0}\\right|\\) en remplaçant à l'aide de \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left(\\sqrt{y} + \\sqrt{x_{0}}\\right) = \\left|y - x_{0}\\right|\\) (d'après (14) et (9))"
+     "ligne": 5,
+     "html": "Supposons que \\(x \\cdot e = e\\)."
     },
     {
-     "ligne": 29,
-     "html": "(16) \\(\\left|y - x_{0}\\right| < \\varepsilon^{2}\\) en remplaçant à l'aide de \\(\\eta = \\varepsilon^{2}\\)"
+     "ligne": 6,
+     "html": "(1) \\(x \\cdot e = x\\), d'après <a class='plien' data-p='NEUTRE_D'>NEUTRE_D</a>"
     },
     {
-     "ligne": 30,
-     "html": "(17) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| < \\varepsilon^{2}\\), par transitivité (\\(\\le\\) puis \\(<\\)) (d'après (15) et (16))"
+     "ligne": 7,
+     "html": "(2) \\(e = x\\), en remplaçant grâce à \\(x \\cdot e = e\\)"
     },
     {
-     "ligne": 31,
-     "html": "(18) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right|^{2} = \\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left|\\sqrt{y} - \\sqrt{x_{0}}\\right|\\), par définition du carré"
-    },
-    {
-     "ligne": 32,
-     "html": "(19) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right|^{2} < \\varepsilon^{2}\\) en remplaçant à l'aide de \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right|^{2} = \\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| \\cdot \\left|\\sqrt{y} - \\sqrt{x_{0}}\\right|\\) (d'après (18) et (17))"
-    },
-    {
-     "ligne": 33,
-     "html": "(20) \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| < \\varepsilon\\), car le carré est strictement croissant sur les réels positifs (d'après (19) et (8) et (2))"
-    },
-    {
-     "ligne": 34,
-     "html": "Donc \\(\\left|\\sqrt{y} - \\sqrt{x_{0}}\\right| < \\varepsilon\\)."
-    },
-    {
-     "ligne": 34,
-     "html": "Ainsi, <b>x ↦ √x sur [0, 1]</b> appartient à « Fonctions réelles continues »."
+     "ligne": 8,
+     "html": "Donc \\(e = x\\)."
     }
    ]
   }

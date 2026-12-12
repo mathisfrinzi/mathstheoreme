@@ -355,6 +355,7 @@ function styleSheet() {
     { selector: "edge.exe-conjecture, edge.exe-egal_conjecture", style: { "line-color": "#f2c14e", "line-style": "dashed", "opacity": 0.9 } },
     { selector: ".exhidden", style: { "display": "none" } },
     { selector: ".hiddenedge", style: { "display": "none" } },
+    { selector: ".antihid", style: { "display": "none" } },
     { selector: ".fusionnee", style: { "display": "none", "events": "no" } },
     { selector: ".faded", style: { "opacity": 0.07 } },
     { selector: "edge.ehit", style: { "width": 3, "opacity": 1, "label": "data(theorem)", "font-size": 10, "color": "#ffffff", "text-background-color": "#11141a", "text-background-opacity": 0.88, "text-background-padding": 3, "text-rotation": "autorotate", "z-index": 20 } },
@@ -994,6 +995,18 @@ function applyVisibility() {
 function clearFocus() {
   if (!PREVIEWING) { COMMIT.focus = null; cancelReveal(); }
   cy.elements().removeClass("dim");
+  antiVis(null);
+}
+// Arêtes de contre-exemple (non-inclusion) : trop nombreuses pour être toutes dessinées. Elles restent dans les fiches ;
+// sur le graphe, seules apparaissent celles qui touchent le nœud sélectionné (clic).
+function antiVis(id) {
+  if (!cy) { return; }
+  cy.batch(function () {
+    cy.edges().forEach(function (e) {
+      if (e.data("kind") !== "anti" || e.hasClass("exedge") || e.hasClass("ctxedge")) { return; }
+      e.toggleClass("antihid", !(id && (e.source().id() === id || e.target().id() === id)));
+    });
+  });
 }
 
 // Relation « sous-ensemble de » du focus, sur les données (donc aussi les arêtes définitoires, absentes de cy) :
@@ -1183,11 +1196,13 @@ function focusSubsets(node) {
     cy.edges().forEach(function (e) {
       var k = e.data("kind");
       var on = keep[e.source().id()] && keep[e.target().id()] && (k === "inclusion" || k === "equivalence" || k === "partie");
+      if (k === "anti" && !PREVIEWING && (e.source().id() === id || e.target().id() === id)) { on = true; }
       if (rv && rv.ids[e.id()]) { on = true; }
       if (e.hasClass("exedge")) { on = !e.source().hasClass("dim") && keep[e.target().id()] !== undefined; }
       e.toggleClass("dim", !on);
     });
   });
+  if (!PREVIEWING) { antiVis(id); }
   if (rv && !PREVIEWING) { runReveal(rv); }
 }
 
@@ -1634,6 +1649,7 @@ function rebuild() {
   hideFormulas();
   buildFilterUI();
   applyFilter(false);
+  antiVis(null);
 }
 
 // ---------- Légende : choix des types d'arêtes ----------

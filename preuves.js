@@ -16,14 +16,20 @@
   function liste() {
     var q = (document.getElementById("psearch").value || "").toLowerCase(), h = [], n = 0;
     P.forEach(function (p) {
-      var e = edges[p.arete] || {}, txt = (p.titre + " " + lab(e.from) + " " + lab(e.to) + " " + (e.theorem || "")).toLowerCase();
+      var e = edges[p.arete] || {}, txt = (p.id + " " + (p.dans_label || "") + " " + p.titre + " " + lab(e.from) + " " + lab(e.to) + " " + (e.theorem || "")).toLowerCase();
       if (q && txt.indexOf(q) < 0) { return; }
       n++;
       var s = STAT[p.statut] || STAT.a_faire;
+      if (p.source) {
+        h.push("<div class='pit" + (courant === p.id ? " sel" : "") + "' data-id='" + esc(p.id) + "'><div class='t'>" + esc(p.id) + " — " + esc(p.titre) + "</div><div class='s'><span class='badge " + (p.genre === "axiome" ? "auto" : "") + "'>" + (p.genre === "axiome" ? "axiome" : "théorème") + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifié ✓</span>" : "<span class='badge ko'>non vérifié</span>") + esc(p.dans_label || "") + "</div></div>");
+        return;
+      }
       h.push("<div class='pit" + (courant === p.id ? " sel" : "") + "' data-id='" + esc(p.id) + "'><div class='t'>" + esc(p.titre) + "</div><div class='s'><span class='badge " + s[1] + "'>" + s[0] + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifiée ✓</span>" : (p.source ? "<span class='badge ko'>non vérifiée</span>" : "")) + (e.from ? esc(lab(e.from)) + " ⊆ " + esc(lab(e.to)) : "") + "</div></div>");
     });
     var kinds = GRAPH.edges.filter(function (e) { return e.kind === "inclusion"; }).length, avec = {};
     P.forEach(function (p) { avec[p.arete] = 1; });
+    var nAx = P.filter(function (x) { return x.genre === "axiome"; }).length, nOk = P.filter(function (x) { return x.verifiee; }).length;
+    if (P.some(function (x) { return x.source; })) { document.getElementById("pcount").textContent = P.length + " preuves : " + nAx + " axiome" + (nAx > 1 ? "s" : "") + ", " + (P.length - nAx) + " théorème" + (P.length - nAx > 1 ? "s" : "") + " · " + nOk + " vérifié" + (nOk > 1 ? "s" : "") + " sur " + P.length; document.getElementById("pitems").innerHTML = h.join("") || "<p class='muted'>Aucune preuve ne correspond.</p>"; return; }
     document.getElementById("pcount").textContent = n + " preuve" + (n > 1 ? "s" : "") + " · " + Object.keys(avec).length + " théorèmes d'inclusion couverts sur " + kinds;
     document.getElementById("pitems").innerHTML = h.join("") || "<p class='muted'>Aucune preuve" + (P.length ? " ne correspond." : " dans data/preuves.json.") + "</p>";
   }
@@ -49,14 +55,21 @@
     liste();
   }
   /* Preuve formelle (.preuve) : code à gauche, rédaction LaTeX à droite ; survoler une ligne la surligne des deux côtés. */
+  // Dans le code : « dans NOEUD » et « par RÈGLE » deviennent des liens (vers le graphe, vers la preuve citée).
+  function lienCode(l) {
+    var s = esc(l);
+    s = s.replace(/^(dans\s+)([^\s]+)/, function (m, a, id) { return nodes[id] ? a + "<a class='nlien' data-n='" + esc(id) + "'>" + esc(id) + "</a>" : m; });
+    s = s.replace(/(\spar\s+)([A-Za-z0-9_]+)/, function (m, a, id) { return P.some(function (x) { return x.id === id; }) ? a + "<a class='plien' data-p='" + esc(id) + "'>" + esc(id) + "</a>" : m; });
+    return s || "&nbsp;";
+  }
   function montreDouble(p) {
     courant = p.id;
     var src = p.source.split("\n"), lat = {}, h = [];
     p.latex.forEach(function (l) { (lat[l.ligne] = lat[l.ligne] || []).push(l.html); });
-    h.push("<h2>" + esc(p.titre) + "</h2><div>" + (p.verifiee ? "<span class='badge ok'>vérifiée par verifier_preuve.py ✓</span>" : "<span class='badge ko'>non vérifiée</span>") + "</div>");
+    h.push("<h2>" + esc(p.id) + " — " + esc(p.titre) + "</h2><div><span class='badge " + (p.genre === "axiome" ? "auto" : "") + "'>" + (p.genre === "axiome" ? "axiome (admis)" : "théorème") + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifié par verifier_preuve.py ✓</span>" : "<span class='badge ko'>non vérifié</span>") + "</div>");
     if (!p.verifiee && p.erreurs) { h.push("<pre class='perr'>" + esc(p.erreurs.join("\n")) + "</pre>"); }
     h.push("<div class='pdouble'><div class='pcode'><div class='pcap'>Code <code>.preuve</code></div>");
-    src.forEach(function (l, i) { h.push("<div class='lg" + (lat[i + 1] ? " lie" : "") + "' data-l='" + (i + 1) + "'><span class='ln'>" + (i + 1) + "</span><span class='tx'>" + (esc(l) || "&nbsp;") + "</span></div>"); });
+    src.forEach(function (l, i) { h.push("<div class='lg" + (lat[i + 1] ? " lie" : "") + "' data-l='" + (i + 1) + "'><span class='ln'>" + (i + 1) + "</span><span class='tx'>" + lienCode(l) + "</span></div>"); });
     h.push("</div><div class='ptex'><div class='pcap'>Rédaction</div>");
     p.latex.forEach(function (l) { h.push("<div class='lg lie' data-l='" + l.ligne + "'>" + l.html + "</div>"); });
     h.push("</div></div>");
@@ -81,6 +94,11 @@
   onglets.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-vue]"); if (b) { aller(b.getAttribute("data-vue")); } });
   document.getElementById("pitems").addEventListener("click", function (ev) { var it = ev.target.closest(".pit"); if (it) { montre(it.getAttribute("data-id")); } });
   document.getElementById("psearch").addEventListener("input", liste);
+  vue.addEventListener("click", function (ev) {
+    var n = ev.target.closest && ev.target.closest("a.nlien"), q = ev.target.closest && ev.target.closest("a.plien");
+    if (n) { aller("graphe"); if (window.goToNode) { window.goToNode(n.getAttribute("data-n")); } }
+    else if (q) { montre(q.getAttribute("data-p")); }
+  });
   window.ouvrirPreuve = function (arete) { var p = P.filter(function (x) { return x.arete === arete; })[0]; aller("preuves"); if (p) { montre(p.id); } };
   if (location.hash === "#preuves") { aller("preuves"); }
 })();

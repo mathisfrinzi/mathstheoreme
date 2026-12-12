@@ -1,0 +1,6 @@
+axiome
+titre    L'élément neutre est neutre à gauche
+dans     MONO
+symbole  E : e
+variables a
+enonce   EGAL(OP(E,a), a)

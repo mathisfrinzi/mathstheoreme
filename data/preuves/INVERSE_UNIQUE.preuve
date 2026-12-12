@@ -1,0 +1,14 @@
+theoreme
+titre    L'inverse est unique : si ab = e alors b = a⁻¹
+dans     CYL1
+variables a, b
+hyp      h : EGAL(OP(a,b), E)
+etape 1 : EGAL(OP(E,b), b)                                       par NEUTRE_G
+etape 2 : EGAL(OP(INV(a),a), E)                                  par INV_G
+etape 3 : EGAL(OP(OP(INV(a),a),b), OP(INV(a),OP(a,b)))           par ASSOC
+etape 4 : EGAL(OP(E,b), OP(INV(a),OP(a,b)))                      par SUBST [2, 3]
+etape 5 : EGAL(b, OP(INV(a),OP(a,b)))                            par SUBST [1, 4]
+etape 6 : EGAL(b, OP(INV(a),E))                                  par SUBST [h, 5]
+etape 7 : EGAL(OP(INV(a),E), INV(a))                             par NEUTRE_D
+etape 8 : EGAL(b, INV(a))                                        par SUBST [7, 6]
+conclu   EGAL(b, INV(a))                                         par 8

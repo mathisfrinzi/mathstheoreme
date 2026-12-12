@@ -1,0 +1,8 @@
+theoreme
+titre    Un élément qui vaut e lorsqu'on le multiplie par e est e
+dans     MONO
+variables x
+hyp      h : EGAL(OP(x,E), E)
+etape 1 : EGAL(OP(x,E), x)    par NEUTRE_D
+etape 2 : EGAL(E, x)          par SUBST [h, 1]
+conclu   EGAL(E, x)           par 2

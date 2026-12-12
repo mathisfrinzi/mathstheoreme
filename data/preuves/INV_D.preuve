@@ -1,0 +1,5 @@
+axiome
+titre    L'inverse à droite
+dans     CYL1
+variables a
+enonce   EGAL(OP(a,INV(a)), E)
