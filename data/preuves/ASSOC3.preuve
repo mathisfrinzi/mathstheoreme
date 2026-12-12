@@ -1,4 +1,4 @@
-titre    Les c tels que (a + b) + c = a + (b + c)
+titre    Associativité (troisième terme) : (a + b) + c = a + (b + c)
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1

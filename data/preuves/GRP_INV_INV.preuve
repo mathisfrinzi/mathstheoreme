@@ -1,4 +1,4 @@
-titre    Dans un groupe : (a⁻¹)⁻¹ = a
+titre    Double inverse : (a⁻¹)⁻¹ = a
 variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)

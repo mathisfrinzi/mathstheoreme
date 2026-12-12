@@ -1,4 +1,4 @@
-titre    Si A ⊆ B et B ⊆ A alors A = B (par ZF_EXT, avec les variables dans l'autre ordre)
+titre    Antisymétrie de l'inclusion : A ⊆ B, B ⊆ A ⇒ A = B
 variable A : ZRM1
 variable B : ZRM1
 hyp      h1 : A.INCL(B)

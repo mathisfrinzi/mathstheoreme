@@ -1,4 +1,4 @@
-titre    S est injectif sur ω : si m, n ∈ ω et S(m) = S(n) alors m = n
+titre    Injectivité de S sur ω : S(m) = S(n) ⇒ m = n
 variable m : OMEGA
 variable n : OMEGA
 hyp      h : EGAL(SUCC(m), SUCC(n))

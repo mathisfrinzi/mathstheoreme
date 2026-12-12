@@ -1,4 +1,4 @@
-titre    Congruence pour l'union : si A = B alors ⋃A = ⋃B
+titre    Congruence de la grande réunion : A = B ⇒ ⋃A = ⋃B
 variable A : ZRM1
 variable B : ZRM1
 variable y : A

@@ -1,4 +1,4 @@
-titre    Si {a} = {b} alors a = b
+titre    Injectivité du singleton : {a} = {b} ⇒ a = b
 variable a : ZRM1
 variable b : ZRM1
 variable z : PAIRE(b,b)

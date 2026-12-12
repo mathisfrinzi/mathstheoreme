@@ -1,4 +1,4 @@
-titre    Si k ∈ ω alors ⋃S(k) = k (car tout élément de k est inclus dans k)
+titre    Grande réunion du successeur : ⋃S(k) = k
 variable k : ZRM1
 variable z : UNION(k)
 variable y : k

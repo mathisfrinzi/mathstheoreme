@@ -1,4 +1,4 @@
-titre    Transitivité de l'égalité : si a = b et b = c alors a = c
+titre    Transitivité de l'égalité : a = b, b = c ⇒ a = c
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1

@@ -1,4 +1,4 @@
-titre    Un élément x tel que x·e = e vaut e
+titre    Unicité du neutre à droite : x·e = e ⇒ x = e
 variable s : MONO
 contexte loi = LOI(s)
 contexte e = NEU(s)

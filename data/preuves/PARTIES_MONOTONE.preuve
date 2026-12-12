@@ -1,4 +1,4 @@
-titre    Si A ⊆ B alors P(A) ⊆ P(B)
+titre    Monotonie de P : A ⊆ B ⇒ P(A) ⊆ P(B)
 variable A : ZRM1
 variable B : ZRM1
 variable X : PARTIES(A)

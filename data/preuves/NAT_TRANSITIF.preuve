@@ -1,4 +1,4 @@
-titre    Tout entier de ω est transitif : si m ∈ n ∈ ω alors m ⊆ n (récurrence sur C = {n ∈ ω | n transitif})
+titre    Transitivité des entiers : m ∈ n ∈ ω ⇒ m ⊆ n
 variable n : ZRM1
 variable m : n
 variable k : SEP(OMEGA, TRANS)

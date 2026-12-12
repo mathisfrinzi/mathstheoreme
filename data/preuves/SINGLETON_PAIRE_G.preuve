@@ -1,4 +1,4 @@
-titre    Si {a} = {b, c} alors a = b
+titre    Singleton égal à une paire (gauche) : {a} = {b, c} ⇒ a = b
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1

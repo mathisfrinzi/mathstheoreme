@@ -1,4 +1,4 @@
-titre    1 = {0} : SUCC(∅) = {∅}
+titre    L'entier 1 : 1 = {0}
 variable z : SUCC(VIDE)
 variable y : VIDE
 variable w : PAIRE(VIDE,VIDE)

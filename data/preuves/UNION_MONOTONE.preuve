@@ -1,4 +1,4 @@
-titre    Si X ⊆ Y alors ⋃X ⊆ ⋃Y
+titre    Monotonie de ⋃ : X ⊆ Y ⇒ ⋃X ⊆ ⋃Y
 variable X : ZRM1
 variable Y : ZRM1
 variable w : X

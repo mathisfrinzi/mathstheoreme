@@ -1,4 +1,4 @@
-titre    Les c tels que a + c ∈ ω
+titre    Addition interne sur ω : a + c ∈ ω
 variable a : ZRM1
 variable c : ZRM1
 hyp      h : c.PLUSDANS(a)

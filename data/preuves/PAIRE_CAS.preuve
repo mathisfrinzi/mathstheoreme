@@ -1,4 +1,4 @@
-titre    x ∈ {a, b} ⇒ x ∈ C pour tout C contenant a et b (lemme avec SEP : C = {y ∈ {a,b} | y ∈ C})
+titre    Disjonction sur la paire : x ∈ {a, b}, a, b ∈ C ⇒ x ∈ C
 variable a : ZRM1
 variable b : ZRM1
 variable C : ZRM1

@@ -1,4 +1,4 @@
-titre    f_a est close : elle contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p))
+titre    f_a est close par récurrence
 variable a : ZRM1
 variable p : REC_F(a)
 variable y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)

@@ -1,4 +1,4 @@
-titre    {a, b} ⊆ C dès que a ∈ C et b ∈ C
+titre    Inclusion de la paire : a, b ∈ C ⇒ {a, b} ⊆ C
 variable a : ZRM1
 variable b : ZRM1
 variable C : ZRM1

@@ -1,4 +1,4 @@
-titre    Réflexivité de l'ordre : m ≤ m
+titre    Réflexivité de l'ordre sur ω : m ≤ m
 variable m : ZRM1
 variable z : m
 etape 1 : z.m          par TYPE

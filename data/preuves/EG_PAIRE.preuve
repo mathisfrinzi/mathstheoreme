@@ -1,4 +1,4 @@
-titre    Congruence pour la paire : si a = b alors {a, c} = {b, c}
+titre    Congruence de la paire : a = b ⇒ {a, c} = {b, c}
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1

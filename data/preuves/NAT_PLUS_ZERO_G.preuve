@@ -1,4 +1,4 @@
-titre    0 + a = a, par récurrence sur a
+titre    Zéro à gauche : 0 + a = a
 variable a : ZRM1
 variable n : SEP(OMEGA, ZPLUSG)
 hyp      ha : a.OMEGA

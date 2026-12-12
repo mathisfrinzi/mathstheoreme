@@ -1,4 +1,4 @@
-titre    Si (a, b) = (c, d) alors a = c
+titre    Injectivité du couple (1re coordonnée) : (a, b) = (c, d) ⇒ a = c
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1

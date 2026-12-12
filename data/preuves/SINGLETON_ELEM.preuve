@@ -1,4 +1,4 @@
-titre    Si x ∈ {a} alors x = a (minimalité avec C = {y ∈ {a} | y = a})
+titre    Contenu du singleton : x ∈ {a} ⇒ x = a
 variable a : ZRM1
 variable x : PAIRE(a,a)
 etape 1 : x.PAIRE(a,a)    par TYPE

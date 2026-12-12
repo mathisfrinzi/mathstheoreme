@@ -1,4 +1,4 @@
-titre    (0, a) ∈ f_a
+titre    Cas de base de la récurrence : (0, a) ∈ f_a
 variable a : ZRM1
 variable y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)
 etape 1 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F

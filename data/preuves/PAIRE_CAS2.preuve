@@ -1,4 +1,4 @@
-titre    Si x ∈ {a, b} et a ∈ C et b ∈ C alors x ∈ C (par disjonction de cas)
+titre    Disjonction de cas sur {a, b}
 variable a : ZRM1
 variable b : ZRM1
 variable C : ZRM1

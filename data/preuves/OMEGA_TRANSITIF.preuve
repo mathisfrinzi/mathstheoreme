@@ -1,4 +1,4 @@
-titre    Tout n ∈ ω est inclus dans ω (récurrence sur C = {n ∈ ω | n ⊆ ω})
+titre    ω est transitif : n ∈ ω ⇒ n ⊆ ω
 variable n : OMEGA
 variable m : SEP(OMEGA, INCL, OMEGA)
 etape 1 : VIDE.OMEGA     par ZF_INFINI

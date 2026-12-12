@@ -1,4 +1,4 @@
-titre    Si (a, b) = (c, d) alors b = d (par disjonction de cas)
+titre    Injectivité du couple (2e coordonnée) : (a, b) = (c, d) ⇒ b = d
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1

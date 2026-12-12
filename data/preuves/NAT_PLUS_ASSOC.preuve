@@ -1,4 +1,4 @@
-titre    L'addition des entiers est associative : (a + b) + c = a + (b + c) (récurrence sur c)
+titre    Associativité de l'addition sur ω : (a + b) + c = a + (b + c)
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1

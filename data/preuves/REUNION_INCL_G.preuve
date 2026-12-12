@@ -1,4 +1,4 @@
-titre    a ⊆ a ∪ b
+titre    a ∪ b contient a : a ⊆ a ∪ b
 variable a : ZRM1
 variable b : ZRM1
 variable z : a

@@ -1,4 +1,4 @@
-titre    Transitivité de l'ordre : si m ≤ n et n ≤ p alors m ≤ p
+titre    Transitivité de l'ordre sur ω : m ≤ n, n ≤ p ⇒ m ≤ p
 variable m : ZRM1
 variable n : ZRM1
 variable p : ZRM1

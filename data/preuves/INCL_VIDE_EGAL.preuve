@@ -1,4 +1,4 @@
-titre    Si A ⊆ ∅ alors A = ∅
+titre    Vide absorbant : A ⊆ ∅ ⇒ A = ∅
 variable A : ZRM1
 hyp      h : A.INCL(VIDE)
 etape 1 : VIDE.INCL(A)    par INCL_VIDE

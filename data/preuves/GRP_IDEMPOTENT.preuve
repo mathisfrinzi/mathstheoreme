@@ -1,4 +1,4 @@
-titre    Dans un groupe : si a·a = a alors a = e (idempotent)
+titre    Idempotent d'un groupe : a·a = a ⇒ a = e
 variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)

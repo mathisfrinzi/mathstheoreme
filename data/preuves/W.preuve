@@ -1,4 +1,4 @@
-titre    Les x tels que x ∈ ⋂p, x = u et ⋃p ≠ ⋂p
+titre    Second élément d'une paire (cas non dégénéré) : x ∈ ⋂p, x = u, ⋃p ≠ ⋂p
 variable x : ZRM1
 variable u : ZRM1
 variable p : ZRM1

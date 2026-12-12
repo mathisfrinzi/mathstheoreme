@@ -1,4 +1,4 @@
-titre    Dans un monoïde, le neutre est unique : si e' est neutre alors e' = e
+titre    Unicité du neutre dans un monoïde : e' neutre ⇒ e' = e
 variable s : MONO
 contexte loi = LOI(s)
 contexte e = NEU(s)

@@ -1,4 +1,4 @@
-titre    a + b = b + a (commutativité), par récurrence sur b
+titre    Commutativité de l'addition sur ω : a + b = b + a
 variable a : ZRM1
 variable b : ZRM1
 variable n : SEP(OMEGA, PLUSCOMM, a)

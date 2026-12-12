@@ -1,4 +1,4 @@
-titre    m ≤ m + n (m ⊆ m + n), par récurrence sur n
+titre    Croissance de l'addition : m ≤ m + n
 variable m : ZRM1
 variable n : ZRM1
 variable k : SEP(OMEGA, MSG, m)

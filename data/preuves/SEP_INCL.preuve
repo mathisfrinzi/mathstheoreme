@@ -1,4 +1,4 @@
-titre    {x ∈ A | x est stable} ⊆ A
+titre    Le séparé est une partie de A : {x ∈ A | …} ⊆ A
 variable A : ZRM1
 variable z : SEP(A, STABLE)
 etape 1 : z.SEP(A, STABLE)    par TYPE

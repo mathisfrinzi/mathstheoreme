@@ -1,4 +1,4 @@
-titre    « R est close pour a » : R contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p)) sur R
+titre    Clôture de récurrence : R contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p))
 variable R : ZRM1
 variable a : ZRM1
 variable p : R

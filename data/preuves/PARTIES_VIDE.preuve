@@ -1,4 +1,4 @@
-titre    ∅ ∈ P(A)
+titre    Le vide est partie de tout : ∅ ∈ P(A)
 variable A : ZRM1
 etape 1 : VIDE.INCL(A)    par INCL_VIDE
 etape 2 : VIDE.PARTIES(A) par ZF_PARTIES_INTRO [1]

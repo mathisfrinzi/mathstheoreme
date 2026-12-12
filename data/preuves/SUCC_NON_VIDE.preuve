@@ -1,4 +1,4 @@
-titre    Si S(x) = ∅ alors x ∈ ∅
+titre    S(x) n'est jamais vide
 variable x : ZRM1
 hyp      h : EGAL(SUCC(x), VIDE)
 etape 1 : x.SUCC(x)      par SUCC_CONTIENT

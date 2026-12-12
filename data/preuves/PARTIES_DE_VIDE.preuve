@@ -1,4 +1,4 @@
-titre    P(∅) = {∅}
+titre    Parties du vide : P(∅) = {∅}
 variable X : PARTIES(VIDE)
 variable z : PAIRE(VIDE,VIDE)
 etape 1 : X.PARTIES(VIDE) par TYPE

@@ -1,4 +1,4 @@
-titre    ⋂(a, b) = {a}
+titre    Intersection d'une paire : ⋂(a, b) = {a}
 variable a : ZRM1
 variable b : ZRM1
 variable z : INTER(COUPLE(a,b))

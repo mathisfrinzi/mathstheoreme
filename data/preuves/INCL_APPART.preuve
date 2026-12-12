@@ -1,4 +1,4 @@
-titre    Si x ∈ A et A ⊆ B alors x ∈ B (sens direct de INCL)
+titre    Chaînage appartenance-inclusion : x ∈ A, A ⊆ B ⇒ x ∈ B
 variable A : ZRM1
 variable B : ZRM1
 variable x : A

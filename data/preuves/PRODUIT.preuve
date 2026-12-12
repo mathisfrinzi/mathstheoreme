@@ -1,4 +1,4 @@
-titre    Définition du produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p est un couple d'un élément de A et d'un élément de B}
+titre    Produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p = (a, b), a ∈ A, b ∈ B}
 variable A : ZRM1
 variable B : ZRM1
 hyp      h : PRODUIT(A,B).ZRM1

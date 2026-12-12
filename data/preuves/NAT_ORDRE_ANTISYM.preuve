@@ -1,4 +1,4 @@
-titre    Antisymétrie de l'ordre : si m ≤ n et n ≤ m alors m = n
+titre    Antisymétrie de l'ordre sur ω : m ≤ n, n ≤ m ⇒ m = n
 variable m : ZRM1
 variable n : ZRM1
 variable z : m

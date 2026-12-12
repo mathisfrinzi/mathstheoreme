@@ -1,4 +1,4 @@
-titre    Simplification à droite dans un groupe : si b·a = c·a alors b = c
+titre    Simplification à droite dans un groupe : b·a = c·a ⇒ b = c
 variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)

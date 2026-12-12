@@ -1,4 +1,4 @@
-titre    Dans un semigroupe : ((a·b)·c)·d = a·(b·(c·d))
+titre    Associativité générale (semigroupe) : ((a·b)·c)·d = a·(b·(c·d))
 variable s : SGRP
 contexte loi = LOI(s)
 variable a : s

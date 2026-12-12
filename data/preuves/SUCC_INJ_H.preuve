@@ -1,4 +1,4 @@
-titre    Lemme : si m, n ∈ ω et S(m) = S(n) alors m ⊆ n
+titre    Lemme d'injectivité de S : S(m) = S(n) ⇒ m ⊆ n
 variable m : ZRM1
 variable n : ZRM1
 variable u : n

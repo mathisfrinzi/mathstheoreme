@@ -1,4 +1,4 @@
-titre    Dans un groupe, l'équation a·x = b a pour solution x = a⁻¹·b
+titre    Équation à gauche dans un groupe : a·x = b ⇒ x = a⁻¹·b
 variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)

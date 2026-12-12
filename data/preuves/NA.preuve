@@ -1,4 +1,4 @@
-titre    Les u tels que u ≠ a (u différent de a) : {x ∈ {a} | x = u} = ∅
+titre    Différence de a : les u tels que u ≠ a
 variable u : ZRM1
 variable a : ZRM1
 hyp      h : u.NA(a)

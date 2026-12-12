@@ -1,4 +1,4 @@
-titre    Dans un groupe d'exposant 2 : (a·b)·(a·b) = e
+titre    Exposant 2 : (a·b)·(a·b) = e
 variable s : CYL1#EXD:2
 contexte loi = LOI(s)
 contexte e = NEU(s)

@@ -1,4 +1,4 @@
-titre    {x ∈ ∅ | x est stable} = ∅
+titre    Séparé du vide : {x ∈ ∅ | …} = ∅
 variable z : SEP(VIDE, STABLE)
 etape 1 : z.SEP(VIDE, STABLE)    par TYPE
 etape 2 : z.VIDE         par SEP [1]

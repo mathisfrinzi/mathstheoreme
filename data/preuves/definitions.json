@@ -5,7 +5,7 @@
  "definitions": {
   "ADE": {
    "fichier": "ADE.preuve",
-   "titre": "Les u tels que a ∈ u (u contient a)",
+   "titre": "Contenance : u contient a",
    "nom": "ADE",
    "verifie": true,
    "structure": "ZRM1",
@@ -38,7 +38,7 @@
   },
   "ASSOC3": {
    "fichier": "ASSOC3.preuve",
-   "titre": "Les c tels que (a + b) + c = a + (b + c)",
+   "titre": "Associativité (troisième terme) : (a + b) + c = a + (b + c)",
    "nom": "ASSOC3",
    "verifie": true,
    "structure": "ZRM1",
@@ -55,7 +55,7 @@
   },
   "CAS": {
    "fichier": "CAS.preuve",
-   "titre": "Les n tels que n ∈ {∅} ∪ {x ∈ ω | x successeur} (n est ∅ ou un successeur)",
+   "titre": "Cas de récurrence sur ω : n est ∅ ou un successeur",
    "nom": "CAS",
    "verifie": true,
    "structure": "ZRM1",
@@ -69,7 +69,7 @@
   },
   "COUP": {
    "fichier": "COUP.preuve",
-   "titre": "Couples : z est un couple si z = (proj1(z), proj2(z)), c'est-à-dire s'il existe x, y avec z = (x, y)",
+   "titre": "Être un couple : z = (proj1(z), proj2(z))",
    "nom": "Couples",
    "verifie": true,
    "structure": "ZRM1",
@@ -83,7 +83,7 @@
   },
   "DANSX": {
    "fichier": "DANSX.preuve",
-   "titre": "Les z tels que z ∈ y pour tout y ∈ X (z est dans tous les éléments de X) : y contient z",
+   "titre": "Être dans tous les éléments de X : z ∈ y pour tout y ∈ X",
    "nom": "DANSX",
    "verifie": true,
    "structure": "ZRM1",
@@ -99,7 +99,7 @@
   },
   "EGALA": {
    "fichier": "EGALA.preuve",
-   "titre": "Les y tels que y = a",
+   "titre": "Singleton : les y tels que y = a",
    "nom": "EGALA",
    "verifie": true,
    "structure": "ZRM1",
@@ -115,7 +115,7 @@
   },
   "EQINT": {
    "fichier": "EQINT.preuve",
-   "titre": "Les x tels que ⋃p = ⋂p (p est une paire dégénérée (a, a))",
+   "titre": "Paire dégénérée : ⋃p = ⋂p (p = (a, a))",
    "nom": "EQINT",
    "verifie": true,
    "structure": "ZRM1",
@@ -131,7 +131,7 @@
   },
   "ESCOU": {
    "fichier": "ESCOU.preuve",
-   "titre": "p est un couple (a, b) avec a ∈ A et b ∈ B",
+   "titre": "Couple d'un élément de A et d'un élément de B",
    "nom": "ESCOU",
    "verifie": true,
    "structure": "ZRM1",
@@ -151,7 +151,7 @@
   },
   "EXD:2": {
    "fichier": "EXD=2.preuve",
-   "titre": "Groupe d'exposant divisant 2",
+   "titre": "Groupe d'exposant 2",
    "nom": "d'exposant divisant n (entier n = 2)",
    "verifie": true,
    "structure": "CYL1",
@@ -198,7 +198,7 @@
   },
   "INX": {
    "fichier": "INX.preuve",
-   "titre": "Les x tels que x ∈ X",
+   "titre": "Appartenance à X : les x tels que x ∈ X",
    "nom": "INX",
    "verifie": true,
    "structure": "ZRM1",
@@ -230,7 +230,7 @@
   },
   "MAJORE": {
    "fichier": "MAJORE.preuve",
-   "titre": "X est majoré par C : tout élément de X est inclus dans C",
+   "titre": "Majorant : X est majoré par C",
    "nom": "MAJORE",
    "verifie": true,
    "structure": "ZRM1",
@@ -246,7 +246,7 @@
   },
   "MSG": {
    "fichier": "MSG.preuve",
-   "titre": "Ordre et addition : c vérifie m ⊆ m + c",
+   "titre": "Compatibilité ordre/addition : m ⊆ m + c",
    "nom": "MSG",
    "verifie": true,
    "structure": "ZRM1",
@@ -262,7 +262,7 @@
   },
   "NA": {
    "fichier": "NA.preuve",
-   "titre": "Les u tels que u ≠ a (u différent de a) : {x ∈ {a} | x = u} = ∅",
+   "titre": "Différence de a : les u tels que u ≠ a",
    "nom": "NA",
    "verifie": true,
    "structure": "ZRM1",
@@ -278,7 +278,7 @@
   },
   "NB": {
    "fichier": "NB.preuve",
-   "titre": "Les u tels que u ≠ proj1(p) ou ⋃p = ⋂p (u est le second élément de la paire p) : {x ∈ {u} | x ∈ ⋂p, x = u, ⋃p ≠ ⋂p} = ∅",
+   "titre": "Second élément d'une paire non dégénérée",
    "nom": "NB",
    "verifie": true,
    "structure": "ZRM1",
@@ -294,7 +294,7 @@
   },
   "NE": {
    "fichier": "NE.preuve",
-   "titre": "Les x tels que ⋃p ≠ ⋂p : {y ∈ {∅} | ⋃p = ⋂p} = ∅",
+   "titre": "Paire non dégénérée : ⋃p ≠ ⋂p",
    "nom": "NE",
    "verifie": true,
    "structure": "ZRM1",
@@ -343,7 +343,7 @@
   },
   "PLUSCOMM": {
    "fichier": "PLUSCOMM.preuve",
-   "titre": "Commutativité : c vérifie a + c = c + a",
+   "titre": "Commutativité de l'addition : a + c = c + a",
    "nom": "PLUSCOMM",
    "verifie": true,
    "structure": "ZRM1",
@@ -359,7 +359,7 @@
   },
   "PLUSDANS": {
    "fichier": "PLUSDANS.preuve",
-   "titre": "Les c tels que a + c ∈ ω",
+   "titre": "Addition interne sur ω : a + c ∈ ω",
    "nom": "PLUSDANS",
    "verifie": true,
    "structure": "ZRM1",
@@ -403,7 +403,7 @@
   },
   "REC_CLOS": {
    "fichier": "REC_CLOS.preuve",
-   "titre": "« R est close pour a » : R contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p)) sur R",
+   "titre": "Clôture de récurrence : R contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p))",
    "nom": "REC_CLOS",
    "verifie": true,
    "structure": "ZRM1",
@@ -434,7 +434,7 @@
   },
   "SUCCDE": {
    "fichier": "SUCCDE.preuve",
-   "titre": "Les x tels que x = S(⋃x) (les successeurs)",
+   "titre": "Être un successeur : x = S(⋃x)",
    "nom": "SUCCDE",
    "verifie": true,
    "structure": "ZRM1",
@@ -462,7 +462,7 @@
   },
   "W": {
    "fichier": "W.preuve",
-   "titre": "Les x tels que x ∈ ⋂p, x = u et ⋃p ≠ ⋂p",
+   "titre": "Second élément d'une paire (cas non dégénéré) : x ∈ ⋂p, x = u, ⋃p ≠ ⋂p",
    "nom": "W",
    "verifie": true,
    "structure": "ZRM1",

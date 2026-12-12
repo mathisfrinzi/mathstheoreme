@@ -1,4 +1,4 @@
-titre    p est un couple (a, b) avec a ∈ A et b ∈ B
+titre    Couple d'un élément de A et d'un élément de B
 variable p : ZRM1
 variable A : ZRM1
 variable B : ZRM1

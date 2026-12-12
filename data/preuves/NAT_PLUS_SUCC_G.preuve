@@ -1,4 +1,4 @@
-titre    S(a) + b = S(a + b), par récurrence sur b
+titre    Successeur à gauche : S(a) + b = S(a + b)
 variable a : ZRM1
 variable b : ZRM1
 variable n : SEP(OMEGA, ZSG, a)

@@ -1,4 +1,4 @@
-titre    Si a ∈ A et b ∈ B alors (a, b) ∈ P(P(A ∪ B))
+titre    Couple de parties : a ∈ A, b ∈ B ⇒ (a, b) ∈ P(P(A ∪ B))
 variable a : ZRM1
 variable b : ZRM1
 variable A : ZRM1

@@ -1,4 +1,4 @@
-titre    ⋃{a, b} = a ∪ b
+titre    Grande réunion d'une paire : ⋃{a, b} = a ∪ b
 variable a : ZRM1
 variable b : ZRM1
 variable y : PAIRE(a,b)

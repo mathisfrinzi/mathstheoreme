@@ -1,4 +1,4 @@
-titre    X est majoré par C : tout élément de X est inclus dans C
+titre    Majorant : X est majoré par C
 variable X : ZRM1
 variable C : ZRM1
 variable y : X

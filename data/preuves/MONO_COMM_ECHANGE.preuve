@@ -1,4 +1,4 @@
-titre    Dans un monoïde commutatif : (a·b)·(c·d) = (a·c)·(b·d)
+titre    Échange des facteurs en commutatif : (a·b)·(c·d) = (a·c)·(b·d)
 variable s : ABG1
 contexte loi = LOI(s)
 variable a : s

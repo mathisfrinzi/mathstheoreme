@@ -1,4 +1,4 @@
-titre    Congruence pour le couple : si a = c et b = d alors (a, b) = (c, d)
+titre    Congruence du couple : a = c, b = d ⇒ (a, b) = (c, d)
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1

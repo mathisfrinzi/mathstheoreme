@@ -1,4 +1,4 @@
-titre    Dans un groupe abélien : (a·b)⁻¹ = a⁻¹·b⁻¹
+titre    Produit de l'inverse dans un groupe abélien : (a·b)⁻¹ = a⁻¹·b⁻¹
 variable s : ABG1
 contexte loi = LOI(s)
 contexte e = NEU(s)

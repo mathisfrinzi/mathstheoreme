@@ -1,4 +1,4 @@
-titre    Dans un groupe : si a·b = b alors a = e
+titre    Test du neutre à gauche : a·b = b ⇒ a = e
 variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)

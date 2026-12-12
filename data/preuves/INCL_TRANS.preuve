@@ -1,4 +1,4 @@
-titre    Transitivité de l'inclusion : si A ⊆ B et B ⊆ C alors A ⊆ C
+titre    Transitivité de l'inclusion : A ⊆ B, B ⊆ C ⇒ A ⊆ C
 variable A : ZRM1
 variable B : ZRM1
 variable C : ZRM1

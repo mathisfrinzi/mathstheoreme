@@ -1,4 +1,4 @@
-titre    Les y tels que y = a
+titre    Singleton : les y tels que y = a
 variable y : ZRM1
 variable a : ZRM1
 hyp      h : y.EGALA(a)

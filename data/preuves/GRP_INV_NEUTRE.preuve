@@ -1,4 +1,4 @@
-titre    Dans un groupe : e⁻¹ = e
+titre    Le neutre est son propre inverse : e⁻¹ = e
 variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)

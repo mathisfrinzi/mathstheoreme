@@ -1,4 +1,4 @@
-titre    Tout n ∈ ω est ∅ ou un successeur : ω ⊆ {∅} ∪ {x ∈ ω | x = S(⋃x)} (récurrence)
+titre    Récurrence sur ω : tout n ∈ ω est ∅ ou un successeur
 variable k : SEP(OMEGA, CAS)
 variable n : SEP(OMEGA, CAS)
 etape 1 : VIDE.OMEGA    par ZF_INFINI

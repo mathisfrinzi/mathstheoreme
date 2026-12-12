@@ -1,4 +1,4 @@
-titre    Commutativité : c vérifie a + c = c + a
+titre    Commutativité de l'addition : a + c = c + a
 variable c : ZRM1
 variable a : ZRM1
 hyp      h : c.PLUSCOMM(a)

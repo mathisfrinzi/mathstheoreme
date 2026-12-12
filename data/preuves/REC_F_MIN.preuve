@@ -1,4 +1,4 @@
-titre    f_a ⊆ R pour toute partie close R de ω × ω
+titre    Minimalité de f_a : f_a ⊆ R pour toute partie close R
 variable a : ZRM1
 variable R : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)
 etape 1 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F

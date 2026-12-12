@@ -1,4 +1,4 @@
-titre    2 = {0, 1} (entiers de von Neumann), par extensionnalité
+titre    L'entier 2 : 2 = {0, 1}
 variable z : PAIRE(VIDE,SUCC(VIDE))
 variable y : VIDE
 variable v : PAIRE(VIDE,VIDE)

@@ -1,4 +1,4 @@
-titre    {a, b} = {a} ∪ {b}
+titre    Paire comme réunion de singletons : {a, b} = {a} ∪ {b}
 variable a : ZRM1
 variable b : ZRM1
 variable z : PAIRE(a,b)

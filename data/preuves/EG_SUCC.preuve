@@ -1,4 +1,4 @@
-titre    Congruence pour le successeur : si a = b alors S(a) = S(b)
+titre    Congruence du successeur : a = b ⇒ S(a) = S(b)
 variable a : ZRM1
 variable b : ZRM1
 hyp      h : EGAL(a,b)

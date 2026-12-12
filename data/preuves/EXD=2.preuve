@@ -1,4 +1,4 @@
-titre    Groupe d'exposant divisant 2
+titre    Groupe d'exposant 2
 variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)

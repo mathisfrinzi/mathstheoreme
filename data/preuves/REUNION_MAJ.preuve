@@ -1,4 +1,4 @@
-titre    Si a ⊆ C et b ⊆ C alors a ∪ b ⊆ C
+titre    Majoration d'une réunion : a, b ⊆ C ⇒ a ∪ b ⊆ C
 variable a : ZRM1
 variable b : ZRM1
 variable C : ZRM1

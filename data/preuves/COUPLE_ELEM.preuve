@@ -1,4 +1,4 @@
-titre    {a} ∈ (a, b)
+titre    Premier élément du couple : {a} ∈ (a, b)
 variable a : ZRM1
 variable b : ZRM1
 etape 1 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE

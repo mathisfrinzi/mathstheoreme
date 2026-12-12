@@ -1,4 +1,4 @@
-titre    a + c est un entier : si a, c ∈ ω alors a + c ∈ ω (récurrence sur c)
+titre    Stabilité de ω par addition : a, c ∈ ω ⇒ a + c ∈ ω
 variable a : ZRM1
 variable c : ZRM1
 variable n : SEP(OMEGA, PLUSDANS, a)

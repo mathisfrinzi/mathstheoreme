@@ -1,4 +1,4 @@
-titre    L'inverse est unique : si ab = e alors b = a⁻¹
+titre    Unicité de l'inverse : a·b = e ⇒ b = a⁻¹
 variable s : CYL1
 contexte loi = LOI(s)
 contexte e = NEU(s)

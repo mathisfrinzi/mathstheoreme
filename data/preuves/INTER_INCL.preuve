@@ -1,4 +1,4 @@
-titre    Si y ∈ X alors ⋂X ⊆ y
+titre    L'intersection est incluse dans chaque membre : y ∈ X ⇒ ⋂X ⊆ y
 variable X : ZRM1
 variable y : X
 variable z : INTER(X)

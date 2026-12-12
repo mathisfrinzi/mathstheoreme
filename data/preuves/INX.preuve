@@ -1,4 +1,4 @@
-titre    Les x tels que x ∈ X
+titre    Appartenance à X : les x tels que x ∈ X
 variable x : ZRM1
 variable X : ZRM1
 hyp      h : x.INX(X)

@@ -1,4 +1,4 @@
-titre    Si a = b et a ∈ C alors b ∈ C
+titre    Substitution dans l'appartenance : a = b, a ∈ C ⇒ b ∈ C
 variable a : ZRM1
 variable b : ZRM1
 variable C : ZRM1

@@ -1,4 +1,4 @@
-titre    Les x tels que ⋃p = ⋂p (p est une paire dégénérée (a, a))
+titre    Paire dégénérée : ⋃p = ⋂p (p = (a, a))
 variable x : ZRM1
 variable p : ZRM1
 hyp      h : x.EQINT(p)

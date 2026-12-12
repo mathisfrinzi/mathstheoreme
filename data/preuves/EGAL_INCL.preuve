@@ -1,4 +1,4 @@
-titre    Si A = B alors A ⊆ B
+titre    Égalité entraîne inclusion : A = B ⇒ A ⊆ B
 variable A : ZRM1
 variable B : ZRM1
 variable z : A

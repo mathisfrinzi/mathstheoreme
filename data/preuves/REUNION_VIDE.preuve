@@ -1,4 +1,4 @@
-titre    a ∪ ∅ = a
+titre    Élément neutre de ∪ : a ∪ ∅ = a
 variable a : ZRM1
 etape 1 : a.INCL(a)       par INCL_REFL
 etape 2 : VIDE.INCL(a)    par INCL_VIDE

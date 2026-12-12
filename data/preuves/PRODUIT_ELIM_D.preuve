@@ -1,4 +1,4 @@
-titre    Si (a, b) ∈ A × B alors b ∈ B
+titre    Sortie droite du produit : (a, b) ∈ A × B ⇒ b ∈ B
 variable a : ZRM1
 variable b : ZRM1
 variable A : ZRM1

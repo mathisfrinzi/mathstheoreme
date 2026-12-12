@@ -1,4 +1,4 @@
-titre    Dans un groupe d'exposant 2 : a⁻¹ = a
+titre    Exposant 2 : a⁻¹ = a
 variable s : CYL1#EXD:2
 contexte loi = LOI(s)
 contexte e = NEU(s)

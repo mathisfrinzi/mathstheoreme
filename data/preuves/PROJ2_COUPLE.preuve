@@ -1,4 +1,4 @@
-titre    Seconde projection d'un couple Kuratowski : proj2((a, b)) = b (par tiers exclu a = b / a ≠ b)
+titre    Seconde projection d'un couple : proj2((a, b)) = b
 variable a : ZRM1
 variable b : ZRM1
 variable z : SEP(PAIRE(a,b), NB, COUPLE(a,b))
