@@ -71,14 +71,6 @@
      "html": "Donc \\(a^{-1} \\cdot b^{-1} = \\left(a \\cdot b\\right)^{-1}\\)."
     }
    ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS",
-    "RCO"
-   ],
    "definitions_utilisees": [
     "APP",
     "INVS",
@@ -177,9 +169,6 @@
    ],
    "aretes_def": [
     "e493"
-   ],
-   "a_valider": [
-    "APP"
    ]
   },
   {
@@ -279,9 +268,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "CAS"
    ]
   },
   {
@@ -318,13 +304,6 @@
    ],
    "aretes_def": [
     "e497"
-   ],
-   "a_valider": [
-    "COUP",
-    "COUPLE",
-    "INTER",
-    "PROJ1",
-    "PROJ2"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -368,9 +347,6 @@
      "id": "COUP",
      "role": "sert à définir"
     }
-   ],
-   "a_valider": [
-    "COUPLE"
    ]
   },
   {
@@ -454,9 +430,6 @@
      "html": "Donc \\(\\left(a, b\\right) \\in \\mathcal{P}\\left(\\mathcal{P}\\left(A \\cup B\\right)\\right)\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "INCL"
@@ -505,9 +478,6 @@
      "html": "Donc \\(\\{a, a\\} \\in \\left(a, b\\right)\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE"
-   ],
    "definitions_utilisees": [
     "COUPLE"
    ],
@@ -551,9 +521,6 @@
      "ligne": 7,
      "html": "Donc \\(\\{a, b\\} \\in \\left(a, b\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -1027,9 +994,6 @@
      "html": "Donc \\(b = d\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -1186,9 +1150,6 @@
      "html": "Donc \\(a = c\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -1285,15 +1246,6 @@
      "html": "Donc \\(\\cdot\\) est « <a class='plien' data-p='RCO'>commutative</a> »."
     }
    ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS",
-    "RCO"
-   ],
    "definitions_utilisees": [
     "APP",
     "EXD=2",
@@ -1304,10 +1256,8 @@
     "RCO"
    ],
    "arete": "g:CYL1#EXD:2>ABG1",
-   "arete_ok": false,
-   "arete_erreurs": [
-    "la preuve repose sur des axiomes ou définitions non validés (APP, EXD=2, INVS, LCI, NEUT, RAS, RCO) : l'arête n'est pas démontrée tant qu'ils ne sont pas relus (python valider.py NOM)"
-   ]
+   "arete_ok": true,
+   "arete_erreurs": []
   },
   {
    "id": "DANSX",
@@ -1601,9 +1551,6 @@
      "html": "Donc \\(\\left(a, b\\right) = \\left(c, d\\right)\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "INCL"
@@ -1753,9 +1700,6 @@
      "ligne": 8,
      "html": "Donc \\(S\\left(a\\right) = S\\left(b\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -2039,9 +1983,6 @@
      "html": "Alors \\(\\bigcup p = \\operatorname{INTER}\\left(p\\right)\\)."
     }
    ],
-   "a_valider": [
-    "INTER"
-   ],
    "definitions_utilisees": [
     "INTER"
    ]
@@ -2086,12 +2027,6 @@
      "ligne": 8,
      "html": "Alors \\(p = \\left(\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PROJ1",
-    "PROJ2"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -2147,12 +2082,6 @@
    "aretes_def": [
     "g:CYL1#EXD:2>CYL1"
    ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "LCI",
-    "NEUT"
-   ],
    "definitions_utilisees": [
     "APP",
     "LCI",
@@ -2207,14 +2136,6 @@
      "ligne": 10,
      "html": "Donc \\(a = a^{-1}\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2273,13 +2194,6 @@
      "ligne": 10,
      "html": "Donc \\(\\left(a \\cdot b\\right) \\cdot \\left(a \\cdot b\\right) = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "INVS",
-    "LCI",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2345,14 +2259,6 @@
      "ligne": 12,
      "html": "Donc \\(\\left(\\left(a \\cdot b\\right) \\cdot a\\right) \\cdot b = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "EXD=2",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2434,13 +2340,6 @@
      "ligne": 15,
      "html": "Donc \\(a \\cdot \\left(a^{-1} \\cdot b\\right) = b\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2530,13 +2429,6 @@
      "html": "Donc \\(a = e\\)."
     }
    ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
-   ],
    "definitions_utilisees": [
     "APP",
     "INVS",
@@ -2592,13 +2484,6 @@
      "ligne": 9,
      "html": "Donc \\(a = a^{-1}^{-1}\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2656,12 +2541,6 @@
      "ligne": 10,
      "html": "Donc \\(e^{-1} = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2753,13 +2632,6 @@
      "ligne": 18,
      "html": "Donc \\(a = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2868,13 +2740,6 @@
      "ligne": 22,
      "html": "Donc \\(b = c\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2991,13 +2856,6 @@
      "ligne": 24,
      "html": "Donc \\(b = c\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
    ],
    "definitions_utilisees": [
     "APP",
@@ -3366,9 +3224,6 @@
      "ligne": 4,
      "html": "Posons : \\(\\operatorname{INTER}\\left(X\\right) = \\operatorname{SEP}\\left(\\bigcup X, DANSX, X\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "INTER"
    ]
   },
   {
@@ -3560,10 +3415,6 @@
      "html": "Donc \\(\\operatorname{INTER}\\left(\\left(a, b\\right)\\right) = \\{a, a\\}\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "INTER"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -3641,9 +3492,6 @@
      "ligne": 12,
      "html": "Donc \\(\\operatorname{INTER}\\left(X\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(y\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INTER"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -3733,13 +3581,6 @@
      "html": "Donc \\(b^{-1} \\cdot a^{-1} = \\left(a \\cdot b\\right)^{-1}\\)."
     }
    ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
-   ],
    "definitions_utilisees": [
     "APP",
     "INVS",
@@ -3825,13 +3666,6 @@
      "html": "Donc \\(b = a^{-1}\\)."
     }
    ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT",
-    "RAS"
-   ],
    "definitions_utilisees": [
     "APP",
     "INVS",
@@ -3898,12 +3732,6 @@
    ],
    "aretes_def": [
     "e170006"
-   ],
-   "a_valider": [
-    "APP",
-    "INVS",
-    "LCI",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -3979,9 +3807,6 @@
    ],
    "aretes_def": [
     "e170010"
-   ],
-   "a_valider": [
-    "LCI"
    ]
   },
   {
@@ -4141,12 +3966,6 @@
      "html": "Donc \\(\\left(a \\cdot b\\right) \\cdot \\left(c \\cdot d\\right) = \\left(a \\cdot c\\right) \\cdot \\left(b \\cdot d\\right)\\)."
     }
    ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "RAS",
-    "RCO"
-   ],
    "definitions_utilisees": [
     "APP",
     "LCI",
@@ -4213,11 +4032,6 @@
      "ligne": 12,
      "html": "Donc \\(e = e\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -4472,11 +4286,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "CAS",
-    "SUCC",
-    "SUCCDE"
-   ],
    "definitions_utilisees": [
     "ADE",
     "CAS",
@@ -4681,9 +4490,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "SUCC"
@@ -4776,9 +4582,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -5021,9 +4824,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -5363,9 +5163,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "ASSOC3",
     "INCL",
@@ -5534,10 +5331,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "PLUSCOMM",
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "PLUSCOMM",
@@ -5699,9 +5492,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "PLUSDANS",
@@ -5792,9 +5582,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -5891,9 +5678,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "MSG",
@@ -5973,9 +5757,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -6142,9 +5923,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -6226,9 +6004,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -6430,9 +6205,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -6621,9 +6393,6 @@
      "html": "Donc \\(m\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(n\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -6675,9 +6444,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -6780,9 +6546,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "SUCC"
@@ -6826,9 +6589,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -6897,9 +6657,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -6955,9 +6712,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -7011,9 +6765,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -7162,11 +6913,6 @@
    "aretes_def": [
     "e170005"
    ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "NEUT"
-   ],
    "definitions_utilisees": [
     "APP",
     "LCI"
@@ -7216,11 +6962,6 @@
      "ligne": 9,
      "html": "Donc \\(e = x\\)."
     }
-   ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "NEUT"
    ],
    "definitions_utilisees": [
     "APP",
@@ -7333,9 +7074,6 @@
      "id": "NATL",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -8193,9 +7931,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "PLUSCOMM"
    ]
   },
   {
@@ -8283,9 +8018,6 @@
      "ligne": 5,
      "html": "Posons : \\(\\operatorname{PRODUIT}\\left(A, B\\right) = \\operatorname{SEP}\\left(\\mathcal{P}\\left(\\mathcal{P}\\left(A \\cup B\\right)\\right), ESCOU, A, B\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "PRODUIT"
    ]
   },
   {
@@ -8348,14 +8080,6 @@
      "ligne": 13,
      "html": "Donc \\(b \\in B\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PRODUIT",
-    "PROJ1",
-    "PROJ2",
-    "TIERS_EXCLU"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -8448,13 +8172,6 @@
      "ligne": 13,
      "html": "Donc \\(a \\in A\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PRODUIT",
-    "PROJ1",
-    "PROJ2"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -8570,14 +8287,6 @@
      "html": "Donc \\(\\left(a, b\\right) \\in \\operatorname{PRODUIT}\\left(A, B\\right)\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PRODUIT",
-    "PROJ1",
-    "PROJ2",
-    "TIERS_EXCLU"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -8642,10 +8351,6 @@
      "role": "sert à définir"
     }
    ],
-   "a_valider": [
-    "INTER",
-    "PROJ1"
-   ],
    "definitions_utilisees": [
     "INTER"
    ]
@@ -8698,11 +8403,6 @@
      "ligne": 10,
      "html": "Donc \\(\\pi_1\\left(\\left(a, b\\right)\\right) = a\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PROJ1"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -8757,9 +8457,6 @@
      "id": "COUP",
      "role": "sert à définir"
     }
-   ],
-   "a_valider": [
-    "PROJ2"
    ]
   },
   {
@@ -9435,12 +9132,6 @@
      "html": "Donc \\(\\pi_2\\left(\\left(a, b\\right)\\right) = b\\)."
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PROJ2",
-    "TIERS_EXCLU"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -9520,11 +9211,6 @@
    "aretes_def": [
     "g:LCI#RAS>LCI"
    ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "RAS"
-   ],
    "definitions_utilisees": [
     "APP",
     "LCI"
@@ -9576,11 +9262,6 @@
    ],
    "aretes_def": [
     "g:LCI#RCO>LCI"
-   ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "RCO"
    ],
    "definitions_utilisees": [
     "APP",
@@ -9636,14 +9317,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PROJ1",
-    "PROJ2",
-    "REC_CLOS",
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "INTER",
@@ -9693,11 +9366,6 @@
      "id": "NATL",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "INTER",
-    "PRODUIT",
-    "REC_F"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -9809,16 +9477,6 @@
      "html": "Donc \\(\\operatorname{REC_F}\\left(a\\right)\\) est « <a class='plien' data-p='REC_CLOS'>REC_CLOS</a> \\(\\left(a\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PRODUIT",
-    "PROJ1",
-    "PROJ2",
-    "REC_CLOS",
-    "REC_F",
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -9916,16 +9574,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "COUPLE",
-    "INTER",
-    "PRODUIT",
-    "PROJ1",
-    "PROJ2",
-    "REC_CLOS",
-    "REC_F",
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
@@ -9982,11 +9630,6 @@
      "ligne": 8,
      "html": "Donc \\(\\operatorname{REC_F}\\left(a\\right)\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(R\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "INTER",
-    "PRODUIT",
-    "REC_F"
    ],
    "definitions_utilisees": [
     "ADE",
@@ -10587,11 +10230,6 @@
      "html": "Donc \\(\\left(\\left(a \\cdot b\\right) \\cdot c\\right) \\cdot d = a \\cdot \\left(b \\cdot \\left(c \\cdot d\\right)\\right)\\)."
     }
    ],
-   "a_valider": [
-    "APP",
-    "LCI",
-    "RAS"
-   ],
    "definitions_utilisees": [
     "APP",
     "LCI",
@@ -10946,9 +10584,6 @@
      "html": "Alors \\(S\\left(n\\right) \\in C\\)."
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ]
@@ -10977,9 +10612,6 @@
      "ligne": 4,
      "html": "Posons : \\(S\\left(x\\right) = x \\cup \\{x, x\\}\\)."
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ]
   },
   {
@@ -11006,10 +10638,6 @@
      "ligne": 4,
      "html": "Alors \\(S\\left(\\bigcup x\\right) = x\\)."
     }
-   ],
-   "a_valider": [
-    "SUCC",
-    "SUCCDE"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -11051,9 +10679,6 @@
      "ligne": 7,
      "html": "Donc \\(x \\in S\\left(x\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -11107,9 +10732,6 @@
      "ligne": 9,
      "html": "Donc \\(x\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(S\\left(x\\right)\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -11171,9 +10793,6 @@
      "ligne": 11,
      "html": "Donc \\(m = n\\)."
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "INCL",
@@ -11305,9 +10924,6 @@
      "html": "Donc \\(m\\) est « <a class='plien' data-p='INCL'>INCL</a> \\(\\left(n\\right)\\) »."
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "STABLE",
@@ -11372,9 +10988,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ],
@@ -11407,9 +11020,6 @@
      "ligne": 4,
      "html": "Admis : \\(a \\in \\{b, b\\} \\cup \\operatorname{SEP}\\left(\\{a, a\\}, NA, b\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "TIERS_EXCLU"
    ]
   },
   {
@@ -11510,9 +11120,6 @@
      "ligne": 15,
      "html": "Donc \\(\\bigcup \\left(a, b\\right) = \\{a, b\\}\\)."
     }
-   ],
-   "a_valider": [
-    "COUPLE"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -12213,9 +11820,6 @@
      "html": "Donc \\(\\bigcup S\\left(k\\right) = k\\)."
     }
    ],
-   "a_valider": [
-    "SUCC"
-   ],
    "definitions_utilisees": [
     "INCL",
     "MAJORE",
@@ -12559,9 +12163,6 @@
      "id": "NATL",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -13127,9 +12728,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUCC"
    ],
    "definitions_utilisees": [
     "SUCC"
