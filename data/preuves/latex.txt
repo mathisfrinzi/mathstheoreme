@@ -1,0 +1,46 @@
+# latex-preuve : comment une .preuve se traduit en français + LaTeX dans l'onglet « Preuves » (utilisé par latex_preuve.py).
+# Rien n'est codé en dur dans le programme : modifier ce fichier change le rendu.
+#
+# terme NOM prio min1 min2 … = modèle   : #1, #2… = arguments ; prio = priorité du résultat ; chaque argument de priorité
+#                                          inférieure à son « min » est mis entre parenthèses.
+terme PLUS   1 1 1 = #1 + #2
+terme MOINS  1 1 2 = #1 - #2
+terme MUL    2 2 2 = #1 \cdot #2
+terme ABS    9 0   = \left|#1\right|
+terme SQRT   9 0   = \sqrt{#1}
+terme CARRE  8 9   = #1^{2}
+terme LE     0 1 1 = #1 \le #2
+terme LT     0 1 1 = #1 < #2
+terme EGAL   0 1 1 = #1 = #2
+terme POS    0 1   = #1 \ge 0
+terme SPOS   0 1   = #1 > 0
+# atome NOM = LaTeX   (sinon : nom suivi d'un chiffre → indice, x0 → x_{0})
+atome eps = \varepsilon
+atome eta = \eta
+#
+# Phrases (#v = variable, #s = énoncé, #e = expression, #a/#b = bornes, #objet/#noeud = libellés du graphe)
+phrase soit            = Notons \(f\) la fonction \(x \mapsto #1\).
+phrase entree REELS     = Soit \(#v\) un réel.
+phrase entree REELS#POS = Soit \(#v\) un réel strictement positif.
+phrase entree INTERVALLE = Soit \(#v\) un réel de l'intervalle \([#a, #b]\).
+phrase sortie           = Posons \(#v = #e\).
+phrase hyp              = Supposons que \(#s\).
+phrase etape            = \(#s\)
+phrase conclu           = Donc \(#s\).
+phrase final            = Ainsi, <b>#objet</b> appartient à « #noeud ».
+phrase refs             = (d'après #r)
+phrase subst            = en remplaçant à l'aide de \(#eq\)
+#
+# regle NOM = justification en français
+regle POS_DEF            = car \(a \ge 0\) équivaut à \(0 \le a\)
+regle SPOS_POS           = car un réel strictement positif est positif
+regle CARRE_SPOS         = car le carré d'un réel strictement positif est strictement positif
+regle CARRE_DEF          = par définition du carré
+regle ABS_POS            = car une valeur absolue est positive
+regle SQRT_POS           = car la racine carrée d'un réel positif est positive
+regle SQRT_CARRE         = car le carré de la racine carrée d'un réel positif est ce réel
+regle ABS_MOINS_LE_PLUS  = car \(\lvert a-b\rvert \le a+b\) pour \(a,b\ge 0\)
+regle ABS_DIFF_CARRES    = car \(\lvert a-b\rvert(a+b) = \lvert a^2-b^2\rvert\) pour \(a,b\ge 0\)
+regle MONO_MUL_LE        = car multiplier par un réel positif conserve l'inégalité large
+regle TRANS_LE_LT        = par transitivité (\(\le\) puis \(<\))
+regle CARRE_LT_REV       = car le carré est strictement croissant sur les réels positifs

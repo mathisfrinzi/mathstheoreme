@@ -20,7 +20,7 @@
       if (q && txt.indexOf(q) < 0) { return; }
       n++;
       var s = STAT[p.statut] || STAT.a_faire;
-      h.push("<div class='pit" + (courant === p.id ? " sel" : "") + "' data-id='" + esc(p.id) + "'><div class='t'>" + esc(p.titre) + "</div><div class='s'><span class='badge " + s[1] + "'>" + s[0] + "</span>" + esc(lab(e.from)) + " ⊆ " + esc(lab(e.to)) + "</div></div>");
+      h.push("<div class='pit" + (courant === p.id ? " sel" : "") + "' data-id='" + esc(p.id) + "'><div class='t'>" + esc(p.titre) + "</div><div class='s'><span class='badge " + s[1] + "'>" + s[0] + "</span>" + (p.verifiee ? "<span class='badge ok'>vérifiée ✓</span>" : (p.source ? "<span class='badge ko'>non vérifiée</span>" : "")) + (e.from ? esc(lab(e.from)) + " ⊆ " + esc(lab(e.to)) : "") + "</div></div>");
     });
     var kinds = GRAPH.edges.filter(function (e) { return e.kind === "inclusion"; }).length, avec = {};
     P.forEach(function (p) { avec[p.arete] = 1; });
@@ -30,6 +30,7 @@
   function montre(id) {
     var p = P.filter(function (x) { return x.id === id; })[0]; if (!p) { return; }
     courant = id;
+    if (p.source) { montreDouble(p); return; }
     var s = STAT[p.statut] || STAT.a_faire, h = ["<h2>" + esc(p.titre) + "</h2><div><span class='badge " + s[1] + "'>" + s[0] + "</span>" + (p.auteur ? "<span class='badge'>" + esc(p.auteur) + "</span>" : "") + "</div>"];
     h.push("<div class='enonce'>" + enonceDe(p) + "</div>");
     if (p.hypotheses && p.hypotheses.length) { h.push("<p><b>Hypothèses.</b> " + p.hypotheses.map(esc).join(" ; ") + "</p>"); }
@@ -45,6 +46,28 @@
     mathifyEl(el);
     var b = document.getElementById("pvoir");
     if (b) { b.addEventListener("click", function () { aller("graphe"); var e = edges[p.arete]; if (window.goToNode) { window.goToNode(e.from); } showPanel(edgeHtml(e)); }); }
+    liste();
+  }
+  /* Preuve formelle (.preuve) : code à gauche, rédaction LaTeX à droite ; survoler une ligne la surligne des deux côtés. */
+  function montreDouble(p) {
+    courant = p.id;
+    var src = p.source.split("\n"), lat = {}, h = [];
+    p.latex.forEach(function (l) { (lat[l.ligne] = lat[l.ligne] || []).push(l.html); });
+    h.push("<h2>" + esc(p.titre) + "</h2><div>" + (p.verifiee ? "<span class='badge ok'>vérifiée par verifier_preuve.py ✓</span>" : "<span class='badge ko'>non vérifiée</span>") + "</div>");
+    if (!p.verifiee && p.erreurs) { h.push("<pre class='perr'>" + esc(p.erreurs.join("\n")) + "</pre>"); }
+    h.push("<div class='pdouble'><div class='pcode'><div class='pcap'>Code <code>.preuve</code></div>");
+    src.forEach(function (l, i) { h.push("<div class='lg" + (lat[i + 1] ? " lie" : "") + "' data-l='" + (i + 1) + "'><span class='ln'>" + (i + 1) + "</span><span class='tx'>" + (esc(l) || "&nbsp;") + "</span></div>"); });
+    h.push("</div><div class='ptex'><div class='pcap'>Rédaction</div>");
+    p.latex.forEach(function (l) { h.push("<div class='lg lie' data-l='" + l.ligne + "'>" + l.html + "</div>"); });
+    h.push("</div></div>");
+    var el = document.getElementById("pview"); el.innerHTML = h.join("");
+    mathifyEl(el);
+    function surligne(ev, on) {
+      var t = ev.target.closest && ev.target.closest(".lg.lie"); if (!t) { return; }
+      Array.prototype.forEach.call(el.querySelectorAll(".lg[data-l='" + t.getAttribute("data-l") + "']"), function (x) { x.classList.toggle("hl", on); });
+    }
+    el.querySelector(".pdouble").addEventListener("mouseover", function (ev) { surligne(ev, true); });
+    el.querySelector(".pdouble").addEventListener("mouseout", function (ev) { surligne(ev, false); });
     liste();
   }
   function aller(v) {
