@@ -55,10 +55,10 @@
     liste();
   }
   /* Preuve formelle (.preuve) : code à gauche, rédaction LaTeX à droite ; survoler une ligne la surligne des deux côtés. */
-  // Dans le code : « dans NOEUD » et « par RÈGLE » deviennent des liens (vers le graphe, vers la preuve citée).
+  // Dans le code : « soit s : NOEUD » et « par THÉORÈME » deviennent des liens (vers le graphe, vers la preuve citée).
   function lienCode(l) {
     var s = esc(l);
-    s = s.replace(/^(dans\s+)([^\s]+)/, function (m, a, id) { return nodes[id] ? a + "<a class='nlien' data-n='" + esc(id) + "'>" + esc(id) + "</a>" : m; });
+    s = s.replace(/^(soit\s+\w+\s*:\s*)([^\s]+)/, function (m, a, id) { return nodes[id] ? a + "<a class='nlien' data-n='" + esc(id) + "'>" + esc(id) + "</a>" : m; });
     s = s.replace(/(\spar\s+)([A-Za-z0-9_]+)/, function (m, a, id) { return P.some(function (x) { return x.id === id; }) ? a + "<a class='plien' data-p='" + esc(id) + "'>" + esc(id) + "</a>" : m; });
     return s || "&nbsp;";
   }

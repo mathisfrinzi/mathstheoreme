@@ -2021,6 +2021,141 @@
           "domain": "géométrie euclidienne"
         }
       ]
+    },
+    {
+      "id": "CXG1",
+      "label": "Magma M : sa loi",
+      "requires": [
+        "MAGM"
+      ],
+      "description": "La loi de composition d'un magma, vue comme objet : une relation.",
+      "variables": [
+        {
+          "nom": "M",
+          "domaine": "magma (M, ·) quelconque"
+        }
+      ],
+      "objects": [
+        {
+          "id": "LOI",
+          "label": "Loi de composition de M",
+          "domain": "théorie des groupes",
+          "property": "\\cdot : M \\times M \\to M",
+          "description": "La loi interne du magma M fixé.",
+          "example": "dans (ℤ, −) : (a, b) ↦ a − b"
+        }
+      ],
+      "edges": [
+        {
+          "id": "CXG1_e1",
+          "from": "LOI",
+          "to": "S11G",
+          "kind": "inclusion",
+          "theorem": "Définition",
+          "statement": "La loi d'un magma est une relation binaire (le graphe de M × M → M).",
+          "depth": "définitoire",
+          "domain": "théorie des groupes"
+        }
+      ]
+    },
+    {
+      "id": "CXG2",
+      "label": "Semigroupe S : sa loi est associative",
+      "requires": [
+        "SGRP"
+      ],
+      "description": "Ce que le semigroupe exige de la loi du magma : l'associativité.",
+      "variables": [
+        {
+          "nom": "S",
+          "domaine": "semigroupe (S, ·) quelconque"
+        }
+      ],
+      "objects": [],
+      "edges": [
+        {
+          "id": "CXG2_e1",
+          "from": "LOI",
+          "to": "RASS",
+          "kind": "inclusion",
+          "theorem": "Définition",
+          "statement": "Un semigroupe est un magma dont la loi est associative : (a · b) · c = a · (b · c).",
+          "depth": "définitoire",
+          "domain": "théorie des groupes"
+        }
+      ]
+    },
+    {
+      "id": "CXG3",
+      "label": "Monoïde M : son élément neutre",
+      "requires": [
+        "MONO"
+      ],
+      "description": "L'élément neutre d'un monoïde, vu comme objet.",
+      "variables": [
+        {
+          "nom": "M",
+          "domaine": "monoïde (M, ·, e) quelconque"
+        }
+      ],
+      "objects": [
+        {
+          "id": "NEU",
+          "label": "Élément neutre de M",
+          "domain": "théorie des groupes",
+          "property": "e \\in M,\\ \\forall a,\\ e \\cdot a = a \\cdot e = a",
+          "description": "L'élément neutre du monoïde M fixé.",
+          "example": "dans (ℤ, +) : 0"
+        }
+      ],
+      "edges": [
+        {
+          "id": "CXG3_e1",
+          "from": "NEU",
+          "to": "NEUT",
+          "kind": "inclusion",
+          "theorem": "Définition",
+          "statement": "Un monoïde est un semigroupe muni d'un élément neutre pour sa loi.",
+          "depth": "définitoire",
+          "domain": "théorie des groupes"
+        }
+      ]
+    },
+    {
+      "id": "CXG4",
+      "label": "Groupe G : son inversion",
+      "requires": [
+        "CYL1"
+      ],
+      "description": "L'application inverse d'un groupe, vue comme objet.",
+      "variables": [
+        {
+          "nom": "G",
+          "domaine": "groupe (G, ·, e) quelconque"
+        }
+      ],
+      "objects": [
+        {
+          "id": "INV",
+          "label": "Inversion de G",
+          "domain": "théorie des groupes",
+          "property": "x \\mapsto x^{-1} : G \\to G",
+          "description": "L'application qui envoie chaque élément de G sur son inverse.",
+          "example": "dans (ℤ, +) : x ↦ −x"
+        }
+      ],
+      "edges": [
+        {
+          "id": "CXG4_e1",
+          "from": "INV",
+          "to": "INVS",
+          "kind": "inclusion",
+          "theorem": "Définition",
+          "statement": "Un groupe est un monoïde dans lequel tout élément a un inverse : x ↦ x⁻¹.",
+          "depth": "définitoire",
+          "domain": "théorie des groupes"
+        }
+      ]
     }
   ]
 }

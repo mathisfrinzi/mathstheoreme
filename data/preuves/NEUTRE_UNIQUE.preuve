@@ -1,8 +1,10 @@
 theoreme
-titre    Un élément qui vaut e lorsqu'on le multiplie par e est e
-dans     MONO
+titre    Un élément x tel que x·e = e vaut e
+soit     s : MONO
+contexte loi = LOI(s)
+contexte e = NEU(s)
 variables x
-hyp      h : EGAL(OP(x,E), E)
-etape 1 : EGAL(OP(x,E), x)    par NEUTRE_D
-etape 2 : EGAL(E, x)          par SUBST [h, 1]
-conclu   EGAL(E, x)           par 2
+hyp      h : EGAL(loi(x,e), e)
+etape 1 : EGAL(loi(x,e), x)    par e.neutre_droit
+etape 2 : EGAL(e, x)           par SUBST [h, 1]
+conclu   EGAL(e, x)            par 2

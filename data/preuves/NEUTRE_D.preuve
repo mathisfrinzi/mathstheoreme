@@ -1,5 +1,0 @@
-axiome
-titre    L'élément neutre est neutre à droite
-dans     MONO
-variables a
-enonce   EGAL(OP(a,E), a)

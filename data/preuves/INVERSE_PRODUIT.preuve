@@ -1,15 +1,18 @@
 theoreme
 titre    L'inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹
-dans     CYL1
+soit     s : CYL1
+contexte loi = LOI(s)
+contexte e = NEU(s)
+contexte inv = INV(s)
 variables a, b
-etape 1 : EGAL(OP(OP(a,b),OP(INV(b),INV(a))), OP(a,OP(b,OP(INV(b),INV(a)))))   par ASSOC
-etape 2 : EGAL(OP(OP(b,INV(b)),INV(a)), OP(b,OP(INV(b),INV(a))))               par ASSOC
-etape 3 : EGAL(OP(b,INV(b)), E)                                                 par INV_D
-etape 4 : EGAL(OP(E,INV(a)), OP(b,OP(INV(b),INV(a))))                           par SUBST [3, 2]
-etape 5 : EGAL(OP(E,INV(a)), INV(a))                                            par NEUTRE_G
-etape 6 : EGAL(INV(a), OP(b,OP(INV(b),INV(a))))                                 par SUBST [5, 4]
-etape 7 : EGAL(OP(OP(a,b),OP(INV(b),INV(a))), OP(a,INV(a)))                     par SUBST [6, 1]
-etape 8 : EGAL(OP(a,INV(a)), E)                                                 par INV_D
-etape 9 : EGAL(OP(OP(a,b),OP(INV(b),INV(a))), E)                                par SUBST [8, 7]
-etape 10 : EGAL(OP(INV(b),INV(a)), INV(OP(a,b)))                                par INVERSE_UNIQUE [9]
-conclu   EGAL(OP(INV(b),INV(a)), INV(OP(a,b)))                                  par 10
+etape 1 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,loi(b,loi(inv(b),inv(a)))))   par loi.associative
+etape 2 : EGAL(loi(loi(b,inv(b)),inv(a)), loi(b,loi(inv(b),inv(a))))                 par loi.associative
+etape 3 : EGAL(loi(b,inv(b)), e)                                                      par inv.inverse_droit
+etape 4 : EGAL(loi(e,inv(a)), loi(b,loi(inv(b),inv(a))))                              par SUBST [3, 2]
+etape 5 : EGAL(loi(e,inv(a)), inv(a))                                                 par e.neutre_gauche
+etape 6 : EGAL(inv(a), loi(b,loi(inv(b),inv(a))))                                     par SUBST [5, 4]
+etape 7 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), loi(a,inv(a)))                       par SUBST [6, 1]
+etape 8 : EGAL(loi(a,inv(a)), e)                                                      par inv.inverse_droit
+etape 9 : EGAL(loi(loi(a,b),loi(inv(b),inv(a))), e)                                   par SUBST [8, 7]
+etape 10 : EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                    par INVERSE_UNIQUE [9]
+conclu   EGAL(loi(inv(b),inv(a)), inv(loi(a,b)))                                      par 10

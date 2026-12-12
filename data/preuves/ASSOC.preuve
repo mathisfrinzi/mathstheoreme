@@ -1,6 +1,0 @@
-axiome
-titre    Associativité de la loi
-dans     SGRP
-symbole  OP infixe : #1 \cdot #2
-variables a, b, c
-enonce   EGAL(OP(OP(a,b),c), OP(a,OP(b,c)))

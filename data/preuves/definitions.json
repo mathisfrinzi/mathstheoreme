@@ -1,0 +1,23 @@
+{
+ "meta": {
+  "description": "Ce que la définition d'un nœud autorise dans une preuve. Une règle « alias.nom » d'une .preuve (ex. loi.associative) est lue ici : elle n'est utilisable que si l'objet de contexte `objet` est relié au nœud `noeud` par une arête définitoire d'un contexte dont l'ensemble requis contient la structure de la preuve (voir data/contextes.json). `objets` donne l'arité et la notation LaTeX de chaque objet de contexte (#1, #2 = arguments).",
+  "enonce": "termes : EGAL(…), et les objets de contexte appliqués à leurs arguments (la structure est implicite) ; variables universelles listées dans `variables`"
+ },
+ "objets": {
+  "LOI": {"arite": 2, "latex": "#1 \\cdot #2", "infixe": true, "notation": "\\cdot"},
+  "NEU": {"arite": 0, "latex": "e", "notation": "e"},
+  "INV": {"arite": 1, "latex": "#1^{-1}", "notation": "x \\mapsto x^{-1}"}
+ },
+ "regles": [
+  {"nom": "associative", "objet": "LOI", "noeud": "RASS", "variables": ["a", "b", "c"],
+   "enonce": "EGAL(LOI(LOI(a,b),c),LOI(a,LOI(b,c)))"},
+  {"nom": "neutre_gauche", "objet": "NEU", "noeud": "NEUT", "variables": ["a"],
+   "enonce": "EGAL(LOI(NEU,a),a)"},
+  {"nom": "neutre_droit", "objet": "NEU", "noeud": "NEUT", "variables": ["a"],
+   "enonce": "EGAL(LOI(a,NEU),a)"},
+  {"nom": "inverse_gauche", "objet": "INV", "noeud": "INVS", "variables": ["a"],
+   "enonce": "EGAL(LOI(INV(a),a),NEU)"},
+  {"nom": "inverse_droit", "objet": "INV", "noeud": "INVS", "variables": ["a"],
+   "enonce": "EGAL(LOI(a,INV(a)),NEU)"}
+ ]
+}

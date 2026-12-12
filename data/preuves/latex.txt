@@ -1,10 +1,11 @@
-# Phrases fixes de la rédaction (à ne plus modifier). #v = variables, #n = nœud (lien), #s = énoncé, #r = règle citée (lien).
-# Les symboles ne sont PAS ici : chaque .preuve les déclare avec « symbole NOM : modèle LaTeX ».
-dans      = Dans un objet de « #n ».
-variables = Soient \(#v\).
+# Phrases fixes de la rédaction (à ne plus modifier). #n = nœud (lien), #v = variables, #o = objet de contexte, #a = notation,
+# #s = énoncé, #r = théorème cité (lien), #eq = égalité utilisée. Les symboles viennent de definitions.json, pas d'ici.
+soit      = Soit \(s\) un objet de « #n ».
+contexte  = Dans \(s\), notons \(#a\) : #o.
+variables = Soient \(#v\) des éléments de \(s\).
 hyp       = Supposons que \(#s\).
-enonce    = Axiome (admis) : \(#s\).
 etape     = \(#s\)
 conclu    = Donc \(#s\).
 car       = , d'après #r
+defn      = , par définition de « #n »
 subst     = , en remplaçant grâce à \(#eq\)

@@ -1,6 +1,0 @@
-axiome
-titre    L'inverse à gauche
-dans     CYL1
-symbole  INV : #1^{-1}
-variables a
-enonce   EGAL(OP(INV(a),a), E)
