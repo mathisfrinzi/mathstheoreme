@@ -1,0 +1,8 @@
+titre    pour tout beta dans b=PROJ2(p) ...
+variable alpha : PRODUIT(OMEGA, OMEGA)
+variable b : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable c : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable d : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)
+hyp      h : alpha.QADDD(b,c,d,z)
+sortie   : EGAL(SEP(b, QADDE, alpha, c, d, z), VIDE)

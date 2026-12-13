@@ -1,0 +1,4 @@
+titre    n impair : il existe k dans Z avec n = 2k + 1
+variable n : ZENT
+hyp      h : n.@IMP
+sortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), IMPA, n).NA(VIDE)

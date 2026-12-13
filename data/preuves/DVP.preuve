@@ -1,0 +1,5 @@
+titre    l divise n : il existe k dans Z avec n = l·k
+variable n : ZENT
+variable l : NATL
+hyp      h : n.@DVP(l)
+sortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), DVPA, l, n).NA(VIDE)

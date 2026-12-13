@@ -1,0 +1,8 @@
+titre    z = l·k et z = n au sens de Z
+variable z : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable l : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable k : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable n : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : z.DVPB(l,k,n)
+sortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZMULA, l, k, z), VIDE)
+sortie   : EGAL(z, n)

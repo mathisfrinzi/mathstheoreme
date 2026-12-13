@@ -1,0 +1,5 @@
+titre    il existe z dans Z tel que z = 2·k et n = z + 1
+variable k : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable n : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : k.IMPA(n)
+sortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), IMPB, k, n).NA(VIDE)

@@ -130,12 +130,13 @@
 
   /* Vignette : en-tête sombre, grande pastille colorée + symbole, étiquette, titre, thème */
   .vig { background: var(--dark); display: flex; gap: 20px; align-items: center; padding: 24px 22px; border-bottom: 1px solid #2d333d; position: sticky; top: 0; z-index: 2; }
-  .vsym { flex: 0 0 auto; width: 104px; height: 104px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 76px; line-height: 1; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.18); box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+  .vsym { flex: 0 0 auto; width: 73px; height: 73px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 53px; line-height: 1; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.18); box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
   .vtxt { min-width: 0; }
   .vtag { font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 4px; }
-  .vig h2 { font-family: var(--sans); font-size: 26px; font-weight: 700; line-height: 1.12; margin: 0 0 8px; color: #fff; letter-spacing: -0.3px; overflow-wrap: anywhere; }
+  .vig h2 { font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.12; margin: 0 0 8px; color: #fff; letter-spacing: -0.3px; overflow-wrap: anywhere; }
   .vdom { font-size: 17px; color: #a9b1bd; font-weight: 500; }
   .vdom::first-letter { text-transform: uppercase; }
+  .vdom button.vpreuve { margin-left: 10px; padding: 3px 12px; font-size: 12px; vertical-align: middle; }
 
   .body { padding: 22px 22px 30px; }
   .body h3 { font-size: 11.5px; margin: 24px 0 8px; color: #6b7482; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; }
@@ -237,8 +238,18 @@
   .exdot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #f8cbd8; border: 1px solid #c4909f; }
   .sw { width: 26px; height: 0; display: inline-block; border-top: 1px solid #fff; }
   .sw.dash { border-top-style: dashed; }
-  @media (max-width: 800px) { main { flex-direction: column; } aside { width: 100%; max-width: 100%; height: 50%; } .vsym { width: 76px; height: 76px; font-size: 54px; border-radius: 16px; } .vig h2 { font-size: 21px; } }
+  @media (max-width: 800px) { main { flex-direction: column; } aside { width: 100%; max-width: 100%; height: 50%; } .vsym { width: 53px; height: 53px; font-size: 38px; border-radius: 11px; } .vig h2 { font-size: 15px; } }
   .badge.def { background: #e8e1fb; color: #4b2f9a; }
+  /* ===== Onglet Preuves : onglets d'une preuve et listes Axiomes / Définitions (même rendu que les listes des fiches) ===== */
+  #pview .pptabs { position: static; margin: 14px -28px 0; padding: 0 28px; background: #1a1e25; border-bottom: 1px solid var(--line); }
+  #pview .pptabs .ptab { color: var(--muted); } #pview .pptabs .ptab:hover, #pview .pptabs .ptab.on { color: var(--accent); }
+  #pview .pptabs .ptab.on { border-bottom-color: var(--accent); }
+  #pview .pcontenu { margin-top: 14px; } #pview .pcontenu .pcode, #pview .pcontenu .ptex { width: 100%; box-sizing: border-box; }
+  #pview .cxrow { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 9px; cursor: pointer; border: 1px solid transparent; }
+  #pview .cxrow:hover { background: #232a34; }
+  #pview .cxsym { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 20px; color: #2e2a33; }
+  #pview .cxtit { line-height: 1.25; font-weight: 600; font-size: 13px; } #pview .cxsub { display: block; font-weight: 500; font-size: 11.5px; color: var(--muted); }
+  /* ===== fin du bloc Preuves ===== */
 </style>
 </head>
 <body>
@@ -361,10 +372,11 @@
     json("data/etiquettes.json", true),  // facultatif : sans lui, pas d'onglet « Propriétés » dans les fiches
     json("data/exemples.json", true),    // facultatif : sans lui, pas de points (exemples = éléments)
     json("data/exemples_deduits.json", true),  // facultatif : appartenances déduites des exemples (sinon, relations stockées seules)
-    json("data/preuves.json", true)      // facultatif : sans lui, l'onglet « Preuves » est vide
+    json("data/preuves.json", true),     // facultatif : sans lui, l'onglet « Preuves » est vide
+    json("data/preuves/definitions.json", true)  // facultatif : sans lui, la formule d'un nœud est celle du graphe
   ]).then(function (d) {
     window.GRAPH = d[0]; window.CONTEXTES = d[1]; window.FORMULES = d[2]; window.POSITIONS = d[3]; window.ETIQUETTES = d[4];
-    window.EXEMPLES = d[5]; window.EXEMPLES_DEDUITS = d[6]; window.PREUVES = d[7];
+    window.EXEMPLES = d[5]; window.EXEMPLES_DEDUITS = d[6]; window.PREUVES = d[7]; window.DEFINITIONS = d[8];
     if (!GRAPH.nodes || !GRAPH.edges) { throw new Error("data/graphe_engendre.json invalide (nodes/edges attendus)"); }
     return script("app.js");
   }).then(function () { return script("vue3d.js"); }).then(function () { return script("preuves.js"); })

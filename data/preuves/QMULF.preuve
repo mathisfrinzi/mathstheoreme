@@ -1,0 +1,8 @@
+titre    le couple (a.c, b.d) au niveau omega est dans z
+variable delta : PRODUIT(OMEGA, OMEGA)
+variable alpha : PRODUIT(OMEGA, OMEGA)
+variable beta : PRODUIT(OMEGA, OMEGA)
+variable gamma : PRODUIT(OMEGA, OMEGA)
+variable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)
+hyp      h : delta.QMULF(alpha,beta,gamma,z)
+sortie   : COUPLE(COUPLE(PLUS(MULT(PROJ1(alpha),PROJ1(gamma)), MULT(PROJ2(alpha),PROJ2(gamma))), PLUS(MULT(PROJ1(alpha),PROJ2(gamma)), MULT(PROJ2(alpha),PROJ1(gamma)))), COUPLE(PLUS(MULT(PROJ1(beta),PROJ1(delta)), MULT(PROJ2(beta),PROJ2(delta))), PLUS(MULT(PROJ1(beta),PROJ2(delta)), MULT(PROJ2(beta),PROJ1(delta))))).z

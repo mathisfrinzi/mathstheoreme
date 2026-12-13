@@ -1,0 +1,5 @@
+titre    x >= k : la coupure de k est incluse dans x
+variable x : REEL
+variable k : REEL
+hyp      h : x.@SUP(k)
+sortie   : EGAL(SEP(k, HORS, x), VIDE)

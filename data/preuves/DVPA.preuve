@@ -1,0 +1,6 @@
+titre    il existe z dans Z tel que z = l·k et z = n
+variable k : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable l : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable n : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : k.DVPA(l,n)
+sortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), DVPB, l, k, n).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    pour tout delta dans d=PROJ2(q) ...
+variable gamma : PRODUIT(OMEGA, OMEGA)
+variable alpha : PRODUIT(OMEGA, OMEGA)
+variable beta : PRODUIT(OMEGA, OMEGA)
+variable d : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)
+hyp      h : gamma.QADDF(alpha,beta,d,z)
+sortie   : EGAL(SEP(d, QADDG, alpha, beta, gamma, z), VIDE)

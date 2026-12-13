@@ -456,10 +456,8 @@
    "dans_label": "Nombres complexes ℂ",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": false,
-   "erreurs": [
-    "ARG0.preuve ligne 4 : z n'est pas un élément de « Ensembles » (argument de PROJ2)"
-   ],
+   "verifiee": true,
+   "erreurs": [],
    "source": "titre    z d'argument nul : reel strictement positif (partie imaginaire nulle, partie reelle > 0)\nvariable z : CMLX\nhyp      h : z.@ARG0\nsortie   : EGAL(PROJ2(z), SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE))))))\nsortie   : EGAL(SEP(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), RLT, PROJ1(z)), EGALA, SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE)))))), VIDE)\n",
    "latex": [
     {
@@ -469,6 +467,10 @@
     {
      "ligne": 3,
      "html": "Supposons que \\(z\\) est « <a class='plien' data-p='ARG0'>d&#x27;argument nul (réel strictement positif)</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\pi_2\\left(z\\right) = \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\} \\mid \\operatorname{QLT}\\left(w, \\{\\, t \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(t, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\)."
     },
     {
      "ligne": 5,
@@ -502,14 +504,12 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "ARG0"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "INTER",
     "PRODUIT",
     "PROJ1",
+    "PROJ2",
     "SUCC"
    ]
   },
@@ -1168,9 +1168,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "COP"
    ]
   },
   {
@@ -1233,9 +1230,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "COPA"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ]
@@ -1288,9 +1282,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "COPB"
    ],
    "definitions_utilisees": [
     "MULT",
@@ -1529,6 +1520,16 @@
     {
      "type": "noeud",
      "id": "REEL#NNL",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
      "role": "sert à définir"
     }
    ]
@@ -2099,9 +2100,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "CRP"
    ]
   },
   {
@@ -2132,9 +2130,6 @@
      "ligne": 5,
      "html": "Alors \\(k \\times k = n\\)."
     }
-   ],
-   "a_valider": [
-    "CRPA"
    ],
    "definitions_utilisees": [
     "MULT"
@@ -2794,9 +2789,6 @@
      "html": "Alors \\(d \\times k = n\\)."
     }
    ],
-   "a_valider": [
-    "DIVA"
-   ],
    "definitions_utilisees": [
     "MULT"
    ]
@@ -2824,6 +2816,202 @@
     {
      "ligne": 4,
      "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid y \\text{ injective} \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "DVP",
+   "titre": "l divise n : il existe k dans Z avec n = l·k",
+   "genre": "definition",
+   "dans": "ZENT",
+   "dans_label": "Entiers relatifs ℤ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    l divise n : il existe k dans Z avec n = l·k\nvariable n : ZENT\nvariable l : NATL\nhyp      h : n.@DVP(l)\nsortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), DVPA, l, n).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='ZENT'>Entiers relatifs ℤ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(l\\) un élément de <a class='nlien' data-n='NATL'>Entiers naturels ℕ</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(n\\) est « <a class='plien' data-p='DVP'>divisible par</a> \\(\\left(l\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{DVPA}\\left(z, l, n\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "DVPA",
+   "titre": "il existe z dans Z tel que z = l·k et z = n",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    il existe z dans Z tel que z = l·k et z = n\nvariable k : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable l : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable n : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nhyp      h : k.DVPA(l,n)\nsortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), DVPB, l, k, n).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(k\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(l\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(n\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(k\\) est « <a class='plien' data-p='DVPA'>DVPA</a> \\(\\left(l, n\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{DVPB}\\left(z, l, k, n\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "DVPB",
+   "titre": "z = l·k et z = n au sens de Z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    z = l·k et z = n au sens de Z\nvariable z : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable l : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable k : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable n : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nhyp      h : z.DVPB(l,k,n)\nsortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZMULA, l, k, z), VIDE)\nsortie   : EGAL(z, n)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(l\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(k\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(n\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(z\\) est « <a class='plien' data-p='DVPB'>DVPB</a> \\(\\left(l, k, n\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, l, k, z\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(z = n\\)."
     }
    ],
    "graphe": [
@@ -2905,6 +3093,11 @@
     {
      "type": "noeud",
      "id": "REEL#NNL",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
      "role": "sert à définir"
     },
     {
@@ -5905,6 +6098,16 @@
    ],
    "graphe": [
     {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
      "type": "exemple",
      "id": "X10_ENS_VIDE",
      "role": "énonce"
@@ -6204,10 +6407,8 @@
    "dans_label": "Nombres complexes ℂ",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": false,
-   "erreurs": [
-    "IMG.preuve ligne 4 : z n'est pas un élément de « Ensembles » (argument de PROJ1)"
-   ],
+   "verifiee": true,
+   "erreurs": [],
    "source": "titre    z imaginaire pur : sa partie reelle est nulle\nvariable z : CMLX\nhyp      h : z.@IMG\nsortie   : EGAL(PROJ1(z), SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE))))))\n",
    "latex": [
     {
@@ -6217,10 +6418,45 @@
     {
      "ligne": 3,
      "html": "Supposons que \\(z\\) est « <a class='plien' data-p='IMG'>imaginaire pur (partie réelle nulle)</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\pi_1\\left(z\\right) = \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\} \\mid \\operatorname{QLT}\\left(w, \\{\\, t \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(t, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\)."
     }
    ],
-   "a_valider": [
-    "IMG"
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "PRODUIT",
+    "PROJ1",
+    "SUCC"
    ]
   },
   {
@@ -6268,6 +6504,192 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ]
+  },
+  {
+   "id": "IMP",
+   "titre": "n impair : il existe k dans Z avec n = 2k + 1",
+   "genre": "definition",
+   "dans": "ZENT",
+   "dans_label": "Entiers relatifs ℤ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    n impair : il existe k dans Z avec n = 2k + 1\nvariable n : ZENT\nhyp      h : n.@IMP\nsortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), IMPA, n).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='ZENT'>Entiers relatifs ℤ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(n\\) est « <a class='plien' data-p='IMP'>impair</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{IMPA}\\left(z, n\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "IMPA",
+   "titre": "il existe z dans Z tel que z = 2·k et n = z + 1",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    il existe z dans Z tel que z = 2·k et n = z + 1\nvariable k : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable n : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nhyp      h : k.IMPA(n)\nsortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), IMPB, k, n).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(k\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(n\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(k\\) est « <a class='plien' data-p='IMPA'>IMPA</a> \\(\\left(n\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{IMPB}\\left(z, k, n\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "IMPB",
+   "titre": "z = 2·k et n = z + 1 au sens de Z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    z = 2·k et n = z + 1 au sens de Z\nvariable z : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable k : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable n : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nhyp      h : z.IMPB(k,n)\nsortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZMULA, k, SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(SUCC(VIDE)), VIDE)), z), VIDE)\nsortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZADDA, z, SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE)), n), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(k\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(n\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(z\\) est « <a class='plien' data-p='IMPB'>IMPB</a> \\(\\left(k, n\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(t, k, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(2, \\varnothing\\right)\\right) \\,\\}, z\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZADDA}\\left(t, z, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}, n\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT",
+    "SUCC"
    ]
   },
   {
@@ -10763,6 +11185,11 @@
     },
     {
      "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "S00A#CST",
      "role": "sert à définir"
     },
@@ -10779,6 +11206,11 @@
     {
      "type": "noeud",
      "id": "TOPO#FIN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ZENT#PAI",
      "role": "sert à définir"
     },
     {
@@ -15085,6 +15517,68 @@
    ]
   },
   {
+   "id": "NGT",
+   "titre": "x < 0 : x est inclus dans la coupure de 0 et distincte",
+   "genre": "definition",
+   "dans": "REEL",
+   "dans_label": "Nombres réels ℝ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x < 0 : x est inclus dans la coupure de 0 et distincte\nvariable x : REEL\nhyp      h : x.@NGT\nsortie   : EGAL(SEP(x, HORS, SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE)))))), VIDE)\nsortie   : EGAL(SEP(PAIRE(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE))))), SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE)))))), EGALA, x), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='REEL'>Nombres réels ℝ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='NGT'>négatif</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, w \\in x \\mid w \\notin \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, w \\in \\{\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\} \\mid w = x \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT",
+    "SUCC"
+   ]
+  },
+  {
    "id": "NNL",
    "titre": "z complexe non nul : z != (0, 0)",
    "genre": "definition",
@@ -15144,8 +15638,63 @@
    "aretes_def": [
     "g:REEL#NNL>REEL"
    ],
-   "a_valider": [
-    "NNL"
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT",
+    "SUCC"
+   ]
+  },
+  {
+   "id": "NNR",
+   "titre": "x non nul : x != coupure de 0",
+   "genre": "definition",
+   "dans": "REEL",
+   "dans_label": "Nombres réels ℝ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x non nul : x != coupure de 0\nvariable x : REEL\nhyp      h : x.@NNR\nsortie   : EGAL(SEP(PAIRE(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE))))), SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE)))))), EGALA, x), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='REEL'>Nombres réels ℝ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='NNR'>non nul</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, w \\in \\{\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\} \\mid w = x \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -16031,6 +16580,137 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ]
+  },
+  {
+   "id": "PAI",
+   "titre": "n pair : il existe k dans Z avec n = 2k",
+   "genre": "definition",
+   "dans": "ZENT",
+   "dans_label": "Entiers relatifs ℤ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    n pair : il existe k dans Z avec n = 2k\nvariable n : ZENT\nhyp      h : n.@PAI\nsortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), PAIA, n).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(n\\) un élément de <a class='nlien' data-n='ZENT'>Entiers relatifs ℤ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(n\\) est « <a class='plien' data-p='PAI'>pair</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{PAIA}\\left(z, n\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "ZENT#PAI",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:ZENT#PAI>ZENT"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "PAIA",
+   "titre": "n = 2·k au sens de Z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    n = 2·k au sens de Z\nvariable k : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable n : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nhyp      h : k.PAIA(n)\nsortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZMULA, k, SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(SUCC(VIDE)), VIDE)), n), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(k\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(n\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(k\\) est « <a class='plien' data-p='PAIA'>PAIA</a> \\(\\left(n\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, z \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(z, k, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(2, \\varnothing\\right)\\right) \\,\\}, n\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "ZENT#PAI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT",
+    "SUCC"
    ]
   },
   {
@@ -19179,9 +19859,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "PRE"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ]
@@ -19250,9 +19927,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "PREB"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ]
@@ -19312,9 +19986,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "PREM"
    ],
    "definitions_utilisees": [
     "SUCC"
@@ -19427,7 +20098,27 @@
     },
     {
      "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "S06B#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ZENT#PAI",
      "role": "sert à définir"
     }
    ]
@@ -20060,6 +20751,424 @@
    ]
   },
   {
+   "id": "QADD",
+   "titre": "z = x + y au sens de Q (classes de Z x Z*)",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    z = x + y au sens de Q (classes de Z x Z*)\nvariable x : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : z.QADD(x,y)\nsortie   : EGAL(SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QADDA, x, y, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(z\\) est « <a class='plien' data-p='QADD'>QADD</a> \\(\\left(x, y\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, w \\in \\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QADDA}\\left(w, x, y, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "QADDA",
+   "titre": "p dans x, et pour tout q dans y la somme des representants est dans z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    p dans x, et pour tout q dans y la somme des representants est dans z\nvariable x : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))\nhyp      h : p.QADDA(x,y,z)\nsortie   : p.x\nsortie   : EGAL(SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QADDB, p, y, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='QADDA'>QADDA</a> \\(\\left(x, y, z\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(p\\) est « x »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, w \\in \\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QADDB}\\left(w, p, y, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "QADDB",
+   "titre": "q dans y, et pour tout alpha dans a=PROJ1(p) ...",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    q dans y, et pour tout alpha dans a=PROJ1(p) ...\nvariable p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))\nvariable q : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))\nvariable y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : q.QADDB(p,y,z)\nsortie   : q.y\nsortie   : EGAL(SEP(PROJ1(p), QADDD, PROJ2(p), PROJ1(q), PROJ2(q), z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(q\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(q\\) est « <a class='plien' data-p='QADDB'>QADDB</a> \\(\\left(p, y, z\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(q\\) est « y »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, t \\in \\pi_1\\left(p\\right) \\mid \\operatorname{QADDD}\\left(t, \\pi_2\\left(p\\right), \\pi_1\\left(q\\right), \\pi_2\\left(q\\right), z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
+   "id": "QADDD",
+   "titre": "pour tout beta dans b=PROJ2(p) ...",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    pour tout beta dans b=PROJ2(p) ...\nvariable alpha : PRODUIT(OMEGA, OMEGA)\nvariable b : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable c : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable d : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : alpha.QADDD(b,c,d,z)\nsortie   : EGAL(SEP(b, QADDE, alpha, c, d, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(alpha\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(c\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(d\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(alpha\\) est « <a class='plien' data-p='QADDD'>QADDD</a> \\(\\left(b, c, d, z\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in b \\mid \\operatorname{QADDE}\\left(y, alpha, c, d, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "QADDE",
+   "titre": "pour tout gamma dans c=PROJ1(q) ...",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    pour tout gamma dans c=PROJ1(q) ...\nvariable beta : PRODUIT(OMEGA, OMEGA)\nvariable alpha : PRODUIT(OMEGA, OMEGA)\nvariable c : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable d : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : beta.QADDE(alpha,c,d,z)\nsortie   : EGAL(SEP(c, QADDF, alpha, beta, d, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(beta\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(alpha\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(c\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(d\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(beta\\) est « <a class='plien' data-p='QADDE'>QADDE</a> \\(\\left(alpha, c, d, z\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in c \\mid \\operatorname{QADDF}\\left(y, alpha, beta, d, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "QADDF",
+   "titre": "pour tout delta dans d=PROJ2(q) ...",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    pour tout delta dans d=PROJ2(q) ...\nvariable gamma : PRODUIT(OMEGA, OMEGA)\nvariable alpha : PRODUIT(OMEGA, OMEGA)\nvariable beta : PRODUIT(OMEGA, OMEGA)\nvariable d : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : gamma.QADDF(alpha,beta,d,z)\nsortie   : EGAL(SEP(d, QADDG, alpha, beta, gamma, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(gamma\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(alpha\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(beta\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(d\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(gamma\\) est « <a class='plien' data-p='QADDF'>QADDF</a> \\(\\left(alpha, beta, d, z\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in d \\mid \\operatorname{QADDG}\\left(y, alpha, beta, gamma, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "QADDG",
+   "titre": "le couple (a.d + c.b, b.d) au niveau omega est dans z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    le couple (a.d + c.b, b.d) au niveau omega est dans z\nvariable delta : PRODUIT(OMEGA, OMEGA)\nvariable alpha : PRODUIT(OMEGA, OMEGA)\nvariable beta : PRODUIT(OMEGA, OMEGA)\nvariable gamma : PRODUIT(OMEGA, OMEGA)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : delta.QADDG(alpha,beta,gamma,z)\nsortie   : COUPLE(COUPLE(PLUS(PROJ1(COUPLE(PLUS(MULT(PROJ1(alpha),PROJ1(delta)), MULT(PROJ2(alpha),PROJ2(delta))), PLUS(MULT(PROJ1(alpha),PROJ2(delta)), MULT(PROJ2(alpha),PROJ1(delta))))), PROJ1(COUPLE(PLUS(MULT(PROJ1(gamma),PROJ1(beta)), MULT(PROJ2(gamma),PROJ2(beta))), PLUS(MULT(PROJ1(gamma),PROJ2(beta)), MULT(PROJ2(gamma),PROJ1(beta)))))), PLUS(PROJ2(COUPLE(PLUS(MULT(PROJ1(alpha),PROJ1(delta)), MULT(PROJ2(alpha),PROJ2(delta))), PLUS(MULT(PROJ1(alpha),PROJ2(delta)), MULT(PROJ2(alpha),PROJ1(delta))))), PROJ2(COUPLE(PLUS(MULT(PROJ1(gamma),PROJ1(beta)), MULT(PROJ2(gamma),PROJ2(beta))), PLUS(MULT(PROJ1(gamma),PROJ2(beta)), MULT(PROJ2(gamma),PROJ1(beta))))))), COUPLE(PLUS(MULT(PROJ1(beta),PROJ1(delta)), MULT(PROJ2(beta),PROJ2(delta))), PLUS(MULT(PROJ1(beta),PROJ2(delta)), MULT(PROJ2(beta),PROJ1(delta))))).z\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(delta\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(alpha\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(beta\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(gamma\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(delta\\) est « <a class='plien' data-p='QADDG'>QADDG</a> \\(\\left(alpha, beta, gamma, z\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\left(\\left(\\left(\\pi_1\\left(\\left(\\left(\\left(\\pi_1\\left(alpha\\right) \\times \\pi_1\\left(delta\\right)\\right) + \\left(\\pi_2\\left(alpha\\right) \\times \\pi_2\\left(delta\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(alpha\\right) \\times \\pi_2\\left(delta\\right)\\right) + \\left(\\pi_2\\left(alpha\\right) \\times \\pi_1\\left(delta\\right)\\right)\\right)\\right)\\right) + \\pi_1\\left(\\left(\\left(\\left(\\pi_1\\left(gamma\\right) \\times \\pi_1\\left(beta\\right)\\right) + \\left(\\pi_2\\left(gamma\\right) \\times \\pi_2\\left(beta\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(gamma\\right) \\times \\pi_2\\left(beta\\right)\\right) + \\left(\\pi_2\\left(gamma\\right) \\times \\pi_1\\left(beta\\right)\\right)\\right)\\right)\\right)\\right), \\left(\\pi_2\\left(\\left(\\left(\\left(\\pi_1\\left(alpha\\right) \\times \\pi_1\\left(delta\\right)\\right) + \\left(\\pi_2\\left(alpha\\right) \\times \\pi_2\\left(delta\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(alpha\\right) \\times \\pi_2\\left(delta\\right)\\right) + \\left(\\pi_2\\left(alpha\\right) \\times \\pi_1\\left(delta\\right)\\right)\\right)\\right)\\right) + \\pi_2\\left(\\left(\\left(\\left(\\pi_1\\left(gamma\\right) \\times \\pi_1\\left(beta\\right)\\right) + \\left(\\pi_2\\left(gamma\\right) \\times \\pi_2\\left(beta\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(gamma\\right) \\times \\pi_2\\left(beta\\right)\\right) + \\left(\\pi_2\\left(gamma\\right) \\times \\pi_1\\left(beta\\right)\\right)\\right)\\right)\\right)\\right)\\right), \\left(\\left(\\left(\\pi_1\\left(beta\\right) \\times \\pi_1\\left(delta\\right)\\right) + \\left(\\pi_2\\left(beta\\right) \\times \\pi_2\\left(delta\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(beta\\right) \\times \\pi_2\\left(delta\\right)\\right) + \\left(\\pi_2\\left(beta\\right) \\times \\pi_1\\left(delta\\right)\\right)\\right)\\right)\\right)\\) est « z »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "MULT",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
    "id": "QCL",
    "titre": "C est une classe d'équivalence de QEQ : un nombre rationnel",
    "genre": "definition",
@@ -20099,6 +21208,21 @@
      "role": "sert à définir"
     },
     {
+     "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
      "type": "exemple",
      "id": "X10_ENS_N",
      "role": "énonce"
@@ -20123,9 +21247,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "QCL"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -20167,6 +21288,16 @@
      "role": "sert à définir"
     },
     {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
      "type": "exemple",
      "id": "X10_ENS_N",
      "role": "énonce"
@@ -20191,9 +21322,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "QEQ"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -20274,9 +21402,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "QEQ1"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -20341,9 +21466,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "QEQA"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "PRODUIT",
@@ -20401,9 +21523,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "QGE0"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -20477,9 +21596,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "QGE0A"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "INTER",
@@ -20543,9 +21659,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "QLE"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -20622,9 +21735,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "QLEA"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -20704,9 +21814,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "QLEB"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "PRODUIT",
@@ -20776,9 +21883,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "QLEC"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -20855,9 +21959,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "QLED"
-   ],
    "definitions_utilisees": [
     "INTER",
     "PRODUIT",
@@ -20905,6 +22006,16 @@
      "role": "sert à définir"
     },
     {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
      "type": "exemple",
      "id": "X10_ENS_N",
      "role": "énonce"
@@ -20930,11 +22041,426 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "QLT"
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "QMUL",
+   "titre": "z = x.y au sens de Q (classes de Z x Z*)",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    z = x.y au sens de Q (classes de Z x Z*)\nvariable x : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : z.QMUL(x,y)\nsortie   : EGAL(SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QMULA, x, y, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(z\\) est « <a class='plien' data-p='QMUL'>QMUL</a> \\(\\left(x, y\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, w \\in \\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QMULA}\\left(w, x, y, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
    ],
    "definitions_utilisees": [
     "PRODUIT"
+   ]
+  },
+  {
+   "id": "QMULA",
+   "titre": "p dans x, et pour tout q dans y le produit des representants est dans z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    p dans x, et pour tout q dans y le produit des representants est dans z\nvariable x : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))\nhyp      h : p.QMULA(x,y,z)\nsortie   : p.x\nsortie   : EGAL(SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QMULB, p, y, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='QMULA'>QMULA</a> \\(\\left(x, y, z\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(p\\) est « x »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, w \\in \\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QMULB}\\left(w, p, y, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "QMULB",
+   "titre": "q dans y, et pour tout alpha dans a=PROJ1(p) ...",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    q dans y, et pour tout alpha dans a=PROJ1(p) ...\nvariable p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))\nvariable q : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))\nvariable y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : q.QMULB(p,y,z)\nsortie   : q.y\nsortie   : EGAL(SEP(PROJ1(p), QMULC, PROJ2(p), PROJ1(q), PROJ2(q), z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(q\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(q\\) est « <a class='plien' data-p='QMULB'>QMULB</a> \\(\\left(p, y, z\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(q\\) est « y »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, t \\in \\pi_1\\left(p\\right) \\mid \\operatorname{QMULC}\\left(t, \\pi_2\\left(p\\right), \\pi_1\\left(q\\right), \\pi_2\\left(q\\right), z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
+   "id": "QMULC",
+   "titre": "pour tout beta dans b=PROJ2(p) ...",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    pour tout beta dans b=PROJ2(p) ...\nvariable alpha : PRODUIT(OMEGA, OMEGA)\nvariable b : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable c : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable d : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : alpha.QMULC(b,c,d,z)\nsortie   : EGAL(SEP(b, QMULD, alpha, c, d, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(alpha\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(c\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(d\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(alpha\\) est « <a class='plien' data-p='QMULC'>QMULC</a> \\(\\left(b, c, d, z\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in b \\mid \\operatorname{QMULD}\\left(y, alpha, c, d, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "QMULD",
+   "titre": "pour tout gamma dans c=PROJ1(q) ...",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    pour tout gamma dans c=PROJ1(q) ...\nvariable beta : PRODUIT(OMEGA, OMEGA)\nvariable alpha : PRODUIT(OMEGA, OMEGA)\nvariable c : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable d : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : beta.QMULD(alpha,c,d,z)\nsortie   : EGAL(SEP(c, QMULE, alpha, beta, d, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(beta\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(alpha\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(c\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(d\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(beta\\) est « <a class='plien' data-p='QMULD'>QMULD</a> \\(\\left(alpha, c, d, z\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in c \\mid \\operatorname{QMULE}\\left(y, alpha, beta, d, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "QMULE",
+   "titre": "pour tout delta dans d=PROJ2(q) ...",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    pour tout delta dans d=PROJ2(q) ...\nvariable gamma : PRODUIT(OMEGA, OMEGA)\nvariable alpha : PRODUIT(OMEGA, OMEGA)\nvariable beta : PRODUIT(OMEGA, OMEGA)\nvariable d : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : gamma.QMULE(alpha,beta,d,z)\nsortie   : EGAL(SEP(d, QMULF, alpha, beta, gamma, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(gamma\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(alpha\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(beta\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(d\\) un élément de \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(gamma\\) est « <a class='plien' data-p='QMULE'>QMULE</a> \\(\\left(alpha, beta, d, z\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in d \\mid \\operatorname{QMULF}\\left(y, alpha, beta, gamma, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "QMULF",
+   "titre": "le couple (a.c, b.d) au niveau omega est dans z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    le couple (a.c, b.d) au niveau omega est dans z\nvariable delta : PRODUIT(OMEGA, OMEGA)\nvariable alpha : PRODUIT(OMEGA, OMEGA)\nvariable beta : PRODUIT(OMEGA, OMEGA)\nvariable gamma : PRODUIT(OMEGA, OMEGA)\nvariable z : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : delta.QMULF(alpha,beta,gamma,z)\nsortie   : COUPLE(COUPLE(PLUS(MULT(PROJ1(alpha),PROJ1(gamma)), MULT(PROJ2(alpha),PROJ2(gamma))), PLUS(MULT(PROJ1(alpha),PROJ2(gamma)), MULT(PROJ2(alpha),PROJ1(gamma)))), COUPLE(PLUS(MULT(PROJ1(beta),PROJ1(delta)), MULT(PROJ2(beta),PROJ2(delta))), PLUS(MULT(PROJ1(beta),PROJ2(delta)), MULT(PROJ2(beta),PROJ1(delta))))).z\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(delta\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(alpha\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(beta\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(gamma\\) un élément de \\(\\omega \\times \\omega\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(delta\\) est « <a class='plien' data-p='QMULF'>QMULF</a> \\(\\left(alpha, beta, gamma, z\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\left(\\left(\\left(\\left(\\pi_1\\left(alpha\\right) \\times \\pi_1\\left(gamma\\right)\\right) + \\left(\\pi_2\\left(alpha\\right) \\times \\pi_2\\left(gamma\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(alpha\\right) \\times \\pi_2\\left(gamma\\right)\\right) + \\left(\\pi_2\\left(alpha\\right) \\times \\pi_1\\left(gamma\\right)\\right)\\right)\\right), \\left(\\left(\\left(\\pi_1\\left(beta\\right) \\times \\pi_1\\left(delta\\right)\\right) + \\left(\\pi_2\\left(beta\\right) \\times \\pi_2\\left(delta\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(beta\\right) \\times \\pi_2\\left(delta\\right)\\right) + \\left(\\pi_2\\left(beta\\right) \\times \\pi_1\\left(delta\\right)\\right)\\right)\\right)\\right)\\) est « z »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "NAT_PLUS",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X1_Nplus",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "MULT",
+    "PROJ1",
+    "PROJ2"
    ]
   },
   {
@@ -20989,11 +22515,396 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "QNZ"
-   ],
    "definitions_utilisees": [
     "COUPLE",
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "RADD",
+   "titre": "z = x + y au sens de R (coupures de Q)",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    z = x + y au sens de R (coupures de Q)\nvariable x : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nvariable y : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nvariable z : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nhyp      h : z.RADD(x,y)\nsortie   : EGAL(SEP(x, RADDA, y, z), VIDE)\nsortie   : SEP(z, RADDD, x, y).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de \\(\\{\\, u \\in \\mathcal{P}\\left(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(u\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, u \\in \\mathcal{P}\\left(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(u\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, u \\in \\mathcal{P}\\left(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(u\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(z\\) est « <a class='plien' data-p='RADD'>RADD</a> \\(\\left(x, y\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, t \\in x \\mid \\operatorname{RADDA}\\left(t, y, z\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, t \\in z \\mid \\operatorname{RADDD}\\left(t, x, y\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "RADDA",
+   "titre": "pour tout p dans x, RADDB(p) : tout q de y a p+q hors de z si p+q hors de z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    pour tout p dans x, RADDB(p) : tout q de y a p+q hors de z si p+q hors de z\nvariable p : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable y : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nvariable z : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nhyp      h : p.RADDA(y,z)\nsortie   : EGAL(SEP(y, RADDB, p, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, u \\in \\mathcal{P}\\left(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(u\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, u \\in \\mathcal{P}\\left(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(w\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(u\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='RADDA'>RADDA</a> \\(\\left(y, z\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, t \\in y \\mid \\operatorname{RADDB}\\left(t, p, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "RADDB",
+   "titre": "pour tout q dans y, tout r = p+q doit etre dans z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    pour tout q dans y, tout r = p+q doit etre dans z\nvariable q : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable p : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable z : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nhyp      h : q.RADDB(p,z)\nsortie   : EGAL(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), RADDC, p, q, z), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(q\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(q\\) est « <a class='plien' data-p='RADDB'>RADDB</a> \\(\\left(p, z\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\} \\mid \\operatorname{RADDC}\\left(w, p, q, z\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "RADDC",
+   "titre": "r = p + q et r hors de z",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    r = p + q et r hors de z\nvariable r : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable p : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable q : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable z : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nhyp      h : r.RADDC(p,q,z)\nsortie   : EGAL(SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QADDA, p, q, r), VIDE)\nsortie   : EGAL(SEP(z, EGALA, r), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(r\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(q\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(r\\) est « <a class='plien' data-p='RADDC'>RADDC</a> \\(\\left(p, q, z\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, t \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QADDA}\\left(t, p, q, r\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in z \\mid y = r \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "RADDD",
+   "titre": "r dans z : il existe p dans x et q dans y avec r = p + q",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    r dans z : il existe p dans x et q dans y avec r = p + q\nvariable r : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable x : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nvariable y : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nhyp      h : r.RADDD(x,y)\nsortie   : SEP(x, RADDE, r, y).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(r\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\} \\times \\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(x\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\} \\times \\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\} \\times \\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(r\\) est « <a class='plien' data-p='RADDD'>RADDD</a> \\(\\left(x, y\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, z \\in x \\mid \\operatorname{RADDE}\\left(z, r, y\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "RADDE",
+   "titre": "il existe q dans y avec r = p + q",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    il existe q dans y avec r = p + q\nvariable p : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable r : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable y : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)\nhyp      h : p.RADDE(r,y)\nsortie   : SEP(y, RADDF, p, r).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\} \\times \\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(r\\) un élément de \\(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\} \\times \\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(y\\) un élément de \\(\\{\\, w \\in \\mathcal{P}\\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\} \\times \\{\\, z \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(t\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(w\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='RADDE'>RADDE</a> \\(\\left(r, y\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, z \\in y \\mid \\operatorname{RADDF}\\left(z, p, r\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "RADDF",
+   "titre": "r = p + q au sens de Q",
+   "genre": "definition",
+   "dans": null,
+   "dans_label": null,
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    r = p + q au sens de Q\nvariable q : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable p : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable r : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nhyp      h : q.RADDF(p,r)\nsortie   : EGAL(SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QADDA, p, q, r), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(q\\) un élément de \\(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(p\\) un élément de \\(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(r\\) un élément de \\(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(q\\) est « <a class='plien' data-p='RADDF'>RADDF</a> \\(\\left(p, r\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QADDA}\\left(z, p, q, r\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
     "PRODUIT"
    ]
   },
@@ -21054,6 +22965,125 @@
    ]
   },
   {
+   "id": "RAT",
+   "titre": "x rationnel : x est la coupure d'un rationnel C",
+   "genre": "definition",
+   "dans": "REEL",
+   "dans_label": "Nombres réels ℝ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x rationnel : x est la coupure d'un rationnel C\nvariable x : REEL\nhyp      h : x.@RAT\nsortie   : SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), RATA, x).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='REEL'>Nombres réels ℝ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='RAT'>rationnel</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{RATA}\\left(t, x\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:REEL#RAT>REEL"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "RATA",
+   "titre": "x est la coupure du rationnel C",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x est la coupure du rationnel C\nvariable C : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)\nvariable x : ZRM1\nhyp      h : C.RATA(x)\nsortie   : EGAL(x, SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, C))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(C\\) un élément de \\(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(C\\) est « <a class='plien' data-p='RATA'>RATA</a> \\(\\left(x\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(x = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, C\\right) \\,\\}\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "RCA",
    "titre": "y rationnel hors de C avec un x de C au-dessus de y (C non fermee vers le bas)",
    "genre": "definition",
@@ -21097,9 +23127,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "RCA"
    ]
   },
   {
@@ -21158,9 +23185,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "RCB"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -21209,9 +23233,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "RCG"
    ]
   },
   {
@@ -21281,9 +23302,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "RCG1"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -21455,9 +23473,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "RCUT"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -31084,9 +33099,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "RLT"
    ]
   },
   {
@@ -31129,9 +33141,142 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ]
+  },
+  {
+   "id": "RPOS",
+   "titre": "x >= 0 : la coupure de 0 est incluse dans x",
+   "genre": "definition",
+   "dans": "REEL",
+   "dans_label": "Nombres réels ℝ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x >= 0 : la coupure de 0 est incluse dans x\nvariable x : REEL\nhyp      h : x.@RPOS\nsortie   : EGAL(SEP(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE))))), HORS, x), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='REEL'>Nombres réels ℝ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='RPOS'>positif</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\mid w \\notin x \\,\\} = \\varnothing\\)."
+    }
    ],
-   "a_valider": [
-    "RORD"
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:REEL#RPOS>REEL"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT",
+    "SUCC"
+   ]
+  },
+  {
+   "id": "RPSP",
+   "titre": "x > 0 : la coupure de 0 est incluse dans x et distincte de x",
+   "genre": "definition",
+   "dans": "REEL",
+   "dans_label": "Nombres réels ℝ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x > 0 : la coupure de 0 est incluse dans x et distincte de x\nvariable x : REEL\nhyp      h : x.@RPSP\nsortie   : EGAL(SEP(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE))))), HORS, x), VIDE)\nsortie   : EGAL(SEP(PAIRE(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE))))), SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL), QLT, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(SUCC(VIDE), VIDE)))))), EGALA, x), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='REEL'>Nombres réels ℝ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='RPSP'>strictement positif</a> »."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\mid w \\notin x \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, w \\in \\{\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\} \\mid w = x \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:REEL#RPSP>REEL"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT",
+    "SUCC"
    ]
   },
   {
@@ -32129,9 +34274,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SGM"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ]
@@ -32861,9 +35003,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SPR"
    ]
   },
   {
@@ -32925,9 +35064,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SPRA"
    ]
   },
   {
@@ -32993,9 +35129,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SPRB"
    ],
    "definitions_utilisees": [
     "MULT"
@@ -33093,9 +35226,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SSC"
    ]
   },
   {
@@ -33157,9 +35287,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SSCA"
    ],
    "definitions_utilisees": [
     "MULT"
@@ -33389,6 +35516,16 @@
     {
      "type": "noeud",
      "id": "REEL#NNL",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
      "role": "sert à définir"
     }
    ]
@@ -33773,6 +35910,48 @@
    "axiomes": [
     "ZF_PAIRE",
     "ZF_REUNION_D"
+   ]
+  },
+  {
+   "id": "SUP",
+   "titre": "x >= k : la coupure de k est incluse dans x",
+   "genre": "definition",
+   "dans": "REEL",
+   "dans_label": "Nombres réels ℝ",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x >= k : la coupure de k est incluse dans x\nvariable x : REEL\nvariable k : REEL\nhyp      h : x.@SUP(k)\nsortie   : EGAL(SEP(k, HORS, x), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='REEL'>Nombres réels ℝ</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(k\\) un élément de <a class='nlien' data-n='REEL'>Nombres réels ℝ</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='SUP'>supérieur ou égal à</a> \\(\\left(k\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, y \\in k \\mid y \\notin x \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
    ]
   },
   {
@@ -34262,9 +36441,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "TRI"
    ]
   },
   {
@@ -34321,9 +36497,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "TRIA"
    ],
    "definitions_utilisees": [
     "MULT",
@@ -35369,9 +37542,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "ZADD"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -35444,9 +37614,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "ZADDA"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -35504,9 +37671,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "ZADDB"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "INTER",
@@ -35554,6 +37718,26 @@
      "role": "sert à définir"
     },
     {
+     "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ZENT#PAI",
+     "role": "sert à définir"
+    },
+    {
      "type": "exemple",
      "id": "X10_ENS_N",
      "role": "énonce"
@@ -35578,9 +37762,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZCL"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -35622,6 +37803,16 @@
      "role": "sert à définir"
     },
     {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
      "type": "exemple",
      "id": "NAT_PLUS",
      "role": "énonce"
@@ -35631,9 +37822,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZEQ"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -35686,9 +37874,6 @@
      "id": "NATL",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZEQA"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -35767,7 +37952,27 @@
     },
     {
      "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "TOPO#FIN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ZENT#PAI",
      "role": "sert à définir"
     },
     {
@@ -35956,6 +38161,11 @@
     },
     {
      "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "VARTOP#CPT+DIM:3+NVD+SCN",
      "role": "sert à définir"
     }
@@ -36052,6 +38262,26 @@
     {
      "type": "noeud",
      "id": "REEL#NNL",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ZENT#PAI",
      "role": "sert à définir"
     }
    ]
@@ -36511,6 +38741,21 @@
     },
     {
      "type": "noeud",
+     "id": "REEL#RAT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPOS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "S00A#CST",
      "role": "sert à définir"
     },
@@ -36542,6 +38787,11 @@
     {
      "type": "noeud",
      "id": "VARTOP#CPT+DIM:3+NVD+SCN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ZENT#PAI",
      "role": "sert à définir"
     },
     {
@@ -36634,9 +38884,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZGE0"
    ]
   },
   {
@@ -36694,9 +38941,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZLE"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -36766,9 +39010,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "ZLE1"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -36832,9 +39073,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZMUL"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -36908,9 +39146,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "ZMULA"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -36967,9 +39202,6 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZMULB"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -37063,9 +39295,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ZPOS"
    ],
    "definitions_utilisees": [
     "PROJ2"

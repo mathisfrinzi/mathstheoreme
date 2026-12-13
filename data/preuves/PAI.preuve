@@ -1,0 +1,4 @@
+titre    n pair : il existe k dans Z avec n = 2k
+variable n : ZENT
+hyp      h : n.@PAI
+sortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), PAIA, n).NA(VIDE)
