@@ -1,0 +1,17 @@
+titre    Contraposée de l'inclusion : si A ⊆ B et x ∉ B, alors x ∉ A
+variable A : ZRM1
+variable B : ZRM1
+variable x : ZRM1
+hyp      h1 : A.INCL(B)
+hyp      h2 : x.HORS(B)
+sous-hyp-condition 2 : x.REUNION(A, SEP(PAIRE(x,x), HORS, A))    par TIERS_EXCLU_APPART
+sous-hyp  ha : x.A
+etape 3 : x.B    par INCL_APPART [h1]
+etape 4 : x.VIDE    par HORS_CONTR [3, h2]
+etape 5 : x.SEP(PAIRE(x,x), HORS, A)    par ZF_VIDE_MIN [4]
+etape 6 : x.HORS(A)    par SEP [5]
+sous-sortie 10 : x.HORS(A)    par 6
+sous-hyp  hb : x.SEP(PAIRE(x,x), HORS, A)
+etape 7 : x.HORS(A)    par SEP [hb]
+sous-sortie 10 : x.HORS(A)    par 7
+sortie   : x.HORS(A)    par 10

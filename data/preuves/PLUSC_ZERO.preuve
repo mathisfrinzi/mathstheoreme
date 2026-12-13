@@ -3,6 +3,7 @@ variable a : ZRM1
 variable y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)
 variable m0 : SEP(OMEGA, ESTM, VIDE, a)
 variable zU : UNION(SEP(OMEGA, ESTM, VIDE, a))
+variable wA : a
 hyp      ha : a.OMEGA
 etape 1 : VIDE.OMEGA    par ZF_INFINI
 etape 2 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F
@@ -17,10 +18,11 @@ etape 10 : EGAL(INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), SEP(UNIO
 etape 11 : COUPLE(VIDE,a).INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SUBST [10, 9]
 etape 12 : COUPLE(VIDE,a).REC_F(a)    par SUBST [2, 11]
 etape 13 : a.ESTM(VIDE,a)    par ESTM [12]
-etape 14 : a.SEP(OMEGA, ESTM, VIDE, a)    par SEP [1, 13]
+etape 14 : a.SEP(OMEGA, ESTM, VIDE, a)    par SEP [ha, 13]
 etape 15 : m0.SEP(OMEGA, ESTM, VIDE, a)    par TYPE
-etape 16 : a.UNION(SEP(OMEGA, ESTM, VIDE, a))    par ZF_UNION_INTRO [14, 15]
-etape 17 : a.INCL(UNION(SEP(OMEGA, ESTM, VIDE, a)))    par INCL [16]
+etape 16 : wA.a    par TYPE
+etape 70 : wA.UNION(SEP(OMEGA, ESTM, VIDE, a))    par ZF_UNION_INTRO [16, 14]
+etape 17 : a.INCL(UNION(SEP(OMEGA, ESTM, VIDE, a)))    par INCL [70]
 etape 18 : m0.ESTM(VIDE,a)    par SEP [15]
 etape 19 : COUPLE(VIDE,m0).REC_F(a)    par ESTM [18]
 etape 20 : EGAL(m0, a)    par REC_F_FONCTION [ha, 1, 19, 12]

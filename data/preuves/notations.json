@@ -64,6 +64,9 @@
   },
   "PROJ2": {
    "latex": "\\pi_2\\left(#1\\right)"
+  },
+  "INTER": {
+   "latex": "\\bigcap #1"
   }
  },
  "notions": {
@@ -81,6 +84,27 @@
   },
   "ORDRE": {
    "latex": "#0 \\le #1"
+  },
+  "HORS": {
+   "latex": "#0 \\notin #1"
+  },
+  "NA": {
+   "latex": "#0 \\neq #1"
+  },
+  "EGALA": {
+   "latex": "#0 = #1"
+  },
+  "INX": {
+   "latex": "#0 \\in #1"
+  },
+  "ADE": {
+   "latex": "#1 \\in #0"
+  },
+  "EGALC": {
+   "latex": "#0 = \\left(\\varnothing, #1\\right)"
+  },
+  "EGALCS": {
+   "latex": "#0 = \\left(S\\left(#1\\right), S\\left(#2\\right)\\right)"
   }
  }
 }

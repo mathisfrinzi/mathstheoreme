@@ -1,0 +1,26 @@
+titre    0 . a = 0 pour a dans omega
+variable a : ZRM1
+variable k : SEP(OMEGA, PMZG)
+hyp      ha : a.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : EGAL(MULT(VIDE,VIDE), VIDE)    par MULT_ZERO [1]
+etape 3 : VIDE.PMZG    par PMZG [2]
+etape 4 : VIDE.SEP(OMEGA, PMZG)    par SEP [1, 3]
+etape 5 : k.SEP(OMEGA, PMZG)    par TYPE
+etape 6 : k.OMEGA    par SEP [5]
+etape 7 : k.PMZG    par SEP [5]
+etape 8 : EGAL(MULT(VIDE,k), VIDE)    par PMZG [7]
+etape 9 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [6]
+etape 10 : EGAL(MULT(VIDE,SUCC(k)), PLUSC(MULT(VIDE,k), VIDE))    par MULT_SUCC [1, 6]
+etape 11 : EGAL(PLUSC(MULT(VIDE,k), VIDE), PLUSC(VIDE, VIDE))    par SUBST [8, 10]
+etape 12 : EGAL(PLUSC(VIDE,VIDE), VIDE)    par PLUSC_ZERO [1]
+etape 13 : EGAL(PLUSC(MULT(VIDE,k), VIDE), VIDE)    par EG_TRANS [11, 12]
+etape 14 : EGAL(MULT(VIDE,SUCC(k)), VIDE)    par EG_TRANS [10, 13]
+etape 15 : SUCC(k).PMZG    par PMZG [14]
+etape 16 : SUCC(k).SEP(OMEGA, PMZG)    par SEP [9, 15]
+etape 17 : SEP(OMEGA, PMZG).STABLE    par STABLE [16]
+etape 18 : OMEGA.INCL(SEP(OMEGA, PMZG))    par ZF_INFINI_REC [4, 17]
+etape 19 : a.SEP(OMEGA, PMZG)    par INCL [18]
+etape 20 : a.PMZG    par SEP [19]
+etape 90 : EGAL(MULT(VIDE,a), VIDE)    par PMZG [20]
+sortie   : EGAL(MULT(VIDE,a), VIDE)    par 90

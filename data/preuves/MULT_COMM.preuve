@@ -1,0 +1,34 @@
+titre    a . n = n . a pour a, n dans omega
+variable a : ZRM1
+variable n : ZRM1
+variable k2 : SEP(OMEGA, PMUC, a)
+hyp      ha : a.OMEGA
+hyp      hn : n.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : EGAL(MULT(a,VIDE), VIDE)    par MULT_ZERO [ha]
+etape 3 : EGAL(MULT(VIDE,a), VIDE)    par MULT_ZERO_G [ha]
+etape 4 : EGAL(VIDE, MULT(VIDE,a))    par EG_SYM [3]
+etape 5 : EGAL(MULT(a,VIDE), MULT(VIDE,a))    par EG_TRANS [2, 4]
+etape 6 : VIDE.PMUC(a)    par PMUC [5]
+etape 7 : VIDE.SEP(OMEGA, PMUC, a)    par SEP [1, 6]
+etape 8 : k2.SEP(OMEGA, PMUC, a)    par TYPE
+etape 9 : k2.OMEGA    par SEP [8]
+etape 10 : k2.PMUC(a)    par SEP [8]
+etape 11 : EGAL(MULT(a,k2), MULT(k2,a))    par PMUC [10]
+etape 12 : SUCC(k2).OMEGA    par ZF_INFINI_SUCC [9]
+etape 13 : EGAL(MULT(a,SUCC(k2)), PLUSC(MULT(a,k2), a))    par MULT_SUCC [ha, 9]
+etape 14 : EGAL(MULT(SUCC(k2),a), PLUSC(MULT(k2,a), a))    par MULT_SUCC_G [9, ha]
+etape 15 : MULT(a,k2).OMEGA    par MULT_DANS [ha, 9]
+etape 16 : EGAL(PLUSC(MULT(a,k2), a), PLUSC(MULT(a,k2), a))    par LOG_REFL
+etape 17 : EGAL(PLUSC(MULT(a,k2), a), PLUSC(MULT(k2,a), a))    par SUBST [11, 16]
+etape 18 : EGAL(PLUSC(MULT(k2,a), a), MULT(SUCC(k2),a))    par EG_SYM [14]
+etape 19 : EGAL(PLUSC(MULT(a,k2), a), MULT(SUCC(k2),a))    par EG_TRANS [17, 18]
+etape 20 : EGAL(MULT(a,SUCC(k2)), MULT(SUCC(k2),a))    par EG_TRANS [13, 19]
+etape 21 : SUCC(k2).PMUC(a)    par PMUC [20]
+etape 22 : SUCC(k2).SEP(OMEGA, PMUC, a)    par SEP [12, 21]
+etape 23 : SEP(OMEGA, PMUC, a).STABLE    par STABLE [22]
+etape 24 : OMEGA.INCL(SEP(OMEGA, PMUC, a))    par ZF_INFINI_REC [7, 23]
+etape 25 : n.SEP(OMEGA, PMUC, a)    par INCL [24]
+etape 26 : n.PMUC(a)    par SEP [25]
+etape 90 : EGAL(MULT(a,n), MULT(n,a))    par PMUC [26]
+sortie   : EGAL(MULT(a,n), MULT(n,a))    par 90

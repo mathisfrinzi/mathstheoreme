@@ -1,0 +1,11 @@
+titre    Contradiction : x ∈ A et x ∉ A donnent x ∈ ∅ (d'où tout, par EXPLOSION)
+variable x : ZRM1
+variable A : ZRM1
+hyp      h1 : x.A
+hyp      h2 : x.HORS(A)
+etape 1 : EGAL(SEP(A, EGALA, x), VIDE)    par HORS [h2]
+etape 2 : EGAL(x, x)                      par LOG_REFL
+etape 3 : x.EGALA(x)                      par EGALA [2]
+etape 4 : x.SEP(A, EGALA, x)              par SEP [h1, 3]
+etape 5 : x.VIDE                          par SUBST [1, 4]
+sortie   : x.VIDE                         par 5

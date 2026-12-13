@@ -1,0 +1,6 @@
+titre    PDIST(a,b,n) : a . (b + n) = a . b + a . n
+variable a : ZRM1
+variable b : ZRM1
+variable n : ZRM1
+hyp      h : n.PDIST(a,b)
+sortie   : EGAL(MULT(a,PLUSC(b,n)), PLUSC(MULT(a,b),MULT(a,n)))

@@ -64,14 +64,20 @@
     return s || "&nbsp;";
   }
   // Genre d'un fichier : théorème (démontré), définition (pose une notion ou un symbole), axiome (admis).
-  var GENRE_LAB = { theoreme: "théorème", definition: "définition", axiome: "axiome" };
-  var GENRE_LONG = { theoreme: "théorème", definition: "définition (pose une notion, ne démontre rien)", axiome: "axiome (admis, non démontré)" };
-  var GENRE_CLS = { theoreme: "", definition: "def", axiome: "auto" };
+  var GENRE_LAB = { theoreme: "théorème", definition: "définition", axiome: "axiome", proposition: "hypothèse" };
+  var GENRE_LONG = { theoreme: "théorème", definition: "définition (pose une notion, ne démontre rien)", axiome: "axiome (admis, non démontré)",
+    proposition: "proposition supposée (non démontrée : un théorème la pose en hyp-prop, pour ses propres objets)" };
+  var GENRE_CLS = { theoreme: "", definition: "def", axiome: "auto", proposition: "auto" };
   var ROLE_LAB = { "définit": "Définit le nœud", "sert à définir": "Sert à définir le nœud", "contient": "Ses valeurs sont dans", "énonce": "Énonce une propriété de", "déclare": "Déclare" };
   function genreDe(p) { return GENRE_LAB[p.genre] ? p.genre : "theoreme"; }
   function etatBadge(p, court) {
     if (!p.verifiee) { return "<span class='badge ko'>" + (court ? "erreur" : "rejeté par verifier_preuve.py") + "</span>"; }
+    if (genreDe(p) === "theoreme" && (p.hyp_props || []).length) {
+      return "<span class='badge ok'>" + (court ? "démontré sous hypothèse ✓" : "démonstration vérifiée, sous les hypothèses " +
+        p.hyp_props.map(function (q) { return q.nom + " (" + q.proposition + ")"; }).join(", ") + " ✓") + "</span>";
+    }
     if (genreDe(p) === "theoreme") { return "<span class='badge ok'>" + (court ? "démontré ✓" : "démonstration vérifiée par verifier_preuve.py ✓") + "</span>"; }
+    if (genreDe(p) === "proposition") { return "<span class='badge'>" + (court ? "supposée" : "bien formée, supposée (non démontrée)") + "</span>"; }
     return "<span class='badge'>" + (court ? "bien formé" : "bien formé (vérifié par verifier_preuve.py), à relire") + "</span>";
   }
   function labelArete(e) {

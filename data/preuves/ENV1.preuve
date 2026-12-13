@@ -1,0 +1,4 @@
+titre    Ensembles non vides : E ≠ ∅ (aucun élément de {∅} n'est égal à E)
+variable E : ZRM1
+hyp      h : E.@ENV1
+sortie   : EGAL(SEP(PAIRE(VIDE,VIDE), EGALA, E), VIDE)

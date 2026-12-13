@@ -110,7 +110,7 @@ etape 80 : RZ(a).INCL(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))))    par INCL_TRANS 
 etape 81 : RZ(a).PARTIES(PRODUIT(OMEGA,OMEGA))    par ZF_PARTIES_INTRO [74]
 etape 82 : RZ(a).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par SEP [81, 71]
 etape 83 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F
-etape 84 : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)).INCL(RZ(a))    par INTER_INCL [82]
+etape 84 : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)).INCL(RZ(a))    par INTER_INCL
 etape 85 : REC_F(a).INCL(RZ(a))    par SUBST [83, 84]
 etape 86 : m0.SEP(OMEGA, ESTM, VIDE, a)    par TYPE
 etape 87 : m0.ESTM(VIDE,a)    par SEP [86]
@@ -174,23 +174,23 @@ etape 144 : COUPLE(VIDE,a).INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)
 etape 145 : COUPLE(VIDE,a).REC_F(a)    par SUBST [135, 144]
 etape 146 : a.ESTM(VIDE,a)    par ESTM [145]
 etape 147 : a.SEP(OMEGA, ESTM, VIDE, a)    par SEP [ha, 146]
-etape 148 : a.UNION(SEP(OMEGA, ESTM, VIDE, a))    par ZF_UNION_INTRO [147, 86]
-etape 149 : a.INCL(UNION(SEP(OMEGA, ESTM, VIDE, a)))    par INCL [148]
-etape 150 : a.INCL(a)    par INCL_REFL
-etape 151 : m0.INCL(a)    par SUBST [134, 150]
+etape 148 : wA.a    par TYPE
+etape 149 : wA.UNION(SEP(OMEGA, ESTM, VIDE, a))    par ZF_UNION_INTRO [148, 147]
+etape 150 : a.INCL(UNION(SEP(OMEGA, ESTM, VIDE, a)))    par INCL [149]
+etape 151 : m0.INCL(a)    par EGAL_INCL [134]
 etape 152 : SEP(OMEGA, ESTM, VIDE, a).MAJORE(a)    par MAJORE [151]
 etape 153 : zU.UNION(SEP(OMEGA, ESTM, VIDE, a))    par TYPE
 etape 154 : zU.a    par ZF_UNION_MIN [153, 152]
 etape 155 : UNION(SEP(OMEGA, ESTM, VIDE, a)).INCL(a)    par INCL [154]
-etape 156 : EGAL(UNION(SEP(OMEGA, ESTM, VIDE, a)), a)    par ZF_EXT [155, 149]
+etape 156 : EGAL(UNION(SEP(OMEGA, ESTM, VIDE, a)), a)    par ZF_EXT [155, 150]
 etape 157 : m0.EGALA(a)    par EGALA [134]
 etape 158 : a.PAIRE(a,a)    par ZF_PAIRE
 etape 159 : m0.PAIRE(a,a)    par SUBST [134, 158]
 etape 160 : m0.SEP(PAIRE(a,a), EGALA, a)    par SEP [159, 157]
-etape 161 : EGAL(PAIRE(UNION(SEP(OMEGA, ESTM, VIDE, a)),UNION(SEP(OMEGA, ESTM, VIDE, a))), PAIRE(a,a))    par EG_PAIRE [156]
-etape 162 : m0.SEP(PAIRE(UNION(SEP(OMEGA, ESTM, VIDE, a)),UNION(SEP(OMEGA, ESTM, VIDE, a))), EGALA, UNION(SEP(OMEGA, ESTM, VIDE, a)))    par SUBST [161, 160]
-etape 163 : m0.PAIRE(UNION(SEP(OMEGA, ESTM, VIDE, a)),UNION(SEP(OMEGA, ESTM, VIDE, a)))    par SEP [162]
-etape 164 : SEP(OMEGA, ESTM, VIDE, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTM, VIDE, a)),UNION(SEP(OMEGA, ESTM, VIDE, a))))    par INCL [163]
+etape 161 : EGAL(a, UNION(SEP(OMEGA, ESTM, VIDE, a)))    par EG_SYM [156]
+etape 162 : m0.PAIRE(UNION(SEP(OMEGA, ESTM, VIDE, a)),UNION(SEP(OMEGA, ESTM, VIDE, a)))    par SUBST [161, 159]
+etape 163 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 164 : SEP(OMEGA, ESTM, VIDE, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTM, VIDE, a)),UNION(SEP(OMEGA, ESTM, VIDE, a))))    par INCL [162]
 etape 165 : EGAL(VIDE, VIDE)    par LOG_REFL
 etape 166 : EGAL(COUPLE(VIDE,UNION(SEP(OMEGA, ESTM, VIDE, a))), COUPLE(VIDE,a))    par EG_COUPLE [165, 156]
 etape 167 : COUPLE(VIDE,UNION(SEP(OMEGA, ESTM, VIDE, a))).REC_F(a)    par SUBST [166, 145]
@@ -218,7 +218,7 @@ etape 188 : COUPLE(SUCC(PROJ1(p2)), SUCC(PROJ2(p2))).SEP(UNION(SEP(PARTIES(PRODU
 etape 189 : COUPLE(SUCC(PROJ1(p2)), SUCC(PROJ2(p2))).INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SUBST [177, 188]
 etape 190 : COUPLE(SUCC(PROJ1(p2)), SUCC(PROJ2(p2))).REC_F(a)    par SUBST [175, 189]
 etape 191 : REC_F(a).REC_CLOS(a)    par REC_CLOS [145, 190]
-etape 192 : COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))).REC_F(a)    par REC_CLOS [191]
+etape 192 : COUPLE(SUCC(PROJ1(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))))), SUCC(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))))).REC_F(a)    par REC_CLOS [191]
 etape 193 : z4.SEP(PAIRE(SUCC(VIDE),SUCC(VIDE)), EGALA, VIDE)    par TYPE
 etape 194 : z4.PAIRE(SUCC(VIDE),SUCC(VIDE))    par SEP [193]
 etape 195 : z4.EGALA(VIDE)    par SEP [193]
@@ -258,7 +258,7 @@ etape 228 : SEP(PAIRE(SUCC(VIDE),SUCC(VIDE)), EGALA, VIDE).INCL(VIDE)    par INC
 etape 229 : VIDE.INCL(SEP(PAIRE(SUCC(VIDE),SUCC(VIDE)), EGALA, VIDE))    par INCL_VIDE
 etape 230 : EGAL(SEP(PAIRE(SUCC(VIDE),SUCC(VIDE)), EGALA, VIDE), VIDE)    par ZF_EXT [228, 229]
 etape 231 : VIDE.NASELF    par NASELF [230]
-etape 232 : VIDE.SEP(OMEGA, NASELF)    par SEP [93, 231]
+etape 232 : VIDE.SEP(OMEGA, NASELF)    par SEP [1, 231]
 etape 233 : k2.SEP(OMEGA, NASELF)    par TYPE
 etape 234 : k2.OMEGA    par SEP [233]
 etape 235 : k2.NASELF    par SEP [233]
@@ -278,24 +278,24 @@ etape 248 : EGAL(z5, SUCC(SUCC(k2)))    par EGALA [247]
 etape 249 : EGAL(SUCC(SUCC(k2)), z5)    par EG_SYM [248]
 etape 250 : EGAL(SUCC(SUCC(k2)), SUCC(k2))    par EG_TRANS [249, 241]
 etape 251 : SUCC(k2).OMEGA    par ZF_INFINI_SUCC [234]
-etape 252 : SUCC(k2).INCL(k2)    par SUCC_INJ_H [251, 234, 250]
-etape 253 : EGAL(SUCC(k2), SUCC(SUCC(k2)))    par EG_SYM [250]
-etape 254 : k2.INCL(SUCC(k2))    par SUCC_INJ_H [234, 251, 253]
-etape 255 : EGAL(SUCC(k2), k2)    par INCL_ANTISYM [252, 254]
+etape 252 : EGAL(SUCC(k2), SUCC(SUCC(k2)))    par EG_SYM [250]
+etape 253 : k2.INCL(SUCC(k2))    par SUCC_INJ_H [234, 251, 252]
+etape 254 : SUCC(k2).INCL(k2)    par SUCC_INJ_H [251, 234, 250]
+etape 255 : EGAL(k2, SUCC(k2))    par INCL_ANTISYM [253, 254]
 etape 256 : k2.VIDE    par NA_CONTR [237, 255]
-etape 257 : SEP(PAIRE(SUCC(SUCC(k2)),SUCC(SUCC(k2))), EGALA, SUCC(k2)).INCL(VIDE)    par INCL [256]
-etape 258 : VIDE.INCL(SEP(PAIRE(SUCC(SUCC(k2)),SUCC(SUCC(k2))), EGALA, SUCC(k2)))    par INCL_VIDE
-etape 259 : EGAL(SEP(PAIRE(SUCC(SUCC(k2)),SUCC(SUCC(k2))), EGALA, SUCC(k2)), VIDE)    par ZF_EXT [257, 258]
-etape 260 : SUCC(k2).NA(SUCC(SUCC(k2)))    par NA [259]
-etape 261 : SUCC(k2).NASELF    par NASELF [260]
-etape 262 : SUCC(k2).OMEGA    par ZF_INFINI_SUCC [234]
-etape 263 : SUCC(k2).SEP(OMEGA, NASELF)    par SEP [262, 261]
-etape 264 : SEP(OMEGA, NASELF).STABLE    par STABLE [263]
-etape 265 : OMEGA.INCL(SEP(OMEGA, NASELF))    par ZF_INFINI_REC [232, 264]
-etape 266 : k.SEP(OMEGA, NASELF)    par INCL [265]
-etape 267 : k.NASELF    par SEP [266]
-etape 268 : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, k), VIDE)    par NASELF [267]
-etape 269 : k.NA(SUCC(k))    par NA [268]
+etape 257 : SUCC(k2).VIDE    par SUBST [255, 256]
+etape 258 : z5.VIDE    par SUBST [241, 257]
+etape 259 : SEP(PAIRE(SUCC(SUCC(k2)),SUCC(SUCC(k2))), EGALA, SUCC(k2)).INCL(VIDE)    par INCL [258]
+etape 260 : VIDE.INCL(SEP(PAIRE(SUCC(SUCC(k2)),SUCC(SUCC(k2))), EGALA, SUCC(k2)))    par INCL_VIDE
+etape 261 : EGAL(SEP(PAIRE(SUCC(SUCC(k2)),SUCC(SUCC(k2))), EGALA, SUCC(k2)), VIDE)    par ZF_EXT [259, 260]
+etape 262 : SUCC(k2).NA(SUCC(SUCC(k2)))    par NA [261]
+etape 263 : SUCC(k2).NASELF    par NASELF [261]
+etape 264 : SUCC(k2).SEP(OMEGA, NASELF)    par SEP [251, 263]
+etape 265 : SEP(OMEGA, NASELF).STABLE    par STABLE [264]
+etape 266 : OMEGA.INCL(SEP(OMEGA, NASELF))    par ZF_INFINI_REC [232, 265]
+etape 267 : k.SEP(OMEGA, NASELF)    par INCL [266]
+etape 268 : k.NASELF    par SEP [267]
+etape 269 : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, k), VIDE)    par NASELF [268]
 etape 270 : REC_F(a).INCL(PRODUIT(OMEGA,OMEGA))    par INCL_TRANS [85, 74]
 etape 271 : EGAL(RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))), REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a)))))    par RSF
 etape 272 : z9.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, VIDE)    par TYPE
@@ -349,7 +349,7 @@ sous-hyp-condition 9001 : q.REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS
 sous-hyp  hA : q.SEP(REC_F(a), NAS2, k)
 etape 321 : q.NAS2(k)    par SEP [hA]
 etape 322 : q.REC_F(a)    par SEP [hA]
-etape 323 : PROJ1(q).NA(SUCC(k))    par NAS2 [321]
+etape 323 : EGAL(PROJ1(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))), k)    par PROJ1_COUPLE
 etape 324 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F
 etape 325 : q.INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SUBST [324, 322]
 etape 326 : EGAL(INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), SEP(UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), DANSX, SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par INTER
@@ -357,15 +357,15 @@ etape 327 : q.SEP(UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), DANSX,
 etape 328 : q.DANSX(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SEP [327]
 etape 329 : y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par TYPE
 etape 330 : y.ADE(q)    par DANSX [328]
-etape 331 : q.y    par ADE [330]
+etape 331 : EGAL(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))), UNION(SEP(OMEGA, ESTM, k, a)))    par PROJ2_COUPLE
 etape 332 : y.REC_CLOS(a)    par SEP [329]
-etape 333 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).y    par REC_CLOS [332]
-etape 334 : y.ADE(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))))    par ADE [333]
-etape 335 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).DANSX(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par DANSX [334]
-etape 336 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par ZF_UNION_INTRO [333, 329]
-etape 337 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).SEP(UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), DANSX, SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SEP [336, 335]
-etape 338 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SUBST [326, 337]
-etape 339 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REC_F(a)    par SUBST [324, 338]
+etape 333 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REC_F(a)    par REC_CLOS [191]
+etape 334 : EGAL(VIDE, VIDE)    par LOG_REFL
+etape 335 : EGAL(VIDE, VIDE)    par LOG_REFL
+etape 336 : EGAL(VIDE, VIDE)    par LOG_REFL
+etape 337 : EGAL(VIDE, VIDE)    par LOG_REFL
+etape 338 : EGAL(VIDE, VIDE)    par LOG_REFL
+etape 339 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REC_F(a)    par REC_CLOS [191]
 sous-hyp-condition 9003 : PROJ1(q).REUNION(PAIRE(k,k), SEP(PAIRE(PROJ1(q),PROJ1(q)), NA, k))    par TIERS_EXCLU
 sous-hyp  hE : PROJ1(q).PAIRE(k,k)
 etape 342 : k.PAIRE(k,k)    par ZF_PAIRE
@@ -385,66 +385,95 @@ etape 355 : EGAL(q, COUPLE(k, PROJ2(q)))    par EG_TRANS [352, 354]
 etape 356 : COUPLE(k, PROJ2(q)).REC_F(a)    par SUBST [355, 322]
 etape 357 : PROJ2(q).ESTM(k,a)    par ESTM [356]
 etape 358 : PROJ2(q).OMEGA    par ESCOU [351]
-etape 359 : PROJ2(q).SEP(OMEGA, ESTM, k, a)    par SEP [358, 357]
-etape 360 : PROJ2(q).PAIRE(UNION(SEP(OMEGA, ESTM, k, a)),UNION(SEP(OMEGA, ESTM, k, a)))    par INCL [172]
-etape 361 : UNION(SEP(OMEGA, ESTM, k, a)).PAIRE(UNION(SEP(OMEGA, ESTM, k, a)),UNION(SEP(OMEGA, ESTM, k, a)))    par ZF_PAIRE
-etape 362 : EGAL(UNION(SEP(OMEGA, ESTM, k, a)), UNION(SEP(OMEGA, ESTM, k, a)))    par LOG_REFL
-etape 363 : UNION(SEP(OMEGA, ESTM, k, a)).EGALA(UNION(SEP(OMEGA, ESTM, k, a)))    par EGALA [362]
-etape 364 : UNION(SEP(OMEGA, ESTM, k, a)).SEP(PAIRE(UNION(SEP(OMEGA, ESTM, k, a)),UNION(SEP(OMEGA, ESTM, k, a))), EGALA, UNION(SEP(OMEGA, ESTM, k, a)))    par SEP [361, 363]
-etape 365 : PROJ2(q).SEP(PAIRE(UNION(SEP(OMEGA, ESTM, k, a)),UNION(SEP(OMEGA, ESTM, k, a))), EGALA, UNION(SEP(OMEGA, ESTM, k, a)))    par ZF_PAIRE_MIN [360, 364, 364]
-etape 366 : PROJ2(q).EGALA(UNION(SEP(OMEGA, ESTM, k, a)))    par SEP [365]
-etape 367 : EGAL(PROJ2(q), UNION(SEP(OMEGA, ESTM, k, a)))    par EGALA [366]
-etape 368 : EGAL(SUCC(PROJ1(q)), SUCC(k))    par EG_SUCC [348]
-etape 369 : EGAL(SUCC(PROJ2(q)), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par EG_SUCC [367]
-etape 370 : EGAL(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))), COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EG_COUPLE [368, 369]
-etape 371 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).EGALCS(k,UNION(SEP(OMEGA, ESTM, k, a)))    par EGALCS [370]
-etape 372 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SEP [339, 371]
-etape 373 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_REUNION_D [372]
-etape 374 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SUBST [271, 373]
-sous-sortie 902 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par 374
+etape 359 : EGAL(SUCC(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))))), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par EG_SUCC [331]
+etape 360 : PROJ2(q).SEP(OMEGA, ESTM, k, a)    par SEP [358, 357]
+etape 361 : PROJ2(q).PAIRE(UNION(SEP(OMEGA, ESTM, k, a)),UNION(SEP(OMEGA, ESTM, k, a)))    par INCL [172]
+etape 362 : UNION(SEP(OMEGA, ESTM, k, a)).PAIRE(UNION(SEP(OMEGA, ESTM, k, a)),UNION(SEP(OMEGA, ESTM, k, a)))    par ZF_PAIRE
+etape 363 : EGAL(UNION(SEP(OMEGA, ESTM, k, a)), UNION(SEP(OMEGA, ESTM, k, a)))    par LOG_REFL
+etape 364 : UNION(SEP(OMEGA, ESTM, k, a)).EGALA(UNION(SEP(OMEGA, ESTM, k, a)))    par EGALA [363]
+etape 365 : UNION(SEP(OMEGA, ESTM, k, a)).SEP(PAIRE(UNION(SEP(OMEGA, ESTM, k, a)),UNION(SEP(OMEGA, ESTM, k, a))), EGALA, UNION(SEP(OMEGA, ESTM, k, a)))    par SEP [362, 364]
+etape 366 : PROJ2(q).SEP(PAIRE(UNION(SEP(OMEGA, ESTM, k, a)),UNION(SEP(OMEGA, ESTM, k, a))), EGALA, UNION(SEP(OMEGA, ESTM, k, a)))    par ZF_PAIRE_MIN [361, 365, 365]
+etape 367 : PROJ2(q).EGALA(UNION(SEP(OMEGA, ESTM, k, a)))    par SEP [366]
+etape 368 : EGAL(PROJ2(q), UNION(SEP(OMEGA, ESTM, k, a)))    par EGALA [367]
+etape 369 : EGAL(SUCC(PROJ2(q)), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par EG_SUCC [368]
+etape 370 : EGAL(SUCC(PROJ1(q)), SUCC(k))    par EG_SUCC [348]
+etape 371 : EGAL(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))), COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EG_COUPLE [370, 369]
+etape 372 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).EGALCS(k, UNION(SEP(OMEGA, ESTM, k, a)))    par EGALCS [371]
+etape 373 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SEP [339, 372]
+etape 374 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_REUNION_D [373]
+etape 375 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SUBST [271, 374]
+sous-sortie 902 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par 375
 sous-hyp  hN : PROJ1(q).SEP(PAIRE(PROJ1(q),PROJ1(q)), NA, k)
-etape 377 : PROJ1(q).NA(k)    par SEP [hN]
-etape 378 : q.PRODUIT(OMEGA,OMEGA)    par INCL [270]
-etape 379 : q.SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA)    par SUBST [18, 378]
-etape 380 : q.ESCOU(OMEGA,OMEGA)    par SEP [379]
-etape 381 : PROJ1(q).OMEGA    par ESCOU [380]
-etape 382 : z6.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(PROJ1(q)))    par TYPE
-etape 383 : z6.PAIRE(SUCC(k),SUCC(k))    par SEP [382]
-etape 384 : z6.EGALA(SUCC(PROJ1(q)))    par SEP [382]
-etape 385 : EGAL(z6, SUCC(PROJ1(q)))    par EGALA [384]
-etape 386 : SUCC(k).PAIRE(SUCC(k),SUCC(k))    par ZF_PAIRE
-etape 387 : EGAL(SUCC(k), SUCC(k))    par LOG_REFL
-etape 388 : SUCC(k).EGALA(SUCC(k))    par EGALA [387]
-etape 389 : SUCC(k).SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(k))    par SEP [386, 388]
-etape 390 : z6.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(k))    par ZF_PAIRE_MIN [383, 389, 389]
-etape 391 : z6.EGALA(SUCC(k))    par SEP [390]
-etape 392 : EGAL(z6, SUCC(k))    par EGALA [391]
-etape 393 : EGAL(SUCC(k), z6)    par EG_SYM [392]
-etape 394 : EGAL(SUCC(k), SUCC(PROJ1(q)))    par EG_TRANS [393, 385]
-etape 395 : k.INCL(PROJ1(q))    par SUCC_INJ_H [170, 381, 394]
-etape 396 : EGAL(SUCC(PROJ1(q)), SUCC(k))    par EG_SYM [394]
-etape 397 : PROJ1(q).INCL(k)    par SUCC_INJ_H [381, 170, 396]
-etape 398 : EGAL(k, PROJ1(q))    par INCL_ANTISYM [395, 397]
-etape 399 : EGAL(PROJ1(q), k)    par EG_SYM [398]
-etape 400 : PROJ1(q).VIDE    par NA_CONTR [377, 399]
-etape 401 : SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(PROJ1(q))).INCL(VIDE)    par INCL [400]
-etape 402 : VIDE.INCL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(PROJ1(q))))    par INCL_VIDE
-etape 403 : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(PROJ1(q))), VIDE)    par ZF_EXT [401, 402]
-etape 404 : SUCC(PROJ1(q)).NA(SUCC(k))    par NA [403]
-etape 405 : EGAL(PROJ1(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q)))), SUCC(PROJ1(q)))    par PROJ1_COUPLE
-etape 406 : PROJ1(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q)))).NA(SUCC(k))    par SUBST [405, 404]
-etape 407 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).NAS2(k)    par NAS2 [406]
-etape 408 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).PRODUIT(OMEGA,OMEGA)    par PRODUIT_INTRO [23, 24]
-etape 409 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).SEP(REC_F(a), NAS2, k)    par SEP [339, 408]
-etape 410 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_REUNION_G [409]
-etape 411 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SUBST [271, 410]
-sous-sortie 902 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par 411
+etape 376 : PROJ1(q).NA(k)    par SEP [hN]
+etape 391 : q.PRODUIT(OMEGA,OMEGA)    par INCL [270]
+etape 392 : q.SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA)    par SUBST [18, 391]
+etape 393 : q.ESCOU(OMEGA,OMEGA)    par SEP [392]
+etape 377 : PROJ1(q).OMEGA    par ESCOU [393]
+etape 394 : z6.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(PROJ1(q)))    par TYPE
+etape 378 : z6.PAIRE(SUCC(k),SUCC(k))    par SEP [394]
+etape 379 : z6.EGALA(SUCC(PROJ1(q)))    par SEP [394]
+etape 395 : SUCC(k).PAIRE(SUCC(k),SUCC(k))    par ZF_PAIRE
+etape 396 : EGAL(SUCC(k), SUCC(k))    par LOG_REFL
+etape 397 : SUCC(k).EGALA(SUCC(k))    par EGALA [396]
+etape 398 : SUCC(k).SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(k))    par SEP [395, 397]
+etape 399 : z6.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(k))    par ZF_PAIRE_MIN [378, 398, 398]
+etape 380 : z6.EGALA(SUCC(k))    par SEP [399]
+etape 381 : EGAL(z6, SUCC(k))    par EGALA [380]
+etape 382 : EGAL(z6, SUCC(PROJ1(q)))    par EGALA [379]
+etape 383 : EGAL(SUCC(k), z6)    par EG_SYM [381]
+etape 384 : EGAL(SUCC(k), SUCC(PROJ1(q)))    par EG_TRANS [383, 382]
+etape 385 : EGAL(SUCC(PROJ1(q)), SUCC(k))    par EG_SYM [384]
+etape 386 : k.INCL(PROJ1(q))    par SUCC_INJ_H [170, 377, 384]
+etape 387 : PROJ1(q).INCL(k)    par SUCC_INJ_H [377, 170, 385]
+etape 388 : EGAL(k, PROJ1(q))    par INCL_ANTISYM [386, 387]
+etape 389 : EGAL(PROJ1(q), k)    par EG_SYM [388]
+etape 390 : PROJ1(q).VIDE    par NA_CONTR [376, 389]
+etape 401 : k.VIDE    par SUBST [388, 390]
+etape 402 : k.PAIRE(z6,z6)    par ZF_VIDE_MIN [401]
+etape 403 : z6.PAIRE(z6,z6)    par ZF_PAIRE
+etape 404 : EGAL(z6, z6)    par LOG_REFL
+etape 405 : z6.EGALA(z6)    par EGALA [404]
+etape 406 : z6.SEP(PAIRE(z6,z6), EGALA, z6)    par SEP [403, 405]
+etape 407 : k.SEP(PAIRE(z6,z6), EGALA, z6)    par ZF_PAIRE_MIN [402, 406, 406]
+etape 408 : k.EGALA(z6)    par SEP [407]
+etape 581 : k.PAIRE(tmpv,tmpv)    par ZF_VIDE_MIN [401]
+etape 582 : tmpv.PAIRE(tmpv,tmpv)    par ZF_PAIRE
+etape 583 : EGAL(tmpv, tmpv)    par LOG_REFL
+etape 584 : tmpv.EGALA(tmpv)    par EGALA [583]
+etape 585 : tmpv.SEP(PAIRE(tmpv,tmpv), EGALA, tmpv)    par SEP [582, 584]
+etape 586 : k.SEP(PAIRE(tmpv,tmpv), EGALA, tmpv)    par ZF_PAIRE_MIN [581, 585, 585]
+etape 587 : k.EGALA(tmpv)    par SEP [586]
+etape 588 : EGAL(k, tmpv)    par EGALA [587]
+etape 589 : EGAL(tmpv, k)    par EG_SYM [588]
+etape 590 : tmpv.VIDE    par SUBST [589, 401]
+etape 591 : tmpv.PAIRE(z6,z6)    par ZF_VIDE_MIN [590]
+etape 592 : tmpv.SEP(PAIRE(z6,z6), EGALA, z6)    par ZF_PAIRE_MIN [591, 406, 406]
+etape 593 : tmpv.EGALA(z6)    par SEP [592]
+etape 594 : EGAL(tmpv, z6)    par EGALA [593]
+etape 595 : EGAL(z6, tmpv)    par EG_SYM [594]
+etape 410 : z6.VIDE    par SUBST [595, 590]
+etape 570 : SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(PROJ1(q))).INCL(VIDE)    par INCL [410]
+etape 571 : VIDE.INCL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(PROJ1(q))))    par INCL_VIDE
+etape 572 : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(PROJ1(q))), VIDE)    par ZF_EXT [570, 571]
+etape 573 : SUCC(PROJ1(q)).NA(SUCC(k))    par NA [572]
+etape 574 : EGAL(PROJ1(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q)))), SUCC(PROJ1(q)))    par PROJ1_COUPLE
+etape 575 : PROJ1(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q)))).NA(SUCC(k))    par SUBST [574, 573]
+etape 576 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).NAS2(k)    par NAS2 [575]
+etape 577 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).SEP(REC_F(a), NAS2, k)    par SEP [339, 576]
+etape 578 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_REUNION_G [577]
+etape 579 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SUBST [271, 578]
+sous-sortie 902 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par 579
 etape 413 : EGAL(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))), COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))))    par LOG_REFL
 etape 414 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SUBST [413, 902]
-sous-sortie 900 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par 414
+sous-sortie 901 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par 414
 sous-hyp  hB : q.SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a)))
 etape 417 : q.EGALCS(k,UNION(SEP(OMEGA, ESTM, k, a)))    par SEP [hB]
-etape 418 : EGAL(q, COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EGALCS [417]
+etape 600 : EGAL(PROJ1(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))), k)    par PROJ1_COUPLE
+etape 601 : EGAL(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))), UNION(SEP(OMEGA, ESTM, k, a)))    par PROJ2_COUPLE
+etape 602 : EGAL(SUCC(PROJ1(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))))), SUCC(k))    par EG_SUCC [600]
+etape 603 : EGAL(SUCC(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))))), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par EG_SUCC [601]
+etape 580 : EGAL(COUPLE(SUCC(PROJ1(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))))), SUCC(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))))), COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EG_COUPLE [602, 603]
+etape 418 : COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))).REC_F(a)    par SUBST [580, 192]
 etape 419 : q.REC_F(a)    par SEP [hB]
 etape 420 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F
 etape 421 : q.INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SUBST [420, 419]
@@ -453,16 +482,18 @@ etape 423 : q.SEP(UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), DANSX,
 etape 424 : q.DANSX(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SEP [423]
 etape 425 : y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par TYPE
 etape 426 : y.ADE(q)    par DANSX [424]
-etape 427 : q.y    par ADE [426]
+etape 427 : k.NA(SUCC(k))    par NA [269]
 etape 428 : y.REC_CLOS(a)    par SEP [425]
-etape 429 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).y    par REC_CLOS [428]
-etape 430 : y.ADE(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))))    par ADE [429]
-etape 431 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).DANSX(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par DANSX [430]
-etape 432 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par ZF_UNION_INTRO [429, 425]
-etape 433 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).SEP(UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), DANSX, SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SEP [432, 431]
-etape 434 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SUBST [422, 433]
-etape 435 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REC_F(a)    par SUBST [420, 434]
-etape 436 : EGAL(PROJ1(q), SUCC(k))    par PROJ1_COUPLE
+etape 606 : REC_F(a).REC_CLOS(a)    par REC_CLOS [145, 190]
+etape 435 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REC_F(a)    par REC_CLOS [606]
+etape 609 : q.PRODUIT(OMEGA,OMEGA)    par INCL [270]
+etape 610 : q.SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA)    par SUBST [18, 609]
+etape 611 : q.ESCOU(OMEGA,OMEGA)    par SEP [610]
+etape 607 : EGAL(q, COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EGALCS [417]
+etape 608 : EGAL(q, COUPLE(PROJ1(q), PROJ2(q)))    par ESCOU [611]
+etape 612 : EGAL(COUPLE(PROJ1(q), PROJ2(q)), q)    par EG_SYM [608]
+etape 613 : EGAL(COUPLE(PROJ1(q), PROJ2(q)), COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EG_TRANS [612, 607]
+etape 436 : EGAL(PROJ1(q), SUCC(k))    par COUPLE_INJ_G [613]
 etape 437 : z7.SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(SUCC(k)))    par TYPE
 etape 438 : z7.PAIRE(SUCC(k),SUCC(k))    par SEP [437]
 etape 439 : z7.EGALA(SUCC(SUCC(k)))    par SEP [437]
@@ -481,22 +512,47 @@ etape 451 : k.INCL(SUCC(k))    par SUCC_INJ_H [170, 450, 449]
 etape 452 : EGAL(SUCC(SUCC(k)), SUCC(k))    par EG_SYM [449]
 etape 453 : SUCC(k).INCL(k)    par SUCC_INJ_H [450, 170, 452]
 etape 454 : EGAL(k, SUCC(k))    par INCL_ANTISYM [451, 453]
-etape 455 : k.VIDE    par NA_CONTR [269, 454]
-etape 456 : SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(SUCC(k))).INCL(VIDE)    par INCL [455]
+etape 455 : k.VIDE    par NA_CONTR [427, 454]
+etape 615 : k.PAIRE(tmpv,tmpv)    par ZF_VIDE_MIN [455]
+etape 616 : tmpv.PAIRE(tmpv,tmpv)    par ZF_PAIRE
+etape 617 : EGAL(tmpv, tmpv)    par LOG_REFL
+etape 618 : tmpv.EGALA(tmpv)    par EGALA [617]
+etape 619 : tmpv.SEP(PAIRE(tmpv,tmpv), EGALA, tmpv)    par SEP [616, 618]
+etape 620 : k.SEP(PAIRE(tmpv,tmpv), EGALA, tmpv)    par ZF_PAIRE_MIN [615, 619, 619]
+etape 621 : k.EGALA(tmpv)    par SEP [620]
+etape 622 : EGAL(k, tmpv)    par EGALA [621]
+etape 623 : EGAL(tmpv, k)    par EG_SYM [622]
+etape 624 : tmpv.VIDE    par SUBST [623, 455]
+etape 625 : tmpv.PAIRE(z7,z7)    par ZF_VIDE_MIN [624]
+etape 627 : z7.PAIRE(z7,z7)    par ZF_PAIRE
+etape 628 : EGAL(z7, z7)    par LOG_REFL
+etape 629 : z7.EGALA(z7)    par EGALA [628]
+etape 626 : z7.SEP(PAIRE(z7,z7), EGALA, z7)    par SEP [627, 629]
+etape 630 : tmpv.SEP(PAIRE(z7,z7), EGALA, z7)    par ZF_PAIRE_MIN [625, 626, 626]
+etape 631 : tmpv.EGALA(z7)    par SEP [630]
+etape 632 : EGAL(tmpv, z7)    par EGALA [631]
+etape 633 : EGAL(z7, tmpv)    par EG_SYM [632]
+etape 634 : z7.VIDE    par SUBST [633, 624]
+etape 456 : SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(SUCC(k))).INCL(VIDE)    par INCL [634]
 etape 457 : VIDE.INCL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(SUCC(k))))    par INCL_VIDE
 etape 458 : EGAL(SEP(PAIRE(SUCC(k),SUCC(k)), EGALA, SUCC(SUCC(k))), VIDE)    par ZF_EXT [456, 457]
 etape 459 : SUCC(SUCC(k)).NA(SUCC(k))    par NA [458]
+etape 614 : EGAL(SUCC(PROJ1(q)), SUCC(SUCC(k)))    par EG_SUCC [436]
+etape 461 : SUCC(PROJ1(q)).NA(SUCC(k))    par SUBST [614, 459]
 etape 460 : EGAL(PROJ1(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q)))), SUCC(PROJ1(q)))    par PROJ1_COUPLE
-etape 461 : EGAL(SUCC(PROJ1(q)), SUCC(SUCC(k)))    par EG_SUCC [436]
 etape 462 : PROJ1(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q)))).NA(SUCC(k))    par SUBST [460, 461]
 etape 463 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).NAS2(k)    par NAS2 [462]
-etape 464 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).PRODUIT(OMEGA,OMEGA)    par PRODUIT_INTRO [23, 24]
-etape 465 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).SEP(REC_F(a), NAS2, k)    par SEP [435, 464]
+etape 635 : PROJ1(q).OMEGA    par ESCOU [611]
+etape 636 : PROJ2(q).OMEGA    par ESCOU [611]
+etape 637 : SUCC(PROJ1(q)).OMEGA    par ZF_INFINI_SUCC [635]
+etape 638 : SUCC(PROJ2(q)).OMEGA    par ZF_INFINI_SUCC [636]
+etape 464 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).PRODUIT(OMEGA,OMEGA)    par PRODUIT_INTRO [637, 638]
+etape 465 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).SEP(REC_F(a), NAS2, k)    par SEP [435, 463]
 etape 466 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_REUNION_G [465]
 etape 467 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SUBST [271, 466]
-sous-sortie 900 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par 467
+sous-sortie 901 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par 467
 etape 469 : EGAL(COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))), COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))))    par LOG_REFL
-etape 470 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SUBST [469, 900]
+etape 470 : COUPLE(SUCC(PROJ1(q)), SUCC(PROJ2(q))).RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a)))    par SUBST [469, 901]
 etape 471 : RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))).REC_CLOS(a)    par REC_CLOS [316, 470]
 etape 472 : z10.SEP(REC_F(a), NAS2, k)    par TYPE
 etape 473 : z10.REC_F(a)    par SEP [472]
@@ -505,12 +561,13 @@ etape 475 : z11.SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a)))    par T
 etape 476 : z11.REC_F(a)    par SEP [475]
 etape 477 : SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a))).INCL(REC_F(a))    par INCL [476]
 etape 478 : REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a)))).INCL(REC_F(a))    par REUNION_MAJ [474, 477]
-etape 479 : RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))).INCL(REC_F(a))    par EGAL_INCL [271]
+etape 639 : RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))).INCL(REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, UNION(SEP(OMEGA, ESTM, k, a)))))    par EGAL_INCL [271]
+etape 479 : RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))).INCL(REC_F(a))    par INCL_TRANS [639, 478]
 etape 480 : RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))).INCL(PRODUIT(OMEGA,OMEGA))    par INCL_TRANS [479, 270]
 etape 481 : RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))).PARTIES(PRODUIT(OMEGA,OMEGA))    par ZF_PARTIES_INTRO [480]
 etape 482 : RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par SEP [481, 471]
 etape 483 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F
-etape 484 : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)).INCL(RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))))    par INTER_INCL [482]
+etape 484 : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)).INCL(RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))))    par INTER_INCL
 etape 485 : REC_F(a).INCL(RSF(a, k, UNION(SEP(OMEGA, ESTM, k, a))))    par SUBST [483, 484]
 etape 486 : m1.SEP(OMEGA, ESTM, SUCC(k), a)    par TYPE
 etape 487 : m1.ESTM(SUCC(k),a)    par SEP [486]
@@ -561,9 +618,19 @@ etape 531 : EGAL(m1, SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par COUPLE_INJ_D [5
 sous-sortie 903 : EGAL(m1, SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par 531
 etape 533 : EGAL(m1, m1)    par LOG_REFL
 etape 534 : EGAL(m1, SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par SUBST [533, 903]
-etape 535 : UNION(SEP(OMEGA, ESTM, k, a)).OMEGA    par ESCOU [173]
+etape 640 : COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))).PRODUIT(OMEGA,OMEGA)    par INCL [270]
+etape 641 : COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))).SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA)    par SUBST [18, 640]
+etape 642 : COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))).ESCOU(OMEGA,OMEGA)    par SEP [641]
+etape 643 : EGAL(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))), UNION(SEP(OMEGA, ESTM, k, a)))    par PROJ2_COUPLE
+etape 644 : PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))).OMEGA    par ESCOU [642]
+etape 535 : UNION(SEP(OMEGA, ESTM, k, a)).OMEGA    par SUBST [643, 644]
 etape 536 : SUCC(UNION(SEP(OMEGA, ESTM, k, a))).OMEGA    par ZF_INFINI_SUCC [535]
-etape 537 : SUCC(UNION(SEP(OMEGA, ESTM, k, a))).ESTM(SUCC(k),a)    par ESTM [192]
+etape 645 : EGAL(PROJ1(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))), k)    par PROJ1_COUPLE
+etape 646 : EGAL(SUCC(PROJ1(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))))), SUCC(k))    par EG_SUCC [645]
+etape 647 : EGAL(SUCC(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))))), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par EG_SUCC [643]
+etape 648 : EGAL(COUPLE(SUCC(PROJ1(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a))))), SUCC(PROJ2(COUPLE(k,UNION(SEP(OMEGA, ESTM, k, a)))))), COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EG_COUPLE [646, 647]
+etape 649 : COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))).REC_F(a)    par SUBST [648, 192]
+etape 537 : SUCC(UNION(SEP(OMEGA, ESTM, k, a))).ESTM(SUCC(k),a)    par ESTM [649]
 etape 538 : SUCC(UNION(SEP(OMEGA, ESTM, k, a))).SEP(OMEGA, ESTM, SUCC(k), a)    par SEP [536, 537]
 etape 539 : m1.INCL(SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par EGAL_INCL [534]
 etape 540 : SEP(OMEGA, ESTM, SUCC(k), a).MAJORE(SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par MAJORE [539]
@@ -573,9 +640,10 @@ etape 543 : UNION(SEP(OMEGA, ESTM, SUCC(k), a)).INCL(SUCC(UNION(SEP(OMEGA, ESTM,
 etape 544 : wB.SUCC(UNION(SEP(OMEGA, ESTM, k, a)))    par TYPE
 etape 545 : wB.UNION(SEP(OMEGA, ESTM, SUCC(k), a))    par ZF_UNION_INTRO [544, 538]
 etape 546 : SUCC(UNION(SEP(OMEGA, ESTM, k, a))).INCL(UNION(SEP(OMEGA, ESTM, SUCC(k), a)))    par INCL [545]
-etape 547 : EGAL(UNION(SEP(OMEGA, ESTM, SUCC(k), a)), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_EXT [543, 545]
+etape 547 : EGAL(UNION(SEP(OMEGA, ESTM, SUCC(k), a)), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_EXT [543, 546]
 etape 548 : m1.EGALA(SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par EGALA [534]
-etape 549 : m1.PAIRE(SUCC(UNION(SEP(OMEGA, ESTM, k, a))),SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_PAIRE
+etape 652 : SUCC(UNION(SEP(OMEGA, ESTM, k, a))).PAIRE(SUCC(UNION(SEP(OMEGA, ESTM, k, a))),SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par ZF_PAIRE
+etape 549 : m1.PAIRE(SUCC(UNION(SEP(OMEGA, ESTM, k, a))),SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par SUBST [534, 652]
 etape 550 : m1.SEP(PAIRE(SUCC(UNION(SEP(OMEGA, ESTM, k, a))),SUCC(UNION(SEP(OMEGA, ESTM, k, a)))), EGALA, SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par SEP [548, 549]
 etape 551 : EGAL(SUCC(UNION(SEP(OMEGA, ESTM, k, a))), UNION(SEP(OMEGA, ESTM, SUCC(k), a)))    par EG_SYM [547]
 etape 552 : EGAL(PAIRE(SUCC(UNION(SEP(OMEGA, ESTM, k, a))),SUCC(UNION(SEP(OMEGA, ESTM, k, a)))), PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EG_PAIRE [551]
@@ -583,16 +651,17 @@ etape 553 : EGAL(PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),SUCC(UNION(SEP(OMEGA,
 etape 554 : EGAL(PAIRE(SUCC(UNION(SEP(OMEGA, ESTM, k, a))),UNION(SEP(OMEGA, ESTM, SUCC(k), a))), PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),UNION(SEP(OMEGA, ESTM, SUCC(k), a))))    par EG_PAIRE [551]
 etape 555 : EGAL(PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),SUCC(UNION(SEP(OMEGA, ESTM, k, a)))), PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),UNION(SEP(OMEGA, ESTM, SUCC(k), a))))    par EG_TRANS [553, 554]
 etape 556 : EGAL(PAIRE(SUCC(UNION(SEP(OMEGA, ESTM, k, a))),SUCC(UNION(SEP(OMEGA, ESTM, k, a)))), PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),UNION(SEP(OMEGA, ESTM, SUCC(k), a))))    par EG_TRANS [552, 555]
-etape 557 : m1.PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),UNION(SEP(OMEGA, ESTM, SUCC(k), a)))    par SUBST [556, 553]
+etape 557 : m1.PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),UNION(SEP(OMEGA, ESTM, SUCC(k), a)))    par SUBST [556, 549]
 etape 558 : SEP(OMEGA, ESTM, SUCC(k), a).INCL(PAIRE(UNION(SEP(OMEGA, ESTM, SUCC(k), a)),UNION(SEP(OMEGA, ESTM, SUCC(k), a))))    par INCL [557]
 etape 559 : EGAL(SUCC(k), SUCC(k))    par LOG_REFL
 etape 560 : EGAL(COUPLE(SUCC(k),UNION(SEP(OMEGA, ESTM, SUCC(k), a))), COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EG_COUPLE [559, 547]
-etape 561 : COUPLE(SUCC(k),UNION(SEP(OMEGA, ESTM, SUCC(k), a))).REC_F(a)    par SUBST [560, 192]
+etape 651 : EGAL(COUPLE(SUCC(k),UNION(SEP(OMEGA, ESTM, SUCC(k), a))), COUPLE(SUCC(k), SUCC(UNION(SEP(OMEGA, ESTM, k, a)))))    par EG_COUPLE [559, 547]
+etape 561 : COUPLE(SUCC(k),UNION(SEP(OMEGA, ESTM, SUCC(k), a))).REC_F(a)    par SUBST [651, 649]
 etape 562 : SUCC(k).FONC(a)    par FONC [558, 561]
 etape 563 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [170]
 etape 564 : SUCC(k).SEP(OMEGA, FONC, a)    par SEP [563, 562]
 etape 565 : SEP(OMEGA, FONC, a).STABLE    par STABLE [564]
-etape 566 : VIDE.SEP(OMEGA, FONC, a)    par SEP [93, 168]
+etape 566 : VIDE.SEP(OMEGA, FONC, a)    par SEP [1, 168]
 etape 567 : OMEGA.INCL(SEP(OMEGA, FONC, a))    par ZF_INFINI_REC [566, 565]
 etape 568 : n.SEP(OMEGA, FONC, a)    par INCL [567]
 etape 569 : n.FONC(a)    par SEP [568]

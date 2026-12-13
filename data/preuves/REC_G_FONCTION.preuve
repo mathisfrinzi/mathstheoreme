@@ -10,10 +10,24 @@ hyp      h2 : COUPLE(n,m2).REC_G(a)
 etape 1 : n.GFONC(a)    par REC_G_FONC [ha, hn]
 etape 2 : SEP(OMEGA, ESTMG, n, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTMG, n, a)), UNION(SEP(OMEGA, ESTMG, n, a))))    par GFONC [1]
 etape 3 : m.ESTMG(n,a)    par ESTMG [h1]
-etape 4 : m.SEP(OMEGA, ESTMG, n, a)    par SEP [hn, 3]
+etape 40 : REC_G(a).INCL(PRODUIT(OMEGA,OMEGA))    par REC_G_PP [ha]
+etape 41 : COUPLE(n,m).PRODUIT(OMEGA,OMEGA)    par INCL [40]
+etape 42 : EGAL(PRODUIT(OMEGA,OMEGA), SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA))    par PRODUIT
+etape 43 : COUPLE(n,m).SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA)    par SUBST [42, 41]
+etape 44 : COUPLE(n,m).ESCOU(OMEGA,OMEGA)    par SEP [43]
+etape 45 : PROJ2(COUPLE(n,m)).OMEGA    par ESCOU [44]
+etape 46 : EGAL(PROJ2(COUPLE(n,m)), m)    par PROJ2_COUPLE
+etape 47 : m.OMEGA    par SUBST [46, 45]
+etape 48 : COUPLE(n,m2).PRODUIT(OMEGA,OMEGA)    par INCL [40]
+etape 49 : COUPLE(n,m2).SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA)    par SUBST [42, 48]
+etape 50 : COUPLE(n,m2).ESCOU(OMEGA,OMEGA)    par SEP [49]
+etape 51 : PROJ2(COUPLE(n,m2)).OMEGA    par ESCOU [50]
+etape 52 : EGAL(PROJ2(COUPLE(n,m2)), m2)    par PROJ2_COUPLE
+etape 53 : m2.OMEGA    par SUBST [52, 51]
+etape 4 : m.SEP(OMEGA, ESTMG, n, a)    par SEP [47, 3]
 etape 5 : m.PAIRE(UNION(SEP(OMEGA, ESTMG, n, a)), UNION(SEP(OMEGA, ESTMG, n, a)))    par INCL [2]
 etape 6 : m2.ESTMG(n,a)    par ESTMG [h2]
-etape 7 : m2.SEP(OMEGA, ESTMG, n, a)    par SEP [hn, 6]
+etape 7 : m2.SEP(OMEGA, ESTMG, n, a)    par SEP [53, 6]
 etape 8 : m2.PAIRE(UNION(SEP(OMEGA, ESTMG, n, a)), UNION(SEP(OMEGA, ESTMG, n, a)))    par INCL [2]
 etape 9 : UNION(SEP(OMEGA, ESTMG, n, a)).PAIRE(UNION(SEP(OMEGA, ESTMG, n, a)),UNION(SEP(OMEGA, ESTMG, n, a)))    par ZF_PAIRE
 etape 10 : EGAL(UNION(SEP(OMEGA, ESTMG, n, a)), UNION(SEP(OMEGA, ESTMG, n, a)))    par LOG_REFL

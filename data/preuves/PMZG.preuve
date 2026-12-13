@@ -1,0 +1,4 @@
+titre    PMZG(n) : 0 . n = 0
+variable n : ZRM1
+hyp      h : n.PMZG
+sortie   : EGAL(MULT(VIDE,n), VIDE)

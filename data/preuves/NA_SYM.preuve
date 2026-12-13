@@ -1,0 +1,15 @@
+titre    Symétrie de ≠ (par l'absurde) : si u ≠ v alors v ≠ u
+variable u : ZRM1
+variable v : ZRM1
+hyp      h : u.NA(v)
+sous-hyp-condition 1 : v.REUNION(PAIRE(u,u), SEP(PAIRE(v,v), NA, u))    par TIERS_EXCLU
+sous-hyp  h1 : v.PAIRE(u,u)
+etape 2 : EGAL(v, u)    par SINGLETON_ELEM
+etape 3 : EGAL(u, v)    par EG_SYM [2]
+etape 4 : v.SEP(PAIRE(v,v), NA, u)    par ABSURDE_APPART [h, 3]
+etape 5 : v.NA(u)    par SEP [4]
+sous-sortie 10 : v.NA(u)    par 5
+sous-hyp  h2 : v.SEP(PAIRE(v,v), NA, u)
+etape 6 : v.NA(u)    par SEP [h2]
+sous-sortie 10 : v.NA(u)    par 6
+sortie   : v.NA(u)    par 10

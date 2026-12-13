@@ -1,0 +1,48 @@
+titre    (a . b) . n = a . (b . n) pour a, b, n dans omega
+variable a : ZRM1
+variable b : ZRM1
+variable n : ZRM1
+variable k2 : SEP(OMEGA, PMAS, a, b)
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+hyp      hn : n.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : MULT(a,b).OMEGA    par MULT_DANS [ha, hb]
+etape 3 : EGAL(MULT(MULT(a,b),VIDE), VIDE)    par MULT_ZERO [2]
+etape 5 : EGAL(MULT(b,VIDE), VIDE)    par MULT_ZERO [hb]
+etape 6 : EGAL(MULT(a,MULT(b,VIDE)), MULT(a,MULT(b,VIDE)))    par LOG_REFL
+etape 7 : EGAL(MULT(a,MULT(b,VIDE)), MULT(a,VIDE))    par SUBST [5, 6]
+etape 8 : EGAL(MULT(a,VIDE), VIDE)    par MULT_ZERO [ha]
+etape 9 : EGAL(MULT(a,MULT(b,VIDE)), VIDE)    par EG_TRANS [7, 8]
+etape 10 : EGAL(VIDE, MULT(a,MULT(b,VIDE)))    par EG_SYM [9]
+etape 11 : EGAL(MULT(MULT(a,b),VIDE), MULT(a,MULT(b,VIDE)))    par EG_TRANS [3, 10]
+etape 12 : VIDE.PMAS(a,b)    par PMAS [11]
+etape 13 : VIDE.SEP(OMEGA, PMAS, a, b)    par SEP [1, 12]
+etape 15 : k2.SEP(OMEGA, PMAS, a, b)    par TYPE
+etape 16 : k2.OMEGA    par SEP [15]
+etape 17 : k2.PMAS(a,b)    par SEP [15]
+etape 18 : EGAL(MULT(MULT(a,b),k2), MULT(a,MULT(b,k2)))    par PMAS [17]
+etape 19 : SUCC(k2).OMEGA    par ZF_INFINI_SUCC [16]
+etape 20 : EGAL(MULT(MULT(a,b),SUCC(k2)), PLUSC(MULT(MULT(a,b),k2), MULT(a,b)))    par MULT_SUCC [2, 16]
+etape 21 : MULT(MULT(a,b),k2).OMEGA    par MULT_DANS [2, 16]
+etape 22 : EGAL(PLUSC(MULT(MULT(a,b),k2), MULT(a,b)), PLUSC(MULT(MULT(a,b),k2), MULT(a,b)))    par LOG_REFL
+etape 23 : EGAL(PLUSC(MULT(MULT(a,b),k2), MULT(a,b)), PLUSC(MULT(a,MULT(b,k2)), MULT(a,b)))    par SUBST [18, 22]
+etape 24 : MULT(b,k2).OMEGA    par MULT_DANS [hb, 16]
+etape 25 : EGAL(MULT(b,SUCC(k2)), PLUSC(MULT(b,k2), b))    par MULT_SUCC [hb, 16]
+etape 26 : MULT(b,SUCC(k2)).OMEGA    par MULT_DANS [hb, 19]
+etape 27 : EGAL(MULT(a,MULT(b,SUCC(k2))), MULT(a,MULT(b,SUCC(k2))))    par LOG_REFL
+etape 28 : EGAL(MULT(a,MULT(b,SUCC(k2))), MULT(a,PLUSC(MULT(b,k2),b)))    par SUBST [25, 27]
+etape 29 : MULT(a,MULT(b,k2)).OMEGA    par MULT_DANS [ha, 24]
+etape 30 : EGAL(MULT(a,PLUSC(MULT(b,k2),b)), PLUSC(MULT(a,MULT(b,k2)), MULT(a,b)))    par MULT_DISTRIB [ha, hb, 24]
+etape 31 : EGAL(MULT(a,MULT(b,SUCC(k2))), PLUSC(MULT(a,MULT(b,k2)), MULT(a,b)))    par EG_TRANS [28, 30]
+etape 32 : EGAL(PLUSC(MULT(a,MULT(b,k2)), MULT(a,b)), MULT(a,MULT(b,SUCC(k2))))    par EG_SYM [31]
+etape 33 : EGAL(PLUSC(MULT(MULT(a,b),k2), MULT(a,b)), MULT(a,MULT(b,SUCC(k2))))    par EG_TRANS [23, 32]
+etape 34 : EGAL(MULT(MULT(a,b),SUCC(k2)), MULT(a,MULT(b,SUCC(k2))))    par EG_TRANS [20, 33]
+etape 35 : SUCC(k2).PMAS(a,b)    par PMAS [34]
+etape 36 : SUCC(k2).SEP(OMEGA, PMAS, a, b)    par SEP [19, 35]
+etape 37 : SEP(OMEGA, PMAS, a, b).STABLE    par STABLE [36]
+etape 38 : OMEGA.INCL(SEP(OMEGA, PMAS, a, b))    par ZF_INFINI_REC [13, 37]
+etape 39 : n.SEP(OMEGA, PMAS, a, b)    par INCL [38]
+etape 40 : n.PMAS(a,b)    par SEP [39]
+etape 90 : EGAL(MULT(MULT(a,b),n), MULT(a,MULT(b,n)))    par PMAS [40]
+sortie   : EGAL(MULT(MULT(a,b),n), MULT(a,MULT(b,n)))    par 90

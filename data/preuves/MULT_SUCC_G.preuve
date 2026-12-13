@@ -1,0 +1,56 @@
+titre    S(k) . n = k . n + n pour k, n dans omega
+variable k : ZRM1
+variable n : ZRM1
+variable k2 : SEP(OMEGA, PMSG, k)
+hyp      hk : k.OMEGA
+hyp      hn : n.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [hk]
+etape 3 : EGAL(MULT(SUCC(k),VIDE), VIDE)    par MULT_ZERO [2]
+etape 4 : EGAL(MULT(k,VIDE), VIDE)    par MULT_ZERO [hk]
+etape 5 : EGAL(PLUSC(VIDE,VIDE), VIDE)    par PLUSC_ZERO [1]
+etape 6 : EGAL(PLUSC(MULT(k,VIDE),VIDE), VIDE)    par SUBST [4, 5]
+etape 7 : EGAL(VIDE, PLUSC(MULT(k,VIDE),VIDE))    par EG_SYM [6]
+etape 8 : EGAL(MULT(SUCC(k),VIDE), PLUSC(MULT(k,VIDE),VIDE))    par EG_TRANS [3, 7]
+etape 9 : VIDE.PMSG(k)    par PMSG [8]
+etape 10 : VIDE.SEP(OMEGA, PMSG, k)    par SEP [1, 9]
+etape 11 : k2.SEP(OMEGA, PMSG, k)    par TYPE
+etape 12 : k2.OMEGA    par SEP [11]
+etape 13 : k2.PMSG(k)    par SEP [11]
+etape 14 : EGAL(MULT(SUCC(k),k2), PLUSC(MULT(k,k2),k2))    par PMSG [13]
+etape 15 : EGAL(MULT(SUCC(k), SUCC(k2)), PLUSC(MULT(SUCC(k),k2), SUCC(k)))    par MULT_SUCC [2, 12]
+etape 16 : EGAL(MULT(k, SUCC(k2)), PLUSC(MULT(k,k2), k))    par MULT_SUCC [hk, 12]
+etape 17 : MULT(k,k2).OMEGA    par MULT_DANS [hk, 12]
+etape 40 : EGAL(MULT(SUCC(k), SUCC(k2)), PLUSC(PLUSC(MULT(k,k2),k2), SUCC(k)))    par SUBST [14, 15]
+etape 41 : PLUSC(MULT(k,k2),k2).OMEGA    par PLUSC_DANS [17, 12]
+etape 42 : EGAL(PLUSC(PLUSC(MULT(k,k2),k2), SUCC(k)), SUCC(PLUSC(PLUSC(MULT(k,k2),k2), k)))    par PLUSC_SUCC [41, hk]
+etape 43 : EGAL(PLUSC(PLUSC(MULT(k,k2),k2), k), PLUSC(MULT(k,k2), PLUSC(k2,k)))    par PLUSC_ASSOC [17, 12, hk]
+etape 44 : EGAL(PLUSC(k2,k), PLUSC(k,k2))    par PLUSC_COMM [12, hk]
+etape 45 : EGAL(PLUSC(MULT(k,k2), PLUSC(k2,k)), UNION(SEP(OMEGA, ESTM, PLUSC(k2,k), MULT(k,k2))))    par PLUSC
+etape 46 : EGAL(PLUSC(MULT(k,k2), PLUSC(k2,k)), UNION(SEP(OMEGA, ESTM, PLUSC(k,k2), MULT(k,k2))))    par SUBST [44, 45]
+etape 47 : EGAL(PLUSC(MULT(k,k2), PLUSC(k,k2)), UNION(SEP(OMEGA, ESTM, PLUSC(k,k2), MULT(k,k2))))    par PLUSC
+etape 48 : EGAL(UNION(SEP(OMEGA, ESTM, PLUSC(k,k2), MULT(k,k2))), PLUSC(MULT(k,k2), PLUSC(k,k2)))    par EG_SYM [47]
+etape 49 : EGAL(PLUSC(MULT(k,k2), PLUSC(k2,k)), PLUSC(MULT(k,k2), PLUSC(k,k2)))    par EG_TRANS [46, 48]
+etape 50 : EGAL(PLUSC(PLUSC(MULT(k,k2),k2), k), PLUSC(MULT(k,k2), PLUSC(k,k2)))    par EG_TRANS [43, 49]
+etape 51 : EGAL(SUCC(PLUSC(PLUSC(MULT(k,k2),k2), k)), SUCC(PLUSC(MULT(k,k2), PLUSC(k,k2))))    par EG_SUCC [50]
+etape 52 : EGAL(PLUSC(PLUSC(MULT(k,k2),k2), SUCC(k)), SUCC(PLUSC(MULT(k,k2), PLUSC(k,k2))))    par EG_TRANS [42, 51]
+etape 53 : EGAL(MULT(SUCC(k), SUCC(k2)), SUCC(PLUSC(MULT(k,k2), PLUSC(k,k2))))    par EG_TRANS [40, 52]
+etape 54 : EGAL(PLUSC(MULT(k, SUCC(k2)), SUCC(k2)), PLUSC(MULT(k, SUCC(k2)), SUCC(k2)))    par LOG_REFL
+etape 55 : EGAL(PLUSC(MULT(k, SUCC(k2)), SUCC(k2)), PLUSC(PLUSC(MULT(k,k2), k), SUCC(k2)))    par SUBST [16, 54]
+etape 56 : PLUSC(MULT(k,k2),k).OMEGA    par PLUSC_DANS [17, hk]
+etape 57 : EGAL(PLUSC(PLUSC(MULT(k,k2), k), SUCC(k2)), SUCC(PLUSC(PLUSC(MULT(k,k2), k), k2)))    par PLUSC_SUCC [56, 12]
+etape 58 : EGAL(PLUSC(PLUSC(MULT(k,k2), k), k2), PLUSC(MULT(k,k2), PLUSC(k,k2)))    par PLUSC_ASSOC [17, hk, 12]
+etape 59 : EGAL(SUCC(PLUSC(PLUSC(MULT(k,k2), k), k2)), SUCC(PLUSC(MULT(k,k2), PLUSC(k,k2))))    par EG_SUCC [58]
+etape 60 : EGAL(PLUSC(PLUSC(MULT(k,k2), k), SUCC(k2)), SUCC(PLUSC(MULT(k,k2), PLUSC(k,k2))))    par EG_TRANS [57, 59]
+etape 61 : EGAL(PLUSC(MULT(k, SUCC(k2)), SUCC(k2)), SUCC(PLUSC(MULT(k,k2), PLUSC(k,k2))))    par EG_TRANS [55, 60]
+etape 62 : EGAL(SUCC(PLUSC(MULT(k,k2), PLUSC(k,k2))), PLUSC(MULT(k, SUCC(k2)), SUCC(k2)))    par EG_SYM [61]
+etape 63 : EGAL(MULT(SUCC(k), SUCC(k2)), PLUSC(MULT(k, SUCC(k2)), SUCC(k2)))    par EG_TRANS [53, 62]
+etape 64 : SUCC(k2).PMSG(k)    par PMSG [63]
+etape 65 : SUCC(k2).OMEGA    par ZF_INFINI_SUCC [12]
+etape 66 : SUCC(k2).SEP(OMEGA, PMSG, k)    par SEP [65, 64]
+etape 67 : SEP(OMEGA, PMSG, k).STABLE    par STABLE [66]
+etape 68 : OMEGA.INCL(SEP(OMEGA, PMSG, k))    par ZF_INFINI_REC [10, 67]
+etape 69 : n.SEP(OMEGA, PMSG, k)    par INCL [68]
+etape 70 : n.PMSG(k)    par SEP [69]
+etape 90 : EGAL(MULT(SUCC(k),n), PLUSC(MULT(k,n),n))    par PMSG [70]
+sortie   : EGAL(MULT(SUCC(k),n), PLUSC(MULT(k,n),n))    par 90

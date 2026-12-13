@@ -1,0 +1,9 @@
+titre    Un élément est inclus dans la réunion : x ∈ A ⇒ x ⊆ ⋃A
+variable A : ZRM1
+variable x : ZRM1
+variable w : x
+hyp      h : x.A
+etape 1 : w.x              par TYPE
+etape 2 : w.UNION(A)       par ZF_UNION_INTRO [1, h]
+etape 3 : x.INCL(UNION(A))    par INCL [2]
+sortie   : x.INCL(UNION(A))   par 3

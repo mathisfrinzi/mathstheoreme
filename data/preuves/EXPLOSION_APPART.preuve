@@ -1,0 +1,10 @@
+titre    Explosion (appartenance) : si u ∈ ∅ (contradiction), alors t ∈ C pour tous t, C
+variable u : ZRM1
+variable t : ZRM1
+variable C : ZRM1
+hyp      h : u.VIDE
+etape 1 : u.PAIRE(t,t)    par ZF_VIDE_MIN [h]
+etape 2 : EGAL(u, t)      par SINGLETON_ELEM
+etape 3 : t.VIDE          par SUBST [2, h]
+etape 4 : t.C             par ZF_VIDE_MIN [3]
+sortie   : t.C            par 4

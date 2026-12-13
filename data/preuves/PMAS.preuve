@@ -1,0 +1,6 @@
+titre    PMAS(a,b,n) : (a . b) . n = a . (b . n)
+variable a : ZRM1
+variable b : ZRM1
+variable n : ZRM1
+hyp      h : n.PMAS(a,b)
+sortie   : EGAL(MULT(MULT(a,b),n), MULT(a,MULT(b,n)))

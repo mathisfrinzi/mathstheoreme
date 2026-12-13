@@ -1,0 +1,13 @@
+titre    Un ensemble qui contient un ensemble non vide est non vide (E ∈ « Ensembles non vides », E ⊆ F ⇒ F ≠ ∅)
+variable E : ENV1
+variable F : ZRM1
+variable a : ZRM1
+hyp      h : E.INCL(F)
+sous-hyp-condition 1 : E.ENV1    par E.ENV1
+sous-hyp  ha : a.E
+etape 2 : a.F    par INCL_APPART [h]
+etape 3 : F.NA(VIDE)    par ELEM_NONVIDE [2]
+etape 4 : EGAL(SEP(PAIRE(VIDE,VIDE), EGALA, F), VIDE)    par NA [3]
+etape 5 : F.ENV1    par ENV1 [4]
+sous-sortie 6 : F.ENV1    par 5
+sortie   : F.ENV1    par 6

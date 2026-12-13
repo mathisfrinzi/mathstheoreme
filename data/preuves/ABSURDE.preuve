@@ -1,0 +1,10 @@
+titre    Absurde : si u ≠ v et u = v, alors b = c pour tous b, c
+variable u : ZRM1
+variable v : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+hyp      h1 : u.NA(v)
+hyp      h2 : EGAL(u, v)
+etape 1 : u.VIDE          par NA_CONTR [h1, h2]
+etape 2 : EGAL(b, c)      par EXPLOSION [1]
+sortie   : EGAL(b, c)     par 2

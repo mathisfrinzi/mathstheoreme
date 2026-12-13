@@ -1,0 +1,27 @@
+titre    Tiers exclu (appartenance) : x ∈ A ou x ∉ A, codé par x ∈ A ∪ {y ∈ {x} | y ∉ A}
+variable x : ZRM1
+variable A : ZRM1
+variable y : ZRM1
+etape 1 : SEP(A, EGALA, x).REUNION(PAIRE(VIDE,VIDE), SEP(PAIRE(SEP(A, EGALA, x),SEP(A, EGALA, x)), NA, VIDE))    par TIERS_EXCLU
+etape 2 : EGAL(A, A)    par LOG_REFL
+sous-hyp-condition 3 : SEP(A, EGALA, x).REUNION(PAIRE(VIDE,VIDE), SEP(PAIRE(SEP(A, EGALA, x),SEP(A, EGALA, x)), NA, VIDE))    par SUBST [2, 1]
+sous-hyp  h1 : SEP(A, EGALA, x).PAIRE(VIDE,VIDE)
+etape 4 : EGAL(SEP(A, EGALA, x), VIDE)    par SINGLETON_ELEM
+etape 5 : x.HORS(A)    par HORS [4]
+etape 6 : x.PAIRE(x,x)    par ZF_PAIRE
+etape 7 : x.SEP(PAIRE(x,x), HORS, A)    par SEP [6, 5]
+etape 8 : x.REUNION(A, SEP(PAIRE(x,x), HORS, A))    par ZF_REUNION_D [7]
+sous-sortie 20 : x.REUNION(A, SEP(PAIRE(x,x), HORS, A))    par 8
+sous-hyp  h2 : SEP(A, EGALA, x).SEP(PAIRE(SEP(A, EGALA, x),SEP(A, EGALA, x)), NA, VIDE)
+etape 9 : SEP(A, EGALA, x).NA(VIDE)    par SEP [h2]
+etape 10 : EGAL(A, A)    par LOG_REFL
+sous-hyp-condition 11 : SEP(A, EGALA, x).NA(VIDE)    par SUBST [10, 9]
+sous-hyp  hy : y.SEP(A, EGALA, x)
+etape 12 : y.A    par SEP [hy]
+etape 13 : y.EGALA(x)    par SEP [hy]
+etape 14 : EGAL(y, x)    par EGALA [13]
+etape 15 : x.A    par SUBST [14, 12]
+etape 16 : x.REUNION(A, SEP(PAIRE(x,x), HORS, A))    par ZF_REUNION_G [15]
+sous-sortie 17 : x.REUNION(A, SEP(PAIRE(x,x), HORS, A))    par 16
+sous-sortie 20 : x.REUNION(A, SEP(PAIRE(x,x), HORS, A))    par 17
+sortie   : x.REUNION(A, SEP(PAIRE(x,x), HORS, A))    par 20

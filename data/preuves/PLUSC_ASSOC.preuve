@@ -8,12 +8,15 @@ hyp      hb : b.OMEGA
 hyp      hn : n.OMEGA
 etape 1 : VIDE.OMEGA    par ZF_INFINI
 etape 2 : PLUSC(a,b).OMEGA    par PLUSC_DANS [ha, hb]
-etape 3 : PLUSC(b,k).OMEGA    par PLUSC_DANS [hb, 9]
+etape 70 : k.SEP(OMEGA, PASSOC, a, b)    par TYPE
+etape 71 : k.OMEGA    par SEP [70]
+etape 3 : PLUSC(b,k).OMEGA    par PLUSC_DANS [hb, 71]
 etape 4 : EGAL(PLUSC(PLUSC(a,b),VIDE), PLUSC(a,b))    par PLUSC_ZERO [2]
 etape 5 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb]
 etape 6 : EGAL(PLUSC(a,PLUSC(b,VIDE)), PLUSC(a,PLUSC(b,VIDE)))    par LOG_REFL
 etape 7 : EGAL(PLUSC(a,PLUSC(b,VIDE)), PLUSC(a,b))    par SUBST [5, 6]
-etape 8 : EGAL(PLUSC(PLUSC(a,b),VIDE), PLUSC(a,PLUSC(b,VIDE)))    par EG_TRANS [4, 7]
+etape 72 : EGAL(PLUSC(a,b), PLUSC(a,PLUSC(b,VIDE)))    par EG_SYM [7]
+etape 8 : EGAL(PLUSC(PLUSC(a,b),VIDE), PLUSC(a,PLUSC(b,VIDE)))    par EG_TRANS [4, 72]
 etape 9 : VIDE.PASSOC(a,b)    par PASSOC [8]
 etape 10 : VIDE.SEP(OMEGA, PASSOC, a, b)    par SEP [1, 9]
 etape 11 : k.SEP(OMEGA, PASSOC, a, b)    par TYPE
@@ -23,8 +26,10 @@ etape 14 : EGAL(PLUSC(PLUSC(a,b),k), PLUSC(a,PLUSC(b,k)))    par PASSOC [13]
 etape 15 : EGAL(PLUSC(PLUSC(a,b), SUCC(k)), SUCC(PLUSC(PLUSC(a,b),k)))    par PLUSC_SUCC [2, 12]
 etape 16 : EGAL(PLUSC(b, SUCC(k)), SUCC(PLUSC(b,k)))    par PLUSC_SUCC [hb, 12]
 etape 17 : EGAL(PLUSC(a, SUCC(PLUSC(b,k))), SUCC(PLUSC(a,PLUSC(b,k))))    par PLUSC_SUCC [ha, 3]
-etape 18 : EGAL(PLUSC(a,PLUSC(b, SUCC(k))), PLUSC(a, SUCC(PLUSC(b,k))))    par SUBST [16, 17]
-etape 19 : EGAL(PLUSC(a,PLUSC(b, SUCC(k))), SUCC(PLUSC(a,PLUSC(b,k))))    par EG_TRANS [18, 17]
+etape 73 : EGAL(SUCC(PLUSC(b,k)), PLUSC(b, SUCC(k)))    par EG_SYM [16]
+etape 18 : EGAL(PLUSC(a,PLUSC(b, SUCC(k))), SUCC(PLUSC(a,PLUSC(b,k))))    par SUBST [73, 17]
+etape 75 : EGAL(SUCC(PLUSC(a,PLUSC(b,k))), SUCC(PLUSC(a,PLUSC(b,k))))    par LOG_REFL
+etape 19 : EGAL(PLUSC(a,PLUSC(b, SUCC(k))), SUCC(PLUSC(a,PLUSC(b,k))))    par EG_TRANS [18, 75]
 etape 20 : EGAL(SUCC(PLUSC(PLUSC(a,b),k)), SUCC(PLUSC(a,PLUSC(b,k))))    par EG_SUCC [14]
 etape 21 : EGAL(PLUSC(PLUSC(a,b), SUCC(k)), SUCC(PLUSC(a,PLUSC(b,k))))    par EG_TRANS [15, 20]
 etape 22 : EGAL(SUCC(PLUSC(a,PLUSC(b,k))), PLUSC(a,PLUSC(b, SUCC(k))))    par EG_SYM [19]

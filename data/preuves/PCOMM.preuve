@@ -1,0 +1,5 @@
+titre    PCOMM(a,n) : a + n = n + a
+variable a : ZRM1
+variable n : ZRM1
+hyp      h : n.PCOMM(a)
+sortie   : EGAL(PLUSC(a,n), PLUSC(n,a))

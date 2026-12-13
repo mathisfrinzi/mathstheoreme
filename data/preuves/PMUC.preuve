@@ -1,0 +1,5 @@
+titre    PMUC(a,n) : a . n = n . a
+variable a : ZRM1
+variable n : ZRM1
+hyp      h : n.PMUC(a)
+sortie   : EGAL(MULT(a,n), MULT(n,a))

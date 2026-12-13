@@ -1,0 +1,12 @@
+titre    Explosion : si u ∈ ∅ (contradiction), alors b = c pour tous b, c
+variable u : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+hyp      h : u.VIDE
+etape 1 : u.PAIRE(b,b)    par ZF_VIDE_MIN [h]
+etape 2 : u.PAIRE(c,c)    par ZF_VIDE_MIN [h]
+etape 3 : EGAL(u, b)      par SINGLETON_ELEM
+etape 4 : EGAL(u, c)      par SINGLETON_ELEM
+etape 5 : EGAL(b, u)      par EG_SYM [3]
+etape 6 : EGAL(b, c)      par SUBST [4, 5]
+sortie   : EGAL(b, c)     par 6

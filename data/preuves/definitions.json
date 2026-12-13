@@ -62,9 +62,9 @@
    "sujet": "n",
    "parametres": [],
    "formules_latex": [],
-   "latex_complet": "\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right) \\in \\mathrm{ADE}\\left(n\\right)",
+   "latex_complet": "n \\in \\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid \\operatorname{SUCCDE}\\left(y\\right) \\,\\}",
    "appartenances": [
-    "\\(\\{\\varnothing, \\varnothing\\} \\cup \\operatorname{SEP}\\left(\\omega, SUCCDE\\right)\\) est « ADE \\(\\left(n\\right)\\) »"
+    "\\(n \\in \\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid \\operatorname{SUCCDE}\\left(y\\right) \\,\\}\\)"
    ]
   },
   "COUP": {
@@ -92,9 +92,9 @@
     "X"
    ],
    "formules_latex": [],
-   "latex_complet": "\\forall y \\in X,\\ y \\in \\mathrm{ADE}\\left(z\\right)",
+   "latex_complet": "\\forall y \\in X,\\ z \\in y",
    "appartenances": [
-    "\\(y\\) est « ADE \\(\\left(z\\right)\\) »"
+    "\\(z \\in y\\)"
    ]
   },
   "EGALA": {
@@ -164,6 +164,20 @@
    "latex_complet": "p = \\left(S\\left(k\\right), S\\left(u\\right)\\right)",
    "appartenances": []
   },
+  "ENV1": {
+   "fichier": "ENV1.preuve",
+   "titre": "Ensembles non vides : E ≠ ∅ (aucun élément de {∅} n'est égal à E)",
+   "nom": "Ensembles non vides",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "E",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "EQINT": {
    "fichier": "EQINT.preuve",
    "titre": "Paire dégénérée : ⋃p = ⋂p (p = (a, a))",
@@ -175,9 +189,9 @@
     "p"
    ],
    "formules_latex": [
-    "\\bigcup p = \\operatorname{INTER}\\left(p\\right)"
+    "\\bigcup p = \\bigcap p"
    ],
-   "latex_complet": "\\bigcup p = \\operatorname{INTER}\\left(p\\right)",
+   "latex_complet": "\\bigcup p = \\bigcap p",
    "appartenances": []
   },
   "ESCOU": {
@@ -259,10 +273,10 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right) \\subseteq \\{\\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right), \\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\},\\ \\left(n, \\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\right) \\in \\operatorname{REC_F}\\left(a\\right)",
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\}\\right) \\in \\operatorname{REC_F}\\left(a\\right)",
    "appartenances": [
-    "\\(\\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\) est « INCL \\(\\left(\\{\\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right), \\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\}\\right)\\) »",
-    "\\(\\left(n, \\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\right) \\in \\operatorname{REC_F}\\left(a\\right)\\)"
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\}\\}\\)",
+    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\}\\right) \\in \\operatorname{REC_F}\\left(a\\right)\\)"
    ]
   },
   "GFONC": {
@@ -276,11 +290,27 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right) \\subseteq \\{\\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right), \\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\},\\ \\left(n, \\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\right) \\in \\operatorname{REC_G}\\left(a\\right)",
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\}\\right) \\in \\operatorname{REC_G}\\left(a\\right)",
    "appartenances": [
-    "\\(\\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\) est « INCL \\(\\left(\\{\\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right), \\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\}\\right)\\) »",
-    "\\(\\left(n, \\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\right) \\in \\operatorname{REC_G}\\left(a\\right)\\)"
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\}\\}\\)",
+    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\}\\right) \\in \\operatorname{REC_G}\\left(a\\right)\\)"
    ]
+  },
+  "HORS": {
+   "fichier": "HORS.preuve",
+   "titre": "Non-appartenance : x ∉ A, c'est-à-dire {y ∈ A | y = x} = ∅",
+   "nom": "HORS",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "A"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in A \\mid y = x \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in A \\mid y = x \\,\\} = \\varnothing",
+   "appartenances": []
   },
   "INCL": {
    "fichier": "INCL.preuve",
@@ -360,7 +390,7 @@
    "formules_latex": [],
    "latex_complet": "\\forall y \\in X,\\ y \\subseteq C",
    "appartenances": [
-    "\\(y\\) est « INCL \\(\\left(C\\right)\\) »"
+    "\\(y \\subseteq C\\)"
    ]
   },
   "MSG": {
@@ -376,7 +406,7 @@
    "formules_latex": [],
    "latex_complet": "m \\subseteq m + c",
    "appartenances": [
-    "\\(m\\) est « INCL \\(\\left(m + c\\right)\\) »"
+    "\\(m \\subseteq m + c\\)"
    ]
   },
   "NA": {
@@ -390,9 +420,9 @@
     "a"
    ],
    "formules_latex": [
-    "\\operatorname{SEP}\\left(\\{a, a\\}, EGALA, u\\right) = \\varnothing"
+    "\\{\\, y \\in \\{a\\} \\mid y = u \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\operatorname{SEP}\\left(\\{a, a\\}, EGALA, u\\right) = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\{a\\} \\mid y = u \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NAS": {
@@ -404,9 +434,9 @@
    "sujet": "p",
    "parametres": [],
    "formules_latex": [],
-   "latex_complet": "\\pi_1\\left(p\\right) \\in \\mathrm{NA}\\left(\\varnothing\\right)",
+   "latex_complet": "\\pi_1\\left(p\\right) \\neq \\varnothing",
    "appartenances": [
-    "\\(\\pi_1\\left(p\\right)\\) est « NA \\(\\left(\\varnothing\\right)\\) »"
+    "\\(\\pi_1\\left(p\\right) \\neq \\varnothing\\)"
    ]
   },
   "NAS2": {
@@ -420,9 +450,9 @@
     "k"
    ],
    "formules_latex": [],
-   "latex_complet": "\\pi_1\\left(p\\right) \\in \\mathrm{NA}\\left(S\\left(k\\right)\\right)",
+   "latex_complet": "\\pi_1\\left(p\\right) \\neq S\\left(k\\right)",
    "appartenances": [
-    "\\(\\pi_1\\left(p\\right)\\) est « NA \\(\\left(S\\left(k\\right)\\right)\\) »"
+    "\\(\\pi_1\\left(p\\right) \\neq S\\left(k\\right)\\)"
    ]
   },
   "NASELF": {
@@ -434,9 +464,9 @@
    "sujet": "n",
    "parametres": [],
    "formules_latex": [
-    "\\operatorname{SEP}\\left(\\{S\\left(n\\right), S\\left(n\\right)\\}, EGALA, n\\right) = \\varnothing"
+    "\\{\\, y \\in \\{S\\left(n\\right)\\} \\mid y = n \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\operatorname{SEP}\\left(\\{S\\left(n\\right), S\\left(n\\right)\\}, EGALA, n\\right) = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\{S\\left(n\\right)\\} \\mid y = n \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NB": {
@@ -450,9 +480,9 @@
     "p"
    ],
    "formules_latex": [
-    "\\operatorname{SEP}\\left(\\{u, u\\}, W, u, p\\right) = \\varnothing"
+    "\\{\\, y \\in \\{u\\} \\mid \\operatorname{W}\\left(y, u, p\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\operatorname{SEP}\\left(\\{u, u\\}, W, u, p\\right) = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\{u\\} \\mid \\operatorname{W}\\left(y, u, p\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NE": {
@@ -466,9 +496,9 @@
     "p"
    ],
    "formules_latex": [
-    "\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing"
+    "\\{\\, y \\in \\{\\varnothing\\} \\mid \\operatorname{EQINT}\\left(y, p\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\{\\varnothing\\} \\mid \\operatorname{EQINT}\\left(y, p\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NEUT": {
@@ -521,6 +551,39 @@
    "latex_complet": "\\operatorname{PLUSC}\\left(\\operatorname{PLUSC}\\left(a, b\\right), n\\right) = \\operatorname{PLUSC}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right)",
    "appartenances": []
   },
+  "PCOMM": {
+   "fichier": "PCOMM.preuve",
+   "titre": "PCOMM(a,n) : a + n = n + a",
+   "nom": "PCOMM",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [
+    "\\operatorname{PLUSC}\\left(a, n\\right) = \\operatorname{PLUSC}\\left(n, a\\right)"
+   ],
+   "latex_complet": "\\operatorname{PLUSC}\\left(a, n\\right) = \\operatorname{PLUSC}\\left(n, a\\right)",
+   "appartenances": []
+  },
+  "PDIST": {
+   "fichier": "PDIST.preuve",
+   "titre": "PDIST(a,b,n) : a . (b + n) = a . b + a . n",
+   "nom": "PDIST",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "a",
+    "b"
+   ],
+   "formules_latex": [
+    "\\operatorname{MULT}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right) = \\operatorname{PLUSC}\\left(\\operatorname{MULT}\\left(a, b\\right), \\operatorname{MULT}\\left(a, n\\right)\\right)"
+   ],
+   "latex_complet": "\\operatorname{MULT}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right) = \\operatorname{PLUSC}\\left(\\operatorname{MULT}\\left(a, b\\right), \\operatorname{MULT}\\left(a, n\\right)\\right)",
+   "appartenances": []
+  },
   "PLUSCOMM": {
    "fichier": "PLUSCOMM.preuve",
    "titre": "Commutativité de l'addition : a + c = c + a",
@@ -553,6 +616,55 @@
     "\\(a + c \\in \\omega\\)"
    ]
   },
+  "PMAS": {
+   "fichier": "PMAS.preuve",
+   "titre": "PMAS(a,b,n) : (a . b) . n = a . (b . n)",
+   "nom": "PMAS",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "a",
+    "b"
+   ],
+   "formules_latex": [
+    "\\operatorname{MULT}\\left(\\operatorname{MULT}\\left(a, b\\right), n\\right) = \\operatorname{MULT}\\left(a, \\operatorname{MULT}\\left(b, n\\right)\\right)"
+   ],
+   "latex_complet": "\\operatorname{MULT}\\left(\\operatorname{MULT}\\left(a, b\\right), n\\right) = \\operatorname{MULT}\\left(a, \\operatorname{MULT}\\left(b, n\\right)\\right)",
+   "appartenances": []
+  },
+  "PMSG": {
+   "fichier": "PMSG.preuve",
+   "titre": "PMSG(k,n) : S(k) . n = k . n + n",
+   "nom": "PMSG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "k"
+   ],
+   "formules_latex": [
+    "\\operatorname{MULT}\\left(S\\left(k\\right), n\\right) = \\operatorname{PLUSC}\\left(\\operatorname{MULT}\\left(k, n\\right), n\\right)"
+   ],
+   "latex_complet": "\\operatorname{MULT}\\left(S\\left(k\\right), n\\right) = \\operatorname{PLUSC}\\left(\\operatorname{MULT}\\left(k, n\\right), n\\right)",
+   "appartenances": []
+  },
+  "PMUC": {
+   "fichier": "PMUC.preuve",
+   "titre": "PMUC(a,n) : a . n = n . a",
+   "nom": "PMUC",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [
+    "\\operatorname{MULT}\\left(a, n\\right) = \\operatorname{MULT}\\left(n, a\\right)"
+   ],
+   "latex_complet": "\\operatorname{MULT}\\left(a, n\\right) = \\operatorname{MULT}\\left(n, a\\right)",
+   "appartenances": []
+  },
   "PMUG": {
    "fichier": "PMUG.preuve",
    "titre": "PMUG(n) : 1 · n = n",
@@ -567,6 +679,20 @@
    "latex_complet": "\\operatorname{MULT}\\left(1, n\\right) = n",
    "appartenances": []
   },
+  "PMZG": {
+   "fichier": "PMZG.preuve",
+   "titre": "PMZG(n) : 0 . n = 0",
+   "nom": "PMZG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [
+    "\\operatorname{MULT}\\left(\\varnothing, n\\right) = \\varnothing"
+   ],
+   "latex_complet": "\\operatorname{MULT}\\left(\\varnothing, n\\right) = \\varnothing",
+   "appartenances": []
+  },
   "PNM": {
    "fichier": "PNM.preuve",
    "titre": "PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)",
@@ -579,9 +705,9 @@
     "b"
    ],
    "formules_latex": [
-    "\\operatorname{SEP}\\left(\\{\\operatorname{PLUSC}\\left(b, c\\right), \\operatorname{PLUSC}\\left(b, c\\right)\\}, EGALA, \\operatorname{PLUSC}\\left(a, c\\right)\\right) = \\varnothing"
+    "\\{\\, y \\in \\{\\operatorname{PLUSC}\\left(b, c\\right)\\} \\mid y = \\operatorname{PLUSC}\\left(a, c\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\operatorname{SEP}\\left(\\{\\operatorname{PLUSC}\\left(b, c\\right), \\operatorname{PLUSC}\\left(b, c\\right)\\}, EGALA, \\operatorname{PLUSC}\\left(a, c\\right)\\right) = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\{\\operatorname{PLUSC}\\left(b, c\\right)\\} \\mid y = \\operatorname{PLUSC}\\left(a, c\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "PSG": {
@@ -715,7 +841,7 @@
    "formules_latex": [],
    "latex_complet": "\\forall m \\in n,\\ m \\subseteq n",
    "appartenances": [
-    "\\(m\\) est « INCL \\(\\left(n\\right)\\) »"
+    "\\(m \\subseteq n\\)"
    ]
   },
   "W": {
@@ -731,11 +857,11 @@
    ],
    "formules_latex": [
     "x = u",
-    "\\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing"
+    "\\{\\, y \\in \\{\\varnothing\\} \\mid \\operatorname{EQINT}\\left(y, p\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "x = u,\\ \\operatorname{SEP}\\left(\\{\\varnothing, \\varnothing\\}, EQINT, p\\right) = \\varnothing",
+   "latex_complet": "x = u,\\ \\{\\, y \\in \\{\\varnothing\\} \\mid \\operatorname{EQINT}\\left(y, p\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(x \\in \\operatorname{SEP}\\left(\\bigcup p, DANSX, p\\right)\\)"
+    "\\(x \\in \\{\\, y \\in \\bigcup p \\mid \\operatorname{DANSX}\\left(y, p\\right) \\,\\}\\)"
    ]
   },
   "ZPLUSG": {
