@@ -1,0 +1,6 @@
+titre    g n'est conjugué à g⁻¹ par aucun élément : ∀h, g ≠ h·g⁻¹·h⁻¹
+variable G : CYL1
+contexte loi = LOI(G)
+variable g : G
+hyp      h : g.NRCL(G)
+sortie   : EGAL(SEP(G, CONJ, g, G), VIDE)

@@ -1,0 +1,5 @@
+titre    Tout élément est conjugué à son inverse : ∀g, g ∼ g⁻¹
+variable G : CYL1
+contexte loi = LOI(G)
+hyp      h : G.@RCL
+sortie   : EGAL(SEP(G, NRCL, G), VIDE) ; latex G.RCL = \\forall g \\in G,\\ g \\sim g^{-1}

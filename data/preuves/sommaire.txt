@@ -16,10 +16,12 @@ ASSOC3 D✓ | a b c : ZRM1 | h: c.ASSOC3(a, b) | ≝ EGAL(PLUS(PLUS(a,b),c),PLUS
 BADF D✓ | f : ZRM1, r : PRODUIT(f,f) | h: r.BADF(f) | ≝ EGAL(PROJ2(PROJ1(r)),PROJ2(PROJ2(r))) ; PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r))) | Couple de couples de f de même seconde coordonnée et de premières distinctes
 BIJ D✓ | E F : ZRM1, f : APP | h: f.BIJ(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(PRODUIT(E,E),INJC2,E,F,f),VIDE) ; EGAL(SEP(F,SURC2,E,F,f),VIDE) | Application bijective
 CAS D✓ | n : ZRM1 | h: n.CAS | ≝ REUNION(PAIRE(VIDE,VIDE),SEP(OMEGA,SUCCDE)).ADE(n) | Cas de récurrence sur ω : n est ∅ ou un successeur
+CENT D✓ | G : CYL1, loi = LOI(G), x : G | h: x.CENT(G) | ≝ EGAL(SEP(G,CPLG,x,G),VIDE) | x est dans le centre de G : x commute avec tout élément de G
 CMPY D✓ | y p g f : ZRM1 | h: y.CMPY(p, g, f) | ≝ COUPLE(PROJ1(p),y).g ; COUPLE(y,PROJ2(p)).f | y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f
 COM D✓ | s : MAGM, loi = LOI(s), x y : s | h: s.COM | ≝ EGAL(LOI(s)(x,y),LOI(s)(y,x)) | Magma commutatif
 COMP S✓ | g f : ZRM1 | h: COMP(g,f).ZRM1 | ≝ EGAL(COMP(g,f),SEP(PARTIES(PRODUIT(UNION(g),UNION(f))),COMPN,g,f)) | Composition de relations : COMP(g,f) = f ∘ g = {(x,z) | ∃y, (x,y) ∈ g et (y,z) ∈ f}
 COMPN D✓ | p g f : ZRM1 | h: p.COMPN(g, f) | ≝ SEP(REUNION(UNION(g),UNION(f)),CMPY,p,g,f).NA(VIDE) | p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f
+CONJ D✓ | G : CYL1, loi = LOI(G), inv = INV(G), g h : G | hy: h.CONJ(g, G) | ≝ EGAL(g,LOI(G)(LOI(G)(h,INV(G)(g)),INV(G)(h))) | h conjugue g en g⁻¹ : g = h·g⁻¹·h⁻¹
 CONTRAPOSEE_INCL T✓ | A B x : ZRM1 | h1: A.INCL(B) ; h2: x.HORS(B) | ⊢ x.HORS(A) | Contraposée de l'inclusion : si A ⊆ B et x ∉ B, alors x ∉ A
 COUP D✓ | z : ZRM1 | h: z.COUP | ≝ EGAL(z,COUPLE(PROJ1(z),PROJ2(z))) | Être un couple : z = (proj1(z), proj2(z))
 COUPLE S✓ | a b : ZRM1 | h: COUPLE(a,b).ZRM1 | ≝ EGAL(COUPLE(a,b),PAIRE(PAIRE(a,a),PAIRE(a,b))) | Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}
@@ -30,11 +32,13 @@ COUPLE_INJ_D T✓ | a b c d : ZRM1 | h: EGAL(COUPLE(a,b),COUPLE(c,d)) | ⊢ EGAL
 COUPLE_INJ_G T✓ | a b c d : ZRM1 | h: EGAL(COUPLE(a,b),COUPLE(c,d)) | ⊢ EGAL(a,c) | Injectivité du couple (1re coordonnée) : (a, b) = (c, d) ⇒ a = c
 CPL2 D✓ | x y f : ZRM1 | h: y.CPL2(x, f) | ≝ COUPLE(x,y).f | y est l'image de x dans la relation f : (x, y) ∈ f
 CPLBOTH D✓ | y p f : ZRM1 | h: y.CPLBOTH(p, f) | ≝ COUPLE(PROJ1(p),y).f ; COUPLE(PROJ2(p),y).f | y est image commune des deux composantes du couple p dans f
+CPLG D✓ | G : CYL1, loi = LOI(G), x y : G | h: y.CPLG(x, G) | ≝ LOI(G)(x,y).NA(LOI(G)(y,x)) | y ne commute pas avec x : x·y ≠ y·x
 CST D✓ | E F : ZRM1, f : APP | h: f.CST(E, F) | ≝ f.APP(E, F) ; SEP(F,CSTC,E,F,f).NA(VIDE) | Application constante
 CSTC D✓ | E F f : ZRM1, c : F | h: c.CSTC(E, F, f) | ≝ EGAL(SEP(E,ANT2,c,f),VIDE) | c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f
 CYL1#EXD=2_ABG1 T✓ | s : CYL1#EXD:2, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s | — | ⊢ LOI(s).RCO | Un groupe d'exposant 2 est abélien
 DANSX D✓ | z X : ZRM1, y : X | h: z.DANSX(X) | ≝ y.ADE(z) | Être dans tous les éléments de X : z ∈ y pour tout y ∈ X
 DANSX_COUPLE T✓ | a b : ZRM1 | — | ⊢ a.SEP(UNION(COUPLE(a,b)),DANSX,COUPLE(a,b)) | Premier élément d'un couple : a ∈ ⋃(a, b) et a ∈ ⋂(a, b)
+DCE D✓ | G : CYL1, loi = LOI(G) | h: G.DCE | ≝ EGAL(SEP(G,NCCA,G),VIDE) | Le groupe dérivé est central : [G,G] ⊆ Z(G)
 DIAGC D✓ | p E : ZRM1 | h: p.DIAGC(E) | ≝ EGAL(PROJ1(p),PROJ2(p)) | p = (x,x) : couple de la diagonale de E × E
 DIF D✓ | E : ZRM1 | h: E.DIF | ≝ SEP(PARTIES(PRODUIT(OMEGA,E)),INJ,OMEGA,E).NA(VIDE) | Infini au sens de Dedekind : E contient une copie de ℕ
 DNO D✓ | E : ZRM1 | h: E.DNO | ≝ SEP(PARTIES(PRODUIT(E,OMEGA)),INJ,E,OMEGA).NA(VIDE) | Au plus dénombrable : il existe une injection de E dans ℕ
@@ -159,10 +163,15 @@ NA_SUCC T✓ | x : ZRM1, z : SEP(PAIRE(VIDE,VIDE),EGALA,SUCC(x)) | — | ⊢ EGA
 NA_SYM T✓ | u v : ZRM1 | h: u.NA(v) | ⊢ v.NA(u) | Symétrie de ≠ (par l'absurde) : si u ≠ v alors v ≠ u
 NA_VIDE_SUCC T✓ | k : ZRM1, z : SEP(PAIRE(SUCC(k),SUCC(k)),EGALA,VIDE) | — | ⊢ EGAL(SEP(PAIRE(SUCC(k),SUCC(k)),EGALA,VIDE),VIDE) | NA_VIDE_SUCC : ∅ ≠ S(k)
 NB D✓ | u p : ZRM1 | h: u.NB(p) | ≝ EGAL(SEP(PAIRE(u,u),W,u,p),VIDE) | Second élément d'une paire non dégénérée
+NCCA D✓ | G : CYL1, loi = LOI(G), a : G | h: a.NCCA(G) | ≝ EGAL(SEP(G,NCCB,a,G),VIDE) | Tout commutateur [a,b] commute avec tout élément de G (pour ce a)
+NCCB D✓ | G : CYL1, loi = LOI(G), a b : G | h: b.NCCB(a, G) | ≝ EGAL(SEP(G,NCCC,a,b,G),VIDE) | Le commutateur [a,b] commute avec tout c ∈ G
+NCCC D✓ | G : CYL1, loi = LOI(G), inv = INV(G), a b c : G | hy: c.NCCC(a, b, G) | ≝ LOI(G)(LOI(G)(LOI(G)(LOI(G)(a,b),INV(G)(a)),INV(G)(b)),c).NA(LOI(G)(c,LOI(G)(LOI(G)(LOI(G)(a,b),INV(G)(a)),INV(G)(b)))) | c ne commute pas avec le commutateur [a,b] = a·b·a⁻¹·b⁻¹
 NE D✓ | x p : ZRM1 | h: x.NE(p) | ≝ EGAL(SEP(PAIRE(VIDE,VIDE),EQINT,p),VIDE) | Paire non dégénérée : ⋃p ≠ ⋂p
 NEUT D✓ | s : MONO, loi = LOI(s), e = NEU(s), a : s | h: NEU(s).NEUT | ≝ NEU(s).s ; EGAL(LOI(s)(NEU(s),a),a) ; EGAL(LOI(s)(a,NEU(s)),a) | Élément neutre d'une loi
 NEUTRE_UNIQUE T✓ | s : MONO, loi = LOI(s), e = NEU(s), x : s | h: EGAL(LOI(s)(x,NEU(s)),NEU(s)) | ⊢ EGAL(NEU(s),x) | Unicité du neutre à droite : x·e = e ⇒ x = e
 NONVIDE_INCL T✓ | E F a : ZRM1 | h1: E.NA(VIDE) ; h2: E.INCL(F) | ⊢ F.NA(VIDE) | Un ensemble qui contient un ensemble non vide est non vide : E ≠ ∅, E ⊆ F ⇒ F ≠ ∅
+NRCL D✓ | G : CYL1, loi = LOI(G), g : G | h: g.NRCL(G) | ≝ EGAL(SEP(G,CONJ,g,G),VIDE) | g n'est conjugué à g⁻¹ par aucun élément : ∀h, g ≠ h·g⁻¹·h⁻¹
+NTR D✓ | G : CYL1, e = NEU(G) | h: G.NTR | ≝ EGAL(SEP(PAIRE(NEU(G),NEU(G)),EGALA,G),VIDE) | Groupe non trivial : G ≠ {e}
 NVD D✓ | E : ZRM1 | h: E.NVD | ≝ EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,E),VIDE) | Ensemble non vide
 OMEGA_TRANSITIF T✓ | n : OMEGA, m : SEP(OMEGA,INCL,OMEGA) | — | ⊢ n.INCL(OMEGA) | ω est transitif : n ∈ ω ⇒ n ⊆ ω
 ORDRE D✓ | m n : ZRM1, z : m | h: m.ORDRE(n) | ≝ z.n | Ordre : m ≤ n si tout élément de m est dans n (m ⊆ n)
@@ -211,6 +220,7 @@ PROJ2_COUPLE T✗ | a b : ZRM1, z : SEP(PAIRE(a,b),NB,COUPLE(a,b)), u : PAIRE(b,
 PSG D✓ | k n : ZRM1 | h: n.PSG(k) | ≝ EGAL(PLUSC(SUCC(k),n),SUCC(PLUSC(k,n))) | PSG(k,n) : S(k) + n = S(k + n)
 PV D✓ | n : ZRM1 | h: n.PV | ≝ EGAL(PLUSC(VIDE,n),n) | PV(n) : 0 + n = n
 RAS D✓ | s : MAGM, loi = LOI(s), a b c : s | h: LOI(s).RAS | ≝ EGAL(LOI(s)(LOI(s)(a,b),c),LOI(s)(a,LOI(s)(b,c))) | Loi associative
+RCL D✓ | G : CYL1, loi = LOI(G) | h: G.RCL | ≝ EGAL(SEP(G,NRCL,G),VIDE) | Tout élément est conjugué à son inverse : ∀g, g ∼ g⁻¹
 RCO D✓ | s : MAGM, loi = LOI(s), a b : s | h: LOI(s).RCO | ≝ EGAL(LOI(s)(a,b),LOI(s)(b,a)) | Loi commutative
 REC_CLOS D✓ | R a : ZRM1, p : R | h: R.REC_CLOS(a) | ≝ COUPLE(VIDE,a).R ; COUPLE(SUCC(PROJ1(p)),SUCC(PROJ2(p))).R | Clôture de récurrence : R contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p))
 REC_CLOS_WITNESS T✗ | a : ZRM1, p : PRODUIT(OMEGA,OMEGA) | ha: a.OMEGA | ⊢ PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a) | Témoin de non-vacuité : ω × ω est une partie de ω × ω close par récurrence
@@ -306,3 +316,4 @@ ZF_VIDE A✓ |  | — | ⊢ VIDE.ZRM1 | Axiome de l'ensemble vide (Zermelo) : �
 ZF_VIDE_MIN A✓ | C z : ZRM1 | h: z.VIDE | ⊢ z.C | Axiome de l'ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n'a donc aucun élé
 ZPLUSG D✓ | c : ZRM1 | h: c.ZPLUSG | ≝ EGAL(PLUS(VIDE,c),c) | Zéro à gauche : c vérifie 0 + c = c
 ZSG D✓ | c a : ZRM1 | h: c.ZSG(a) | ≝ EGAL(PLUS(SUCC(a),c),SUCC(PLUS(a,c))) | Successeur à gauche : c vérifie S(a) + c = S(a + c)
+ZTR D✓ | G : CYL1, loi = LOI(G), e = NEU(G) | h: G.ZTR | ≝ EGAL(SEP(G,CENT,G),PAIRE(NEU(G),NEU(G))) | Centre trivial : Z(G) = {e}

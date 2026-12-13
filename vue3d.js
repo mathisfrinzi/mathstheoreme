@@ -35,7 +35,7 @@
     nodesById = {}; BIC_OBJS = [];
     var nodes = [];
     cy.nodes().forEach(function (c) {
-      if (c.hasClass("ctxobj") || c.data("subCount") === undefined) { return; }
+      if (c.hasClass("ctxobj") || c.hasClass("nonprouve") || c.data("subCount") === undefined) { return; }
       var n = { id: c.id(), label: c.data("label"), domain: c.data("domain"), sub: c.data("subCount") || 0,
         color: c.style("background-color") };
       var P3 = window.POSITIONS && POSITIONS.p3 && !/[?&]nopos\b/.test(location.search) ? POSITIONS.p3[n.id] : null;
@@ -49,6 +49,7 @@
       if (!(nodesById[e.from] && nodesById[e.to])) { return; }
       var b = BIC[e.id];
       if (b && b.fusionnee) { return; }
+      if (window.GRAPH_MODE_PROUVE && window.GRAPH_MODE_PROUVE() && !window.areteProuve(e.id, b && b.data && b.data.autres)) { return; }
       var l = { id: e.id, source: e.from, target: e.to, kind: e.kind, depth: e.depth, annee: e.annee };
       if (b && b.data && b.data.bic === 1) {
         var d = b.data;
@@ -340,7 +341,7 @@
     document.addEventListener("change", function (ev) {
       if (!active || !G) { return; }
       var t = ev.target;
-      if (t.id === "colormode") { setTimeout(rebuildData, 0); }
+      if (t.id === "colormode" || t.id === "graphmode") { setTimeout(rebuildData, 0); }
       else if (t.matches && t.matches("#legend input, #filterbody input")) { setTimeout(refreshStyle, 0); }
     });
     document.addEventListener("click", function (ev) {
@@ -351,11 +352,13 @@
     var ge2d = window.goToEdge;
     window.goToEdge = function (id) {
       if (!(active && G)) { ge2d(id); return; }
+      if (window.sortirProuve && window.sortirProuve("e", id)) { rebuildData(); }
       var ed = window.edgeDataById(id), n = nodesById[ed.source] || nodesById[ed.from] || nodesById[ed.target];
       // lien d'un exemple (point) : les exemples ne sont pas dessinés en 3D, on affiche seulement la fiche de la relation
       if (n && ed) { var sv = NAV_SILENT; NAV_SILENT = true; try { select(n, true); } finally { NAV_SILENT = sv; } showPanel(ed.rkind ? relHtml(ed) : edgeHtml(ed)); hideFormulas(); markNav("e", id); }
     };
     window.goToNode = function (id) {
+      if (active && G && !nodesById[id] && window.sortirProuve && window.sortirProuve("n", id)) { rebuildData(); }
       if (active && G && nodesById[id]) { select(nodesById[id], true); } else { g2d(id); }
     };
     // barre de zoom sous la légende

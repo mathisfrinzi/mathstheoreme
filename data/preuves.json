@@ -261,7 +261,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\((x, y) \\\\in f\\)."
+     "html": "Supposons que \\((x, y) \\in f\\)."
     },
     {
      "ligne": 6,
@@ -302,7 +302,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Supposons que \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -598,11 +598,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\forall y \\\\in F,\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in f\\)."
+     "html": "Supposons que \\(\\forall y \\in F,\\ \\exists! x \\in E,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -710,6 +710,52 @@
    ]
   },
   {
+   "id": "CENT",
+   "titre": "x est dans le centre de G : x commute avec tout élément de G",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x est dans le centre de G : x commute avec tout élément de G\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable x : G\nhyp      h : x.CENT(G)\nsortie   : EGAL(SEP(G, CPLG, x, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(x\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='CENT'>CENT</a> \\(\\left(G\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{CPLG}\\left(y, x, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
    "id": "CMPY",
    "titre": "y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f",
    "genre": "definition",
@@ -787,7 +833,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(\\\\forall x, y \\\\in M,\\\\ x \\\\cdot y = y \\\\cdot x\\)."
+     "html": "Supposons que \\(\\forall x, y \\in M,\\ x \\cdot y = y \\cdot x\\)."
     },
     {
      "ligne": 7,
@@ -823,11 +869,11 @@
     },
     {
      "ligne": 4,
-     "html": "Introduisons la notation \\(f \\\\circ g\\), un ensemble défini comme suit."
+     "html": "Introduisons la notation \\(f \\circ g\\), un ensemble défini comme suit."
     },
     {
      "ligne": 5,
-     "html": "Posons : \\(f \\\\circ g = \\{\\, y \\in \\mathcal{P}\\left(\\bigcup g \\times \\bigcup f\\right) \\mid \\operatorname{COMPN}\\left(y, g, f\\right) \\,\\}\\)."
+     "html": "Posons : \\(f \\circ g = \\{\\, y \\in \\mathcal{P}\\left(\\bigcup g \\times \\bigcup f\\right) \\mid \\operatorname{COMPN}\\left(y, g, f\\right) \\,\\}\\)."
     }
    ],
    "graphe": [
@@ -905,6 +951,56 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ]
+  },
+  {
+   "id": "CONJ",
+   "titre": "h conjugue g en g⁻¹ : g = h·g⁻¹·h⁻¹",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    h conjugue g en g⁻¹ : g = h·g⁻¹·h⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte inv = INV(G)\nvariable g : G\nvariable h : G\nhyp      hy : h.CONJ(g,G)\nsortie   : EGAL(g, loi(loi(h, inv(g)), inv(h)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(G\\), notons \\(x \\mapsto x^{-1}\\) : <a class='nlien' data-n='CYL1'>Inversion de G</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(g\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(h\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(h\\) est « <a class='plien' data-p='CONJ'>CONJ</a> \\(\\left(g, G\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(g = \\left(h \\cdot g^{-1}\\right) \\cdot h^{-1}\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "COUPLE",
+    "INVS",
+    "LCI",
+    "NEUT",
+    "PRODUIT"
    ]
   },
   {
@@ -1921,7 +2017,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\((x, y) \\\\in f\\)."
+     "html": "Supposons que \\((x, y) \\in f\\)."
     },
     {
      "ligne": 6,
@@ -1977,6 +2073,50 @@
    ]
   },
   {
+   "id": "CPLG",
+   "titre": "y ne commute pas avec x : x·y ≠ y·x",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    y ne commute pas avec x : x·y ≠ y·x\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable x : G\nvariable y : G\nhyp      h : y.CPLG(x,G)\nsortie   : loi(x, y).NA(loi(y, x))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(x\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(y\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='CPLG'>CPLG</a> \\(\\left(x, G\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(x \\cdot y \\neq y \\cdot x\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "COUPLE",
+    "LCI",
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "CST",
    "titre": "Application constante",
    "genre": "definition",
@@ -2002,11 +2142,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\exists c \\\\in F,\\\\ \\\\forall x \\\\in E,\\\\ (x, c) \\\\in f\\)."
+     "html": "Supposons que \\(\\exists c \\in F,\\ \\forall x \\in E,\\ (x, c) \\in f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -2089,7 +2229,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in E \\mid (y, c) \\\\in f \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in E \\mid (y, c) \\in f \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -2338,6 +2478,56 @@
    ]
   },
   {
+   "id": "DCE",
+   "titre": "Le groupe dérivé est central : [G,G] ⊆ Z(G)",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Le groupe dérivé est central : [G,G] ⊆ Z(G)\nvariable G : CYL1\ncontexte loi = LOI(G)\nhyp      h : G.@DCE\nsortie   : EGAL(SEP(G, NCCA, G), VIDE) ; latex G.DCE = [G,G] \\\\subseteq Z(G)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\([G,G] \\subseteq Z(G)\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NCCA}\\left(y, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#DCE",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:CYL1#DCE>CYL1"
+   ]
+  },
+  {
    "id": "DIAGC",
    "titre": "p = (x,x) : couple de la diagonale de E × E",
    "genre": "definition",
@@ -2402,11 +2592,11 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(\\\\exists f : \\\\mathbb{N} \\\\hookrightarrow E \\\\text{ injective}\\)."
+     "html": "Supposons que \\(\\exists f : \\mathbb{N} \\hookrightarrow E \\text{ injective}\\)."
     },
     {
      "ligne": 4,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid \\\\forall x_1, x_2 \\\\in \\omega,\\\\ y(x_1) = y(x_2) \\\\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid \\forall x_1, x_2 \\in \\omega,\\ y(x_1) = y(x_2) \\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -2458,11 +2648,11 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(\\\\exists \\\\text{ injection } E \\\\hookrightarrow \\\\mathbb{N}\\)."
+     "html": "Supposons que \\(\\exists \\text{ injection } E \\hookrightarrow \\mathbb{N}\\)."
     },
     {
      "ligne": 4,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid \\\\forall x_1, x_2 \\\\in E,\\\\ y(x_1) = y(x_2) \\\\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid \\forall x_1, x_2 \\in E,\\ y(x_1) = y(x_2) \\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -2526,6 +2716,11 @@
     }
    ],
    "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#NIL+NTR",
+     "role": "sert à définir"
+    },
     {
      "type": "noeud",
      "id": "ENV1",
@@ -4147,11 +4342,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\forall y \\\\in F,\\\\ f^{-1}(\\\\{y\\\\}) \\\\text{ est fini}\\)."
+     "html": "Supposons que \\(\\forall y \\in F,\\ f^{-1}(\\{y\\}) \\text{ est fini}\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -4213,7 +4408,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, t \\in \\omega \\mid \\operatorname{FINN}\\left(t, \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\\\in f \\,\\}\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, t \\in \\omega \\mid \\operatorname{FINN}\\left(t, \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\}\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -4267,7 +4462,7 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(\\\\exists n \\\\in \\\\mathbb{N},\\\\ \\\\exists \\\\text{ bijection } E \\\\to \\\\{1, \\\\dots, n\\\\}\\)."
+     "html": "Supposons que \\(\\exists n \\in \\mathbb{N},\\ \\exists \\text{ bijection } E \\to \\{1, \\dots, n\\}\\)."
     },
     {
      "ligne": 4,
@@ -4344,7 +4539,7 @@
     },
     {
      "ligne": 5,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid \\\\forall y \\\\in n,\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in y \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid \\forall y \\in n,\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -4542,11 +4737,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ \\\\exists! x \\\\in E,\\\\ (x, x) \\\\in f\\)."
+     "html": "Supposons que \\(E = F \\text{ et }\\ \\exists! x \\in E,\\ (x, x) \\in f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -5390,11 +5585,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ f \\\\circ f = f\\)."
+     "html": "Supposons que \\(E = F \\text{ et }\\ f \\circ f = f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -5402,7 +5597,7 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(f \\\\circ f = f\\)."
+     "html": "Alors \\(f \\circ f = f\\)."
     }
    ],
    "graphe": [
@@ -5469,11 +5664,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ \\\\forall x \\\\in E,\\\\ (x, x) \\\\in f\\)."
+     "html": "Supposons que \\(E = F \\text{ et }\\ \\forall x \\in E,\\ (x, x) \\in f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -5524,11 +5719,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(f(E) \\\\text{ est fini}\\)."
+     "html": "Supposons que \\(f(E) \\text{ est fini}\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -5597,7 +5792,7 @@
     },
     {
      "ligne": 5,
-     "html": "Alors \\(\\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\\\in f \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -5976,11 +6171,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\forall x_1, x_2 \\\\in E,\\\\ f(x_1) = f(x_2) \\\\Rightarrow x_1 = x_2\\)."
+     "html": "Supposons que \\(\\forall x_1, x_2 \\in E,\\ f(x_1) = f(x_2) \\Rightarrow x_1 = x_2\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -6513,11 +6708,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E \\\\text{ et }\\\\ f \\\\circ g = \\\\mathrm{id}_F\\)."
+     "html": "Supposons que \\(\\exists g : F \\to E,\\ g \\circ f = \\mathrm{id}_E \\text{ et }\\ f \\circ g = \\mathrm{id}_F\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -6752,15 +6947,15 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)."
+     "html": "Alors \\(g \\subseteq F \\times E,\\ \\forall x \\in F,\\ \\exists! y \\in E,\\ (x, y) \\in g\\)."
     },
     {
      "ligne": 8,
-     "html": "Alors \\(f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+     "html": "Alors \\(f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
     },
     {
      "ligne": 9,
-     "html": "Alors \\(g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
+     "html": "Alors \\(g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
     }
    ],
    "definitions_utilisees": [
@@ -6806,7 +7001,7 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(x \\mapsto x^{-1} \\\\subseteq s \\\\times s,\\\\ \\\\forall x \\\\in s,\\\\ \\\\exists! y \\\\in s,\\\\ (x, y) \\\\in x \\mapsto x^{-1}\\)."
+     "html": "Alors \\(x \\mapsto x^{-1} \\subseteq s \\times s,\\ \\forall x \\in s,\\ \\exists! y \\in s,\\ (x, y) \\in x \\mapsto x^{-1}\\)."
     },
     {
      "ligne": 9,
@@ -6891,11 +7086,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ f \\\\circ f = \\\\mathrm{id}_E\\)."
+     "html": "Supposons que \\(E = F \\text{ et }\\ f \\circ f = \\mathrm{id}_E\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -6903,7 +7098,7 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(f \\\\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+     "html": "Alors \\(f \\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
     }
    ],
    "graphe": [
@@ -6947,7 +7142,7 @@
     },
     {
      "ligne": 5,
-     "html": "Alors \\(f \\\\subseteq X \\times X \\\\times X,\\\\ \\\\forall x \\\\in X \\times X,\\\\ \\\\exists! y \\\\in X,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq X \\times X \\times X,\\ \\forall x \\in X \\times X,\\ \\exists! y \\in X,\\ (x, y) \\in f\\)."
     }
    ],
    "graphe": [
@@ -13627,6 +13822,161 @@
    ]
   },
   {
+   "id": "NCCA",
+   "titre": "Tout commutateur [a,b] commute avec tout élément de G (pour ce a)",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Tout commutateur [a,b] commute avec tout élément de G (pour ce a)\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable a : G\nhyp      h : a.NCCA(G)\nsortie   : EGAL(SEP(G, NCCB, a, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(a\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(a\\) est « <a class='plien' data-p='NCCA'>NCCA</a> \\(\\left(G\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NCCB}\\left(y, a, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#DCE",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "NCCB",
+   "titre": "Le commutateur [a,b] commute avec tout c ∈ G",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Le commutateur [a,b] commute avec tout c ∈ G\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable a : G\nvariable b : G\nhyp      h : b.NCCB(a,G)\nsortie   : EGAL(SEP(G, NCCC, a, b, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(a\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(b\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(b\\) est « <a class='plien' data-p='NCCB'>NCCB</a> \\(\\left(a, G\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NCCC}\\left(y, a, b, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "NCCC",
+   "titre": "c ne commute pas avec le commutateur [a,b] = a·b·a⁻¹·b⁻¹",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    c ne commute pas avec le commutateur [a,b] = a·b·a⁻¹·b⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte inv = INV(G)\nvariable a : G\nvariable b : G\nvariable c : G\nhyp      hy : c.NCCC(a,b,G)\nsortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), c).NA(loi(c, loi(loi(loi(a, b), inv(a)), inv(b))))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(G\\), notons \\(x \\mapsto x^{-1}\\) : <a class='nlien' data-n='CYL1'>Inversion de G</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(a\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(b\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Soit \\(c\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Supposons que \\(c\\) est « <a class='plien' data-p='NCCC'>NCCC</a> \\(\\left(a, b, G\\right)\\) »."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(\\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right) \\cdot c \\neq c \\cdot \\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right)\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "COUPLE",
+    "INVS",
+    "LCI",
+    "NEUT",
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "NE",
    "titre": "Paire non dégénérée : ⋃p ≠ ⋂p",
    "genre": "definition",
@@ -13870,6 +14220,114 @@
    ]
   },
   {
+   "id": "NRCL",
+   "titre": "g n'est conjugué à g⁻¹ par aucun élément : ∀h, g ≠ h·g⁻¹·h⁻¹",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    g n'est conjugué à g⁻¹ par aucun élément : ∀h, g ≠ h·g⁻¹·h⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable g : G\nhyp      h : g.NRCL(G)\nsortie   : EGAL(SEP(G, CONJ, g, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(g\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='NRCL'>NRCL</a> \\(\\left(G\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{CONJ}\\left(y, g, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "RCL",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "NTR",
+   "titre": "Groupe non trivial : G ≠ {e}",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Groupe non trivial : G ≠ {e}\nvariable G : CYL1\ncontexte e = NEU(G)\nhyp      h : G.@NTR\nsortie   : EGAL(SEP(PAIRE(e, e), EGALA, G), VIDE) ; latex G.NTR = G \\\\neq \\\\{e\\\\}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(G \\neq \\{e\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, y \\in \\{e\\} \\mid y = G \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#NIL+NTR",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:CYL1#NIL+NTR>GNIL"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "COUPLE",
+    "LCI",
+    "NEUT",
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "NVD",
    "titre": "Ensemble non vide",
    "genre": "definition",
@@ -13887,7 +14345,7 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(E \\\\neq \\\\varnothing\\)."
+     "html": "Supposons que \\(E \\neq \\varnothing\\)."
     },
     {
      "ligne": 4,
@@ -16963,11 +17421,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(f\\) est « <a class='plien' data-p='PO1'>omettant au plus une valeur</a> \\(\\left(E, F\\right)\\) »."
+     "html": "Supposons que \\(\\#\\bigl(F \\setminus f(E)\\bigr) \\le 1\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -17024,11 +17482,11 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in E \\mid (y, \\pi_1\\left(p\\right)) \\\\in f \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in E \\mid (y, \\pi_1\\left(p\\right)) \\in f \\,\\} = \\varnothing\\)."
     },
     {
      "ligne": 8,
-     "html": "Alors \\(\\{\\, y \\in E \\mid (y, \\pi_2\\left(p\\right)) \\\\in f \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in E \\mid (y, \\pi_2\\left(p\\right)) \\in f \\,\\} = \\varnothing\\)."
     },
     {
      "ligne": 9,
@@ -17079,11 +17537,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ \\\\exists x \\\\in E,\\\\ (x,x) \\\\in f \\\\circ f,\\\\ (x,x) \\\\notin f\\)."
+     "html": "Supposons que \\(E = F \\text{ et }\\ \\exists x \\in E,\\ (x,x) \\in f \\circ f,\\ (x,x) \\notin f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -18630,6 +19088,53 @@
     "COUPLE",
     "LCI",
     "PRODUIT"
+   ]
+  },
+  {
+   "id": "RCL",
+   "titre": "Tout élément est conjugué à son inverse : ∀g, g ∼ g⁻¹",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Tout élément est conjugué à son inverse : ∀g, g ∼ g⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\nhyp      h : G.@RCL\nsortie   : EGAL(SEP(G, NRCL, G), VIDE) ; latex G.RCL = \\\\forall g \\\\in G,\\\\ g \\\\sim g^{-1}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(\\forall g \\in G,\\ g \\sim g^{-1}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NRCL}\\left(y, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "RCL",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
    ]
   },
   {
@@ -30446,7 +30951,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(f \\\\subseteq E \\\\times F\\)."
+     "html": "Supposons que \\(f \\subseteq E \\times F\\)."
     },
     {
      "ligne": 6,
@@ -30495,11 +31000,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E\\)."
+     "html": "Supposons que \\(\\exists g : F \\to E,\\ g \\circ f = \\mathrm{id}_E\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -30556,11 +31061,11 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)."
+     "html": "Alors \\(g \\subseteq F \\times E,\\ \\forall x \\in F,\\ \\exists! y \\in E,\\ (x, y) \\in g\\)."
     },
     {
      "ligne": 8,
-     "html": "Alors \\(f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+     "html": "Alors \\(f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
     }
    ],
    "definitions_utilisees": [
@@ -31259,11 +31764,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\exists g : F \\\\to E,\\\\ f \\\\circ g = \\\\mathrm{id}_F\\)."
+     "html": "Supposons que \\(\\exists g : F \\to E,\\ f \\circ g = \\mathrm{id}_F\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -31320,11 +31825,11 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)."
+     "html": "Alors \\(g \\subseteq F \\times E,\\ \\forall x \\in F,\\ \\exists! y \\in E,\\ (x, y) \\in g\\)."
     },
     {
      "ligne": 8,
-     "html": "Alors \\(g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
+     "html": "Alors \\(g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
     }
    ],
    "definitions_utilisees": [
@@ -31456,7 +31961,7 @@
     },
     {
      "ligne": 4,
-     "html": "Supposons que \\(\\\\exists x,\\\\ E = \\\\{x\\\\}\\)."
+     "html": "Supposons que \\(\\exists x,\\ E = \\{x\\}\\)."
     },
     {
      "ligne": 5,
@@ -31870,11 +32375,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E \\\\neq \\\\varnothing\\)."
+     "html": "Supposons que \\(E \\neq \\varnothing\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -31920,11 +32425,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ \\\\forall x \\\\in E,\\\\ (x, x) \\\\notin f\\)."
+     "html": "Supposons que \\(E = F \\text{ et }\\ \\forall x \\in E,\\ (x, x) \\notin f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -31966,11 +32471,11 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(\\\\exists \\\\text{ bijection } E \\\\to E \\\\times E\\)."
+     "html": "Supposons que \\(\\exists \\text{ bijection } E \\to E \\times E\\)."
     },
     {
      "ligne": 4,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\\\forall y \\\\in \\left(E \\times E\\right),\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in y \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\forall y \\in \\left(E \\times E\\right),\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -32456,11 +32961,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\forall y \\\\in F,\\\\ \\\\exists x \\\\in E,\\\\ (x, y) \\\\in f\\)."
+     "html": "Supposons que \\(\\forall y \\in F,\\ \\exists x \\in E,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Alors \\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -32538,7 +33043,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, z \\in E \\mid (z, y) \\\\in f \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, z \\in E \\mid (z, y) \\in f \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -32766,7 +33271,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\forall x \\\\in E,\\\\ \\\\exists y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+     "html": "Supposons que \\(\\forall x \\in E,\\ \\exists y \\in F,\\ (x, y) \\in f\\)."
     },
     {
      "ligne": 6,
@@ -32820,7 +33325,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in F \\mid (x, y) \\\\in f \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in F \\mid (x, y) \\in f \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -33773,7 +34278,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\\\forall p, q \\\\in f,\\\\ \\\\pi_2(p) = \\\\pi_2(q) \\\\Rightarrow \\\\pi_1(p) = \\\\pi_1(q)\\)."
+     "html": "Supposons que \\(\\forall p, q \\in f,\\ \\pi_2(p) = \\pi_2(q) \\Rightarrow \\pi_1(p) = \\pi_1(q)\\)."
     },
     {
      "ligne": 6,
@@ -34085,6 +34590,11 @@
     }
    ],
    "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#NIL+NTR",
+     "role": "sert à définir"
+    },
     {
      "type": "noeud",
      "id": "ENV1",
@@ -34545,6 +35055,16 @@
     },
     {
      "type": "noeud",
+     "id": "CYL1#DCE",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "CYL1#NIL+NTR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "ENV1",
      "role": "sert à définir"
     },
@@ -34576,6 +35096,11 @@
     {
      "type": "noeud",
      "id": "INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "RCL",
      "role": "sert à définir"
     },
     {
@@ -34758,6 +35283,47 @@
    ],
    "definitions_utilisees": [
     "SUCC"
+   ]
+  },
+  {
+   "id": "ZTR",
+   "titre": "Centre trivial : Z(G) = {e}",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Centre trivial : Z(G) = {e}\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte e = NEU(G)\nhyp      h : G.@ZTR\nsortie   : EGAL(SEP(G, CENT, G), PAIRE(e, e)) ; latex G.ZTR = Z(G) = \\\\{e\\\\}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(G\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(Z(G) = \\{e\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{CENT}\\left(y, G\\right) \\,\\} = \\{e\\}\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "COUPLE",
+    "LCI",
+    "NEUT",
+    "PRODUIT"
    ]
   }
  ]

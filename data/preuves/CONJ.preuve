@@ -1,0 +1,8 @@
+titre    h conjugue g en g⁻¹ : g = h·g⁻¹·h⁻¹
+variable G : CYL1
+contexte loi = LOI(G)
+contexte inv = INV(G)
+variable g : G
+variable h : G
+hyp      hy : h.CONJ(g,G)
+sortie   : EGAL(g, loi(loi(h, inv(g)), inv(h)))

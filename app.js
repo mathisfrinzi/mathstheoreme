@@ -354,6 +354,8 @@ function styleSheet() {
     { selector: "edge.exe-unique", style: { "line-color": "#5aa9e6", "width": 1.4, "opacity": 0.95 } },
     { selector: "edge.exe-conjecture, edge.exe-egal_conjecture", style: { "line-color": "#f2c14e", "line-style": "dashed", "opacity": 0.9 } },
     { selector: ".exhidden", style: { "display": "none" } },
+    { selector: ".nonprouve", style: { "display": "none", "events": "no" } },
+    { selector: "edge.attente", style: { "line-style": "dashed" } },
     { selector: ".hiddenedge", style: { "display": "none" } },
     { selector: ".antihid", style: { "display": "none" } },
     { selector: ".fusionnee", style: { "display": "none", "events": "no" } },
@@ -546,7 +548,8 @@ function propItem(jeton, label) {
 // Onglet « Propriétés » : celles qui définissent le nœud (s'il a un code), puis celles que tous ses éléments vérifient.
 function nodePropsInfo(n) { return window.ETIQUETTES && ETIQUETTES.noeuds ? ETIQUETTES.noeuds[n.id] : null; }
 function nodePropsHtml(n) {
-  var I = nodePropsInfo(n), h = [];
+  var I = nodePropsInfo(n), h = [], pf = prouveOn() ? function (t) { return propProuvee(t.jeton); } : function () { return true; };
+  if (prouveOn()) { I = { code: I.code, jetons: (I.jetons || []).filter(pf), verifiees: (I.verifiees || []).filter(pf) }; }
   if (I.code && I.jetons.length) {
     h.push("<div class='sub'>Définissent cet ensemble <span class='subc'>" + esc(I.code) + "</span></div>");
     h.push(listeHtml(I.jetons.map(function (t) { return propItem(t.jeton, t.label); }), { search: false }));
@@ -556,7 +559,7 @@ function nodePropsHtml(n) {
     h.push(sousTitre(I.code ? "Vérifiées par tous ses éléments" : "Vérifiées par tous les éléments", v.length));
     h.push(listeHtml(v.map(function (t) { return propItem(t.jeton, t.label); }), { placeholder: "Chercher une propriété…", nid: n.id }));
   }
-  if (!h.length) { return "<p class='pempty'>Aucune propriété connue pour cet ensemble.</p>"; }
+  if (!h.length) { return "<p class='pempty'>" + (prouveOn() ? "Aucune propriété de cet ensemble n'a de définition formelle." : "Aucune propriété connue pour cet ensemble.") + "</p>"; }
   return h.join("");
 }
 // Fiche d'une propriété : label, définition, domaine de définition, ensembles qui l'utilisent, exemples qui la vérifient.
@@ -581,6 +584,7 @@ function propHtml(id) {
     else if ((I.verifiees || []).some(function (t) { return t.jeton === id; })) { ver.push(k); }
   });
   EX.list.forEach(function (x) { if ((x.verifie || []).indexOf(id) >= 0) { ex.push(x); } });
+  if (prouveOn()) { def = def.filter(noeudProuve); ver = ver.filter(noeudProuve); ex = []; }
   function bloc(titre, arr, mk) {
     if (!arr.length) { return; }
     h.push(sousTitre(titre, arr.length));
@@ -608,6 +612,7 @@ function nodeThmHtml(n, defs) {
   GRAPH.edges.forEach(function (e) {
     if (e.from !== n.id && e.to !== n.id) { return; }
     if ((e.depth === "définitoire") !== !!defs) { return; }
+    if (prouveOn() && !areteProuve(e.id)) { return; }
     var out = e.from === n.id;
     if (e.kind === "inclusion") { G[out ? "out" : "in"].push(e); }
     else if (e.kind === "equivalence") { G.eq.push(e); }
@@ -627,7 +632,7 @@ function nodeThmHtml(n, defs) {
       items.push(listeItem(e.domain || (nodeById(e.from) || {}).domain, esc(t), o + " " + esc(labelOf(other)), ["e", e.id], { f: t + " " + labelOf(other) }));
     });
   });
-  if (!defs) exRelsOf(n.id).forEach(function (o) {
+  if (!defs && !prouveOn()) exRelsOf(n.id).forEach(function (o) {
     items.push(listeItem((nodeById(n.id) || {}).domain, esc(o.r.theorem || EX_REL[o.r.kind].verb), esc(o.x.label) + " " + esc(EX_REL[o.r.kind].verb) + " ce nœud", ["e", o.r.id], { f: (o.r.theorem || "") + " " + o.x.label }));
   });
   return listeHtml(items, defs ? { vide: "Aucune définition ne relie cet ensemble à un autre.", placeholder: "Chercher une définition…", nid: n.id }
@@ -1136,6 +1141,7 @@ function decorateEdges(eles) {
   eles.forEach(function (e) {
     var s = e.source(), t = e.target();
     e.toggleClass("filtered", s.hasClass("filtered") || t.hasClass("filtered"));
+    if (prouveOn() && !e.hasClass("ctxedge")) { e.toggleClass("nonprouve", !areteProuve(e.id(), e.data("autres"))); }
     e.toggleClass("faded", q !== "" && (s.hasClass("faded") || t.hasClass("faded")));
     if (COLOR_MODE === "date") {
       var c = dateColor(e.data("annee"));
@@ -1361,6 +1367,7 @@ window.addEventListener("popstate", function () {
   if (!applyHash()) { NAV_SILENT = true; try { window.clearSelection(); } finally { NAV_SILENT = false; } }
 });
 function goToNode2d(id) {
+  sortirProuve("n", id);
   if (EX.byId[id] && EX.byId[id].noeud) { id = EX.byId[id].noeud; }   // « L'ensemble ℕ » : c'est le nœud ℕ
   var c = cy.getElementById(id);
   if (!c || !c.length) { return; }
@@ -1382,6 +1389,7 @@ document.addEventListener("click", function (ev) {
   if (a) { ev.preventDefault(); window.goToNode(a.getAttribute("data-nid")); }
 });
 function goToEdge2d(id) {
+  sortirProuve("e", id);
   var c = cy.getElementById(id);
   if (!c || !c.length) { return; }
   markNav("e", id);
@@ -1830,6 +1838,7 @@ function rebuild() {
   if (DEF.all) { addUnits(DEF.units, false); }
   applyEdgeVis();
   applyExemples();
+  applyProuve();
   applyVisibility();
   applyColorMode();
   applyContext();
@@ -1872,6 +1881,78 @@ function buildFilterUI() {
   });
   el.innerHTML = h.join("");
 }
+// ---------- Version « prouvée » du graphe : seulement ce qui a une preuve formelle (data/preuves.json) ----------
+var GRAPH_MODE = "complet";   // « complet » (défaut) ou « prouve » ; comme COLOR_MODE : variable globale, appliquée dans rebuild() et au changement de #graphmode
+var PROUVE = null;
+function prouveInfo() {
+  if (PROUVE) { return PROUVE; }
+  var P = (window.PREUVES && window.PREUVES.preuves) || [], inG = {}, nodeIn = {}, R = { edges: {}, attente: {}, nodes: {}, props: {}, nEdges: 0, nNodes: 0 };
+  GRAPH.edges.forEach(function (e) { inG[e.id] = e; });
+  GRAPH.nodes.forEach(function (n) { nodeIn[n.id] = true; });
+  function addEdge(id, attente) {
+    var e = inG[id]; if (!e) { return; }
+    if (!R.edges[id]) { R.nEdges++; }
+    R.edges[id] = true; if (attente) { R.attente[id] = true; } else { delete R.attente[id]; }
+    R.nodes[e.from] = true; R.nodes[e.to] = true;
+  }
+  P.forEach(function (p) {
+    if (p.verifiee !== true) { return; }
+    if (p.arete) { addEdge(p.arete, p.arete_ok !== true); }
+    (p.aretes_def || []).forEach(function (id) { if (!R.edges[id]) { addEdge(id, false); } });
+    (p.graphe || []).forEach(function (g) { if (g.type === "noeud" && g.role === "définit" && nodeIn[g.id]) { R.nodes[g.id] = true; } });
+    if (p.genre === "definition" && window.ETIQUETTES && ETIQUETTES.proprietes && ETIQUETTES.proprietes[p.id]) { R.props[p.id] = true; }
+  });
+  R.nNodes = Object.keys(R.nodes).length;
+  PROUVE = R; return R;
+}
+function prouveOn() { return GRAPH_MODE === "prouve"; }
+function noeudProuve(id) { return !!prouveInfo().nodes[id]; }
+function areteProuve(id, autres) {
+  var R = prouveInfo(); if (R.edges[id]) { return true; }
+  return (autres || []).some(function (a) { return R.edges[a]; });
+}
+function propProuvee(jeton) { return !!prouveInfo().props[jeton]; }
+function applyProuve() {
+  if (!cy) { return; }
+  var on = prouveOn(), R = prouveInfo();
+  cy.batch(function () {
+    cy.nodes().forEach(function (n) {
+      if (n.hasClass("ctxobj")) { return; }
+      n.toggleClass("nonprouve", on && (n.hasClass("exemple") || !R.nodes[n.id()]));
+    });
+    cy.edges().forEach(function (e) {
+      if (e.hasClass("ctxedge")) { return; }
+      var ok = !e.hasClass("exedge") && areteProuve(e.id(), e.data("autres"));
+      e.toggleClass("nonprouve", on && !ok);
+      e.toggleClass("attente", on && ok && !!R.attente[e.id()]);
+    });
+  });
+  var lg = document.getElementById("legprouve");
+  if (lg) {
+    lg.hidden = !on;
+    lg.textContent = on ? "Version prouvée : " + R.nNodes + " nœuds, " + R.nEdges + " arêtes démontrées par des fichiers .preuve" : "";
+  }
+  updateBadge();
+}
+// Un élément sans preuve (nœud, exemple, arête) est demandé alors que la version prouvée est active : on repasse en version complète.
+function sortirProuve(kind, id) {
+  if (!prouveOn() || !cy) { return false; }
+  var c = cy.getElementById(id), cache;
+  if (kind === "n" && EX.byId[id] && EX.byId[id].noeud) { id = EX.byId[id].noeud; c = cy.getElementById(id); }
+  if (kind === "n") { cache = c.length ? c.hasClass("nonprouve") : !noeudProuve(id); }
+  else {
+    cache = c.length ? c.hasClass("nonprouve") : true;
+    if (!c.length) { cy.edges().forEach(function (e) { if ((e.data("autres") || []).indexOf(id) >= 0 && !e.hasClass("nonprouve")) { cache = false; } }); }
+  }
+  if (!cache) { return false; }
+  var sel = document.getElementById("graphmode"); sel.value = "complet";
+  GRAPH_MODE = "complet"; applyProuve();
+  sel.dispatchEvent(new Event("change", { bubbles: true }));   // la vue 3D se reconstruit (même événement que le menu)
+  var t = document.getElementById("toastprouve");
+  if (t) { t.textContent = "Cet élément n'a pas de preuve formelle : retour à la version complète du graphe."; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 4500); }
+  return true;
+}
+window.sortirProuve = sortirProuve; window.areteProuve = areteProuve; window.GRAPH_MODE_PROUVE = prouveOn;
 function applyFilter(relayout) {
   if (!cy) { return; }
   cy.batch(function () {
@@ -1884,7 +1965,7 @@ function applyFilter(relayout) {
   if (relayout) { runLayout(); }
 }
 function runLayout() {
-  var vis = cy.elements().not(".filtered").not(".ctxobj").not(".ctxedge").not(".exhidden");
+  var vis = cy.elements().not(".filtered").not(".ctxobj").not(".ctxedge").not(".exhidden").not(".nonprouve");
   if (vis.nodes().length === 0) { return; }
   var L = getLayout();
   L.eles = vis; L.fit = false;
@@ -2188,6 +2269,7 @@ document.getElementById("pclose").addEventListener("click", function () { setSid
 document.getElementById("sopen").addEventListener("click", function () { setSide(true); });
 document.getElementById("search").addEventListener("input", applyVisibility);
 document.getElementById("colormode").addEventListener("change", function () { COLOR_MODE = this.value; applyColorMode(); showPanel(defaultPanel()); });
+document.getElementById("graphmode").addEventListener("change", function () { GRAPH_MODE = this.value; applyProuve(); showPanel(defaultPanel()); });
 
 (function () {
   var sf = showFormulas, hf = hideFormulas;
@@ -2239,6 +2321,7 @@ setTimeout(applyHash, 900);
 function updateBadge() {
   var el = document.getElementById("tcount");
   var e = GRAPH && GRAPH.edges ? GRAPH.edges.length : 0;
+  if (prouveOn()) { el.textContent = prouveInfo().nNodes + " nœuds · " + prouveInfo().nEdges + " théorèmes (prouvés)"; return; }
   el.textContent = e + " théorèmes" + (EX.list.length ? " · " + EX.list.length + " exemples" : "");
 }
 updateBadge();

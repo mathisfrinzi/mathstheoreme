@@ -226,6 +226,9 @@
   .badge.ok { background: #1f4d3a; color: #9be3c0; } .badge.auto { background: #3a3a1f; color: #e3d99b; }
   #echelles { position: absolute; right: 12px; bottom: 28px; z-index: 5; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
   #echelles > div { width: 236px; box-sizing: border-box; justify-content: space-between; }
+  #legprouve { position: absolute; left: 14px; bottom: 10px; z-index: 6; font-size: 12px; color: var(--muted); background: rgba(26,30,37,.92); border: 1px solid #2a313b; border-radius: 8px; padding: 4px 10px; pointer-events: none; }
+  #toastprouve { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 7; font-size: 12px; background: #2b2f3a; color: #fff; border-radius: 8px; padding: 6px 12px; pointer-events: none; }
+  #legprouve[hidden], #toastprouve[hidden] { display: none; }
   #tcount { position: absolute; right: 14px; bottom: 10px; font-size: 11px; color: var(--muted); pointer-events: none; z-index: 4; }
   .leg { display: inline-flex; align-items: center; gap: 6px; }
   .dot { width: 11px; height: 11px; border-radius: 50%; background: #f8cbd8; display: inline-block; }
@@ -245,6 +248,7 @@
   <div class="controls">
     <input type="text" id="search" placeholder="Rechercher un ensemble ou un théorème…  ( / )" style="min-width:260px"/>
     <select id="colormode"><option value="domaine">Couleur : domaine</option><option value="card">Couleur : dénombrabilité</option><option value="date">Couleur : date du théorème</option></select>
+    <select id="graphmode" title="Graphe complet, ou seulement ce qui a une preuve formelle (fichiers .preuve)"><option value="complet">Graphe : complet</option><option value="prouve">Graphe : prouvé</option></select>
     <div id="explo" title="Exploration : quels ensembles restent éclairés autour de l'ensemble cliqué (plusieurs choix possibles)"><button type="button" id="explobtn">Exploration : sous-ensembles ▾</button><div id="explomenu" hidden></div></div>
     <label class="opt" title="Afficher ou masquer les exemples (éléments : un point chacun)"><input type="checkbox" id="optExemples" checked/> Exemples</label>
     <button id="ctxmode" title="Mode contexte : cliquer sur des ensembles pour les placer dans le contexte">Contexte</button>
@@ -252,7 +256,7 @@
   </div>
 </header>
 <main>
-  <div id="cywrap"><div id="cy"></div><div id="fpanel"></div><div id="spanel"></div>
+  <div id="cywrap"><div id="cy"></div><div id="legprouve" hidden></div><div id="toastprouve" hidden></div><div id="fpanel"></div><div id="spanel"></div>
     <div id="hud">
       <button id="sopen" title="Rouvrir le panneau de détails">Détails</button>
       <details id="legend"><summary>Légende</summary><div class="hudbody">

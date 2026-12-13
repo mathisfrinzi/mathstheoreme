@@ -1,0 +1,9 @@
+titre    c ne commute pas avec le commutateur [a,b] = a·b·a⁻¹·b⁻¹
+variable G : CYL1
+contexte loi = LOI(G)
+contexte inv = INV(G)
+variable a : G
+variable b : G
+variable c : G
+hyp      hy : c.NCCC(a,b,G)
+sortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), c).NA(loi(c, loi(loi(loi(a, b), inv(a)), inv(b))))

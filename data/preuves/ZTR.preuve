@@ -1,0 +1,6 @@
+titre    Centre trivial : Z(G) = {e}
+variable G : CYL1
+contexte loi = LOI(G)
+contexte e = NEU(G)
+hyp      h : G.@ZTR
+sortie   : EGAL(SEP(G, CENT, G), PAIRE(e, e)) ; latex G.ZTR = Z(G) = \\{e\\}

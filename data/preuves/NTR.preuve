@@ -1,0 +1,5 @@
+titre    Groupe non trivial : G ≠ {e}
+variable G : CYL1
+contexte e = NEU(G)
+hyp      h : G.@NTR
+sortie   : EGAL(SEP(PAIRE(e, e), EGALA, G), VIDE) ; latex G.NTR = G \\neq \\{e\\}

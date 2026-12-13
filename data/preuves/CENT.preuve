@@ -1,0 +1,6 @@
+titre    x est dans le centre de G : x commute avec tout élément de G
+variable G : CYL1
+contexte loi = LOI(G)
+variable x : G
+hyp      h : x.CENT(G)
+sortie   : EGAL(SEP(G, CPLG, x, G), VIDE)

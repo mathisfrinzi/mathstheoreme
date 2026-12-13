@@ -1,0 +1,7 @@
+titre    y ne commute pas avec x : x·y ≠ y·x
+variable G : CYL1
+contexte loi = LOI(G)
+variable x : G
+variable y : G
+hyp      h : y.CPLG(x,G)
+sortie   : loi(x, y).NA(loi(y, x))
