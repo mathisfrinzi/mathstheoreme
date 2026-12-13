@@ -1,0 +1,5 @@
+titre    Tout sous-groupe de G est normal (groupe de Dedekind)
+variable G : CYL1
+contexte loi = LOI(G)
+hyp      h : G.@DED
+sortie   : EGAL(SEP(PARTIES(G), DEDB, G), VIDE)

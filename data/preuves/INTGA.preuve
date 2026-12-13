@@ -1,0 +1,6 @@
+titre    Pour ce a, aucun b ne donne a·b = e avec a ≠ e, b ≠ e
+variable G : CYL1
+contexte loi = LOI(G)
+variable a : G
+hyp      h : a.INTGA(G)
+sortie   : EGAL(SEP(G, INTW, a, G), VIDE)

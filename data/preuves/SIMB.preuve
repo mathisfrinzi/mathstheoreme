@@ -1,0 +1,12 @@
+titre    H sous-groupe normal de G, non trivial et distinct de G
+variable G : CYL1
+contexte loi = LOI(G)
+contexte inv = INV(G)
+contexte e = NEU(G)
+variable H : ZRM1
+hyp      h : H.SIMB(G)
+sortie   : EGAL(SEP(H, HORS, G), VIDE)
+sortie   : EGAL(SEP(H, SSGA, H, G), VIDE)
+sortie   : EGAL(SEP(G, NRMA, H, G), VIDE)
+sortie   : SEP(G, HORS, H).NA(VIDE)
+sortie   : SEP(H, NA, e).NA(VIDE)

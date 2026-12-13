@@ -1,0 +1,7 @@
+titre    G simple : non trivial et tout sous-groupe normal est trivial ou G
+variable G : CYL1
+contexte loi = LOI(G)
+contexte e = NEU(G)
+hyp      h : G.@SIM
+sortie   : EGAL(SEP(PAIRE(e, e), EGALA, G), VIDE)
+sortie   : EGAL(SEP(PARTIES(G), SIMB, G), VIDE)

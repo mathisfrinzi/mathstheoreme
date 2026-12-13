@@ -1,0 +1,6 @@
+titre    G intègre : abélien et sans diviseurs de zéro
+variable G : CYL1
+contexte loi = LOI(G)
+hyp      h : G.@INTG
+sortie   : EGAL(SEP(G, CPLC, G), VIDE)
+sortie   : EGAL(SEP(G, INTGA, G), VIDE)

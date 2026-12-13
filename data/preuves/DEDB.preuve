@@ -1,0 +1,8 @@
+titre    H sous-groupe de G qui n'est pas normal
+variable G : CYL1
+contexte loi = LOI(G)
+variable H : ZRM1
+hyp      h : H.DEDB(G)
+sortie   : EGAL(SEP(H, HORS, G), VIDE)
+sortie   : EGAL(SEP(H, SSGA, H, G), VIDE)
+sortie   : SEP(G, NRMA, H, G).NA(VIDE)

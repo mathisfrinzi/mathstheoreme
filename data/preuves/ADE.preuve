@@ -2,4 +2,4 @@ titre    Contenance : u contient a
 variable u : ZRM1
 variable a : ZRM1
 hyp      h : u.ADE(a)
-sortie   : a.u ; latex u.ADE(a) = a \in u
+sortie   : a.u ; latex u.ADE(a) = u \ni a

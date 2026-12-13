@@ -117,9 +117,9 @@
    "sujet": "n",
    "parametres": [],
    "formules_latex": [],
-   "latex_complet": "n \\in \\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid y = S\\left(\\bigcup y\\right) \\,\\}",
+   "latex_complet": "\\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid y = S\\left(\\bigcup y\\right) \\,\\} \\ni n",
    "appartenances": [
-    "\\(n \\in \\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid y = S\\left(\\bigcup y\\right) \\,\\}\\)"
+    "\\(\\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid y = S\\left(\\bigcup y\\right) \\,\\} \\ni n\\)"
    ]
   },
   "CENT": {
@@ -254,6 +254,22 @@
     "\\(\\left(\\pi_2\\left(p\\right), y\\right) \\in f\\)"
    ]
   },
+  "CPLC": {
+   "fichier": "CPLC.preuve",
+   "titre": "a commute avec tout élément de G",
+   "nom": "CPLC",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "a",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid a \\cdot y \\neq y \\cdot a \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid a \\cdot y \\neq y \\cdot a \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "CPLG": {
    "fichier": "CPLG.preuve",
    "titre": "y ne commute pas avec x : x·y ≠ y·x",
@@ -318,9 +334,9 @@
     "X"
    ],
    "formules_latex": [],
-   "latex_complet": "\\forall y \\in X,\\ z \\in y",
+   "latex_complet": "\\forall y \\in X,\\ y \\ni z",
    "appartenances": [
-    "\\(z \\in y\\)"
+    "\\(y \\ni z\\)"
    ]
   },
   "DCE": {
@@ -336,6 +352,39 @@
    ],
    "latex_complet": "\\{\\, y \\in G \\mid \\forall b \\in G,\\ \\left[y, b\\right] \\in Z\\left(G\\right) \\,\\} = \\varnothing",
    "appartenances": []
+  },
+  "DED": {
+   "fichier": "DED.preuve",
+   "titre": "Tout sous-groupe de G est normal (groupe de Dedekind)",
+   "nom": "dont tout sous-groupe est normal",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{DEDB}\\left(y, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{DEDB}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "DEDB": {
+   "fichier": "DEDB.preuve",
+   "titre": "H sous-groupe de G qui n'est pas normal",
+   "nom": "DEDB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "H",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing",
+    "\\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
   },
   "DIAGC": {
    "fichier": "DIAGC.preuve",
@@ -763,7 +812,7 @@
    "fichier": "IFI.preuve",
    "titre": "Application à image finie",
    "nom": "à image finie",
-   "verifie": false,
+   "verifie": true,
    "structure": "ZRM1",
    "sujet": "f",
    "parametres": [
@@ -845,6 +894,57 @@
    "appartenances": [
     "\\(\\{\\, y \\in F \\mid \\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f \\,\\} \\neq \\varnothing\\)",
     "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
+   ]
+  },
+  "INTG": {
+   "fichier": "INTG.preuve",
+   "titre": "G intègre : abélien et sans diviseurs de zéro",
+   "nom": "intègre (pas de diviseurs de zéro)",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid \\operatorname{CPLC}\\left(y, G\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in G \\mid \\operatorname{INTGA}\\left(y, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{CPLC}\\left(y, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid \\operatorname{INTGA}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "INTGA": {
+   "fichier": "INTGA.preuve",
+   "titre": "Pour ce a, aucun b ne donne a·b = e avec a ≠ e, b ≠ e",
+   "nom": "INTGA",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "a",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid \\operatorname{INTW}\\left(y, a, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{INTW}\\left(y, a, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "INTW": {
+   "fichier": "INTW.preuve",
+   "titre": "a ≠ e, b ≠ e et a·b = e (diviseurs de zéro)",
+   "nom": "INTW",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "b",
+   "parametres": [
+    "a",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\{e\\} \\mid y = b \\,\\} = \\varnothing",
+    "a \\cdot b = e"
+   ],
+   "latex_complet": "a \\neq e,\\ \\{\\, y \\in \\{e\\} \\mid y = b \\,\\} = \\varnothing,\\ a \\cdot b = e",
+   "appartenances": [
+    "\\(a \\neq e\\)"
    ]
   },
   "INV2": {
@@ -1827,6 +1927,42 @@
    ],
    "latex_complet": "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} = \\varnothing",
    "appartenances": []
+  },
+  "SIM": {
+   "fichier": "SIM.preuve",
+   "titre": "G simple : non trivial et tout sous-groupe normal est trivial ou G",
+   "nom": "simple",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\{e\\} \\mid y = G \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{SIMB}\\left(y, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\{e\\} \\mid y = G \\,\\} = \\varnothing,\\ \\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{SIMB}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "SIMB": {
+   "fichier": "SIMB.preuve",
+   "titre": "H sous-groupe normal de G, non trivial et distinct de G",
+   "nom": "SIMB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "H",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing",
+    "\\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid y \\notin H \\,\\} \\neq \\varnothing,\\ \\{\\, y \\in H \\mid y \\neq e \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in G \\mid y \\notin H \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, y \\in H \\mid y \\neq e \\,\\} \\neq \\varnothing\\)"
+   ]
   },
   "SNV": {
    "fichier": "SNV.preuve",
