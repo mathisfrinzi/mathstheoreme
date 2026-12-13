@@ -1,0 +1,5 @@
+titre    p premier : p >= 2 et aucun diviseur propre non trivial
+variable p : ZRM1
+hyp      h : p.PREM
+sortie   : EGAL(SEP(SUCC(SUCC(VIDE)), HORS, p), VIDE)
+sortie   : EGAL(SEP(OMEGA, PREB, p), VIDE)

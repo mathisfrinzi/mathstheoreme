@@ -1,0 +1,4 @@
+titre    x est une classe de Z non nulle (denominateur non nul)
+variable x : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : x.QNZ
+sortie   : EGAL(SEP(PAIRE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE))), EGALA, x), VIDE)

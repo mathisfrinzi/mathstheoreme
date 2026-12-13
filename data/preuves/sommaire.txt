@@ -12,6 +12,7 @@ ABSURDE_APPART T✓ | u v t C : ZRM1 | h1: u.NA(v) ; h2: EGAL(u,v) | ⊢ t.C | A
 ADE D✓ | u a : ZRM1 | h: u.ADE(a) | ≝ a.u | Contenance : u contient a
 ANT2 D✓ | x y f : ZRM1 | h: x.ANT2(y, f) | ≝ COUPLE(x,y).f | x est un antécédent de y dans f : (x, y) ∈ f
 APP D✓ | E F : ZRM1, f : APP, x : E | h: f.APP(E, F) | ≝ f(x).F | Application
+ARG0 D✗ | z : CMLX | h: z.ARG0 | ≝ EGAL(SEP(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL)),RCUT),RLT,PROJ1(z)),EGALA,SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),QLT,SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QEQ,COUPLE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(SUCC(VIDE),VIDE)))))),VIDE) | z d'argument nul : reel strictement positif (partie imaginaire nulle, partie reelle > 0)
 ASSOC3 D✓ | a b c : ZRM1 | h: c.ASSOC3(a, b) | ≝ EGAL(PLUS(PLUS(a,b),c),PLUS(a,PLUS(b,c))) | Associativité (troisième terme) : (a + b) + c = a + (b + c)
 BADF D✓ | f : ZRM1, r : PRODUIT(f,f) | h: r.BADF(f) | ≝ EGAL(PROJ2(PROJ1(r)),PROJ2(PROJ2(r))) ; PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r))) | Couple de couples de f de même seconde coordonnée et de premières distinctes
 BIJ D✓ | E F : ZRM1, f : APP | h: f.BIJ(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(PRODUIT(E,E),INJC2,E,F,f),VIDE) ; EGAL(SEP(F,SURC2,E,F,f),VIDE) | Application bijective
@@ -23,6 +24,9 @@ COMP S✓ | g f : ZRM1 | h: COMP(g,f).ZRM1 | ≝ EGAL(COMP(g,f),SEP(PARTIES(PROD
 COMPN D✓ | p g f : ZRM1 | h: p.COMPN(g, f) | ≝ SEP(REUNION(UNION(g),UNION(f)),CMPY,p,g,f).NA(VIDE) | p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f
 CONJ D✓ | G : CYL1, loi = LOI(G), inv = INV(G), g h : G | hy: h.CONJ(g, G) | ≝ EGAL(g,LOI(G)(LOI(G)(h,INV(G)(g)),INV(G)(h))) | h conjugue g en g⁻¹ : g = h·g⁻¹·h⁻¹
 CONTRAPOSEE_INCL T✓ | A B x : ZRM1 | h1: A.INCL(B) ; h2: x.HORS(B) | ⊢ x.HORS(A) | Contraposée de l'inclusion : si A ⊆ B et x ∉ B, alors x ∉ A
+COP D? | n : NATL | h: n.COP | ≝ SEP(OMEGA,COPA,n).NA(VIDE) | n composé : il existe a, b >= 2 avec n = a·b
+COPA D? | a : OMEGA, n : ZRM1 | h: a.COPA(n) | ≝ EGAL(SEP(SUCC(SUCC(VIDE)),HORS,a),VIDE) ; SEP(OMEGA,COPB,a,n).NA(VIDE) | a >= 2 et il existe b >= 2 avec n = a·b
+COPB D? | b : OMEGA, a n : ZRM1 | h: b.COPB(a, n) | ≝ EGAL(SEP(SUCC(SUCC(VIDE)),HORS,b),VIDE) ; EGAL(MULT(a,b),n) | b >= 2 et n = a·b
 COR D✓ | G : CYL1, loi = LOI(G), e = NEU(G) | h: G.COR | ≝ EGAL(SEP(G,CORA,G),VIDE) | G est un corps : tout élément non nul est inversible
 CORA D✓ | G : CYL1, loi = LOI(G), e = NEU(G), a : G | h: a.CORA(G) | ≝ EGAL(SEP(PAIRE(NEU(G),NEU(G)),EGALA,a),VIDE) ; EGAL(SEP(G,CORB,a,G),VIDE) | a non nul dont aucun élément de G n'est inverse à droite
 CORB D✓ | G : CYL1, loi = LOI(G), e = NEU(G), a b : G | h: b.CORB(a, G) | ≝ LOI(G)(a,b).NA(NEU(G)) | a·b différent de l'élément neutre
@@ -37,6 +41,8 @@ CPL2 D✓ | x y f : ZRM1 | h: y.CPL2(x, f) | ≝ COUPLE(x,y).f | y est l'image d
 CPLBOTH D✓ | y p f : ZRM1 | h: y.CPLBOTH(p, f) | ≝ COUPLE(PROJ1(p),y).f ; COUPLE(PROJ2(p),y).f | y est image commune des deux composantes du couple p dans f
 CPLC D✓ | G : CYL1, loi = LOI(G), a : G | h: a.CPLC(G) | ≝ EGAL(SEP(G,CPLG,a,G),VIDE) | a commute avec tout élément de G
 CPLG D✓ | G : CYL1, loi = LOI(G), x y : G | h: y.CPLG(x, G) | ≝ LOI(G)(x,y).NA(LOI(G)(y,x)) | y ne commute pas avec x : x·y ≠ y·x
+CRP D? | n : NATL | h: n.CRP | ≝ SEP(OMEGA,CRPA,n).NA(VIDE) | n carré parfait : il existe k dans N avec n = k²
+CRPA D? | k : OMEGA, n : ZRM1 | h: k.CRPA(n) | ≝ EGAL(MULT(k,k),n) | n = k²
 CST D✓ | E F : ZRM1, f : APP | h: f.CST(E, F) | ≝ f.APP(E, F) ; SEP(F,CSTC,E,F,f).NA(VIDE) | Application constante
 CSTC D✓ | E F f : ZRM1, c : F | h: c.CSTC(E, F, f) | ≝ EGAL(SEP(E,ANT2,c,f),VIDE) | c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f
 CYL1#EXD=2_ABG1 T✓ | s : CYL1#EXD:2, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s | — | ⊢ LOI(s).RCO | Un groupe d'exposant 2 est abélien
@@ -47,6 +53,7 @@ DED D✓ | G : CYL1, loi = LOI(G) | h: G.DED | ≝ EGAL(SEP(PARTIES(G),DEDB,G),V
 DEDB D✓ | G : CYL1, loi = LOI(G), H : ZRM1 | h: H.DEDB(G) | ≝ EGAL(SEP(H,HORS,G),VIDE) ; EGAL(SEP(H,SSGA,H,G),VIDE) ; SEP(G,NRMA,H,G).NA(VIDE) | H sous-groupe de G qui n'est pas normal
 DIAGC D✓ | p E : ZRM1 | h: p.DIAGC(E) | ≝ EGAL(PROJ1(p),PROJ2(p)) | p = (x,x) : couple de la diagonale de E × E
 DIF D✓ | E : ZRM1 | h: E.DIF | ≝ SEP(PARTIES(PRODUIT(OMEGA,E)),INJ,OMEGA,E).NA(VIDE) | Infini au sens de Dedekind : E contient une copie de ℕ
+DIVA D? | k : OMEGA, n d : ZRM1 | h: k.DIVA(n, d) | ≝ EGAL(MULT(d,k),n) | n = d·k : k temoin de la divisibilite de n par d
 DNO D✓ | E : ZRM1 | h: E.DNO | ≝ SEP(PARTIES(PRODUIT(E,OMEGA)),INJ,E,OMEGA).NA(VIDE) | Au plus dénombrable : il existe une injection de E dans ℕ
 EGALA D✓ | y a : ZRM1 | h: y.EGALA(a) | ≝ EGAL(y,a) | Singleton : les y tels que y = a
 EGALC D✓ | p a : ZRM1 | h: p.EGALC(a) | ≝ EGAL(p,COUPLE(VIDE,a)) | EGALC(p,a) : p = (0, a)
@@ -101,6 +108,7 @@ HORS_CONTR T✓ | x A : ZRM1 | h1: x.A ; h2: x.HORS(A) | ⊢ x.VIDE | Contradict
 IDP D✓ | E F : ZRM1, f : APP | h: f.IDP(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; EGAL(COMP(f,f),f) | Application idempotente
 IDT D✓ | E F : ZRM1, f : APP | h: f.IDT(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; EGAL(f,SEP(PRODUIT(E,E),DIAGC,E)) | Application égale à l'identité
 IFI D✓ | E F : ZRM1, f : APP | h: f.IFI(E, F) | ≝ f.APP(E, F) ; SEP(OMEGA,FINN,SEP(UNION(UNION(f)),IMGN,f)).NA(VIDE) | Application à image finie
+IMG D✗ | z : CMLX | h: z.IMG | ≝  | z imaginaire pur : sa partie reelle est nulle
 IMGN D✓ | y f : ZRM1 | h: y.IMGN(f) | ≝ SEP(UNION(UNION(f)),ANT2,y,f).NA(VIDE) | y est dans l'image de f : ∃x, (x,y) ∈ f
 INCL D✓ | A B : ZRM1, z : A | h: A.INCL(B) | ≝ z.B | Inclusion : A ⊆ B (tout élément de A est dans B)
 INCL_ANTISYM T✓ | A B : ZRM1 | h1: A.INCL(B) ; h2: B.INCL(A) | ⊢ EGAL(A,B) | Antisymétrie de l'inclusion : A ⊆ B, B ⊆ A ⇒ A = B
@@ -192,6 +200,7 @@ NCCC D✓ | G : CYL1, loi = LOI(G), inv = INV(G), a b c : G | hy: c.NCCC(a, b, G
 NE D✓ | x p : ZRM1 | h: x.NE(p) | ≝ EGAL(SEP(PAIRE(VIDE,VIDE),EQINT,p),VIDE) | Paire non dégénérée : ⋃p ≠ ⋂p
 NEUT D✓ | s : MONO, loi = LOI(s), e = NEU(s), a : s | h: NEU(s).NEUT | ≝ NEU(s).s ; EGAL(LOI(s)(NEU(s),a),a) ; EGAL(LOI(s)(a,NEU(s)),a) | Élément neutre d'une loi
 NEUTRE_UNIQUE T✓ | s : MONO, loi = LOI(s), e = NEU(s), x : s | h: EGAL(LOI(s)(x,NEU(s)),NEU(s)) | ⊢ EGAL(NEU(s),x) | Unicité du neutre à droite : x·e = e ⇒ x = e
+NNL D? | z : CMLX | h: z.NNL | ≝ EGAL(SEP(PAIRE(COUPLE(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),QLT,SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QEQ,COUPLE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(SUCC(VIDE),VIDE))))),SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),QLT,SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QEQ,COUPLE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(SUCC(VIDE),VIDE)))))),COUPLE(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),QLT,SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QEQ,COUPLE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(SUCC(VIDE),VIDE))))),SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),QLT,SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QEQ,COUPLE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(SUCC(VIDE),VIDE))))))),EGALA,z),VIDE) | z complexe non nul : z != (0, 0)
 NONVIDE_INCL T✓ | E F a : ZRM1 | h1: E.NA(VIDE) ; h2: E.INCL(F) | ⊢ F.NA(VIDE) | Un ensemble qui contient un ensemble non vide est non vide : E ≠ ∅, E ⊆ F ⇒ F ≠ ∅
 NRCL D✓ | G : CYL1, loi = LOI(G), g : G | h: g.NRCL(G) | ≝ EGAL(SEP(G,CONJ,g,G),VIDE) | g n'est conjugué à g⁻¹ par aucun élément : ∀h, g ≠ h·g⁻¹·h⁻¹
 NRMA D✓ | G : CYL1, loi = LOI(G), H : ZRM1, g : G | h: g.NRMA(H, G) | ≝ EGAL(SEP(H,NRMB,g,H,G),VIDE) | g ∈ G tel que la conjugaison de H par g n'est pas dans H
@@ -241,6 +250,9 @@ PO1 D✓ | E F : ZRM1, f : APP | h: f.PO1(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(PRO
 PO1C D✓ | E F f : ZRM1, p : PRODUIT(F,F) | h: p.PO1C(E, F, f) | ≝ EGAL(SEP(E,ANT2,PROJ1(p),f),VIDE) ; EGAL(SEP(E,ANT2,PROJ2(p),f),VIDE) ; PROJ1(p).NA(PROJ2(p)) | Couple de valeurs distinctes de F non atteintes par f
 PP2 D✓ | E F : ZRM1, f : APP | h: f.PP2(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; SEP(E,PP2X,E,f).NA(VIDE) | Application possédant un point de période 2
 PP2X D✓ | E f : ZRM1, x : E | h: x.PP2X(E, f) | ≝ COUPLE(x,x).COMPN(f, f) ; EGAL(SEP(f,EGALA,COUPLE(x,x)),VIDE) | x ∈ E de période 2 : (x,x) ∈ f∘f et (x,x) ∉ f
+PRE D? | n : NATL | h: n.PRE | ≝ EGAL(SEP(SUCC(SUCC(VIDE)),HORS,n),VIDE) ; EGAL(SEP(OMEGA,PREB,n),VIDE) | n premier : n >= 2 et pour tout d dans N*, d | n => d = 1 ou d = n
+PREB D? | d n : ZRM1 | h: d.PREB(n) | ≝ SEP(OMEGA,DIVA,n,d).NA(VIDE) ; EGAL(SEP(PAIRE(SUCC(VIDE),SUCC(VIDE)),EGALA,d),VIDE) ; EGAL(SEP(PAIRE(n,n),EGALA,d),VIDE) | d divise n, d != 1 et d != n (diviseur propre non trivial de n)
+PREM D? | p : ZRM1 | h: p.PREM | ≝ EGAL(SEP(SUCC(SUCC(VIDE)),HORS,p),VIDE) ; EGAL(SEP(OMEGA,PREB,p),VIDE) | p premier : p >= 2 et aucun diviseur propre non trivial
 PRODUIT S✓ | A B : ZRM1 | h: PRODUIT(A,B).ZRM1 | ≝ EGAL(PRODUIT(A,B),SEP(PARTIES(PARTIES(REUNION(A,B))),ESCOU,A,B)) | Produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p = (a, b), a ∈ A, b ∈ B}
 PRODUIT_ELIM_D T✗ | a b A B : ZRM1 | h: COUPLE(a,b).PRODUIT(A,B) | ⊢ b.B | Sortie droite du produit : (a, b) ∈ A × B ⇒ b ∈ B
 PRODUIT_ELIM_G T✓ | a b A B : ZRM1 | h: COUPLE(a,b).PRODUIT(A,B) | ⊢ a.A | Sortie gauche du produit : (a, b) ∈ A × B ⇒ a ∈ A
@@ -251,9 +263,27 @@ PROJ2 S✓ | p : ZRM1 | h: PROJ2(p).ZRM1 | ≝ EGAL(PROJ2(p),UNION(SEP(UNION(p),
 PROJ2_COUPLE T✗ | a b : ZRM1 | — | ⊢ EGAL(PROJ2(COUPLE(a,b)),b) | Seconde projection d'un couple : proj2((a, b)) = b
 PSG D✓ | k n : ZRM1 | h: n.PSG(k) | ≝ EGAL(PLUSC(SUCC(k),n),SUCC(PLUSC(k,n))) | PSG(k,n) : S(k) + n = S(k + n)
 PV D✓ | n : ZRM1 | h: n.PV | ≝ EGAL(PLUSC(VIDE,n),n) | PV(n) : 0 + n = n
+QCL D? | C : ZRM1 | h: C.QCL | ≝ EGAL(SEP(C,HORS,PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),VIDE) ; EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,C),VIDE) ; SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QEQA,C).NA(VIDE) | C est une classe d'équivalence de QEQ : un nombre rationnel
+QEQ D? | p q : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)) | h: p.QEQ(q) | ≝ SEP(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),QEQ1,PROJ1(p),PROJ2(p),PROJ1(q),PROJ2(q)).NA(VIDE) | Relation d'équivalence de Q sur Z×Z* : (a,b) ~ (c,d) ssi a·d = b·c
+QEQ1 D? | z a b c d : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: z.QEQ1(a, b, c, d) | ≝ EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZMULA,a,d,z),VIDE) ; EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZMULA,b,c,z),VIDE) | z = a·d = b·c (egalite des produits croises dans Z)
+QEQA D? | p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)), C : ZRM1 | h: p.QEQA(C) | ≝ EGAL(C,SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QEQ,p)) ; PROJ2(p).NA(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE))) | C est la classe de p pour QEQ, avec denominateur non nul
+QGE0 D? | C : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL) | h: C.QGE0 | ≝ SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QGE0A,C).NA(VIDE) | C >= 0 dans Q : C a un representant (a, b) avec a >= 0, b > 0
+QGE0A D? | C : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL), p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)) | h: p.QGE0A(C) | ≝ p.C ; EGAL(SEP(PAIRE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE))),EGALA,PROJ2(p)),VIDE) ; SEP(PROJ2(p),ZPOS).NA(VIDE) ; SEP(PROJ1(p),ZPOS).NA(VIDE) | p = (a, b) dans C avec a >= 0, b non nul et b >= 0
+QLE D? | x y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL) | h: y.QLE(x) | ≝ EGAL(SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QLEA,x,y),VIDE) | x <= y dans Q : pour tous representants (a,b), (c,d) a denominateurs > 0, a·d <= c·b
+QLEA D? | x y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL), p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)) | h: p.QLEA(x, y) | ≝ p.x ; EGAL(SEP(PAIRE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE))),EGALA,PROJ2(p)),VIDE) ; SEP(PROJ2(p),ZPOS).NA(VIDE) ; EGAL(SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)),QLEB,p,y),VIDE) | p = (a,b) dans x a denominateur > 0, et pour tout q dans y a denominateur > 0, a·d <= c·b
+QLEB D? | y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL), p q : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)) | h: q.QLEB(p, y) | ≝ q.y ; EGAL(SEP(PAIRE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE))),EGALA,PROJ2(q)),VIDE) ; SEP(PROJ2(q),ZPOS).NA(VIDE) ; SEP(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),QLEC,p,q).NA(VIDE) | q = (c,d) dans y a denominateur > 0, et a·d <= c·b
+QLEC D? | p q : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)), w : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: w.QLEC(p, q) | ≝ EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZMULA,PROJ1(p),PROJ2(q),w),VIDE) ; SEP(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),QLED,p,q,w).NA(VIDE) | w = a·d et il existe w' = c·b avec w <= w'
+QLED D? | p q : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL)), w wp : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: wp.QLED(p, q, w) | ≝ EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZMULA,PROJ1(q),PROJ2(p),wp),VIDE) ; SEP(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),ZLE1,w,wp).NA(VIDE) | w' = c·b et w <= w' dans Z
+QLT D? | r q : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL) | h: r.QLT(q) | ≝ EGAL(SEP(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),QLE,q),EGALA,r),VIDE) ; EGAL(SEP(PAIRE(r,r),EGALA,q),VIDE) | r < q dans Q (r <= q et r != q)
+QNZ D? | x : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: x.QNZ | ≝ EGAL(SEP(PAIRE(SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE)),SEP(PRODUIT(OMEGA,OMEGA),ZEQ,COUPLE(VIDE,VIDE))),EGALA,x),VIDE) | x est une classe de Z non nulle (denominateur non nul)
 RAS D✓ | s : MAGM, loi = LOI(s), a b c : s | h: LOI(s).RAS | ≝ EGAL(LOI(s)(LOI(s)(a,b),c),LOI(s)(a,LOI(s)(b,c))) | Loi associative
+RCA D? | C : ZRM1, y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL) | h: y.RCA(C) | ≝ EGAL(SEP(C,EGALA,y),VIDE) ; SEP(C,RCB,y).NA(VIDE) | y rationnel hors de C avec un x de C au-dessus de y (C non fermee vers le bas)
+RCB D? | y x : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL) | h: x.RCB(y) | ≝ EGAL(SEP(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),QLE,x),EGALA,y),VIDE) | x dans C avec y <= x
+RCG D? | C : ZRM1, x : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL) | h: x.RCG(C) | ≝ x.C ; SEP(C,RCG1,x,C).NA(VIDE) | x dans C avec un y de C strictement au-dessus (C a un plus grand element)
+RCG1 D? | x : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL), C : ZRM1, y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL) | h: y.RCG1(x, C) | ≝ y.C ; EGAL(SEP(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),QLE,y),EGALA,x),VIDE) ; EGAL(SEP(PAIRE(x,x),EGALA,y),VIDE) | y dans C avec x < y
 RCL D✓ | G : CYL1, loi = LOI(G) | h: G.RCL | ≝ EGAL(SEP(G,NRCL,G),VIDE) | Tout élément est conjugué à son inverse : ∀g, g ∼ g⁻¹
 RCO D✓ | s : MAGM, loi = LOI(s), a b : s | h: LOI(s).RCO | ≝ EGAL(LOI(s)(a,b),LOI(s)(b,a)) | Loi commutative
+RCUT D? | C : ZRM1 | h: C.RCUT | ≝ EGAL(SEP(C,HORS,SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL)),VIDE) ; EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,C),VIDE) ; EGAL(SEP(PAIRE(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL)),EGALA,C),VIDE) ; EGAL(SEP(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL),RCA,C),VIDE) ; EGAL(SEP(C,RCG,C),VIDE) | C est une coupure de Dedekind de Q : un nombre reel
 REC_CLOS D✓ | R a : ZRM1, p : R | h: R.REC_CLOS(a) | ≝ COUPLE(VIDE,a).R ; COUPLE(SUCC(PROJ1(p)),SUCC(PROJ2(p))).R | Clôture de récurrence : R contient (0, a) et est stable par p ↦ (S(proj1 p), S(proj2 p))
 REC_CLOS_WITNESS T✗ | a : ZRM1, p : PRODUIT(OMEGA,OMEGA) | ha: a.OMEGA | ⊢ PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a) | Témoin de non-vacuité : ω × ω est une partie de ω × ω close par récurrence
 REC_F S✓ | a : ZRM1 | h: REC_F(a).ZRM1 | ≝ EGAL(REC_F(a),INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a))) | Fonction par récurrence : f_a = ⋂{R ∈ P(ω × ω) | R close pour a}
@@ -263,7 +293,7 @@ REC_F_FONC T✗ | a n : ZRM1, k : SEP(OMEGA,FONC,a), m0 : SEP(OMEGA,ESTM,VIDE,a)
 REC_F_FONCTION T✗ | a n m m2 : ZRM1 | ha: a.OMEGA ; hn: n.OMEGA ; h1: COUPLE(n,m).REC_F(a) ; h2: COUPLE(n,m2).REC_F(a) | ⊢ EGAL(m,m2) | f_a est une fonction : deux valeurs en n ∈ ω coincident
 REC_F_MIN T✓ | a : ZRM1, R : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a) | — | ⊢ REC_F(a).INCL(R) | Minimalité de f_a : f_a ⊆ R pour toute partie close R
 REC_F_PP T✗ | a : ZRM1, y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a), zI : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a)) | ha: a.OMEGA ; hy: y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a) | ⊢ REC_F(a).INCL(PRODUIT(OMEGA,OMEGA)) | f_a est incluse dans ω × ω
-REC_F_STEP T✗ | a k : ZRM1, m1 : SEP(OMEGA,ESTM,SUCC(k),a), p : RZ(a), m0 : SEP(OMEGA,ESTM,VIDE,a), z1 : SEP(PRODUIT(OMEGA,OMEGA),EGALC,a), z2 : SEP(PRODUIT(OMEGA,OMEGA),NAS), z3 : SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))),ESCOU,OMEGA,OMEGA), z8 : SEP(PAIRE(VIDE,VIDE),EGALA,SUCC(PROJ1(p))), zU : UNION(SEP(OMEGA,ESTM,VIDE,a)), wA : a, q : RSF(a,k,UNION(SEP(OMEGA,ESTM,k,a))), y w : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a), p2 : REC_F(a), k2 : SEP(OMEGA,NASELF), z4 : SEP(PAIRE(SUCC(VIDE),SUCC(VIDE)),EGALA,VIDE), z5 : SEP(PAIRE(SUCC(SUCC(k2)),SUCC(SUCC(k2))),EGALA,SUCC(k2)), z6 : SEP(PAIRE(SUCC(k),SUCC(k)),EGALA,SUCC(PROJ1(q))), z7 : SEP(PAIRE(SUCC(k),SUCC(k)),EGALA,SUCC(SUCC(k))), z9 : SEP(PAIRE(SUCC(k),SUCC(k)),EGALA,VIDE), z10 : SEP(REC_F(a),NAS2,k), z11 : SEP(REC_F(a),EGALCS,k,UNION(SEP(OMEGA,ESTM,k,a))), zV : UNION(SEP(OMEGA,ESTM,SUCC(k),a)), wB : SUCC(UNION(SEP(OMEGA,ESTM,k,a))), tmpv : ZRM1 | ha: a.OMEGA ; hk: k.OMEGA ; hy: y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_CLOS,a) | ⊢ EGAL(UNION(SEP(OMEGA,ESTM,SUCC(k),a)),SUCC(UNION(SEP(OMEGA,ESTM,k,a)))) | REC_F_STEP : la fibre en S(k) est le singleton {S(⋃M_k)}
+REC_F_STEP T✗ | a k : ZRM1, m1 : SEP(OMEGA,ESTM,SUCC(k),a), zV : UNION(SEP(OMEGA,ESTM,SUCC(k),a)), wB : SUCC(UNION(SEP(OMEGA,ESTM,k,a))) | ha: a.OMEGA ; hk: k.OMEGA | ⊢ EGAL(UNION(SEP(OMEGA,ESTM,SUCC(k),a)),SUCC(UNION(SEP(OMEGA,ESTM,k,a)))) | REC_F_STEP : la fibre en S(k) est le singleton {S(⋃M_k)}
 REC_F_TOTALE T✗ | a n : ZRM1 | ha: a.OMEGA ; hn: n.OMEGA | ⊢ COUPLE(n,UNION(SEP(OMEGA,ESTM,n,a))).REC_F(a) | f_a est totale sur ω : (n, ⋃M_n) ∈ f_a pour tout n ∈ ω
 REC_G S✓ | a : ZRM1 | h: REC_G(a).ZRM1 | ≝ EGAL(REC_G(a),INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_G_CLOS,a))) | Fonction par récurrence (multiplication) : g_a = ⋂{R ∈ P(ω × ω) | R close pour a}
 REC_G_CLOS D✓ | R a : ZRM1, p : R | h: R.REC_G_CLOS(a) | ≝ COUPLE(VIDE,VIDE).R ; COUPLE(SUCC(PROJ1(p)),PLUSC(PROJ2(p),a)).R | Clôture de récurrence (multiplication) : R contient (0,0) et est stable par p ↦ (S(proj1 p
@@ -286,6 +316,8 @@ REUNION_INCL_D T✓ | a b : ZRM1, z : b | — | ⊢ b.INCL(REUNION(a,b)) | a ∪
 REUNION_INCL_G T✓ | a b : ZRM1, z : a | — | ⊢ a.INCL(REUNION(a,b)) | a ∪ b contient a : a ⊆ a ∪ b
 REUNION_MAJ T✓ | a b C : ZRM1, z : REUNION(a,b) | h1: a.INCL(C) ; h2: b.INCL(C) | ⊢ REUNION(a,b).INCL(C) | Majoration d'une réunion : a, b ⊆ C ⇒ a ∪ b ⊆ C
 REUNION_VIDE T✓ | a : ZRM1 | — | ⊢ EGAL(REUNION(a,VIDE),a) | Élément neutre de ∪ : a ∪ ∅ = a
+RLT D? | x y : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL)),RCUT) | h: y.RLT(x) | ≝ EGAL(SEP(x,HORS,y),VIDE) ; EGAL(SEP(PAIRE(x,x),EGALA,y),VIDE) | x < y dans R : x inclus dans y et x != y
+RORD D? | x y : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL))),QCL)),RCUT) | h: y.RORD(x) | ≝ EGAL(SEP(x,HORS,y),VIDE) | x <= y dans R (coupures) : x est inclus dans y
 RS S✓ | k u : ZRM1 | h: RS(k,u).ZRM1 | ≝ EGAL(RS(k,u),REUNION(SEP(PRODUIT(OMEGA,OMEGA),NAS2,k),SEP(PRODUIT(OMEGA,OMEGA),EGALCS,k,u))) | RS(k,u) = {p ∈ ω×ω | proj1(p) ≠ S(k) ou p = (S(k), S(u))}
 RSF S✓ | a k u : ZRM1 | h: RSF(a,k,u).ZRM1 | ≝ EGAL(RSF(a,k,u),REUNION(SEP(REC_F(a),NAS2,k),SEP(REC_F(a),EGALCS,k,u))) | RSF(a,k,u) = {p ∈ f_a | proj1(p) ≠ S(k) ou p = (S(k), S(u))}
 RSGF S✓ | a k u : ZRM1 | h: RSGF(a,k,u).ZRM1 | ≝ EGAL(RSGF(a,k,u),REUNION(SEP(REC_G(a),NAS2,k),SEP(REC_G(a),EGALCG,a,k,u))) | RSGF(a,k,u) = {p ∈ g_a | proj1(p) ≠ S(k) ou p = (S(k), u+a)}
@@ -297,6 +329,7 @@ SEP_INCL T✓ | A : ZRM1, z : SEP(A,STABLE) | — | ⊢ SEP(A,STABLE).INCL(A) | 
 SEP_NB_COUPLE T✗ | a b : ZRM1, u : PAIRE(b,b), z : SEP(PAIRE(a,b),NB,COUPLE(a,b)), x : SEP(PAIRE(u,u),W,u,COUPLE(a,b)) | — | ⊢ EGAL(SEP(PAIRE(a,b),NB,COUPLE(a,b)),PAIRE(b,b)) | Lemme : SEP(PAIRE(a,b), NB, COUPLE(a,b)) = PAIRE(b,b)
 SEP_VIDE T✓ | z : SEP(VIDE,STABLE) | — | ⊢ EGAL(SEP(VIDE,STABLE),VIDE) | Séparé du vide : {x ∈ ∅ | …} = ∅
 SGL D✓ | E : ZRM1, x : E | h: E.SGL | ≝ EGAL(E,PAIRE(x,x)) | Ensemble réduit à un point
+SGM D? | n : NATL | h: n.SGM | ≝ EGAL(SEP(SEP(OMEGA,PREM),EGALA,PLUS(PLUS(n,n),SUCC(VIDE))),VIDE) | 2n+1 est premier
 SGN D✓ | G : CYL1, loi = LOI(G), H : ZRM1 | h: H.SGN(G) | ≝ EGAL(SEP(H,HORS,G),VIDE) ; EGAL(SEP(H,SSGA,H,G),VIDE) ; EGAL(SEP(G,NRMA,H,G),VIDE) | H est un sous-groupe distingué de G : H ⊆ G, stable par ·, ⁻¹ et conjugaison
 SGRP_ASSOC4 T✓ | s : SGRP, loi = LOI(s), a b c d : s | — | ⊢ EGAL(LOI(s)(LOI(s)(LOI(s)(a,b),c),d),LOI(s)(a,LOI(s)(b,LOI(s)(c,d)))) | Associativité générale (semigroupe) : ((a·b)·c)·d = a·(b·(c·d))
 SIM D✓ | G : CYL1, loi = LOI(G), e = NEU(G) | h: G.SIM | ≝ EGAL(SEP(PAIRE(NEU(G),NEU(G)),EGALA,G),VIDE) ; EGAL(SEP(PARTIES(G),SIMB,G),VIDE) | G simple : non trivial et tout sous-groupe normal est trivial ou G
@@ -307,7 +340,12 @@ SINGLETON_PAIRE_D T✓ | a b c : ZRM1, z : PAIRE(a,a) | h: EGAL(PAIRE(a,a),PAIRE
 SINGLETON_PAIRE_G T✓ | a b c : ZRM1, z : PAIRE(a,a) | h: EGAL(PAIRE(a,a),PAIRE(b,c)) | ⊢ EGAL(a,b) | Singleton égal à une paire (gauche) : {a} = {b, c} ⇒ a = b
 SNV D✓ | E F : ZRM1, f : APP | h: f.SNV(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,E),VIDE) | Application de source non vide
 SPF D✓ | E F : ZRM1, f : APP | h: f.SPF(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; EGAL(SEP(E,FIX,f),VIDE) | Application sans point fixe
+SPR D? | n : NATL | h: n.SPR | ≝ SEP(OMEGA,SPRA,n).NA(VIDE) | n semi-premier : il existe p, q premiers avec n = p·q
+SPRA D? | p : OMEGA, n : ZRM1 | h: p.SPRA(n) | ≝ EGAL(SEP(SEP(OMEGA,PREM),EGALA,p),VIDE) ; SEP(OMEGA,SPRB,p,n).NA(VIDE) | p premier et il existe q premier avec n = p·q
+SPRB D? | q : OMEGA, p n : ZRM1 | h: q.SPRB(p, n) | ≝ EGAL(SEP(SEP(OMEGA,PREM),EGALA,q),VIDE) ; EGAL(MULT(p,q),n) | q premier et n = p·q
 SQE D✓ | E : ZRM1 | h: E.SQE | ≝ SEP(PARTIES(PRODUIT(E,PRODUIT(E,E))),BIJ,E,PRODUIT(E,E)).NA(VIDE) | Équipotent à son carré cartésien
+SSC D? | n : NATL | h: n.SSC | ≝ EGAL(SEP(OMEGA,SSCA,n),VIDE) | n sans facteur carré : pour tout p premier, p² ne divise pas n
+SSCA D? | p n : ZRM1 | h: p.SSCA(n) | ≝ EGAL(SEP(SEP(OMEGA,PREM),EGALA,p),VIDE) ; SEP(OMEGA,DIVA,n,MULT(p,p)).NA(VIDE) | p premier et p² divise n
 SSG D✓ | G : CYL1, loi = LOI(G), H : ZRM1 | h: H.SSG(G) | ≝ EGAL(SEP(H,HORS,G),VIDE) ; EGAL(SEP(H,SSGA,H,G),VIDE) | H est un sous-groupe de G : H ⊆ G, stable par · et par ⁻¹
 SSGA D✓ | G : CYL1, loi = LOI(G), H : ZRM1, a : G | h: a.SSGA(H, G) | ≝ EGAL(SEP(H,SSGB,a,H,G),VIDE) | a ∈ H tel que la clôture de H par · et ⁻¹ est en défaut (pour ce a)
 SSGB D✓ | G : CYL1, loi = LOI(G), inv = INV(G), H : ZRM1, a b : G | h: b.SSGB(a, H, G) | ≝ EGAL(SEP(H,EGALA,LOI(G)(a,b)),VIDE) ; EGAL(SEP(H,EGALA,INV(G)(a)),VIDE) | b ∈ H tel que a·b ∉ H ou a⁻¹ ∉ H (H sous-ensemble de G, a ∈ H)
@@ -326,6 +364,8 @@ TIERS_EXCLU_APPART T✓ | x A y : ZRM1 | — | ⊢ x.REUNION(A,SEP(PAIRE(x,x),HO
 TOT2 D✓ | E F f : ZRM1 | h: f.TOT2(E, F) | ≝ EGAL(SEP(E,TOTX,E,F,f),VIDE) | Graphe de relation totalement défini : tout x ∈ E a une image dans F
 TOTX D✓ | E F f : ZRM1, x : E | h: x.TOTX(E, F, f) | ≝ EGAL(SEP(F,CPL2,x,f),VIDE) | x ∈ E sans image dans f (fibre vide)
 TRANS D✓ | n : ZRM1, m : n | h: n.TRANS | ≝ m.INCL(n) | Les n tels que tout élément de n est inclus dans n (ensembles transitifs)
+TRI D? | n : NATL | h: n.TRI | ≝ SEP(OMEGA,TRIA,n).NA(VIDE) | n triangulaire : il existe m >= 1 avec 2n = m(m+1)
+TRIA D? | m : OMEGA, n : ZRM1 | h: m.TRIA(n) | ≝ EGAL(SEP(SUCC(VIDE),HORS,m),VIDE) ; EGAL(PLUS(n,n),MULT(m,PLUS(m,SUCC(VIDE)))) | m >= 1 et 2n = m(m+1)
 UNION_COUPLE T✓ | a b : ZRM1 | — | ⊢ EGAL(UNION(COUPLE(a,b)),PAIRE(a,b)) | Grande réunion d'une paire : ⋃(a, b) = {a, b}
 UNION_MONOTONE T✓ | X Y : ZRM1, w : X, u : w, z : UNION(X) | h: X.INCL(Y) | ⊢ UNION(X).INCL(UNION(Y)) | Monotonie de ⋃ : X ⊆ Y ⇒ ⋃X ⊆ ⋃Y
 UNION_PAIRE T✓ | a b : ZRM1, y : PAIRE(a,b), z : UNION(PAIRE(a,b)), w : a, v : b | — | ⊢ EGAL(UNION(PAIRE(a,b)),REUNION(a,b)) | Grande réunion d'une paire : ⋃{a, b} = a ∪ b
@@ -335,6 +375,12 @@ UNION_SUCC T✓ | k : ZRM1, z : UNION(k), y : k | hk: k.OMEGA | ⊢ EGAL(UNION(S
 UNION_VIDE T✓ | y : VIDE, z : UNION(VIDE) | — | ⊢ EGAL(UNION(VIDE),VIDE) | ⋃∅ = ∅
 UVQ D✓ | E F f : ZRM1 | h: f.UVQ(E, F) | ≝ EGAL(SEP(PRODUIT(f,f),BADF,f),VIDE) | Graphe de relation bien défini (univoque) : deux couples de f de même image ont même sourc
 W D✓ | x u p : ZRM1 | h: x.W(u, p) | ≝ x.SEP(UNION(p),DANSX,p) ; EGAL(x,u) ; EGAL(SEP(PAIRE(VIDE,VIDE),EQINT,p),VIDE) | Second élément d'une paire (cas non dégénéré) : x ∈ ⋂p, x = u, ⋃p ≠ ⋂p
+ZADD D? | x y z : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: z.ZADD(x, y) | ≝ EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZADDA,x,y,z),VIDE) | z = x + y au sens de Z (classes de omega×omega)
+ZADDA D? | x y z : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL), p : PRODUIT(OMEGA,OMEGA) | h: p.ZADDA(x, y, z) | ≝ p.x ; EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZADDB,p,y,z),VIDE) | p dans x, et pour tout q dans y le couple somme est dans z
+ZADDB D? | y z : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL), p q : PRODUIT(OMEGA,OMEGA) | h: q.ZADDB(p, y, z) | ≝ q.y ; COUPLE(PLUS(PROJ1(p),PROJ1(q)),PLUS(PROJ2(p),PROJ2(q))).z | q dans y et (p1+q1, p2+q2) dans z
+ZCL D? | C : ZRM1 | h: C.ZCL | ≝ EGAL(SEP(C,HORS,PRODUIT(OMEGA,OMEGA)),VIDE) ; EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,C),VIDE) ; SEP(PRODUIT(OMEGA,OMEGA),ZEQA,C).NA(VIDE) | C est une classe d'équivalence de ZEQ sur omega×omega (un entier relatif)
+ZEQ D? | p q : PRODUIT(OMEGA,OMEGA) | h: p.ZEQ(q) | ≝ EGAL(PLUS(PROJ1(p),PROJ2(q)),PLUS(PROJ2(p),PROJ1(q))) | Relation d'équivalence de Z sur omega×omega : (a,b) ~ (c,d) ssi a+d = b+c
+ZEQA D? | p : PRODUIT(OMEGA,OMEGA), C : ZRM1 | h: p.ZEQA(C) | ≝ EGAL(C,SEP(PRODUIT(OMEGA,OMEGA),ZEQ,p)) | C est la classe d'équivalence de p pour ZEQ
 ZF_EXT A✓ | A B : ZRM1 | h1: A.INCL(B) ; h2: B.INCL(A) | ⊢ EGAL(A,B) | Axiome d'extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux
 ZF_INFINI A✓ |  | — | ⊢ OMEGA.ZRM1 ; VIDE.OMEGA | Axiome de l'infini (Zermelo) : il existe un ensemble ω qui contient ∅
 ZF_INFINI_REC A✓ | C : ZRM1 | h1: VIDE.C ; h2: C.STABLE | ⊢ OMEGA.INCL(C) | Axiome de l'infini (suite) : ω est le plus petit ensemble qui contient ∅ et est stable par
@@ -353,6 +399,13 @@ ZF_UNION_INTRO A✓ | X y z : ZRM1 | h1: z.y ; h2: y.X | ⊢ z.UNION(X) | Axiome
 ZF_UNION_MIN A✓ | X C z : ZRM1 | h1: z.UNION(X) ; h2: X.MAJORE(C) | ⊢ z.C | Axiome de la réunion (suite) : ⋃X est le plus petit ensemble qui contient tous les élément
 ZF_VIDE A✓ |  | — | ⊢ VIDE.ZRM1 | Axiome de l'ensemble vide (Zermelo) : ∅ est un ensemble
 ZF_VIDE_MIN A✓ | C z : ZRM1 | h: z.VIDE | ⊢ z.C | Axiome de l'ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n'a donc aucun élé
+ZGE0 D? | x : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: x.ZGE0 | ≝ SEP(x,ZPOS).NA(VIDE) | x >= 0 dans Z : la classe x a un representant (a, vide)
+ZLE D? | x y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: y.ZLE(x) | ≝ SEP(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL),ZLE1,x,y).NA(VIDE) | x <= y dans Z : il existe z >= 0 avec x + z = y
+ZLE1 D? | x y z : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: z.ZLE1(x, y) | ≝ EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZADDA,x,z,y),VIDE) ; SEP(z,ZPOS).NA(VIDE) | z >= 0 et x + z = y dans Z
+ZMUL D? | x y z : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL) | h: z.ZMUL(x, y) | ≝ EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZMULA,x,y,z),VIDE) | z = x·y au sens de Z (classes de omega×omega)
+ZMULA D? | x y z : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL), p : PRODUIT(OMEGA,OMEGA) | h: p.ZMULA(x, y, z) | ≝ p.x ; EGAL(SEP(PRODUIT(OMEGA,OMEGA),ZMULB,p,y,z),VIDE) | p dans x, et pour tout q dans y le couple produit est dans z
+ZMULB D? | y z : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),ZCL), p q : PRODUIT(OMEGA,OMEGA) | h: q.ZMULB(p, y, z) | ≝ q.y ; COUPLE(PLUS(MULT(PROJ1(p),PROJ1(q)),MULT(PROJ2(p),PROJ2(q))),PLUS(MULT(PROJ1(p),PROJ2(q)),MULT(PROJ2(p),PROJ1(q)))).z | q dans y et (p1q1+p2q2, p1q2+p2q1) dans z
 ZPLUSG D✓ | c : ZRM1 | h: c.ZPLUSG | ≝ EGAL(PLUS(VIDE,c),c) | Zéro à gauche : c vérifie 0 + c = c
+ZPOS D? | p : PRODUIT(OMEGA,OMEGA) | h: p.ZPOS | ≝ EGAL(PROJ2(p),VIDE) | p = (a, b) de omega×omega avec b = vide : represente un entier >= 0
 ZSG D✓ | c a : ZRM1 | h: c.ZSG(a) | ≝ EGAL(PLUS(SUCC(a),c),SUCC(PLUS(a,c))) | Successeur à gauche : c vérifie S(a) + c = S(a + c)
 ZTR D✓ | G : CYL1, loi = LOI(G), e = NEU(G) | h: G.ZTR | ≝ EGAL(SEP(G,CENT,G),PAIRE(NEU(G),NEU(G))) | Centre trivial : Z(G) = {e}

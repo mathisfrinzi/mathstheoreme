@@ -1,0 +1,4 @@
+titre    x >= 0 dans Z : la classe x a un representant (a, vide)
+variable x : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : x.ZGE0
+sortie   : SEP(x, ZPOS).NA(VIDE)

@@ -1,0 +1,4 @@
+titre    p = (a, b) de omega×omega avec b = vide : represente un entier >= 0
+variable p : PRODUIT(OMEGA, OMEGA)
+hyp      h : p.ZPOS
+sortie   : EGAL(PROJ2(p), VIDE)

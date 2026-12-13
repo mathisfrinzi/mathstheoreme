@@ -1,0 +1,4 @@
+titre    n semi-premier : il existe p, q premiers avec n = p·q
+variable n : NATL
+hyp      h : n.@SPR
+sortie   : SEP(OMEGA, SPRA, n).NA(VIDE)

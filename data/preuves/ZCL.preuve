@@ -1,0 +1,6 @@
+titre    C est une classe d'équivalence de ZEQ sur omega×omega (un entier relatif)
+variable C : ZRM1
+hyp      h : C.ZCL
+sortie   : EGAL(SEP(C, HORS, PRODUIT(OMEGA, OMEGA)), VIDE)
+sortie   : EGAL(SEP(PAIRE(VIDE, VIDE), EGALA, C), VIDE)
+sortie   : SEP(PRODUIT(OMEGA, OMEGA), ZEQA, C).NA(VIDE)

@@ -1,0 +1,6 @@
+titre    y rationnel hors de C avec un x de C au-dessus de y (C non fermee vers le bas)
+variable C : ZRM1
+variable y : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)
+hyp      h : y.RCA(C)
+sortie   : EGAL(SEP(C, EGALA, y), VIDE)
+sortie   : SEP(C, RCB, y).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    q dans y et (p1q1+p2q2, p1q2+p2q1) dans z
+variable y : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable z : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable p : PRODUIT(OMEGA, OMEGA)
+variable q : PRODUIT(OMEGA, OMEGA)
+hyp      h : q.ZMULB(p,y,z)
+sortie   : q.y
+sortie   : COUPLE(PLUS(MULT(PROJ1(p), PROJ1(q)), MULT(PROJ2(p), PROJ2(q))), PLUS(MULT(PROJ1(p), PROJ2(q)), MULT(PROJ2(p), PROJ1(q)))).z

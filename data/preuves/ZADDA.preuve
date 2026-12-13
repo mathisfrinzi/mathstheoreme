@@ -1,0 +1,8 @@
+titre    p dans x, et pour tout q dans y le couple somme est dans z
+variable x : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable y : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable z : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable p : PRODUIT(OMEGA, OMEGA)
+hyp      h : p.ZADDA(x,y,z)
+sortie   : p.x
+sortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZADDB, p, y, z), VIDE)

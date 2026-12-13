@@ -1,0 +1,7 @@
+titre    w = a·d et il existe w' = c·b avec w <= w'
+variable p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))
+variable q : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))
+variable w : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : w.QLEC(p,q)
+sortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZMULA, PROJ1(p), PROJ2(q), w), VIDE)
+sortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), QLED, p, q, w).NA(VIDE)

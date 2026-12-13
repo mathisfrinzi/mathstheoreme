@@ -1,0 +1,6 @@
+titre    C est la classe de p pour QEQ, avec denominateur non nul
+variable p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))
+variable C : ZRM1
+hyp      h : p.QEQA(C)
+sortie   : EGAL(C, SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQ, p))
+sortie   : PROJ2(p).NA(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)))

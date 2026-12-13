@@ -1,0 +1,5 @@
+titre    x <= y dans R (coupures) : x est inclus dans y
+variable x : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable y : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+hyp      h : y.RORD(x)
+sortie   : EGAL(SEP(x, HORS, y), VIDE)

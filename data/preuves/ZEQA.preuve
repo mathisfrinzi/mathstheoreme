@@ -1,0 +1,5 @@
+titre    C est la classe d'équivalence de p pour ZEQ
+variable p : PRODUIT(OMEGA, OMEGA)
+variable C : ZRM1
+hyp      h : p.ZEQA(C)
+sortie   : EGAL(C, SEP(PRODUIT(OMEGA, OMEGA), ZEQ, p))

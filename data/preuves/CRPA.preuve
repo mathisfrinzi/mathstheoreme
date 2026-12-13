@@ -1,0 +1,5 @@
+titre    n = k²
+variable k : OMEGA
+variable n : ZRM1
+hyp      h : k.CRPA(n)
+sortie   : EGAL(MULT(k, k), n)

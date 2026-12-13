@@ -1,0 +1,6 @@
+titre    n = d·k : k temoin de la divisibilite de n par d
+variable k : OMEGA
+variable n : ZRM1
+variable d : ZRM1
+hyp      h : k.DIVA(n,d)
+sortie   : EGAL(MULT(d, k), n)

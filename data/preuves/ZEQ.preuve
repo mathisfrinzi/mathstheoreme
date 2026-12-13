@@ -1,0 +1,5 @@
+titre    Relation d'équivalence de Z sur omega×omega : (a,b) ~ (c,d) ssi a+d = b+c
+variable p : PRODUIT(OMEGA, OMEGA)
+variable q : PRODUIT(OMEGA, OMEGA)
+hyp      h : p.ZEQ(q)
+sortie   : EGAL(PLUS(PROJ1(p), PROJ2(q)), PLUS(PROJ2(p), PROJ1(q)))

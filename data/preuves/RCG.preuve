@@ -1,0 +1,6 @@
+titre    x dans C avec un y de C strictement au-dessus (C a un plus grand element)
+variable C : ZRM1
+variable x : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)
+hyp      h : x.RCG(C)
+sortie   : x.C
+sortie   : SEP(C, RCG1, x, C).NA(VIDE)

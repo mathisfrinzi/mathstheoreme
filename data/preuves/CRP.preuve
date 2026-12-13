@@ -1,0 +1,4 @@
+titre    n carré parfait : il existe k dans N avec n = k²
+variable n : NATL
+hyp      h : n.@CRP
+sortie   : SEP(OMEGA, CRPA, n).NA(VIDE)

@@ -1,0 +1,7 @@
+titre    q premier et n = p·q
+variable q : OMEGA
+variable p : ZRM1
+variable n : ZRM1
+hyp      h : q.SPRB(p,n)
+sortie   : EGAL(SEP(SEP(OMEGA, PREM), EGALA, q), VIDE)
+sortie   : EGAL(MULT(p, q), n)

@@ -1,0 +1,7 @@
+titre    d divise n, d != 1 et d != n (diviseur propre non trivial de n)
+variable d : ZRM1
+variable n : ZRM1
+hyp      h : d.PREB(n)
+sortie   : SEP(OMEGA, DIVA, n, d).NA(VIDE)
+sortie   : EGAL(SEP(PAIRE(SUCC(VIDE), SUCC(VIDE)), EGALA, d), VIDE)
+sortie   : EGAL(SEP(PAIRE(n, n), EGALA, d), VIDE)

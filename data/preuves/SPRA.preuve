@@ -1,0 +1,6 @@
+titre    p premier et il existe q premier avec n = p·q
+variable p : OMEGA
+variable n : ZRM1
+hyp      h : p.SPRA(n)
+sortie   : EGAL(SEP(SEP(OMEGA, PREM), EGALA, p), VIDE)
+sortie   : SEP(OMEGA, SPRB, p, n).NA(VIDE)

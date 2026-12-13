@@ -1,0 +1,7 @@
+titre    b >= 2 et n = a·b
+variable b : OMEGA
+variable a : ZRM1
+variable n : ZRM1
+hyp      h : b.COPB(a,n)
+sortie   : EGAL(SEP(SUCC(SUCC(VIDE)), HORS, b), VIDE)
+sortie   : EGAL(MULT(a, b), n)

@@ -1,0 +1,5 @@
+titre    Relation d'équivalence de Q sur Z×Z* : (a,b) ~ (c,d) ssi a·d = b·c
+variable p : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))
+variable q : PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))
+hyp      h : p.QEQ(q)
+sortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), QEQ1, PROJ1(p), PROJ2(p), PROJ1(q), PROJ2(q)).NA(VIDE)

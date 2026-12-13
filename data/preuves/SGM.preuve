@@ -1,0 +1,4 @@
+titre    2n+1 est premier
+variable n : NATL
+hyp      h : n.@SGM
+sortie   : EGAL(SEP(SEP(OMEGA, PREM), EGALA, PLUS(PLUS(n, n), SUCC(VIDE))), VIDE)

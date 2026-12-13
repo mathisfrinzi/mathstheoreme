@@ -53,6 +53,20 @@
     "\\(f\\left(x\\right) \\in F\\)"
    ]
   },
+  "ARG0": {
+   "fichier": "ARG0.preuve",
+   "titre": "z d'argument nul : reel strictement positif (partie imaginaire nulle, partie reelle > 0)",
+   "nom": "d'argument nul (réel strictement positif)",
+   "verifie": false,
+   "structure": "CMLX",
+   "sujet": "z",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\pi_1\\left(z\\right)\\right) \\,\\} \\mid u = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\pi_1\\left(z\\right)\\right) \\,\\} \\mid u = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "ASSOC3": {
    "fichier": "ASSOC3.preuve",
    "titre": "Associativité (troisième terme) : (a + b) + c = a + (b + c)",
@@ -205,6 +219,56 @@
    "latex_complet": "g = \\left(h \\cdot g^{-1}\\right) \\cdot h^{-1}",
    "appartenances": []
   },
+  "COP": {
+   "fichier": "COP.preuve",
+   "titre": "n composé : il existe a, b >= 2 avec n = a·b",
+   "nom": "composé",
+   "verifie": true,
+   "structure": "NATL",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{COPA}\\left(y, n\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{COPA}\\left(y, n\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "COPA": {
+   "fichier": "COPA.preuve",
+   "titre": "a >= 2 et il existe b >= 2 avec n = a·b",
+   "nom": "COPA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "a",
+   "parametres": [
+    "n"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in 2 \\mid y \\notin a \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in 2 \\mid y \\notin a \\,\\} = \\varnothing,\\ \\{\\, y \\in \\omega \\mid \\operatorname{COPB}\\left(y, a, n\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{COPB}\\left(y, a, n\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "COPB": {
+   "fichier": "COPB.preuve",
+   "titre": "b >= 2 et n = a·b",
+   "nom": "COPB",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "b",
+   "parametres": [
+    "a",
+    "n"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in 2 \\mid y \\notin b \\,\\} = \\varnothing",
+    "a \\times b = n"
+   ],
+   "latex_complet": "\\{\\, y \\in 2 \\mid y \\notin b \\,\\} = \\varnothing,\\ a \\times b = n",
+   "appartenances": []
+  },
   "COR": {
    "fichier": "COR.preuve",
    "titre": "G est un corps : tout élément non nul est inversible",
@@ -335,6 +399,36 @@
     "\\(x \\cdot y \\neq y \\cdot x\\)"
    ]
   },
+  "CRP": {
+   "fichier": "CRP.preuve",
+   "titre": "n carré parfait : il existe k dans N avec n = k²",
+   "nom": "carré parfait",
+   "verifie": true,
+   "structure": "NATL",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{CRPA}\\left(y, n\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{CRPA}\\left(y, n\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "CRPA": {
+   "fichier": "CRPA.preuve",
+   "titre": "n = k²",
+   "nom": "CRPA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "k",
+   "parametres": [
+    "n"
+   ],
+   "formules_latex": [
+    "k \\times k = n"
+   ],
+   "latex_complet": "k \\times k = n",
+   "appartenances": []
+  },
   "CST": {
    "fichier": "CST.preuve",
    "titre": "Application constante",
@@ -463,6 +557,23 @@
    "appartenances": [
     "\\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid y \\text{ injective} \\,\\} \\neq \\varnothing\\)"
    ]
+  },
+  "DIVA": {
+   "fichier": "DIVA.preuve",
+   "titre": "n = d·k : k temoin de la divisibilite de n par d",
+   "nom": "DIVA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "k",
+   "parametres": [
+    "n",
+    "d"
+   ],
+   "formules_latex": [
+    "d \\times k = n"
+   ],
+   "latex_complet": "d \\times k = n",
+   "appartenances": []
   },
   "DNO": {
    "fichier": "DNO.preuve",
@@ -960,6 +1071,18 @@
     "\\(f : E \\to F\\)",
     "\\(\\{\\, z \\in \\omega \\mid \\{\\, y \\in \\bigcup \\bigcup f \\mid y \\in \\mathrm{Im}\\left(f\\right) \\,\\} \\simeq z \\,\\} \\neq \\varnothing\\)"
    ]
+  },
+  "IMG": {
+   "fichier": "IMG.preuve",
+   "titre": "z imaginaire pur : sa partie reelle est nulle",
+   "nom": "imaginaire pur (partie réelle nulle)",
+   "verifie": false,
+   "structure": "CMLX",
+   "sujet": "z",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "",
+   "appartenances": []
   },
   "IMGN": {
    "fichier": "IMGN.preuve",
@@ -1522,6 +1645,20 @@
     "\\(e \\in s\\)"
    ]
   },
+  "NNL": {
+   "fichier": "NNL.preuve",
+   "titre": "z complexe non nul : z != (0, 0)",
+   "nom": "non nul",
+   "verifie": true,
+   "structure": "CMLX",
+   "sujet": "z",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, w \\in \\{\\left(\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right)\\} \\mid w = z \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, w \\in \\{\\left(\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right)\\} \\mid w = z \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "NRCL": {
    "fichier": "NRCL.preuve",
    "titre": "g n'est conjugué à g⁻¹ par aucun élément : ∀h, g ≠ h·g⁻¹·h⁻¹",
@@ -2012,6 +2149,55 @@
     "\\(\\left(x, x\\right) \\in f \\circ f\\)"
    ]
   },
+  "PRE": {
+   "fichier": "PRE.preuve",
+   "titre": "n premier : n >= 2 et pour tout d dans N*, d | n => d = 1 ou d = n",
+   "nom": "premier",
+   "verifie": true,
+   "structure": "NATL",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in 2 \\mid y \\notin n \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\omega \\mid \\operatorname{PREB}\\left(y, n\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in 2 \\mid y \\notin n \\,\\} = \\varnothing,\\ \\{\\, y \\in \\omega \\mid \\operatorname{PREB}\\left(y, n\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "PREB": {
+   "fichier": "PREB.preuve",
+   "titre": "d divise n, d != 1 et d != n (diviseur propre non trivial de n)",
+   "nom": "PREB",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "d",
+   "parametres": [
+    "n"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\{1\\} \\mid y = d \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{n\\} \\mid y = d \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{DIVA}\\left(y, n, d\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, y \\in \\{1\\} \\mid y = d \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{n\\} \\mid y = d \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{DIVA}\\left(y, n, d\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "PREM": {
+   "fichier": "PREM.preuve",
+   "titre": "p premier : p >= 2 et aucun diviseur propre non trivial",
+   "nom": "PREM",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in 2 \\mid y \\notin p \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\omega \\mid \\operatorname{PREB}\\left(y, p\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in 2 \\mid y \\notin p \\,\\} = \\varnothing,\\ \\{\\, y \\in \\omega \\mid \\operatorname{PREB}\\left(y, p\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "PSG": {
    "fichier": "PSG.preuve",
    "titre": "PSG(k,n) : S(k) + n = S(k + n)",
@@ -2042,6 +2228,239 @@
    "latex_complet": "\\varnothing + n = n",
    "appartenances": []
   },
+  "QCL": {
+   "fichier": "QCL.preuve",
+   "titre": "C est une classe d'équivalence de QEQ : un nombre rationnel",
+   "nom": "QCL",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "C",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, z \\in C \\mid z \\notin \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{\\varnothing\\} \\mid y = C \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in C \\mid z \\notin \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{\\varnothing\\} \\mid y = C \\,\\} = \\varnothing,\\ \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQA}\\left(z, C\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQA}\\left(z, C\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "QEQ": {
+   "fichier": "QEQ.preuve",
+   "titre": "Relation d'équivalence de Q sur Z×Z* : (a,b) ~ (c,d) ssi a·d = b·c",
+   "nom": "QEQ",
+   "verifie": true,
+   "structure": null,
+   "sujet": "p",
+   "parametres": [
+    "q"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{QEQ1}\\left(z, \\pi_1\\left(p\\right), \\pi_2\\left(p\\right), \\pi_1\\left(q\\right), \\pi_2\\left(q\\right)\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{QEQ1}\\left(z, \\pi_1\\left(p\\right), \\pi_2\\left(p\\right), \\pi_1\\left(q\\right), \\pi_2\\left(q\\right)\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "QEQ1": {
+   "fichier": "QEQ1.preuve",
+   "titre": "z = a·d = b·c (egalite des produits croises dans Z)",
+   "nom": "QEQ1",
+   "verifie": true,
+   "structure": null,
+   "sujet": "z",
+   "parametres": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, a, d, z\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, b, c, z\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, a, d, z\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, b, c, z\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "QEQA": {
+   "fichier": "QEQA.preuve",
+   "titre": "C est la classe de p pour QEQ, avec denominateur non nul",
+   "nom": "QEQA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "C"
+   ],
+   "formules_latex": [
+    "C = \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, p\\right) \\,\\}"
+   ],
+   "latex_complet": "C = \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, p\\right) \\,\\},\\ \\pi_2\\left(p\\right) \\neq \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}",
+   "appartenances": [
+    "\\(\\pi_2\\left(p\\right) \\neq \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\)"
+   ]
+  },
+  "QGE0": {
+   "fichier": "QGE0.preuve",
+   "titre": "C >= 0 dans Q : C a un representant (a, b) avec a >= 0, b > 0",
+   "nom": "QGE0",
+   "verifie": true,
+   "structure": null,
+   "sujet": "C",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QGE0A}\\left(z, C\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QGE0A}\\left(z, C\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "QGE0A": {
+   "fichier": "QGE0A.preuve",
+   "titre": "p = (a, b) dans C avec a >= 0, b non nul et b >= 0",
+   "nom": "QGE0A",
+   "verifie": true,
+   "structure": null,
+   "sujet": "p",
+   "parametres": [
+    "C"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in \\{\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\} \\mid z = \\pi_2\\left(p\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\} \\mid z = \\pi_2\\left(p\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\pi_2\\left(p\\right) \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, y \\in \\pi_1\\left(p\\right) \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(p\\) est « C° »",
+    "\\(\\{\\, y \\in \\pi_2\\left(p\\right) \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, y \\in \\pi_1\\left(p\\right) \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "QLE": {
+   "fichier": "QLE.preuve",
+   "titre": "x <= y dans Q : pour tous representants (a,b), (c,d) a denominateurs > 0, a·d <= c·b",
+   "nom": "QLE",
+   "verifie": true,
+   "structure": null,
+   "sujet": "y",
+   "parametres": [
+    "x"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QLEA}\\left(z, x, y\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QLEA}\\left(z, x, y\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "QLEA": {
+   "fichier": "QLEA.preuve",
+   "titre": "p = (a,b) dans x a denominateur > 0, et pour tout q dans y a denominateur > 0, a·d <= c·b",
+   "nom": "QLEA",
+   "verifie": true,
+   "structure": null,
+   "sujet": "p",
+   "parametres": [
+    "x",
+    "y"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in \\{\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\} \\mid z = \\pi_2\\left(p\\right) \\,\\} = \\varnothing",
+    "\\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QLEB}\\left(z, p, y\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\} \\mid z = \\pi_2\\left(p\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\pi_2\\left(p\\right) \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QLEB}\\left(z, p, y\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(p\\) est « x »",
+    "\\(\\{\\, y \\in \\pi_2\\left(p\\right) \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "QLEB": {
+   "fichier": "QLEB.preuve",
+   "titre": "q = (c,d) dans y a denominateur > 0, et a·d <= c·b",
+   "nom": "QLEB",
+   "verifie": true,
+   "structure": null,
+   "sujet": "q",
+   "parametres": [
+    "p",
+    "y"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in \\{\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\} \\mid z = \\pi_2\\left(q\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\} \\mid z = \\pi_2\\left(q\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\pi_2\\left(q\\right) \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{QLEC}\\left(z, p, q\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(q\\) est « y »",
+    "\\(\\{\\, y \\in \\pi_2\\left(q\\right) \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{QLEC}\\left(z, p, q\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "QLEC": {
+   "fichier": "QLEC.preuve",
+   "titre": "w = a·d et il existe w' = c·b avec w <= w'",
+   "nom": "QLEC",
+   "verifie": true,
+   "structure": null,
+   "sujet": "w",
+   "parametres": [
+    "p",
+    "q"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, \\pi_1\\left(p\\right), \\pi_2\\left(q\\right), w\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, \\pi_1\\left(p\\right), \\pi_2\\left(q\\right), w\\right) \\,\\} = \\varnothing,\\ \\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{QLED}\\left(z, p, q, w\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{QLED}\\left(z, p, q, w\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "QLED": {
+   "fichier": "QLED.preuve",
+   "titre": "w' = c·b et w <= w' dans Z",
+   "nom": "QLED",
+   "verifie": true,
+   "structure": null,
+   "sujet": "wp",
+   "parametres": [
+    "p",
+    "q",
+    "w"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, \\pi_1\\left(q\\right), \\pi_2\\left(p\\right), wp\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, \\pi_1\\left(q\\right), \\pi_2\\left(p\\right), wp\\right) \\,\\} = \\varnothing,\\ \\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{ZLE1}\\left(z, w, wp\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{ZLE1}\\left(z, w, wp\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "QLT": {
+   "fichier": "QLT.preuve",
+   "titre": "r < q dans Q (r <= q et r != q)",
+   "nom": "QLT",
+   "verifie": true,
+   "structure": null,
+   "sujet": "r",
+   "parametres": [
+    "q"
+   ],
+   "formules_latex": [
+    "\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLE}\\left(t, q\\right) \\,\\} \\mid w = r \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{r\\} \\mid y = q \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLE}\\left(t, q\\right) \\,\\} \\mid w = r \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{r\\} \\mid y = q \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "QNZ": {
+   "fichier": "QNZ.preuve",
+   "titre": "x est une classe de Z non nulle (denominateur non nul)",
+   "nom": "QNZ",
+   "verifie": true,
+   "structure": null,
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, z \\in \\{\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\} \\mid z = x \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}\\} \\mid z = x \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "RAS": {
    "fichier": "RAS.preuve",
    "titre": "Loi associative",
@@ -2055,6 +2474,77 @@
    ],
    "latex_complet": "\\forall a, b, c,\\ \\left(a \\cdot b\\right) \\cdot c = a \\cdot \\left(b \\cdot c\\right)",
    "appartenances": []
+  },
+  "RCA": {
+   "fichier": "RCA.preuve",
+   "titre": "y rationnel hors de C avec un x de C au-dessus de y (C non fermee vers le bas)",
+   "nom": "RCA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "C"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in C \\mid z = y \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in C \\mid z = y \\,\\} = \\varnothing,\\ \\{\\, z \\in C \\mid \\operatorname{RCB}\\left(z, y\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in C \\mid \\operatorname{RCB}\\left(z, y\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "RCB": {
+   "fichier": "RCB.preuve",
+   "titre": "x dans C avec y <= x",
+   "nom": "RCB",
+   "verifie": true,
+   "structure": null,
+   "sujet": "x",
+   "parametres": [
+    "y"
+   ],
+   "formules_latex": [
+    "\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLE}\\left(t, x\\right) \\,\\} \\mid w = y \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLE}\\left(t, x\\right) \\,\\} \\mid w = y \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "RCG": {
+   "fichier": "RCG.preuve",
+   "titre": "x dans C avec un y de C strictement au-dessus (C a un plus grand element)",
+   "nom": "RCG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "C"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in C \\mid \\operatorname{RCG1}\\left(y, x, C\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(x \\in C\\)",
+    "\\(\\{\\, y \\in C \\mid \\operatorname{RCG1}\\left(y, x, C\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "RCG1": {
+   "fichier": "RCG1.preuve",
+   "titre": "y dans C avec x < y",
+   "nom": "RCG1",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "x",
+    "C"
+   ],
+   "formules_latex": [
+    "\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLE}\\left(t, y\\right) \\,\\} \\mid w = x \\,\\} = \\varnothing",
+    "\\{\\, z \\in \\{x\\} \\mid z = y \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLE}\\left(t, y\\right) \\,\\} \\mid w = x \\,\\} = \\varnothing,\\ \\{\\, z \\in \\{x\\} \\mid z = y \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(y \\in C\\)"
+   ]
   },
   "RCL": {
    "fichier": "RCL.preuve",
@@ -2082,6 +2572,24 @@
     "a \\cdot b = b \\cdot a"
    ],
    "latex_complet": "\\forall a, b,\\ a \\cdot b = b \\cdot a",
+   "appartenances": []
+  },
+  "RCUT": {
+   "fichier": "RCUT.preuve",
+   "titre": "C est une coupure de Dedekind de Q : un nombre reel",
+   "nom": "RCUT",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "C",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, t \\in C \\mid t \\notin \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{\\varnothing\\} \\mid y = C \\,\\} = \\varnothing",
+    "\\{\\, t \\in \\{\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\} \\mid t = C \\,\\} = \\varnothing",
+    "\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{RCA}\\left(t, C\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in C \\mid \\operatorname{RCG}\\left(y, C\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, t \\in C \\mid t \\notin \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{\\varnothing\\} \\mid y = C \\,\\} = \\varnothing,\\ \\{\\, t \\in \\{\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\} \\mid t = C \\,\\} = \\varnothing,\\ \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{RCA}\\left(t, C\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in C \\mid \\operatorname{RCG}\\left(y, C\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "REC_CLOS": {
@@ -2173,6 +2681,39 @@
     "\\(g : F \\to E\\)"
    ]
   },
+  "RLT": {
+   "fichier": "RLT.preuve",
+   "titre": "x < y dans R : x inclus dans y et x != y",
+   "nom": "RLT",
+   "verifie": true,
+   "structure": null,
+   "sujet": "y",
+   "parametres": [
+    "x"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in x \\mid z \\notin y \\,\\} = \\varnothing",
+    "\\{\\, z \\in \\{x\\} \\mid z = y \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in x \\mid z \\notin y \\,\\} = \\varnothing,\\ \\{\\, z \\in \\{x\\} \\mid z = y \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "RORD": {
+   "fichier": "RORD.preuve",
+   "titre": "x <= y dans R (coupures) : x est inclus dans y",
+   "nom": "RORD",
+   "verifie": true,
+   "structure": null,
+   "sujet": "y",
+   "parametres": [
+    "x"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in x \\mid z \\notin y \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in x \\mid z \\notin y \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "SEC": {
    "fichier": "SEC.preuve",
    "titre": "Application admettant une section",
@@ -2223,6 +2764,20 @@
     "E = \\{x\\}"
    ],
    "latex_complet": "\\forall x \\in E,\\ E = \\{x\\}",
+   "appartenances": []
+  },
+  "SGM": {
+   "fichier": "SGM.preuve",
+   "titre": "2n+1 est premier",
+   "nom": "dont le double plus un est premier",
+   "verifie": true,
+   "structure": "NATL",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, z \\in \\{\\, y \\in \\omega \\mid \\operatorname{PREM}\\left(y\\right) \\,\\} \\mid z = \\left(\\left(n + n\\right) + 1\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{\\, y \\in \\omega \\mid \\operatorname{PREM}\\left(y\\right) \\,\\} \\mid z = \\left(\\left(n + n\\right) + 1\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "SGN": {
@@ -2318,6 +2873,56 @@
     "\\(f : E \\to F\\)"
    ]
   },
+  "SPR": {
+   "fichier": "SPR.preuve",
+   "titre": "n semi-premier : il existe p, q premiers avec n = p·q",
+   "nom": "semi-premier",
+   "verifie": true,
+   "structure": "NATL",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{SPRA}\\left(y, n\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{SPRA}\\left(y, n\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "SPRA": {
+   "fichier": "SPRA.preuve",
+   "titre": "p premier et il existe q premier avec n = p·q",
+   "nom": "SPRA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "n"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in \\{\\, y \\in \\omega \\mid \\operatorname{PREM}\\left(y\\right) \\,\\} \\mid z = p \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{\\, y \\in \\omega \\mid \\operatorname{PREM}\\left(y\\right) \\,\\} \\mid z = p \\,\\} = \\varnothing,\\ \\{\\, y \\in \\omega \\mid \\operatorname{SPRB}\\left(y, p, n\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{SPRB}\\left(y, p, n\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "SPRB": {
+   "fichier": "SPRB.preuve",
+   "titre": "q premier et n = p·q",
+   "nom": "SPRB",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "q",
+   "parametres": [
+    "p",
+    "n"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in \\{\\, y \\in \\omega \\mid \\operatorname{PREM}\\left(y\\right) \\,\\} \\mid z = q \\,\\} = \\varnothing",
+    "p \\times q = n"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{\\, y \\in \\omega \\mid \\operatorname{PREM}\\left(y\\right) \\,\\} \\mid z = q \\,\\} = \\varnothing,\\ p \\times q = n",
+   "appartenances": []
+  },
   "SQE": {
    "fichier": "SQE.preuve",
    "titre": "Équipotent à son carré cartésien",
@@ -2330,6 +2935,38 @@
    "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid y : E \\xrightarrow{\\sim} \\left(E \\times E\\right) \\,\\} \\neq \\varnothing",
    "appartenances": [
     "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid y : E \\xrightarrow{\\sim} \\left(E \\times E\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "SSC": {
+   "fichier": "SSC.preuve",
+   "titre": "n sans facteur carré : pour tout p premier, p² ne divise pas n",
+   "nom": "sans facteur carré",
+   "verifie": true,
+   "structure": "NATL",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\omega \\mid \\operatorname{SSCA}\\left(y, n\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{SSCA}\\left(y, n\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "SSCA": {
+   "fichier": "SSCA.preuve",
+   "titre": "p premier et p² divise n",
+   "nom": "SSCA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "n"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in \\{\\, y \\in \\omega \\mid \\operatorname{PREM}\\left(y\\right) \\,\\} \\mid z = p \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{\\, y \\in \\omega \\mid \\operatorname{PREM}\\left(y\\right) \\,\\} \\mid z = p \\,\\} = \\varnothing,\\ \\{\\, y \\in \\omega \\mid \\operatorname{DIVA}\\left(y, n, \\left(p \\times p\\right)\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{DIVA}\\left(y, n, \\left(p \\times p\\right)\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "SSG": {
@@ -2499,6 +3136,37 @@
     "\\(m \\subseteq n\\)"
    ]
   },
+  "TRI": {
+   "fichier": "TRI.preuve",
+   "titre": "n triangulaire : il existe m >= 1 avec 2n = m(m+1)",
+   "nom": "triangulaire",
+   "verifie": true,
+   "structure": "NATL",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{TRIA}\\left(y, n\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{TRIA}\\left(y, n\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "TRIA": {
+   "fichier": "TRIA.preuve",
+   "titre": "m >= 1 et 2n = m(m+1)",
+   "nom": "TRIA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "m",
+   "parametres": [
+    "n"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in 1 \\mid y \\notin m \\,\\} = \\varnothing",
+    "n + n = m \\times \\left(m + 1\\right)"
+   ],
+   "latex_complet": "\\{\\, y \\in 1 \\mid y \\notin m \\,\\} = \\varnothing,\\ n + n = m \\times \\left(m + 1\\right)",
+   "appartenances": []
+  },
   "UVQ": {
    "fichier": "UVQ.preuve",
    "titre": "Graphe de relation bien défini (univoque) : deux couples de f de même image ont même source",
@@ -2536,6 +3204,216 @@
     "\\(x \\in \\{\\, y \\in \\bigcup p \\mid y \\in \\bigcap p \\,\\}\\)"
    ]
   },
+  "ZADD": {
+   "fichier": "ZADD.preuve",
+   "titre": "z = x + y au sens de Z (classes de omega×omega)",
+   "nom": "ZADD",
+   "verifie": true,
+   "structure": null,
+   "sujet": "z",
+   "parametres": [
+    "x",
+    "y"
+   ],
+   "formules_latex": [
+    "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZADDA}\\left(t, x, y, z\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZADDA}\\left(t, x, y, z\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "ZADDA": {
+   "fichier": "ZADDA.preuve",
+   "titre": "p dans x, et pour tout q dans y le couple somme est dans z",
+   "nom": "ZADDA",
+   "verifie": true,
+   "structure": null,
+   "sujet": "p",
+   "parametres": [
+    "x",
+    "y",
+    "z"
+   ],
+   "formules_latex": [
+    "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZADDB}\\left(t, p, y, z\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZADDB}\\left(t, p, y, z\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(p\\) est « x »"
+   ]
+  },
+  "ZADDB": {
+   "fichier": "ZADDB.preuve",
+   "titre": "q dans y et (p1+q1, p2+q2) dans z",
+   "nom": "ZADDB",
+   "verifie": true,
+   "structure": null,
+   "sujet": "q",
+   "parametres": [
+    "p",
+    "y",
+    "z"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(\\left(\\pi_1\\left(p\\right) + \\pi_1\\left(q\\right)\\right), \\left(\\pi_2\\left(p\\right) + \\pi_2\\left(q\\right)\\right)\\right) \\in z",
+   "appartenances": [
+    "\\(q\\) est « y »",
+    "\\(\\left(\\left(\\pi_1\\left(p\\right) + \\pi_1\\left(q\\right)\\right), \\left(\\pi_2\\left(p\\right) + \\pi_2\\left(q\\right)\\right)\\right)\\) est « z »"
+   ]
+  },
+  "ZCL": {
+   "fichier": "ZCL.preuve",
+   "titre": "C est une classe d'équivalence de ZEQ sur omega×omega (un entier relatif)",
+   "nom": "ZCL",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "C",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in C \\mid y \\notin \\left(\\omega \\times \\omega\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{\\varnothing\\} \\mid y = C \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in C \\mid y \\notin \\left(\\omega \\times \\omega\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{\\varnothing\\} \\mid y = C \\,\\} = \\varnothing,\\ \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQA}\\left(y, C\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQA}\\left(y, C\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "ZEQ": {
+   "fichier": "ZEQ.preuve",
+   "titre": "Relation d'équivalence de Z sur omega×omega : (a,b) ~ (c,d) ssi a+d = b+c",
+   "nom": "ZEQ",
+   "verifie": true,
+   "structure": null,
+   "sujet": "p",
+   "parametres": [
+    "q"
+   ],
+   "formules_latex": [
+    "\\pi_1\\left(p\\right) + \\pi_2\\left(q\\right) = \\pi_2\\left(p\\right) + \\pi_1\\left(q\\right)"
+   ],
+   "latex_complet": "\\pi_1\\left(p\\right) + \\pi_2\\left(q\\right) = \\pi_2\\left(p\\right) + \\pi_1\\left(q\\right)",
+   "appartenances": []
+  },
+  "ZEQA": {
+   "fichier": "ZEQA.preuve",
+   "titre": "C est la classe d'équivalence de p pour ZEQ",
+   "nom": "ZEQA",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "C"
+   ],
+   "formules_latex": [
+    "C = \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, p\\right) \\,\\}"
+   ],
+   "latex_complet": "C = \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, p\\right) \\,\\}",
+   "appartenances": []
+  },
+  "ZGE0": {
+   "fichier": "ZGE0.preuve",
+   "titre": "x >= 0 dans Z : la classe x a un representant (a, vide)",
+   "nom": "ZGE0",
+   "verifie": true,
+   "structure": null,
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in x \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in x \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "ZLE": {
+   "fichier": "ZLE.preuve",
+   "titre": "x <= y dans Z : il existe z >= 0 avec x + z = y",
+   "nom": "ZLE",
+   "verifie": true,
+   "structure": null,
+   "sujet": "y",
+   "parametres": [
+    "x"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{ZLE1}\\left(z, x, y\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\mid \\operatorname{ZLE1}\\left(z, x, y\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "ZLE1": {
+   "fichier": "ZLE1.preuve",
+   "titre": "z >= 0 et x + z = y dans Z",
+   "nom": "ZLE1",
+   "verifie": true,
+   "structure": null,
+   "sujet": "z",
+   "parametres": [
+    "x",
+    "y"
+   ],
+   "formules_latex": [
+    "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZADDA}\\left(t, x, z, y\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZADDA}\\left(t, x, z, y\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in z \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in z \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "ZMUL": {
+   "fichier": "ZMUL.preuve",
+   "titre": "z = x·y au sens de Z (classes de omega×omega)",
+   "nom": "ZMUL",
+   "verifie": true,
+   "structure": null,
+   "sujet": "z",
+   "parametres": [
+    "x",
+    "y"
+   ],
+   "formules_latex": [
+    "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(t, x, y, z\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(t, x, y, z\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "ZMULA": {
+   "fichier": "ZMULA.preuve",
+   "titre": "p dans x, et pour tout q dans y le couple produit est dans z",
+   "nom": "ZMULA",
+   "verifie": true,
+   "structure": null,
+   "sujet": "p",
+   "parametres": [
+    "x",
+    "y",
+    "z"
+   ],
+   "formules_latex": [
+    "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULB}\\left(t, p, y, z\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, t \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULB}\\left(t, p, y, z\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(p\\) est « x »"
+   ]
+  },
+  "ZMULB": {
+   "fichier": "ZMULB.preuve",
+   "titre": "q dans y et (p1q1+p2q2, p1q2+p2q1) dans z",
+   "nom": "ZMULB",
+   "verifie": true,
+   "structure": null,
+   "sujet": "q",
+   "parametres": [
+    "p",
+    "y",
+    "z"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(\\left(\\left(\\pi_1\\left(p\\right) \\times \\pi_1\\left(q\\right)\\right) + \\left(\\pi_2\\left(p\\right) \\times \\pi_2\\left(q\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(p\\right) \\times \\pi_2\\left(q\\right)\\right) + \\left(\\pi_2\\left(p\\right) \\times \\pi_1\\left(q\\right)\\right)\\right)\\right) \\in z",
+   "appartenances": [
+    "\\(q\\) est « y »",
+    "\\(\\left(\\left(\\left(\\pi_1\\left(p\\right) \\times \\pi_1\\left(q\\right)\\right) + \\left(\\pi_2\\left(p\\right) \\times \\pi_2\\left(q\\right)\\right)\\right), \\left(\\left(\\pi_1\\left(p\\right) \\times \\pi_2\\left(q\\right)\\right) + \\left(\\pi_2\\left(p\\right) \\times \\pi_1\\left(q\\right)\\right)\\right)\\right)\\) est « z »"
+   ]
+  },
   "ZPLUSG": {
    "fichier": "ZPLUSG.preuve",
    "titre": "Zéro à gauche : c vérifie 0 + c = c",
@@ -2548,6 +3426,20 @@
     "\\varnothing + c = c"
    ],
    "latex_complet": "\\varnothing + c = c",
+   "appartenances": []
+  },
+  "ZPOS": {
+   "fichier": "ZPOS.preuve",
+   "titre": "p = (a, b) de omega×omega avec b = vide : represente un entier >= 0",
+   "nom": "ZPOS",
+   "verifie": true,
+   "structure": null,
+   "sujet": "p",
+   "parametres": [],
+   "formules_latex": [
+    "\\pi_2\\left(p\\right) = \\varnothing"
+   ],
+   "latex_complet": "\\pi_2\\left(p\\right) = \\varnothing",
    "appartenances": []
   },
   "ZSG": {

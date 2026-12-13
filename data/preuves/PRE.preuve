@@ -1,0 +1,5 @@
+titre    n premier : n >= 2 et pour tout d dans N*, d | n => d = 1 ou d = n
+variable n : NATL
+hyp      h : n.@PRE
+sortie   : EGAL(SEP(SUCC(SUCC(VIDE)), HORS, n), VIDE)
+sortie   : EGAL(SEP(OMEGA, PREB, n), VIDE)

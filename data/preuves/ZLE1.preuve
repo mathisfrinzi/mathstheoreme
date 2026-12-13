@@ -1,0 +1,7 @@
+titre    z >= 0 et x + z = y dans Z
+variable x : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable y : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable z : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : z.ZLE1(x,y)
+sortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZADDA, x, z, y), VIDE)
+sortie   : SEP(z, ZPOS).NA(VIDE)

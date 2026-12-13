@@ -1,0 +1,6 @@
+titre    a >= 2 et il existe b >= 2 avec n = a·b
+variable a : OMEGA
+variable n : ZRM1
+hyp      h : a.COPA(n)
+sortie   : EGAL(SEP(SUCC(SUCC(VIDE)), HORS, a), VIDE)
+sortie   : SEP(OMEGA, COPB, a, n).NA(VIDE)

@@ -1,0 +1,6 @@
+titre    p premier et p² divise n
+variable p : ZRM1
+variable n : ZRM1
+hyp      h : p.SSCA(n)
+sortie   : EGAL(SEP(SEP(OMEGA, PREM), EGALA, p), VIDE)
+sortie   : SEP(OMEGA, DIVA, n, MULT(p, p)).NA(VIDE)

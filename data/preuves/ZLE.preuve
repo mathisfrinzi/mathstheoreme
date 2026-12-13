@@ -1,0 +1,5 @@
+titre    x <= y dans Z : il existe z >= 0 avec x + z = y
+variable x : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable y : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : y.ZLE(x)
+sortie   : SEP(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), ZLE1, x, y).NA(VIDE)

@@ -1,0 +1,4 @@
+titre    n composé : il existe a, b >= 2 avec n = a·b
+variable n : NATL
+hyp      h : n.@COP
+sortie   : SEP(OMEGA, COPA, n).NA(VIDE)

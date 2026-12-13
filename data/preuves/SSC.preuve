@@ -1,0 +1,4 @@
+titre    n sans facteur carré : pour tout p premier, p² ne divise pas n
+variable n : NATL
+hyp      h : n.@SSC
+sortie   : EGAL(SEP(OMEGA, SSCA, n), VIDE)

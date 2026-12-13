@@ -1,0 +1,4 @@
+titre    n triangulaire : il existe m >= 1 avec 2n = m(m+1)
+variable n : NATL
+hyp      h : n.@TRI
+sortie   : SEP(OMEGA, TRIA, n).NA(VIDE)

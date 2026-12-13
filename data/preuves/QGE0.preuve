@@ -1,0 +1,4 @@
+titre    C >= 0 dans Q : C a un representant (a, b) avec a >= 0, b > 0
+variable C : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)
+hyp      h : C.QGE0
+sortie   : SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QGE0A, C).NA(VIDE)

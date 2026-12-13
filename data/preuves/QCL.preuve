@@ -1,0 +1,6 @@
+titre    C est une classe d'équivalence de QEQ : un nombre rationnel
+variable C : ZRM1
+hyp      h : C.QCL
+sortie   : EGAL(SEP(C, HORS, PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), VIDE)
+sortie   : EGAL(SEP(PAIRE(VIDE, VIDE), EGALA, C), VIDE)
+sortie   : SEP(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), QEQA, C).NA(VIDE)

@@ -1,0 +1,6 @@
+titre    m >= 1 et 2n = m(m+1)
+variable m : OMEGA
+variable n : ZRM1
+hyp      h : m.TRIA(n)
+sortie   : EGAL(SEP(SUCC(VIDE), HORS, m), VIDE)
+sortie   : EGAL(PLUS(n, n), MULT(m, PLUS(m, SUCC(VIDE))))

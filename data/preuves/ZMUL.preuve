@@ -1,0 +1,6 @@
+titre    z = x·y au sens de Z (classes de omega×omega)
+variable x : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable y : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+variable z : SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)
+hyp      h : z.ZMUL(x,y)
+sortie   : EGAL(SEP(PRODUIT(OMEGA, OMEGA), ZMULA, x, y, z), VIDE)
