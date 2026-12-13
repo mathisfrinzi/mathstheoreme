@@ -3,4 +3,4 @@ variable a : ZRM1
 variable b : ZRM1
 variable n : ZRM1
 hyp      h : n.PMAS(a,b)
-sortie   : EGAL(MULT(MULT(a,b),n), MULT(a,MULT(b,n)))
+sortie   : EGAL(MULT(MULT(a,b),n), MULT(a,MULT(b,n))) ; latex n.PMAS(a,b) = \left(a \times b\right) \times n = a \times \left(b \times n\right)

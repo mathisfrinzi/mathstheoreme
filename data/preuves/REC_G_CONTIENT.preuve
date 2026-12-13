@@ -1,11 +1,11 @@
 titre    Cas de base de la récurrence (multiplication) : (0, 0) ∈ g_a
 variable a : ZRM1
-variable y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)
+variable w : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)
 etape 1 : EGAL(REC_G(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)))    par REC_G
-etape 2 : y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)    par TYPE
-etape 3 : y.REC_G_CLOS(a)    par SEP [2]
-etape 4 : COUPLE(VIDE,VIDE).y    par REC_G_CLOS [3]
-etape 5 : y.ADE(COUPLE(VIDE,VIDE))    par ADE [4]
+etape 2 : w.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)    par TYPE
+etape 3 : w.REC_G_CLOS(a)    par SEP [2]
+etape 4 : COUPLE(VIDE,VIDE).w    par REC_G_CLOS [3]
+etape 5 : w.ADE(COUPLE(VIDE,VIDE))    par ADE [4]
 etape 6 : COUPLE(VIDE,VIDE).DANSX(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a))    par DANSX [5]
 etape 7 : COUPLE(VIDE,VIDE).UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a))    par ZF_UNION_INTRO [4, 2]
 etape 8 : COUPLE(VIDE,VIDE).SEP(UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)), DANSX, SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a))    par SEP [7, 6]

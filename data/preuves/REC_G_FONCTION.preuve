@@ -7,10 +7,11 @@ hyp      ha : a.OMEGA
 hyp      hn : n.OMEGA
 hyp      h1 : COUPLE(n,m).REC_G(a)
 hyp      h2 : COUPLE(n,m2).REC_G(a)
-etape 1 : n.GFONC(a)    par REC_G_FONC [ha, hn]
+etape 9000 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)    par REC_G_CLOS_WITNESS [ha]
+etape 1 : n.GFONC(a)    par REC_G_FONC [ha, hn, 9000]
 etape 2 : SEP(OMEGA, ESTMG, n, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTMG, n, a)), UNION(SEP(OMEGA, ESTMG, n, a))))    par GFONC [1]
 etape 3 : m.ESTMG(n,a)    par ESTMG [h1]
-etape 40 : REC_G(a).INCL(PRODUIT(OMEGA,OMEGA))    par REC_G_PP [ha]
+etape 40 : REC_G(a).INCL(PRODUIT(OMEGA,OMEGA))    par REC_G_PP [ha, 9000]
 etape 41 : COUPLE(n,m).PRODUIT(OMEGA,OMEGA)    par INCL [40]
 etape 42 : EGAL(PRODUIT(OMEGA,OMEGA), SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA))    par PRODUIT
 etape 43 : COUPLE(n,m).SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA)    par SUBST [42, 41]

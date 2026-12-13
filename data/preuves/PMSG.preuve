@@ -2,4 +2,4 @@ titre    PMSG(k,n) : S(k) . n = k . n + n
 variable k : ZRM1
 variable n : ZRM1
 hyp      h : n.PMSG(k)
-sortie   : EGAL(MULT(SUCC(k),n), PLUSC(MULT(k,n),n))
+sortie   : EGAL(MULT(SUCC(k),n), PLUSC(MULT(k,n),n)) ; latex n.PMSG(k) = S\left(k\right) \times n = \left(k \times n\right) + n

@@ -1,0 +1,17 @@
+titre    Témoin de non-vacuité (multiplication) : ω × ω est close par récurrence pour g_a
+variable a : ZRM1
+variable p : PRODUIT(OMEGA,OMEGA)
+hyp ha : a.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : COUPLE(VIDE,VIDE).PRODUIT(OMEGA,OMEGA)    par PRODUIT_INTRO [1, 1]
+etape 3 : p.PRODUIT(OMEGA,OMEGA)    par TYPE
+etape 4 : p.ESCOU(OMEGA,OMEGA)    par SEP [3]
+etape 5 : PROJ1(p).OMEGA    par ESCOU [4]
+etape 6 : PROJ2(p).OMEGA    par ESCOU [4]
+etape 7 : SUCC(PROJ1(p)).OMEGA    par ZF_INFINI_SUCC [5]
+etape 8 : PLUSC(PROJ2(p),a).OMEGA    par PLUSC_DANS [6, ha]
+etape 9 : COUPLE(SUCC(PROJ1(p)),PLUSC(PROJ2(p),a)).PRODUIT(OMEGA,OMEGA)    par PRODUIT_INTRO [7, 8]
+etape 10 : PRODUIT(OMEGA,OMEGA).REC_G_CLOS(a)    par REC_G_CLOS [2, 9]
+etape 11 : PRODUIT(OMEGA,OMEGA).PARTIES(PRODUIT(OMEGA,OMEGA))    par PARTIES_SOI
+etape 12 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)    par SEP [11, 10]
+sortie   : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)    par 12

@@ -2,4 +2,4 @@ titre    Addition interne sur ω : a + c ∈ ω
 variable a : ZRM1
 variable c : ZRM1
 hyp      h : c.PLUSDANS(a)
-sortie   : PLUS(a,c).OMEGA
+sortie   : PLUS(a,c).OMEGA ; latex c.PLUSDANS(a) = a + c \in \omega

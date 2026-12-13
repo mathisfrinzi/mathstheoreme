@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : APP
 variable x : E
 hyp      h : f.@APP(E, F)
-sortie   : f(x).F
+sortie   : f(x).F ; latex f.APP(E,F) = \forall x \in E,\ f\left(x\right) \in F

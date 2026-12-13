@@ -3,6 +3,7 @@ variable a : ZRM1
 variable n : ZRM1
 hyp      ha : a.OMEGA
 hyp      hn : n.OMEGA
-etape 1 : n.FONC(a)    par REC_F_FONC [ha, hn]
+etape 9000 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par REC_CLOS_WITNESS [ha]
+etape 1 : n.FONC(a)    par REC_F_FONC [ha, hn, 9000]
 etape 2 : COUPLE(n, UNION(SEP(OMEGA, ESTM, n, a))).REC_F(a)    par FONC [1]
 sortie   : COUPLE(n, UNION(SEP(OMEGA, ESTM, n, a))).REC_F(a)    par 2

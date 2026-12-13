@@ -1,0 +1,5 @@
+titre    PCX2(a,n) : a + n = n + a
+variable a : ZRM1
+variable n : ZRM1
+hyp      h : n.PCX2(a)
+sortie   : EGAL(PLUSC(a,n), PLUSC(n,a)) ; latex n.PCX2(a) = a + n = n + a

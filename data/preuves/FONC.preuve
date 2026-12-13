@@ -3,4 +3,4 @@ variable n : ZRM1
 variable a : ZRM1
 hyp      h : n.FONC(a)
 sortie   : SEP(OMEGA, ESTM, n, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTM, n, a)), UNION(SEP(OMEGA, ESTM, n, a))))
-sortie   : COUPLE(n, UNION(SEP(OMEGA, ESTM, n, a))).REC_F(a)
+sortie   : COUPLE(n, UNION(SEP(OMEGA, ESTM, n, a))).REC_F(a) ; latex n.FONC(a) = \{\, m \in \omega \mid \left(n, m\right) \in f_{a} \,\} \subseteq \left\{\bigcup \{\, m \in \omega \mid \left(n, m\right) \in f_{a} \,\}\right\},\ \left(n, \bigcup \{\, m \in \omega \mid \left(n, m\right) \in f_{a} \,\}\right) \in f_{a}

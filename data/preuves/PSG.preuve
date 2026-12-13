@@ -2,4 +2,4 @@ titre    PSG(k,n) : S(k) + n = S(k + n)
 variable k : ZRM1
 variable n : ZRM1
 hyp      h : n.PSG(k)
-sortie   : EGAL(PLUSC(SUCC(k),n), SUCC(PLUSC(k,n)))
+sortie   : EGAL(PLUSC(SUCC(k),n), SUCC(PLUSC(k,n))) ; latex n.PSG(k) = S\left(k\right) + n = S\left(k + n\right)

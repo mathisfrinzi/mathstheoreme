@@ -2,6 +2,7 @@ titre    f_a est close par récurrence
 variable a : ZRM1
 variable p : REC_F(a)
 variable y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)
+hyp hy : y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)
 etape 1 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F
 etape 2 : COUPLE(VIDE,a).REC_F(a)    par REC_F_CONTIENT
 etape 3 : p.REC_F(a)    par TYPE

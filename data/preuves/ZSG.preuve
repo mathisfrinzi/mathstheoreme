@@ -2,4 +2,4 @@ titre    Successeur à gauche : c vérifie S(a) + c = S(a + c)
 variable c : ZRM1
 variable a : ZRM1
 hyp      h : c.ZSG(a)
-sortie   : EGAL(PLUS(SUCC(a),c), SUCC(PLUS(a,c)))
+sortie   : EGAL(PLUS(SUCC(a),c), SUCC(PLUS(a,c))) ; latex c.ZSG(a) = S\left(a\right) + c = S\left(a + c\right)

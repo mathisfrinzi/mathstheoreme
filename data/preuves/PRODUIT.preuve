@@ -2,4 +2,4 @@ titre    Produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p = (a, b), a ∈ 
 variable A : ZRM1
 variable B : ZRM1
 hyp      h : PRODUIT(A,B).ZRM1
-sortie   : EGAL(PRODUIT(A,B), SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B))
+sortie   : EGAL(PRODUIT(A,B), SEP(PARTIES(PARTIES(REUNION(A,B))), ESCOU, A, B)) ; latex PRODUIT(A,B) = A \times B

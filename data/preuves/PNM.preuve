@@ -3,4 +3,4 @@ variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1
 hyp      h : c.PNM(a,b)
-sortie   : EGAL(SEP(PAIRE(PLUSC(b,c),PLUSC(b,c)), EGALA, PLUSC(a,c)), VIDE)
+sortie   : EGAL(SEP(PAIRE(PLUSC(b,c),PLUSC(b,c)), EGALA, PLUSC(a,c)), VIDE) ; latex c.PNM(a,b) = a + c \neq b + c

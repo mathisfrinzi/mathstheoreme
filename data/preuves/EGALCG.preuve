@@ -4,4 +4,4 @@ variable a : ZRM1
 variable k : ZRM1
 variable u : ZRM1
 hyp      h : p.EGALCG(a,k,u)
-sortie   : EGAL(p, COUPLE(SUCC(k), PLUSC(u,a)))
+sortie   : EGAL(p, COUPLE(SUCC(k), PLUSC(u,a))) ; latex p.EGALCG(a,k,u) = p = \left(S\left(k\right), u + a\right)

@@ -7,14 +7,16 @@ hyp      ha : a.OMEGA
 hyp      hb : b.OMEGA
 hyp      hn : n.OMEGA
 etape 1 : VIDE.OMEGA    par ZF_INFINI
-etape 2 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb]
+etape 9001 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, b)    par REC_CLOS_WITNESS [hb]
+etape 2 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb, 9001]
 etape 3 : EGAL(MULT(a,PLUSC(b,VIDE)), MULT(a,PLUSC(b,VIDE)))    par LOG_REFL
 etape 4 : EGAL(MULT(a,PLUSC(b,VIDE)), MULT(a,b))    par SUBST [2, 3]
 etape 5 : MULT(a,b).OMEGA    par MULT_DANS [ha, hb]
 etape 6 : EGAL(MULT(a,VIDE), VIDE)    par MULT_ZERO [ha]
 etape 7 : EGAL(PLUSC(MULT(a,b),MULT(a,VIDE)), PLUSC(MULT(a,b),MULT(a,VIDE)))    par LOG_REFL
 etape 8 : EGAL(PLUSC(MULT(a,b),MULT(a,VIDE)), PLUSC(MULT(a,b),VIDE))    par SUBST [6, 7]
-etape 9 : EGAL(PLUSC(MULT(a,b),VIDE), MULT(a,b))    par PLUSC_ZERO [5]
+etape 9002 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, MULT(a,b))    par REC_CLOS_WITNESS [5]
+etape 9 : EGAL(PLUSC(MULT(a,b),VIDE), MULT(a,b))    par PLUSC_ZERO [5, 9002]
 etape 10 : EGAL(PLUSC(MULT(a,b),MULT(a,VIDE)), MULT(a,b))    par EG_TRANS [8, 9]
 etape 11 : EGAL(MULT(a,b), PLUSC(MULT(a,b),MULT(a,VIDE)))    par EG_SYM [10]
 etape 12 : EGAL(MULT(a,PLUSC(b,VIDE)), PLUSC(MULT(a,b),MULT(a,VIDE)))    par EG_TRANS [4, 11]

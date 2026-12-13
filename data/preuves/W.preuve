@@ -5,4 +5,4 @@ variable p : ZRM1
 hyp      h : x.W(u,p)
 sortie   : x.SEP(UNION(p), DANSX, p)
 sortie   : EGAL(x, u)
-sortie   : EGAL(SEP(PAIRE(VIDE,VIDE), EQINT, p), VIDE)
+sortie   : EGAL(SEP(PAIRE(VIDE,VIDE), EQINT, p), VIDE) ; latex x.W(u,p) = x \in \bigcap p,\ x = u,\ \bigcup p \neq \bigcap p

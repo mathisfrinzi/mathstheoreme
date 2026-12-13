@@ -4,4 +4,4 @@ variable a : ZRM1
 variable p : R
 hyp      h : R.REC_G_CLOS(a)
 sortie   : COUPLE(VIDE,VIDE).R
-sortie   : COUPLE(SUCC(PROJ1(p)), PLUSC(PROJ2(p),a)).R
+sortie   : COUPLE(SUCC(PROJ1(p)), PLUSC(PROJ2(p),a)).R ; latex R.REC_G_CLOS(a) = \left(\varnothing, \varnothing\right) \in R,\ \forall p \in R,\ \left(S\left(\pi_1\left(p\right)\right), \pi_2\left(p\right) + a\right) \in R

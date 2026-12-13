@@ -2,4 +2,4 @@ titre    Second élément d'une paire non dégénérée
 variable u : ZRM1
 variable p : ZRM1
 hyp      h : u.NB(p)
-sortie   : EGAL(SEP(PAIRE(u,u), W, u, p), VIDE)
+sortie   : EGAL(SEP(PAIRE(u,u), W, u, p), VIDE) ; latex u.NB(p) = \{\, y \in \{u\} \mid \operatorname{W}\left(y, u, p\right) \,\} = \varnothing

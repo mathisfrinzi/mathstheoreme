@@ -1,4 +1,4 @@
 titre    PV(n) : 0 + n = n
 variable n : ZRM1
 hyp      h : n.PV
-sortie   : EGAL(PLUSC(VIDE,n), n)
+sortie   : EGAL(PLUSC(VIDE,n), n) ; latex n.PV = \varnothing + n = n

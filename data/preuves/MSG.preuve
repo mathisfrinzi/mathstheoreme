@@ -2,4 +2,4 @@ titre    Compatibilité ordre/addition : m ⊆ m + c
 variable c : ZRM1
 variable m : ZRM1
 hyp      h : c.MSG(m)
-sortie   : m.INCL(PLUS(m,c))
+sortie   : m.INCL(PLUS(m,c)) ; latex c.MSG(m) = m \subseteq m + c

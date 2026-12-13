@@ -3,4 +3,4 @@ variable n : ZRM1
 variable a : ZRM1
 hyp      h : n.GFONC(a)
 sortie   : SEP(OMEGA, ESTMG, n, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTMG, n, a)), UNION(SEP(OMEGA, ESTMG, n, a))))
-sortie   : COUPLE(n, UNION(SEP(OMEGA, ESTMG, n, a))).REC_G(a)
+sortie   : COUPLE(n, UNION(SEP(OMEGA, ESTMG, n, a))).REC_G(a) ; latex n.GFONC(a) = \{\, m \in \omega \mid \left(n, m\right) \in g_{a} \,\} \subseteq \left\{\bigcup \{\, m \in \omega \mid \left(n, m\right) \in g_{a} \,\}\right\},\ \left(n, \bigcup \{\, m \in \omega \mid \left(n, m\right) \in g_{a} \,\}\right) \in g_{a}

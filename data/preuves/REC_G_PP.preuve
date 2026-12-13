@@ -3,6 +3,7 @@ variable a : ZRM1
 variable y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)
 variable zI : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a))
 hyp      ha : a.OMEGA
+hyp      hy : y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)
 etape 1 : y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)    par TYPE
 etape 2 : y.PARTIES(PRODUIT(OMEGA,OMEGA))    par SEP [1]
 etape 3 : y.INCL(PRODUIT(OMEGA,OMEGA))    par ZF_PARTIES_ELIM [2]

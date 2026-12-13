@@ -3,4 +3,4 @@ variable a : ZRM1
 variable b : ZRM1
 variable n : ZRM1
 hyp      h : n.PASSOC(a,b)
-sortie   : EGAL(PLUSC(PLUSC(a,b),n), PLUSC(a,PLUSC(b,n)))
+sortie   : EGAL(PLUSC(PLUSC(a,b),n), PLUSC(a,PLUSC(b,n))) ; latex n.PASSOC(a,b) = \left(a + b\right) + n = a + \left(b + n\right)

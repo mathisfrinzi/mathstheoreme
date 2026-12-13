@@ -1,4 +1,4 @@
 titre    Cas de récurrence sur ω : n est ∅ ou un successeur
 variable n : ZRM1
 hyp      h : n.CAS
-sortie   : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(n)
+sortie   : REUNION(PAIRE(VIDE,VIDE), SEP(OMEGA, SUCCDE)).ADE(n) ; latex n.CAS = n = \varnothing \lor \operatorname{SUCCDE}\left(n\right)

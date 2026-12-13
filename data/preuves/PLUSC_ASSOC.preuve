@@ -11,8 +11,10 @@ etape 2 : PLUSC(a,b).OMEGA    par PLUSC_DANS [ha, hb]
 etape 70 : k.SEP(OMEGA, PASSOC, a, b)    par TYPE
 etape 71 : k.OMEGA    par SEP [70]
 etape 3 : PLUSC(b,k).OMEGA    par PLUSC_DANS [hb, 71]
-etape 4 : EGAL(PLUSC(PLUSC(a,b),VIDE), PLUSC(a,b))    par PLUSC_ZERO [2]
-etape 5 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb]
+etape 9001 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, PLUSC(a,b))    par REC_CLOS_WITNESS [2]
+etape 4 : EGAL(PLUSC(PLUSC(a,b),VIDE), PLUSC(a,b))    par PLUSC_ZERO [2, 9001]
+etape 9002 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, b)    par REC_CLOS_WITNESS [hb]
+etape 5 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb, 9002]
 etape 6 : EGAL(PLUSC(a,PLUSC(b,VIDE)), PLUSC(a,PLUSC(b,VIDE)))    par LOG_REFL
 etape 7 : EGAL(PLUSC(a,PLUSC(b,VIDE)), PLUSC(a,b))    par SUBST [5, 6]
 etape 72 : EGAL(PLUSC(a,b), PLUSC(a,PLUSC(b,VIDE)))    par EG_SYM [7]

@@ -1,0 +1,12 @@
+titre    Premier élément d'un couple : a ∈ ⋃(a, b) et a ∈ ⋂(a, b)
+variable a : ZRM1
+variable b : ZRM1
+etape 1 : EGAL(UNION(COUPLE(a,b)), PAIRE(a,b))    par UNION_COUPLE
+etape 2 : EGAL(INTER(COUPLE(a,b)), PAIRE(a,a))    par INTER_COUPLE
+etape 3 : a.PAIRE(a,b)    par ZF_PAIRE
+etape 4 : a.UNION(COUPLE(a,b))    par SUBST [1, 3]
+etape 5 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 6 : a.INTER(COUPLE(a,b))    par SUBST [2, 5]
+etape 7 : EGAL(INTER(COUPLE(a,b)), SEP(UNION(COUPLE(a,b)), DANSX, COUPLE(a,b)))    par INTER
+etape 8 : a.SEP(UNION(COUPLE(a,b)), DANSX, COUPLE(a,b))    par SUBST [7, 6]
+sortie   : a.SEP(UNION(COUPLE(a,b)), DANSX, COUPLE(a,b))    par 8

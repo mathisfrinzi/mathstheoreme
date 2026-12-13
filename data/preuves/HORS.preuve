@@ -2,4 +2,4 @@ titre    Non-appartenance : x ∉ A, c'est-à-dire {y ∈ A | y = x} = ∅
 variable x : ZRM1
 variable A : ZRM1
 hyp      h : x.HORS(A)
-sortie   : EGAL(SEP(A, EGALA, x), VIDE)
+sortie   : EGAL(SEP(A, EGALA, x), VIDE) ; latex x.HORS(A) = x \notin A

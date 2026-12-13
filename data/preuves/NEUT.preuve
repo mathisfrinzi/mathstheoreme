@@ -6,4 +6,4 @@ variable a : s
 hyp      h : e.@NEUT
 sortie   : e.s
 sortie   : EGAL(loi(e,a), a)
-sortie   : EGAL(loi(a,e), a)
+sortie   : EGAL(loi(a,e), a) ; latex e.NEUT = \forall a,\ e \cdot a = a,\ a \cdot e = a

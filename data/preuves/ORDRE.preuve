@@ -3,4 +3,4 @@ variable m : ZRM1
 variable n : ZRM1
 variable z : m
 hyp      h : m.ORDRE(n)
-sortie   : z.n
+sortie   : z.n ; latex m.ORDRE(n) = m \le n

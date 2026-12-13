@@ -1,4 +1,4 @@
 titre    Être un couple : z = (proj1(z), proj2(z))
 variable z : ZRM1
 hyp      h : z.@COUP
-sortie   : EGAL(z, COUPLE(PROJ1(z), PROJ2(z)))
+sortie   : EGAL(z, COUPLE(PROJ1(z), PROJ2(z))) ; latex z.COUP = z = \left(\pi_1\left(z\right), \pi_2\left(z\right)\right)

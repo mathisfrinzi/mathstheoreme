@@ -2,4 +2,4 @@ titre    EGALC(p,a) : p = (0, a)
 variable p : ZRM1
 variable a : ZRM1
 hyp      h : p.EGALC(a)
-sortie   : EGAL(p, COUPLE(VIDE,a))
+sortie   : EGAL(p, COUPLE(VIDE,a)) ; latex p.EGALC(a) = p = \left(\varnothing, a\right)

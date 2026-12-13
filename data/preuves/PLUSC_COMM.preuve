@@ -5,7 +5,8 @@ variable k : SEP(OMEGA, PCOMM, a)
 hyp      ha : a.OMEGA
 hyp      hn : n.OMEGA
 etape 1 : VIDE.OMEGA    par ZF_INFINI
-etape 2 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha]
+etape 9001 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par REC_CLOS_WITNESS [ha]
+etape 2 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha, 9001]
 etape 3 : EGAL(PLUSC(VIDE,a), a)    par PLUSC_VIDE_G [ha]
 etape 70 : EGAL(a, PLUSC(VIDE,a))    par EG_SYM [3]
 etape 4 : EGAL(PLUSC(a,VIDE), PLUSC(VIDE,a))    par EG_TRANS [2, 70]

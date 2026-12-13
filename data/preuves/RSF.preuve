@@ -3,4 +3,4 @@ variable a : ZRM1
 variable k : ZRM1
 variable u : ZRM1
 hyp      h : RSF(a,k,u).ZRM1
-sortie   : EGAL(RSF(a,k,u), REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, u)))
+sortie   : EGAL(RSF(a,k,u), REUNION(SEP(REC_F(a), NAS2, k), SEP(REC_F(a), EGALCS, k, u))) ; latex RSF(a,k,u) = \{\, p \in f_{a} \mid \pi_1\left(p\right) \neq S\left(k\right) \lor p = \left(S\left(k\right), S\left(u\right)\right) \,\}

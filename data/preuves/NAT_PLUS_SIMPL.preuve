@@ -23,8 +23,10 @@ sous-hyp  hB : a.SEP(PAIRE(a,a), NA, b)
 etape 9 : a.NA(b)    par SEP [hB]
 etape 10 : EGAL(SEP(PAIRE(b,b), EGALA, a), VIDE)    par NA [9]
 etape 11 : VIDE.OMEGA    par ZF_INFINI
-etape 12 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha]
-etape 13 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb]
+etape 9001 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par REC_CLOS_WITNESS [ha]
+etape 12 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha, 9001]
+etape 9002 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, b)    par REC_CLOS_WITNESS [hb]
+etape 13 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb, 9002]
 etape 14 : EGAL(a, PLUSC(a,VIDE))    par EG_SYM [12]
 etape 15 : EGAL(SEP(PAIRE(b,b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [14, 10]
 etape 16 : EGAL(b, PLUSC(b,VIDE))    par EG_SYM [13]

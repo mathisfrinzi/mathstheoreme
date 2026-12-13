@@ -2,4 +2,4 @@ titre    Paire dégénérée : ⋃p = ⋂p (p = (a, a))
 variable x : ZRM1
 variable p : ZRM1
 hyp      h : x.EQINT(p)
-sortie   : EGAL(UNION(p), INTER(p))
+sortie   : EGAL(UNION(p), INTER(p)) ; latex x.EQINT(p) = \bigcup p = \bigcap p

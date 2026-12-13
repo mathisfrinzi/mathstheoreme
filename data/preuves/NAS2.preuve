@@ -2,4 +2,4 @@ titre    NAS2(p,k) : la première projection de p n'est pas S(k)
 variable p : ZRM1
 variable k : ZRM1
 hyp      h : p.NAS2(k)
-sortie   : PROJ1(p).NA(SUCC(k))
+sortie   : PROJ1(p).NA(SUCC(k)) ; latex p.NAS2(k) = \pi_1\left(p\right) \neq S\left(k\right)

@@ -3,4 +3,4 @@ variable z : ZRM1
 variable X : ZRM1
 variable y : X
 hyp      h : z.DANSX(X)
-sortie   : y.ADE(z)
+sortie   : y.ADE(z) ; latex z.DANSX(X) = \forall y \in X,\ z \in y

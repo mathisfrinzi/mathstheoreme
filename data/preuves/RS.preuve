@@ -2,4 +2,4 @@ titre    RS(k,u) = {p ∈ ω×ω | proj1(p) ≠ S(k) ou p = (S(k), S(u))}
 variable k : ZRM1
 variable u : ZRM1
 hyp      h : RS(k,u).ZRM1
-sortie   : EGAL(RS(k,u), REUNION(SEP(PRODUIT(OMEGA,OMEGA), NAS2, k), SEP(PRODUIT(OMEGA,OMEGA), EGALCS, k, u)))
+sortie   : EGAL(RS(k,u), REUNION(SEP(PRODUIT(OMEGA,OMEGA), NAS2, k), SEP(PRODUIT(OMEGA,OMEGA), EGALCS, k, u))) ; latex RS(k,u) = \{\, p \in \omega \times \omega \mid \pi_1\left(p\right) \neq S\left(k\right) \lor p = \left(S\left(k\right), S\left(u\right)\right) \,\}

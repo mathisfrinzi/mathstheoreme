@@ -3,4 +3,4 @@ variable p : ZRM1
 variable k : ZRM1
 variable u : ZRM1
 hyp      h : p.EGALCS(k,u)
-sortie   : EGAL(p, COUPLE(SUCC(k), SUCC(u)))
+sortie   : EGAL(p, COUPLE(SUCC(k), SUCC(u))) ; latex p.EGALCS(k,u) = p = \left(S\left(k\right), S\left(u\right)\right)

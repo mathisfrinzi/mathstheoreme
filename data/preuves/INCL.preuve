@@ -3,4 +3,4 @@ variable A : ZRM1
 variable B : ZRM1
 variable z : A
 hyp      h : A.INCL(B)
-sortie   : z.B
+sortie   : z.B ; latex A.INCL(B) = A \subseteq B

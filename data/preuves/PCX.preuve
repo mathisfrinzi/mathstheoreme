@@ -1,5 +1,0 @@
-titre    PCX(a,n) : a + n = n + a
-variable a : ZRM1
-variable n : ZRM1
-hyp      h : n.PCX(a)
-sortie   : EGAL(PLUSC(a,n), PLUSC(n,a))

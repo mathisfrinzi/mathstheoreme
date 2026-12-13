@@ -6,8 +6,10 @@ hyp      hk : k.OMEGA
 hyp      hn : n.OMEGA
 etape 1 : VIDE.OMEGA    par ZF_INFINI
 etape 2 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [hk]
-etape 3 : EGAL(PLUSC(SUCC(k),VIDE), SUCC(k))    par PLUSC_ZERO [2]
-etape 4 : EGAL(PLUSC(k,VIDE), k)    par PLUSC_ZERO [hk]
+etape 9001 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, SUCC(k))    par REC_CLOS_WITNESS [2]
+etape 3 : EGAL(PLUSC(SUCC(k),VIDE), SUCC(k))    par PLUSC_ZERO [2, 9001]
+etape 9002 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, k)    par REC_CLOS_WITNESS [hk]
+etape 4 : EGAL(PLUSC(k,VIDE), k)    par PLUSC_ZERO [hk, 9002]
 etape 5 : EGAL(SUCC(PLUSC(k,VIDE)), SUCC(k))    par EG_SUCC [4]
 etape 70 : EGAL(SUCC(k), SUCC(PLUSC(k,VIDE)))    par EG_SYM [5]
 etape 6 : EGAL(PLUSC(SUCC(k),VIDE), SUCC(PLUSC(k,VIDE)))    par EG_TRANS [3, 70]

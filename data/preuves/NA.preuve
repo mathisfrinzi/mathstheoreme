@@ -2,4 +2,4 @@ titre    Différence de a : les u tels que u ≠ a
 variable u : ZRM1
 variable a : ZRM1
 hyp      h : u.NA(a)
-sortie   : EGAL(SEP(PAIRE(a,a), EGALA, u), VIDE)
+sortie   : EGAL(SEP(PAIRE(a,a), EGALA, u), VIDE) ; latex u.NA(a) = u \neq a

@@ -1,4 +1,4 @@
 titre    Être un successeur : x = S(⋃x)
 variable x : ZRM1
 hyp      h : x.SUCCDE
-sortie   : EGAL(SUCC(UNION(x)), x)
+sortie   : EGAL(SUCC(UNION(x)), x) ; latex x.SUCCDE = x = S\left(\bigcup x\right)

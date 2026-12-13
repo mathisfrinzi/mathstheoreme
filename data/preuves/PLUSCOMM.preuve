@@ -2,4 +2,4 @@ titre    Commutativité de l'addition : a + c = c + a
 variable c : ZRM1
 variable a : ZRM1
 hyp      h : c.PLUSCOMM(a)
-sortie   : EGAL(PLUS(a,c), PLUS(c,a))
+sortie   : EGAL(PLUS(a,c), PLUS(c,a)) ; latex c.PLUSCOMM(a) = a + c = c + a

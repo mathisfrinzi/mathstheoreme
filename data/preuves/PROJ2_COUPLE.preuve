@@ -3,7 +3,7 @@ variable a : ZRM1
 variable b : ZRM1
 variable z : SEP(PAIRE(a,b), NB, COUPLE(a,b))
 variable u : PAIRE(b,b)
-variable w : SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b))
+variable x : SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b))
 variable v : SEP(PAIRE(b,b), W, b, COUPLE(a,b))
 etape 1 : EGAL(PROJ2(COUPLE(a,b)), UNION(SEP(UNION(COUPLE(a,b)), NB, COUPLE(a,b))))    par PROJ2
 etape 2 : EGAL(UNION(COUPLE(a,b)), PAIRE(a,b))    par UNION_COUPLE
@@ -37,36 +37,51 @@ etape 30 : EGAL(z, b)    par EG_TRANS [21, 29]
 etape 31 : z.PAIRE(b,b)    par SUBST [30, 23]
 sous-sortie 100 : z.PAIRE(b,b)    par 31
 sous-hyp  h2 : a.SEP(PAIRE(a,a), NA, b)
-etape 32 : a.NA(b)    par SEP [h2]
-etape 33 : EGAL(SEP(PAIRE(b,b), EGALA, a), VIDE)    par NA [32]
-etape 34 : w.SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b))    par TYPE
-etape 35 : w.PAIRE(VIDE,VIDE)    par SEP [34]
-etape 36 : VIDE.PAIRE(VIDE,VIDE)    par ZF_PAIRE
-etape 37 : EGAL(VIDE,VIDE)    par LOG_REFL
-etape 38 : VIDE.EGALA(VIDE)    par EGALA [37]
-etape 39 : VIDE.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par SEP [36, 38]
-etape 40 : w.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par ZF_PAIRE_MIN [35, 39, 39]
-etape 41 : w.EGALA(VIDE)    par SEP [40]
-etape 42 : EGAL(w, VIDE)    par EGALA [41]
-etape 43 : w.EQINT(COUPLE(a,b))    par SEP [34]
-etape 44 : EGAL(UNION(COUPLE(a,b)), INTER(COUPLE(a,b)))    par EQINT [43]
-etape 45 : EGAL(UNION(COUPLE(a,b)), PAIRE(a,a))    par EG_TRANS [44, 3]
-etape 46 : EGAL(PAIRE(a,b), UNION(COUPLE(a,b)))    par EG_SYM [2]
-etape 47 : EGAL(PAIRE(a,b), PAIRE(a,a))    par EG_TRANS [46, 45]
-etape 48 : b.PAIRE(a,b)    par ZF_PAIRE
-etape 49 : b.PAIRE(a,a)    par SUBST [47, 48]
-etape 50 : b.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [49, 18, 18]
-etape 51 : b.EGALA(a)    par SEP [50]
-etape 52 : EGAL(b, a)    par EGALA [51]
-etape 53 : EGAL(a, b)    par EG_SYM [52]
-etape 54 : b.PAIRE(b,b)    par ZF_PAIRE
-etape 55 : a.PAIRE(b,b)    par SUBST [53, 54]
-etape 56 : a.EGALA(a)    par EGALA [16]
-etape 57 : a.SEP(PAIRE(b,b), EGALA, a)    par SEP [55, 56]
-etape 58 : a.VIDE    par SUBST [33, 57]
-etape 59 : z.VIDE    par SUBST [21, 58]
-etape 60 : z.PAIRE(b,b)    par ZF_VIDE_MIN [59]
-sous-sortie 100 : z.PAIRE(b,b)    par 60
+sous-hyp-condition 32 : VIDE.REUNION(SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b)), SEP(PAIRE(VIDE,VIDE), HORS, SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b))))    par TIERS_EXCLU_APPART
+sous-hyp  hE : VIDE.SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b))
+etape 33 : VIDE.EQINT(COUPLE(a,b))    par SEP [hE]
+etape 34 : EGAL(UNION(COUPLE(a,b)), INTER(COUPLE(a,b)))    par EQINT [33]
+etape 35 : EGAL(UNION(COUPLE(a,b)), PAIRE(a,a))    par EG_TRANS [34, 3]
+etape 36 : EGAL(PAIRE(a,b), UNION(COUPLE(a,b)))    par EG_SYM [2]
+etape 37 : EGAL(PAIRE(a,b), PAIRE(a,a))    par EG_TRANS [36, 35]
+etape 38 : b.PAIRE(a,b)    par ZF_PAIRE
+etape 39 : b.PAIRE(a,a)    par SUBST [37, 38]
+etape 40 : b.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [39, 18, 18]
+etape 41 : b.EGALA(a)    par SEP [40]
+etape 42 : EGAL(b, a)    par EGALA [41]
+etape 43 : EGAL(a, b)    par EG_SYM [42]
+etape 44 : EGAL(z, b)    par EG_TRANS [21, 43]
+etape 45 : b.PAIRE(b,b)    par ZF_PAIRE
+etape 46 : z.PAIRE(b,b)    par SUBST [44, 45]
+sous-sortie 300 : z.PAIRE(b,b)    par 46
+sous-hyp  hN : VIDE.SEP(PAIRE(VIDE,VIDE), HORS, SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b)))
+etape 47 : VIDE.HORS(SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b)))    par SEP [hN]
+etape 48 : x.SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b))    par TYPE
+etape 49 : x.PAIRE(VIDE,VIDE)    par SEP [48]
+etape 50 : VIDE.PAIRE(VIDE,VIDE)    par ZF_PAIRE
+etape 51 : EGAL(VIDE,VIDE)    par LOG_REFL
+etape 52 : VIDE.EGALA(VIDE)    par EGALA [51]
+etape 53 : VIDE.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par SEP [50, 52]
+etape 54 : x.SEP(PAIRE(VIDE,VIDE), EGALA, VIDE)    par ZF_PAIRE_MIN [49, 53, 53]
+etape 55 : x.EGALA(VIDE)    par SEP [54]
+etape 56 : EGAL(x, VIDE)    par EGALA [55]
+etape 57 : x.HORS(SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b)))    par SUBST [56, 47]
+etape 58 : x.VIDE    par HORS_CONTR [48, 57]
+etape 59 : SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b)).INCL(VIDE)    par INCL [58]
+etape 60 : EGAL(SEP(PAIRE(VIDE,VIDE), EQINT, COUPLE(a,b)), VIDE)    par INCL_VIDE_EGAL [59]
+etape 61 : a.SEP(UNION(COUPLE(a,b)), DANSX, COUPLE(a,b))    par DANSX_COUPLE
+etape 62 : EGAL(a,a)    par LOG_REFL
+etape 63 : a.W(a, COUPLE(a,b))    par W [61, 62, 60]
+etape 64 : a.PAIRE(a,a)    par ZF_PAIRE
+etape 65 : a.SEP(PAIRE(a,a), W, a, COUPLE(a,b))    par SEP [64, 63]
+etape 66 : z.NB(COUPLE(a,b))    par SEP [10]
+etape 67 : a.NB(COUPLE(a,b))    par SUBST [21, 66]
+etape 68 : EGAL(SEP(PAIRE(a,a), W, a, COUPLE(a,b)), VIDE)    par NB [67]
+etape 69 : a.VIDE    par SUBST [68, 65]
+etape 70 : z.VIDE    par SUBST [21, 69]
+etape 71 : z.PAIRE(b,b)    par ZF_VIDE_MIN [70]
+sous-sortie 300 : z.PAIRE(b,b)    par 71
+sous-sortie 100 : z.PAIRE(b,b)    par 300
 sous-sortie 200 : z.PAIRE(b,b)    par 100
 sous-hyp  hB : z.PAIRE(b,b)
 sous-sortie 200 : z.PAIRE(b,b)    par hB
