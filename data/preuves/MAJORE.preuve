@@ -3,4 +3,4 @@ variable X : ZRM1
 variable C : ZRM1
 variable y : X
 hyp      h : X.MAJORE(C)
-sortie   : y.INCL(C) ; latex X.MAJORE(C) = \forall y \in X,\ y \subseteq C
+sortie   : y.INCL(C) ; latex X.MAJORE(C) = X \subseteq \mathcal{P}\left(C\right)

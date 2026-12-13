@@ -2,4 +2,4 @@ titre    Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}
 variable a : ZRM1
 variable b : ZRM1
 hyp      h : COUPLE(a,b).ZRM1
-sortie   : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a), PAIRE(a,b))) ; latex COUPLE(a,b) = \left(a, b\right) = \left\{\left\{a\right\}, \left\{a, b\right\}\right\}
+sortie   : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a), PAIRE(a,b))) ; latex COUPLE(a,b) = \left(a, b\right)

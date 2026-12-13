@@ -5,4 +5,4 @@ variable B : ZRM1
 hyp      h : p.ESCOU(A,B)
 sortie   : PROJ1(p).A
 sortie   : PROJ2(p).B
-sortie   : EGAL(p, COUPLE(PROJ1(p), PROJ2(p))) ; latex p.ESCOU(A,B) = \pi_1\left(p\right) \in A,\ \pi_2\left(p\right) \in B
+sortie   : EGAL(p, COUPLE(PROJ1(p), PROJ2(p))) ; latex p.ESCOU(A,B) = p \in A \times B

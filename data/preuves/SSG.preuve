@@ -1,0 +1,7 @@
+titre    H est un sous-groupe de G : H ⊆ G, stable par · et par ⁻¹
+variable G : CYL1
+contexte loi = LOI(G)
+variable H : ZRM1
+hyp      h : H.SSG(G)
+sortie   : EGAL(SEP(H, HORS, G), VIDE)
+sortie   : EGAL(SEP(H, SSGA, H, G), VIDE)

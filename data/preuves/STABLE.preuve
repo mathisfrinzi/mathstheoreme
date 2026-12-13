@@ -2,4 +2,4 @@ titre    Ensemble stable par successeur : le successeur de tout élément de C e
 variable C : ZRM1
 variable n : C
 hyp      h : C.STABLE
-sortie   : SUCC(n).C ; latex C.STABLE = \forall n \in C,\ S\left(n\right) \in C
+sortie   : SUCC(n).C ; latex C.STABLE = C \text{ stable par } S

@@ -7,4 +7,4 @@ variable a : s
 hyp      h : inv.@INVS
 sortie   : inv.APP(s, s)
 sortie   : EGAL(loi(inv(a),a), e)
-sortie   : EGAL(loi(a,inv(a)), e) ; latex inv.INVS = \forall a,\ inv\left(a\right) \cdot a = e,\ a \cdot inv\left(a\right) = e
+sortie   : EGAL(loi(a,inv(a)), e) ; latex inv.INVS = inv = \left(x \mapsto x^{-1}\right)

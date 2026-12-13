@@ -4,4 +4,4 @@ contexte loi = LOI(s)
 contexte e = NEU(s)
 variable x : s
 hyp      h : s.@EXD:2
-sortie   : EGAL(loi(x,x), e) ; latex s.EXD:2 = \forall x,\ x \cdot x = e
+sortie   : EGAL(loi(x,x), e) ; latex s.EXD:2 = exp\left(s\right) = 2

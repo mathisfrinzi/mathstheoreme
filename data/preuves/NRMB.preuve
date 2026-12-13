@@ -1,0 +1,9 @@
+titre    h ∈ H tel que g·h·g⁻¹ ∉ H
+variable G : CYL1
+contexte loi = LOI(G)
+contexte inv = INV(G)
+variable H : ZRM1
+variable g : G
+variable h : G
+hyp      h : h.NRMB(g,H,G)
+sortie   : EGAL(SEP(H, EGALA, loi(loi(g, h), inv(g))), VIDE)

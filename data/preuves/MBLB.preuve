@@ -1,0 +1,7 @@
+titre    Pour ce b, tout commutateur [a,b] commute avec tout commutateur (a fixé)
+variable G : CYL1
+contexte loi = LOI(G)
+variable a : G
+variable b : G
+hyp      h : b.MBLB(a,G)
+sortie   : EGAL(SEP(G, MBLC, a, b, G), VIDE)

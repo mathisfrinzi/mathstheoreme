@@ -31,14 +31,14 @@
     "f"
    ],
    "formules_latex": [],
-   "latex_complet": "\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f",
+   "latex_complet": "\\left(x, y\\right) \\in f",
    "appartenances": [
-    "\\(\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f\\)"
+    "\\(\\left(x, y\\right) \\in f\\)"
    ]
   },
   "APP": {
    "fichier": "APP.preuve",
-   "titre": "Application de E dans F : graphe de relation totale et univoque (ensemble de couples)",
+   "titre": "Application",
    "nom": "Applications",
    "verifie": true,
    "structure": "ZRM1",
@@ -47,14 +47,9 @@
     "E",
     "F"
    ],
-   "formules_latex": [
-    "\\{\\, y \\in f \\mid y \\notin \\left(E \\times F\\right) \\,\\} = \\varnothing",
-    "\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
-    "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing"
-   ],
-   "latex_complet": "\\forall x \\in E,\\ \\{\\, y \\in f \\mid y \\notin \\left(E \\times F\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing,\\ \\left(x, f\\left(x\\right)\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, f\\left(x\\right)\\right\\}\\right\\} \\in f,\\ f\\left(x\\right) \\in F",
+   "formules_latex": [],
+   "latex_complet": "\\forall x \\in E,\\ f\\left(x\\right) \\in F",
    "appartenances": [
-    "\\(\\left(x, f\\left(x\\right)\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, f\\left(x\\right)\\right\\}\\right\\} \\in f\\)",
     "\\(f\\left(x\\right) \\in F\\)"
    ]
   },
@@ -110,7 +105,7 @@
    ],
    "latex_complet": "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "CAS": {
@@ -156,10 +151,10 @@
     "f"
    ],
    "formules_latex": [],
-   "latex_complet": "\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in g,\\ \\left(y, \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{y\\right\\}, \\left\\{y, \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f",
+   "latex_complet": "\\left(\\pi_1\\left(p\\right), y\\right) \\in g,\\ \\left(y, \\pi_2\\left(p\\right)\\right) \\in f",
    "appartenances": [
-    "\\(\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in g\\)",
-    "\\(\\left(y, \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{y\\right\\}, \\left\\{y, \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f\\)"
+    "\\(\\left(\\pi_1\\left(p\\right), y\\right) \\in g\\)",
+    "\\(\\left(y, \\pi_2\\left(p\\right)\\right) \\in f\\)"
    ]
   },
   "COM": {
@@ -219,9 +214,9 @@
    "sujet": "z",
    "parametres": [],
    "formules_latex": [
-    "z = \\left(\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(z\\right)\\right\\}, \\left\\{\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right\\}\\right\\}"
+    "z = \\left(\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right)"
    ],
-   "latex_complet": "z = \\left(\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(z\\right)\\right\\}, \\left\\{\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right\\}\\right\\}",
+   "latex_complet": "z = \\left(\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right)",
    "appartenances": []
   },
   "CPL2": {
@@ -236,9 +231,9 @@
     "f"
    ],
    "formules_latex": [],
-   "latex_complet": "\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f",
+   "latex_complet": "\\left(x, y\\right) \\in f",
    "appartenances": [
-    "\\(\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f\\)"
+    "\\(\\left(x, y\\right) \\in f\\)"
    ]
   },
   "CPLBOTH": {
@@ -253,10 +248,10 @@
     "f"
    ],
    "formules_latex": [],
-   "latex_complet": "\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), y\\right\\}\\right\\} \\in f",
+   "latex_complet": "\\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f",
    "appartenances": [
-    "\\(\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in f\\)",
-    "\\(\\left(\\pi_2\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), y\\right\\}\\right\\} \\in f\\)"
+    "\\(\\left(\\pi_1\\left(p\\right), y\\right) \\in f\\)",
+    "\\(\\left(\\pi_2\\left(p\\right), y\\right) \\in f\\)"
    ]
   },
   "CPLG": {
@@ -290,7 +285,7 @@
    "formules_latex": [],
    "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{CSTC}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)",
+    "\\(f : E \\to F\\)",
     "\\(\\{\\, y \\in F \\mid \\operatorname{CSTC}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
@@ -413,9 +408,9 @@
     "a"
    ],
    "formules_latex": [
-    "p = \\left(\\varnothing, a\\right) = \\left\\{\\left\\{\\varnothing\\right\\}, \\left\\{\\varnothing, a\\right\\}\\right\\}"
+    "p = \\left(\\varnothing, a\\right)"
    ],
-   "latex_complet": "p = \\left(\\varnothing, a\\right) = \\left\\{\\left\\{\\varnothing\\right\\}, \\left\\{\\varnothing, a\\right\\}\\right\\}",
+   "latex_complet": "p = \\left(\\varnothing, a\\right)",
    "appartenances": []
   },
   "EGALCG": {
@@ -431,9 +426,9 @@
     "u"
    ],
    "formules_latex": [
-    "p = \\left(S\\left(k\\right) = k \\cup \\{k\\}, \\left(u + a\\right)\\right) = \\left\\{\\left\\{S\\left(k\\right) = k \\cup \\{k\\}\\right\\}, \\left\\{S\\left(k\\right) = k \\cup \\{k\\}, \\left(u + a\\right)\\right\\}\\right\\}"
+    "p = \\left(S\\left(k\\right), \\left(u + a\\right)\\right)"
    ],
-   "latex_complet": "p = \\left(S\\left(k\\right) = k \\cup \\{k\\}, \\left(u + a\\right)\\right) = \\left\\{\\left\\{S\\left(k\\right) = k \\cup \\{k\\}\\right\\}, \\left\\{S\\left(k\\right) = k \\cup \\{k\\}, \\left(u + a\\right)\\right\\}\\right\\}",
+   "latex_complet": "p = \\left(S\\left(k\\right), \\left(u + a\\right)\\right)",
    "appartenances": []
   },
   "EGALCS": {
@@ -448,9 +443,9 @@
     "u"
    ],
    "formules_latex": [
-    "p = \\left(S\\left(k\\right) = k \\cup \\{k\\}, S\\left(u\\right) = u \\cup \\{u\\}\\right) = \\left\\{\\left\\{S\\left(k\\right) = k \\cup \\{k\\}\\right\\}, \\left\\{S\\left(k\\right) = k \\cup \\{k\\}, S\\left(u\\right) = u \\cup \\{u\\}\\right\\}\\right\\}"
+    "p = \\left(S\\left(k\\right), S\\left(u\\right)\\right)"
    ],
-   "latex_complet": "p = \\left(S\\left(k\\right) = k \\cup \\{k\\}, S\\left(u\\right) = u \\cup \\{u\\}\\right) = \\left\\{\\left\\{S\\left(k\\right) = k \\cup \\{k\\}\\right\\}, \\left\\{S\\left(k\\right) = k \\cup \\{k\\}, S\\left(u\\right) = u \\cup \\{u\\}\\right\\}\\right\\}",
+   "latex_complet": "p = \\left(S\\left(k\\right), S\\left(u\\right)\\right)",
    "appartenances": []
   },
   "ENV1": {
@@ -495,9 +490,9 @@
     "B"
    ],
    "formules_latex": [
-    "p = \\left(\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right\\}\\right\\}"
+    "p = \\left(\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right)"
    ],
-   "latex_complet": "\\pi_1\\left(p\\right) \\in A,\\ \\pi_2\\left(p\\right) \\in B,\\ p = \\left(\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right\\}\\right\\}",
+   "latex_complet": "\\pi_1\\left(p\\right) \\in A,\\ \\pi_2\\left(p\\right) \\in B,\\ p = \\left(\\pi_1\\left(p\\right), \\pi_2\\left(p\\right)\\right)",
    "appartenances": [
     "\\(\\pi_1\\left(p\\right) \\in A\\)",
     "\\(\\pi_2\\left(p\\right) \\in B\\)"
@@ -515,9 +510,9 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\left(n, m\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, m\\right\\}\\right\\} \\in f_{a}",
+   "latex_complet": "\\left(n, m\\right) \\in f_{a}",
    "appartenances": [
-    "\\(\\left(n, m\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, m\\right\\}\\right\\} \\in f_{a}\\)"
+    "\\(\\left(n, m\\right) \\in f_{a}\\)"
    ]
   },
   "ESTMG": {
@@ -532,9 +527,9 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\left(n, m\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, m\\right\\}\\right\\} \\in g_{a}",
+   "latex_complet": "\\left(n, m\\right) \\in g_{a}",
    "appartenances": [
-    "\\(\\left(n, m\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, m\\right\\}\\right\\} \\in g_{a}\\)"
+    "\\(\\left(n, m\\right) \\in g_{a}\\)"
    ]
   },
   "EXD:2": {
@@ -567,7 +562,7 @@
    ],
    "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{FIBF}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "FIBF": {
@@ -629,9 +624,9 @@
     "f"
    ],
    "formules_latex": [],
-   "latex_complet": "\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\in f",
+   "latex_complet": "\\left(x, x\\right) \\in f",
    "appartenances": [
-    "\\(\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\in f\\)"
+    "\\(\\left(x, x\\right) \\in f\\)"
    ]
   },
   "FIX2": {
@@ -646,10 +641,10 @@
     "f"
    ],
    "formules_latex": [],
-   "latex_complet": "\\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right\\}\\right\\} \\in f,\\ \\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)",
+   "latex_complet": "\\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) \\in f,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)",
    "appartenances": [
-    "\\(\\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right\\}\\right\\} \\in f\\)",
-    "\\(\\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f\\)",
+    "\\(\\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) \\in f\\)",
+    "\\(\\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) \\in f\\)",
     "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
    ]
   },
@@ -664,10 +659,10 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right\\}\\right\\} \\in f_{a}",
+   "latex_complet": "\\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right) \\in f_{a}",
    "appartenances": [
     "\\(\\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\}\\)",
-    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right\\}\\right\\} \\in f_{a}\\)"
+    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right) \\in f_{a}\\)"
    ]
   },
   "FX1": {
@@ -687,7 +682,7 @@
    ],
    "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{FIX2}\\left(y, E, f\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)",
+    "\\(f : E \\to F\\)",
     "\\(\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
@@ -702,10 +697,10 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right\\}\\right\\} \\in g_{a}",
+   "latex_complet": "\\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right) \\in g_{a}",
    "appartenances": [
     "\\(\\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\}\\)",
-    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right\\}\\right\\} \\in g_{a}\\)"
+    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right) \\in g_{a}\\)"
    ]
   },
   "HORS": {
@@ -741,7 +736,7 @@
    ],
    "latex_complet": "E = F,\\ f \\circ f = f",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "IDT": {
@@ -761,7 +756,7 @@
    ],
    "latex_complet": "E = F,\\ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "IFI": {
@@ -778,7 +773,7 @@
    "formules_latex": [],
    "latex_complet": "\\{\\, z \\in \\omega \\mid \\operatorname{FINN}\\left(z, \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{IMGN}\\left(y, f\\right) \\,\\}\\right) \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)",
+    "\\(f : E \\to F\\)",
     "\\(\\{\\, z \\in \\omega \\mid \\operatorname{FINN}\\left(z, \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{IMGN}\\left(y, f\\right) \\,\\}\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
@@ -830,7 +825,7 @@
    ],
    "latex_complet": "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "INJC2": {
@@ -866,7 +861,7 @@
    "formules_latex": [],
    "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{INVG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)",
+    "\\(f : E \\to F\\)",
     "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{INVG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
@@ -888,7 +883,7 @@
    ],
    "latex_complet": "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\},\\ g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}",
    "appartenances": [
-    "\\(g \\subseteq F \\times E,\\ \\forall x \\in F,\\ \\exists! y \\in E,\\ (x, y) \\in g\\)"
+    "\\(g : F \\to E\\)"
    ]
   },
   "INVS": {
@@ -905,7 +900,7 @@
    ],
    "latex_complet": "\\forall a,\\ a^{-1} \\cdot a = e,\\ a \\cdot a^{-1} = e",
    "appartenances": [
-    "\\(x \\mapsto x^{-1} \\subseteq s \\times s,\\ \\forall x \\in s,\\ \\exists! y \\in s,\\ (x, y) \\in x \\mapsto x^{-1}\\)"
+    "\\(x \\mapsto x^{-1} : s \\to s\\)"
    ]
   },
   "INX": {
@@ -941,7 +936,7 @@
    ],
    "latex_complet": "E = F,\\ f \\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "LCI": {
@@ -957,7 +952,7 @@
    "formules_latex": [],
    "latex_complet": "",
    "appartenances": [
-    "\\(f \\subseteq X \\times X \\times X,\\ \\forall x \\in X \\times X,\\ \\exists! y \\in X,\\ (x, y) \\in f\\)"
+    "\\(f : X \\times X \\to X\\)"
    ]
   },
   "MAJORE": {
@@ -975,6 +970,69 @@
    "appartenances": [
     "\\(y \\subseteq C\\)"
    ]
+  },
+  "MBL": {
+   "fichier": "MBL.preuve",
+   "titre": "Le groupe dérivé est abélien : [G,G] abélien",
+   "nom": "métabélien",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid \\operatorname{MBLA}\\left(y, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{MBLA}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "MBLA": {
+   "fichier": "MBLA.preuve",
+   "titre": "Tout commutateur [a,b] (ce a) commute avec tout commutateur",
+   "nom": "MBLA",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "a",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid \\operatorname{MBLB}\\left(y, a, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{MBLB}\\left(y, a, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "MBLB": {
+   "fichier": "MBLB.preuve",
+   "titre": "Pour ce b, tout commutateur [a,b] commute avec tout commutateur (a fixé)",
+   "nom": "MBLB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "b",
+   "parametres": [
+    "a",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid \\operatorname{MBLC}\\left(y, a, b, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{MBLC}\\left(y, a, b, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "MBLC": {
+   "fichier": "MBLC.preuve",
+   "titre": "Pour ce c, tout commutateur [a,b] commute avec [c,d] (tout d)",
+   "nom": "MBLC",
+   "verifie": false,
+   "structure": "CYL1",
+   "sujet": "c",
+   "parametres": [
+    "a",
+    "b",
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "",
+   "appartenances": []
   },
   "MSG": {
    "fichier": "MSG.preuve",
@@ -1033,9 +1091,9 @@
     "k"
    ],
    "formules_latex": [],
-   "latex_complet": "\\pi_1\\left(p\\right) \\neq S\\left(k\\right) = k \\cup \\{k\\}",
+   "latex_complet": "\\pi_1\\left(p\\right) \\neq S\\left(k\\right)",
    "appartenances": [
-    "\\(\\pi_1\\left(p\\right) \\neq S\\left(k\\right) = k \\cup \\{k\\}\\)"
+    "\\(\\pi_1\\left(p\\right) \\neq S\\left(k\\right)\\)"
    ]
   },
   "NASELF": {
@@ -1047,9 +1105,9 @@
    "sujet": "n",
    "parametres": [],
    "formules_latex": [
-    "\\{\\, y \\in \\{S\\left(n\\right) = n \\cup \\{n\\}\\} \\mid y = n \\,\\} = \\varnothing"
+    "\\{\\, y \\in \\{S\\left(n\\right)\\} \\mid y = n \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in \\{S\\left(n\\right) = n \\cup \\{n\\}\\} \\mid y = n \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\{S\\left(n\\right)\\} \\mid y = n \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NB": {
@@ -1166,6 +1224,41 @@
     "\\{\\, y \\in G \\mid \\operatorname{CONJ}\\left(y, g, G\\right) \\,\\} = \\varnothing"
    ],
    "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{CONJ}\\left(y, g, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "NRMA": {
+   "fichier": "NRMA.preuve",
+   "titre": "g ∈ G tel que la conjugaison de H par g n'est pas dans H",
+   "nom": "NRMA",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "g",
+   "parametres": [
+    "H",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid \\operatorname{NRMB}\\left(y, g, H, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid \\operatorname{NRMB}\\left(y, g, H, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "NRMB": {
+   "fichier": "NRMB.preuve",
+   "titre": "h ∈ H tel que g·h·g⁻¹ ∉ H",
+   "nom": "NRMB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "h",
+   "parametres": [
+    "g",
+    "H",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid y = \\left(\\left(g \\cdot h\\right) \\cdot g^{-1}\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid y = \\left(\\left(g \\cdot h\\right) \\cdot g^{-1}\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NTR": {
@@ -1338,9 +1431,9 @@
     "k"
    ],
    "formules_latex": [
-    "S\\left(k\\right) = k \\cup \\{k\\} \\times n = \\left(k \\times n\\right) + n"
+    "S\\left(k\\right) \\times n = \\left(k \\times n\\right) + n"
    ],
-   "latex_complet": "S\\left(k\\right) = k \\cup \\{k\\} \\times n = \\left(k \\times n\\right) + n",
+   "latex_complet": "S\\left(k\\right) \\times n = \\left(k \\times n\\right) + n",
    "appartenances": []
   },
   "PMUC": {
@@ -1420,7 +1513,7 @@
    ],
    "latex_complet": "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{PO1C}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "PO1C": {
@@ -1460,7 +1553,7 @@
    ],
    "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{PP2X}\\left(y, E, f\\right) \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)",
+    "\\(f : E \\to F\\)",
     "\\(\\{\\, y \\in E \\mid \\operatorname{PP2X}\\left(y, E, f\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
@@ -1476,11 +1569,11 @@
     "f"
    ],
    "formules_latex": [
-    "\\{\\, y \\in f \\mid y = \\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\,\\} = \\varnothing"
+    "\\{\\, y \\in f \\mid y = \\left(x, x\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\in \\mathrm{COMPN}\\left(f, f\\right),\\ \\{\\, y \\in f \\mid y = \\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\,\\} = \\varnothing",
+   "latex_complet": "\\left(x, x\\right) \\in \\mathrm{COMPN}\\left(f, f\\right),\\ \\{\\, y \\in f \\mid y = \\left(x, x\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\}\\) est « COMPN \\(\\left(f, f\\right)\\) »"
+    "\\(\\left(x, x\\right)\\) est « COMPN \\(\\left(f, f\\right)\\) »"
    ]
   },
   "PSG": {
@@ -1494,9 +1587,9 @@
     "k"
    ],
    "formules_latex": [
-    "S\\left(k\\right) = k \\cup \\{k\\} + n = S\\left(k + n\\right) = k + n \\cup \\{k + n\\}"
+    "S\\left(k\\right) + n = S\\left(k + n\\right)"
    ],
-   "latex_complet": "S\\left(k\\right) = k \\cup \\{k\\} + n = S\\left(k + n\\right) = k + n \\cup \\{k + n\\}",
+   "latex_complet": "S\\left(k\\right) + n = S\\left(k + n\\right)",
    "appartenances": []
   },
   "PV": {
@@ -1566,10 +1659,10 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\forall p \\in R,\\ \\left(\\varnothing, a\\right) = \\left\\{\\left\\{\\varnothing\\right\\}, \\left\\{\\varnothing, a\\right\\}\\right\\} \\in R,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, S\\left(\\pi_2\\left(p\\right)\\right) = \\pi_2\\left(p\\right) \\cup \\{\\pi_2\\left(p\\right)\\}\\right) = \\left\\{\\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}\\right\\}, \\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, S\\left(\\pi_2\\left(p\\right)\\right) = \\pi_2\\left(p\\right) \\cup \\{\\pi_2\\left(p\\right)\\}\\right\\}\\right\\} \\in R",
+   "latex_complet": "\\forall p \\in R,\\ \\left(\\varnothing, a\\right) \\in R,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in R",
    "appartenances": [
-    "\\(\\left(\\varnothing, a\\right) = \\left\\{\\left\\{\\varnothing\\right\\}, \\left\\{\\varnothing, a\\right\\}\\right\\} \\in R\\)",
-    "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, S\\left(\\pi_2\\left(p\\right)\\right) = \\pi_2\\left(p\\right) \\cup \\{\\pi_2\\left(p\\right)\\}\\right) = \\left\\{\\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}\\right\\}, \\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, S\\left(\\pi_2\\left(p\\right)\\right) = \\pi_2\\left(p\\right) \\cup \\{\\pi_2\\left(p\\right)\\}\\right\\}\\right\\} \\in R\\)"
+    "\\(\\left(\\varnothing, a\\right) \\in R\\)",
+    "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in R\\)"
    ]
   },
   "REC_G_CLOS": {
@@ -1583,10 +1676,10 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\forall p \\in R,\\ \\left(\\varnothing, \\varnothing\\right) = \\left\\{\\left\\{\\varnothing\\right\\}, \\left\\{\\varnothing, \\varnothing\\right\\}\\right\\} \\in R,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, \\left(\\pi_2\\left(p\\right) + a\\right)\\right) = \\left\\{\\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}\\right\\}, \\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, \\left(\\pi_2\\left(p\\right) + a\\right)\\right\\}\\right\\} \\in R",
+   "latex_complet": "\\forall p \\in R,\\ \\left(\\varnothing, \\varnothing\\right) \\in R,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), \\left(\\pi_2\\left(p\\right) + a\\right)\\right) \\in R",
    "appartenances": [
-    "\\(\\left(\\varnothing, \\varnothing\\right) = \\left\\{\\left\\{\\varnothing\\right\\}, \\left\\{\\varnothing, \\varnothing\\right\\}\\right\\} \\in R\\)",
-    "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, \\left(\\pi_2\\left(p\\right) + a\\right)\\right) = \\left\\{\\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}\\right\\}, \\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, \\left(\\pi_2\\left(p\\right) + a\\right)\\right\\}\\right\\} \\in R\\)"
+    "\\(\\left(\\varnothing, \\varnothing\\right) \\in R\\)",
+    "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right), \\left(\\pi_2\\left(p\\right) + a\\right)\\right) \\in R\\)"
    ]
   },
   "REL": {
@@ -1620,7 +1713,7 @@
    "formules_latex": [],
    "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{RETG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)",
+    "\\(f : E \\to F\\)",
     "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{RETG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
@@ -1641,7 +1734,7 @@
    ],
    "latex_complet": "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
    "appartenances": [
-    "\\(g \\subseteq F \\times E,\\ \\forall x \\in F,\\ \\exists! y \\in E,\\ (x, y) \\in g\\)"
+    "\\(g : F \\to E\\)"
    ]
   },
   "SEC": {
@@ -1658,7 +1751,7 @@
    "formules_latex": [],
    "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{SECG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)",
+    "\\(f : E \\to F\\)",
     "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{SECG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
@@ -1679,7 +1772,7 @@
    ],
    "latex_complet": "g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}",
    "appartenances": [
-    "\\(g \\subseteq F \\times E,\\ \\forall x \\in F,\\ \\exists! y \\in E,\\ (x, y) \\in g\\)"
+    "\\(g : F \\to E\\)"
    ]
   },
   "SGL": {
@@ -1694,6 +1787,24 @@
     "E = \\{x\\}"
    ],
    "latex_complet": "\\forall x \\in E,\\ E = \\{x\\}",
+   "appartenances": []
+  },
+  "SGN": {
+   "fichier": "SGN.preuve",
+   "titre": "H est un sous-groupe distingué de G : H ⊆ G, stable par ·, ⁻¹ et conjugaison",
+   "nom": "SGN",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "H",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing",
+    "\\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "SNV": {
@@ -1712,7 +1823,7 @@
    ],
    "latex_complet": "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "SPF": {
@@ -1732,7 +1843,7 @@
    ],
    "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "SQE": {
@@ -1749,6 +1860,59 @@
     "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\forall y \\in \\left(E \\times E\\right),\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing\\)"
    ]
   },
+  "SSG": {
+   "fichier": "SSG.preuve",
+   "titre": "H est un sous-groupe de G : H ⊆ G, stable par · et par ⁻¹",
+   "nom": "SSG",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "H",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing",
+    "\\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "SSGA": {
+   "fichier": "SSGA.preuve",
+   "titre": "a ∈ H tel que la clôture de H par · et ⁻¹ est en défaut (pour ce a)",
+   "nom": "SSGA",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "a",
+   "parametres": [
+    "H",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid \\operatorname{SSGB}\\left(y, a, H, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid \\operatorname{SSGB}\\left(y, a, H, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "SSGB": {
+   "fichier": "SSGB.preuve",
+   "titre": "b ∈ H tel que a·b ∉ H ou a⁻¹ ∉ H (H sous-ensemble de G, a ∈ H)",
+   "nom": "SSGB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "b",
+   "parametres": [
+    "a",
+    "H",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid y = \\left(a \\cdot b\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in H \\mid y = a^{-1} \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid y = \\left(a \\cdot b\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in H \\mid y = a^{-1} \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "STABLE": {
    "fichier": "STABLE.preuve",
    "titre": "Ensemble stable par successeur : le successeur de tout élément de C est dans C",
@@ -1758,9 +1922,9 @@
    "sujet": "C",
    "parametres": [],
    "formules_latex": [],
-   "latex_complet": "\\forall n \\in C,\\ S\\left(n\\right) = n \\cup \\{n\\} \\in C",
+   "latex_complet": "\\forall n \\in C,\\ S\\left(n\\right) \\in C",
    "appartenances": [
-    "\\(S\\left(n\\right) = n \\cup \\{n\\} \\in C\\)"
+    "\\(S\\left(n\\right) \\in C\\)"
    ]
   },
   "SUCCDE": {
@@ -1772,9 +1936,9 @@
    "sujet": "x",
    "parametres": [],
    "formules_latex": [
-    "S\\left(\\bigcup x\\right) = \\bigcup x \\cup \\{\\bigcup x\\} = x"
+    "S\\left(\\bigcup x\\right) = x"
    ],
-   "latex_complet": "S\\left(\\bigcup x\\right) = \\bigcup x \\cup \\{\\bigcup x\\} = x",
+   "latex_complet": "S\\left(\\bigcup x\\right) = x",
    "appartenances": []
   },
   "SUR": {
@@ -1793,7 +1957,7 @@
    ],
    "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f\\)"
+    "\\(f : E \\to F\\)"
    ]
   },
   "SURC2": {
@@ -1897,7 +2061,7 @@
    ],
    "latex_complet": "x = u,\\ \\{\\, y \\in \\{\\varnothing\\} \\mid \\bigcup p = \\bigcap p \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(x \\in \\{\\, y \\in \\bigcup p \\mid \\forall y \\in p,\\ y \\in y \\,\\}\\)"
+    "\\(x \\in \\{\\, y \\in \\bigcup p \\mid y \\in \\bigcap p \\,\\}\\)"
    ]
   },
   "ZPLUSG": {
@@ -1925,9 +2089,9 @@
     "a"
    ],
    "formules_latex": [
-    "S\\left(a\\right) = a \\cup \\{a\\} + c = S\\left(a + c\\right) = a + c \\cup \\{a + c\\}"
+    "S\\left(a\\right) + c = S\\left(a + c\\right)"
    ],
-   "latex_complet": "S\\left(a\\right) = a \\cup \\{a\\} + c = S\\left(a + c\\right) = a + c \\cup \\{a + c\\}",
+   "latex_complet": "S\\left(a\\right) + c = S\\left(a + c\\right)",
    "appartenances": []
   },
   "ZTR": {

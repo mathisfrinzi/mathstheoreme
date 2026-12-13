@@ -5,4 +5,4 @@ variable a : s
 variable b : s
 variable c : s
 hyp      h : loi.@RAS
-sortie   : EGAL(loi(loi(a,b),c), loi(a,loi(b,c))) ; latex loi.RAS = \forall a, b, c,\ \left(a \cdot b\right) \cdot c = a \cdot \left(b \cdot c\right)
+sortie   : EGAL(loi(loi(a,b),c), loi(a,loi(b,c))) ; latex loi.RAS = loi \text{ associative}

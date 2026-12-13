@@ -1,0 +1,10 @@
+titre    Les commutateurs [a,b] et [c,d] ne commutent pas
+variable G : CYL1
+contexte loi = LOI(G)
+contexte inv = INV(G)
+variable a : G
+variable b : G
+variable c : G
+variable d : G
+hyp      h : d.MBLD(a,b,c,G)
+sortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), loi(loi(loi(c, d), inv(c)), inv(d))).NA(loi(loi(loi(c, d), inv(c)), inv(d)), loi(loi(loi(a, b), inv(a)), inv(b))))

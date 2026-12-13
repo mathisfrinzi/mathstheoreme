@@ -1,0 +1,5 @@
+titre    Le groupe dérivé est abélien : [G,G] abélien
+variable G : CYL1
+contexte loi = LOI(G)
+hyp      h : G.@MBL
+sortie   : EGAL(SEP(G, MBLA, G), VIDE) ; latex G.MBL = [G,G] \\text{ abélien}

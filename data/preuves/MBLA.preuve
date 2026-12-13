@@ -1,0 +1,6 @@
+titre    Tout commutateur [a,b] (ce a) commute avec tout commutateur
+variable G : CYL1
+contexte loi = LOI(G)
+variable a : G
+hyp      h : a.MBLA(G)
+sortie   : EGAL(SEP(G, MBLB, a, G), VIDE)

@@ -1,0 +1,7 @@
+titre    a ∈ H tel que la clôture de H par · et ⁻¹ est en défaut (pour ce a)
+variable G : CYL1
+contexte loi = LOI(G)
+variable H : ZRM1
+variable a : G
+hyp      h : a.SSGA(H,G)
+sortie   : EGAL(SEP(H, SSGB, a, H, G), VIDE)

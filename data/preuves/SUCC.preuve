@@ -1,4 +1,4 @@
 titre    Définition du successeur (von Neumann) : S(x) = x ∪ {x}
 variable x : ZRM1
 hyp      h : SUCC(x).ZRM1
-sortie   : EGAL(SUCC(x), REUNION(x,PAIRE(x,x))) ; latex SUCC(x) = S\left(x\right) = x \cup \{x\}
+sortie   : EGAL(SUCC(x), REUNION(x,PAIRE(x,x))) ; latex SUCC(x) = S\left(x\right)

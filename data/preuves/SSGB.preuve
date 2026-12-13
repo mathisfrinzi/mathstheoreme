@@ -1,0 +1,10 @@
+titre    b ∈ H tel que a·b ∉ H ou a⁻¹ ∉ H (H sous-ensemble de G, a ∈ H)
+variable G : CYL1
+contexte loi = LOI(G)
+contexte inv = INV(G)
+variable H : ZRM1
+variable a : G
+variable b : G
+hyp      h : b.SSGB(a,H,G)
+sortie   : EGAL(SEP(H, EGALA, loi(a, b)), VIDE)
+sortie   : EGAL(SEP(H, EGALA, inv(a)), VIDE)
