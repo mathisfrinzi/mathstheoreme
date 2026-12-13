@@ -10,9 +10,16 @@ ABG_INV_PRODUIT T✓ | s : ABG1, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s
 ABSURDE T✓ | u v b c : ZRM1 | h1: u.NA(v) ; h2: EGAL(u,v) | ⊢ EGAL(b,c) | Absurde : si u ≠ v et u = v, alors b = c pour tous b, c
 ABSURDE_APPART T✓ | u v t C : ZRM1 | h1: u.NA(v) ; h2: EGAL(u,v) | ⊢ t.C | Absurde (appartenance) : si u ≠ v et u = v, alors t ∈ C pour tous t, C
 ADE D✓ | u a : ZRM1 | h: u.ADE(a) | ≝ a.u | Contenance : u contient a
-APP D✓ | E F : ZRM1, f : APP, x : E | h: f.APP(E, F) | ≝ f(x).F | Application
+ANT2 D✓ | x y f : ZRM1 | h: x.ANT2(y, f) | ≝ COUPLE(x,y).f | x est un antécédent de y dans f : (x, y) ∈ f
+APP D✓ | E F : ZRM1, f : APP, x : E | h: f.APP(E, F) | ≝ EGAL(SEP(f,HORS,PRODUIT(E,F)),VIDE) ; EGAL(SEP(E,TOTX,E,F,f),VIDE) ; EGAL(SEP(PRODUIT(f,f),BADF,f),VIDE) ; COUPLE(x,f(x)).f ; f(x).F | Application de E dans F : graphe de relation totale et univoque (ensemble de couples)
 ASSOC3 D✓ | a b c : ZRM1 | h: c.ASSOC3(a, b) | ≝ EGAL(PLUS(PLUS(a,b),c),PLUS(a,PLUS(b,c))) | Associativité (troisième terme) : (a + b) + c = a + (b + c)
+BADF D✓ | f : ZRM1, r : PRODUIT(f,f) | h: r.BADF(f) | ≝ EGAL(PROJ2(PROJ1(r)),PROJ2(PROJ2(r))) ; PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r))) | Couple de couples de f de même seconde coordonnée et de premières distinctes
+BIJ D✓ | E F : ZRM1, f : APP | h: f.BIJ(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(PRODUIT(E,E),INJC2,E,F,f),VIDE) ; EGAL(SEP(F,SURC2,E,F,f),VIDE) | Application bijective
 CAS D✓ | n : ZRM1 | h: n.CAS | ≝ REUNION(PAIRE(VIDE,VIDE),SEP(OMEGA,SUCCDE)).ADE(n) | Cas de récurrence sur ω : n est ∅ ou un successeur
+CMPY D? | y p g f : ZRM1 | h: y.CMPY(p, g, f) | ≝ COUPLE(PROJ1(p),y).g ; COUPLE(y,PROJ2(p)).f | y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f
+COM D✓ | s : MAGM, loi = LOI(s), x y : s | h: s.COM | ≝ EGAL(LOI(s)(x,y),LOI(s)(y,x)) | Magma commutatif
+COMP S? | g f : ZRM1 | h: COMP(g,f).ZRM1 | ≝ EGAL(COMP(g,f),SEP(PARTIES(PRODUIT(UNION(g),UNION(f))),COMPN,g,f)) | Composition de relations : COMP(g,f) = f ∘ g = {(x,z) | ∃y, (x,y) ∈ g et (y,z) ∈ f}
+COMPN D? | p g f : ZRM1 | h: p.COMPN(g, f) | ≝ SEP(REUNION(UNION(g),UNION(f)),CMPY,p,g,f).NA(VIDE) | p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f
 CONTRAPOSEE_INCL T✓ | A B x : ZRM1 | h1: A.INCL(B) ; h2: x.HORS(B) | ⊢ x.HORS(A) | Contraposée de l'inclusion : si A ⊆ B et x ∉ B, alors x ∉ A
 COUP D✓ | z : ZRM1 | h: z.COUP | ≝ EGAL(z,COUPLE(PROJ1(z),PROJ2(z))) | Être un couple : z = (proj1(z), proj2(z))
 COUPLE S✓ | a b : ZRM1 | h: COUPLE(a,b).ZRM1 | ≝ EGAL(COUPLE(a,b),PAIRE(PAIRE(a,a),PAIRE(a,b))) | Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}
@@ -21,9 +28,16 @@ COUPLE_ELEM T✓ | a b : ZRM1 | — | ⊢ PAIRE(a,a).COUPLE(a,b) | Premier élé
 COUPLE_ELEM_D T✓ | a b : ZRM1 | — | ⊢ PAIRE(a,b).COUPLE(a,b) | La paire du couple : {a, b} ∈ (a, b)
 COUPLE_INJ_D T✓ | a b c d : ZRM1 | h: EGAL(COUPLE(a,b),COUPLE(c,d)) | ⊢ EGAL(b,d) | Injectivité du couple (2e coordonnée) : (a, b) = (c, d) ⇒ b = d
 COUPLE_INJ_G T✓ | a b c d : ZRM1 | h: EGAL(COUPLE(a,b),COUPLE(c,d)) | ⊢ EGAL(a,c) | Injectivité du couple (1re coordonnée) : (a, b) = (c, d) ⇒ a = c
+CPL2 D✓ | x y f : ZRM1 | h: y.CPL2(x, f) | ≝ COUPLE(x,y).f | y est l'image de x dans la relation f : (x, y) ∈ f
+CPLBOTH D✓ | y p f : ZRM1 | h: y.CPLBOTH(p, f) | ≝ COUPLE(PROJ1(p),y).f ; COUPLE(PROJ2(p),y).f | y est image commune des deux composantes du couple p dans f
+CST D? | E F : ZRM1, f : APP | h: f.CST(E, F) | ≝ f.APP(E, F) ; SEP(F,CSTC,E,F,f).NA(VIDE) | Application constante
+CSTC D? | E F f : ZRM1, c : F | h: c.CSTC(E, F, f) | ≝ EGAL(SEP(E,ANT2,c,f),VIDE) | c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f
 CYL1#EXD=2_ABG1 T✓ | s : CYL1#EXD:2, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s | — | ⊢ LOI(s).RCO | Un groupe d'exposant 2 est abélien
 DANSX D✓ | z X : ZRM1, y : X | h: z.DANSX(X) | ≝ y.ADE(z) | Être dans tous les éléments de X : z ∈ y pour tout y ∈ X
 DANSX_COUPLE T✓ | a b : ZRM1 | — | ⊢ a.SEP(UNION(COUPLE(a,b)),DANSX,COUPLE(a,b)) | Premier élément d'un couple : a ∈ ⋃(a, b) et a ∈ ⋂(a, b)
+DIAGC D? | p E : ZRM1 | h: p.DIAGC(E) | ≝ EGAL(PROJ1(p),PROJ2(p)) | p = (x,x) : couple de la diagonale de E × E
+DIF D✓ | E : ZRM1 | h: E.DIF | ≝ SEP(PARTIES(PRODUIT(OMEGA,E)),INJ,OMEGA,E).NA(VIDE) | Infini au sens de Dedekind : E contient une copie de ℕ
+DNO D✓ | E : ZRM1 | h: E.DNO | ≝ SEP(PARTIES(PRODUIT(E,OMEGA)),INJ,E,OMEGA).NA(VIDE) | Au plus dénombrable : il existe une injection de E dans ℕ
 EGALA D✓ | y a : ZRM1 | h: y.EGALA(a) | ≝ EGAL(y,a) | Singleton : les y tels que y = a
 EGALC D✓ | p a : ZRM1 | h: p.EGALC(a) | ≝ EGAL(p,COUPLE(VIDE,a)) | EGALC(p,a) : p = (0, a)
 EGALCG D✓ | p a k u : ZRM1 | h: p.EGALCG(a, k, u) | ≝ EGAL(p,COUPLE(SUCC(k),PLUSC(u,a))) | EGALCG(p,a,k,u) : p = (S(k), u + a)
@@ -51,7 +65,14 @@ EXP2_PRODUIT T✓ | s : CYL1#EXD:2, loi = LOI(s), e = NEU(s), inv = INV(s), a b 
 EXP2_PRODUIT_ASSOC T✓ | s : CYL1#EXD:2, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s | h: s.EXD:2 | ⊢ EGAL(LOI(s)(LOI(s)(LOI(s)(a,b),a),b),NEU(s)) | Exposant 2 : a·b·a·b = e
 EXPLOSION T✓ | u b c : ZRM1 | h: u.VIDE | ⊢ EGAL(b,c) | Explosion : si u ∈ ∅ (contradiction), alors b = c pour tous b, c
 EXPLOSION_APPART T✓ | u t C : ZRM1 | h: u.VIDE | ⊢ t.C | Explosion (appartenance) : si u ∈ ∅ (contradiction), alors t ∈ C pour tous t, C
+FFI D? | E F : ZRM1, f : APP | h: f.FFI(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(F,FIBF,E,F,f),VIDE) | Application à fibres finies
+FIBF D? | E F f : ZRM1, y : F | h: y.FIBF(E, F, f) | ≝ EGAL(SEP(OMEGA,FINN,SEP(UNION(UNION(f)),ANT2,y,f)),VIDE) | y ∈ F dont la fibre f⁻¹({y}) est infinie
+FIN D✓ | E : ZRM1 | h: E.FIN | ≝ SEP(OMEGA,FINN,E).NA(VIDE) | Ensemble fini : équipotent à un entier n ∈ ω
+FINN D✓ | E : ZRM1, n : OMEGA | h: n.FINN(E) | ≝ SEP(PARTIES(PRODUIT(E,n)),BIJ,E,n).NA(VIDE) | n ∈ ω auquel E est équipotent (il existe une bijection E → n)
+FIX D? | x f : ZRM1 | h: x.FIX(f) | ≝ COUPLE(x,x).f | x est un point fixe de f : (x,x) ∈ f
+FIX2 D? | E f : ZRM1, p : PRODUIT(E,E) | h: p.FIX2(E, f) | ≝ COUPLE(PROJ1(p),PROJ1(p)).f ; COUPLE(PROJ2(p),PROJ2(p)).f ; PROJ1(p).NA(PROJ2(p)) | Couple de points fixes distincts de f
 FONC D✓ | n a : ZRM1 | h: n.FONC(a) | ≝ SEP(OMEGA,ESTM,n,a).INCL(PAIRE(UNION(SEP(OMEGA,ESTM,n,a)),UNION(SEP(OMEGA,ESTM,n,a)))) ; COUPLE(n,UNION(SEP(OMEGA,ESTM,n,a))).REC_F(a) | FONC(n,a) : la fibre M_n = {m | (n,m) ∈ f_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ f_a
+FX1 D? | E F : ZRM1, f : APP | h: f.FX1(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; SEP(E,FIX,f).NA(VIDE) ; EGAL(SEP(PRODUIT(E,E),FIX2,E,f),VIDE) | Application ayant exactement un point fixe
 GFONC D✓ | n a : ZRM1 | h: n.GFONC(a) | ≝ SEP(OMEGA,ESTMG,n,a).INCL(PAIRE(UNION(SEP(OMEGA,ESTMG,n,a)),UNION(SEP(OMEGA,ESTMG,n,a)))) ; COUPLE(n,UNION(SEP(OMEGA,ESTMG,n,a))).REC_G(a) | GFONC(n,a) : la fibre M_n = {m | (n,m) ∈ g_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ g_a
 GRP_EQUATION_G T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s | — | ⊢ EGAL(LOI(s)(a,LOI(s)(INV(s)(a),b)),b) | Équation à gauche dans un groupe : a·x = b ⇒ x = a⁻¹·b
 GRP_IDEMPOTENT T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a : s | h: EGAL(LOI(s)(a,a),a) | ⊢ EGAL(a,NEU(s)) | Idempotent d'un groupe : a·a = a ⇒ a = e
@@ -62,6 +83,10 @@ GRP_SIMPL_D T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a b c : s |
 GRP_SIMPL_G T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a b c : s | h: EGAL(LOI(s)(a,b),LOI(s)(a,c)) | ⊢ EGAL(b,c) | Simplification à gauche dans un groupe : a·b = a·c ⇒ b = c
 HORS D✓ | x A : ZRM1 | h: x.HORS(A) | ≝ EGAL(SEP(A,EGALA,x),VIDE) | Non-appartenance : x ∉ A, c'est-à-dire {y ∈ A | y = x} = ∅
 HORS_CONTR T✓ | x A : ZRM1 | h1: x.A ; h2: x.HORS(A) | ⊢ x.VIDE | Contradiction : x ∈ A et x ∉ A donnent x ∈ ∅ (d'où tout, par EXPLOSION)
+IDP D? | E F : ZRM1, f : APP | h: f.IDP(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; EGAL(COMP(f,f),f) | Application idempotente
+IDT D? | E F : ZRM1, f : APP | h: f.IDT(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; EGAL(f,SEP(PRODUIT(E,E),DIAGC,E)) | Application égale à l'identité
+IFI D? | E F : ZRM1, f : APP | h: f.IFI(E, F) | ≝ f.APP(E, F) ; SEP(OMEGA,FINN,SEP(UNION(UNION(f)),IMGN,f)).NA(VIDE) | Application à image finie
+IMGN D? | y f : ZRM1 | h: y.IMGN(f) | ≝ SEP(UNION(UNION(f)),ANT2,y,f).NA(VIDE) | y est dans l'image de f : ∃x, (x,y) ∈ f
 INCL D✓ | A B : ZRM1, z : A | h: A.INCL(B) | ≝ z.B | Inclusion : A ⊆ B (tout élément de A est dans B)
 INCL_ANTISYM T✓ | A B : ZRM1 | h1: A.INCL(B) ; h2: B.INCL(A) | ⊢ EGAL(A,B) | Antisymétrie de l'inclusion : A ⊆ B, B ⊆ A ⇒ A = B
 INCL_APPART T✓ | A B : ZRM1, x : A | h: A.INCL(B) | ⊢ x.B | Chaînage appartenance-inclusion : x ∈ A, A ⊆ B ⇒ x ∈ B
@@ -69,13 +94,18 @@ INCL_REFL T✓ | A : ZRM1, z : A | — | ⊢ A.INCL(A) | Réflexivité de l'incl
 INCL_TRANS T✓ | A B C : ZRM1, z : A | h1: A.INCL(B) ; h2: B.INCL(C) | ⊢ A.INCL(C) | Transitivité de l'inclusion : A ⊆ B, B ⊆ C ⇒ A ⊆ C
 INCL_VIDE T✓ | A : ZRM1, z : VIDE | — | ⊢ VIDE.INCL(A) | Minimalité du vide : ∅ ⊆ A
 INCL_VIDE_EGAL T✓ | A : ZRM1 | h: A.INCL(VIDE) | ⊢ EGAL(A,VIDE) | Vide absorbant : A ⊆ ∅ ⇒ A = ∅
+INJ D✓ | E F : ZRM1, f : APP | h: f.INJ(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(PRODUIT(E,E),INJC2,E,F,f),VIDE) | Application injective
+INJC2 D✓ | E F f : ZRM1, p : PRODUIT(E,E) | h: p.INJC2(E, F, f) | ≝ SEP(F,CPLBOTH,p,f).NA(VIDE) ; PROJ1(p).NA(PROJ2(p)) | Couple de points distincts de E ayant une image commune dans f
 INTER S✓ | X : ZRM1 | h: INTER(X).ZRM1 | ≝ EGAL(INTER(X),SEP(UNION(X),DANSX,X)) | Définition de l'intersection : ⋂X = {z ∈ ⋃X | z ∈ y pour tout y ∈ X}
 INTER_COUPLE T✓ | a b : ZRM1, z : INTER(COUPLE(a,b)), y : COUPLE(a,b) | — | ⊢ EGAL(INTER(COUPLE(a,b)),PAIRE(a,a)) | Intersection d'une paire : ⋂(a, b) = {a}
 INTER_INCL T✓ | X : ZRM1, y : X, z : INTER(X) | — | ⊢ INTER(X).INCL(y) | L'intersection est incluse dans chaque membre : y ∈ X ⇒ ⋂X ⊆ y
+INV D✗ | E F : ZRM1, f : APP | h: f.INV(E, F) | ≝ f.APP(E, F) ; SEP(PARTIES(PRODUIT(F,E)),INVG,E,F,f).NA(VIDE) | Application inversible (admet une application réciproque)
 INVERSE_PRODUIT T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s | — | ⊢ EGAL(LOI(s)(INV(s)(b),INV(s)(a)),INV(s)(LOI(s)(a,b))) | Inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹
 INVERSE_UNIQUE T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s | h: EGAL(LOI(s)(a,b),NEU(s)) | ⊢ EGAL(b,INV(s)(a)) | Unicité de l'inverse : a·b = e ⇒ b = a⁻¹
+INVG D? | E F f g : ZRM1 | h: g.INVG(E, F, f) | ≝ g.APP(F, E) ; EGAL(COMP(g,f),SEP(PRODUIT(E,E),DIAGC,E)) ; EGAL(COMP(f,g),SEP(PRODUIT(F,F),DIAGC,F)) | g : F → E inverse de f (g ∘ f = id_E et f ∘ g = id_F)
 INVS D✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a : s | h: INV(s).INVS | ≝ INV(s).APP(s, s) ; EGAL(LOI(s)(INV(s)(a),a),NEU(s)) ; EGAL(LOI(s)(a,INV(s)(a)),NEU(s)) | Inverse pour une loi
 INX D✓ | x X : ZRM1 | h: x.INX(X) | ≝ x.X | Appartenance à X : les x tels que x ∈ X
+IVO D? | E F : ZRM1, f : APP | h: f.IVO(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; EGAL(COMP(f,f),SEP(PRODUIT(E,E),DIAGC,E)) | Application involutive
 LCI D✓ | X : ZRM1, f : LCI | h: f.LCI(X) | ≝ f.APP(X*X, X) | Loi de composition interne
 LOG_REFL A✓ | x : ZRM1 | — | ⊢ EGAL(x,x) | Réflexivité de l'égalité (logique) : x = x
 MAJORE D✓ | X C : ZRM1, y : X | h: X.MAJORE(C) | ≝ y.INCL(C) | Majorant : X est majoré par C
@@ -133,6 +163,7 @@ NE D✓ | x p : ZRM1 | h: x.NE(p) | ≝ EGAL(SEP(PAIRE(VIDE,VIDE),EQINT,p),VIDE)
 NEUT D✓ | s : MONO, loi = LOI(s), e = NEU(s), a : s | h: NEU(s).NEUT | ≝ NEU(s).s ; EGAL(LOI(s)(NEU(s),a),a) ; EGAL(LOI(s)(a,NEU(s)),a) | Élément neutre d'une loi
 NEUTRE_UNIQUE T✓ | s : MONO, loi = LOI(s), e = NEU(s), x : s | h: EGAL(LOI(s)(x,NEU(s)),NEU(s)) | ⊢ EGAL(NEU(s),x) | Unicité du neutre à droite : x·e = e ⇒ x = e
 NONVIDE_INCL T✓ | E F a : ZRM1 | h1: E.NA(VIDE) ; h2: E.INCL(F) | ⊢ F.NA(VIDE) | Un ensemble qui contient un ensemble non vide est non vide : E ≠ ∅, E ⊆ F ⇒ F ≠ ∅
+NVD D✓ | E : ZRM1 | h: E.NVD | ≝ EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,E),VIDE) | Ensemble non vide
 OMEGA_TRANSITIF T✓ | n : OMEGA, m : SEP(OMEGA,INCL,OMEGA) | — | ⊢ n.INCL(OMEGA) | ω est transitif : n ∈ ω ⇒ n ⊆ ω
 ORDRE D✓ | m n : ZRM1, z : m | h: m.ORDRE(n) | ≝ z.n | Ordre : m ≤ n si tout élément de m est dans n (m ⊆ n)
 PAIRE_CAS T✓ | a b C : ZRM1, x : PAIRE(a,b) | h1: a.C ; h2: b.C | ⊢ x.C | Disjonction sur la paire : x ∈ {a, b}, a, b ∈ C ⇒ x ∈ C
@@ -165,6 +196,10 @@ PMUC D✓ | a n : ZRM1 | h: n.PMUC(a) | ≝ EGAL(MULT(a,n),MULT(n,a)) | PMUC(a,n
 PMUG D✓ | n : ZRM1 | h: n.PMUG | ≝ EGAL(MULT(SUCC(VIDE),n),n) | PMUG(n) : 1 · n = n
 PMZG D✓ | n : ZRM1 | h: n.PMZG | ≝ EGAL(MULT(VIDE,n),VIDE) | PMZG(n) : 0 . n = 0
 PNM D✓ | a b c : ZRM1 | h: c.PNM(a, b) | ≝ EGAL(SEP(PAIRE(PLUSC(b,c),PLUSC(b,c)),EGALA,PLUSC(a,c)),VIDE) | PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)
+PO1 D? | E F : ZRM1, f : APP | h: f.PO1(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(PRODUIT(F,F),PO1C,E,F,f),VIDE) | Application omettant au plus une valeur
+PO1C D? | E F f : ZRM1, p : PRODUIT(F,F) | h: p.PO1C(E, F, f) | ≝ EGAL(SEP(E,ANT2,PROJ1(p),f),VIDE) ; EGAL(SEP(E,ANT2,PROJ2(p),f),VIDE) ; PROJ1(p).NA(PROJ2(p)) | Couple de valeurs distinctes de F non atteintes par f
+PP2 D? | E F : ZRM1, f : APP | h: f.PP2(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; SEP(E,PP2X,E,f).NA(VIDE) | Application possédant un point de période 2
+PP2X D? | E f : ZRM1, x : E | h: x.PP2X(E, f) | ≝ COUPLE(x,x).COMPN(f, f) ; EGAL(SEP(f,EGALA,COUPLE(x,x)),VIDE) | x ∈ E de période 2 : (x,x) ∈ f∘f et (x,x) ∉ f
 PRODUIT S✓ | A B : ZRM1 | h: PRODUIT(A,B).ZRM1 | ≝ EGAL(PRODUIT(A,B),SEP(PARTIES(PARTIES(REUNION(A,B))),ESCOU,A,B)) | Produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p = (a, b), a ∈ A, b ∈ B}
 PRODUIT_ELIM_D T✗ | a b A B : ZRM1 | h: COUPLE(a,b).PRODUIT(A,B) | ⊢ b.B | Sortie droite du produit : (a, b) ∈ A × B ⇒ b ∈ B
 PRODUIT_ELIM_G T✓ | a b A B : ZRM1 | h: COUPLE(a,b).PRODUIT(A,B) | ⊢ a.A | Sortie gauche du produit : (a, b) ∈ A × B ⇒ a ∈ A
@@ -199,6 +234,9 @@ REC_G_MIN T✓ | a : ZRM1, R : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_G_CLOS,a) |
 REC_G_PP T✗ | a : ZRM1, y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_G_CLOS,a), zI : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_G_CLOS,a)) | ha: a.OMEGA ; hy: y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)),REC_G_CLOS,a) | ⊢ REC_G(a).INCL(PRODUIT(OMEGA,OMEGA)) | g_a est incluse dans ω × ω
 REC_G_STEP T✗ | a k : ZRM1, m1 : SEP(OMEGA,ESTMG,SUCC(k),a), zV : UNION(SEP(OMEGA,ESTMG,SUCC(k),a)), wB : PLUSC(UNION(SEP(OMEGA,ESTMG,k,a)),a) | ha: a.OMEGA ; hk: k.OMEGA | ⊢ EGAL(UNION(SEP(OMEGA,ESTMG,SUCC(k),a)),PLUSC(UNION(SEP(OMEGA,ESTMG,k,a)),a)) | REC_G_STEP : la fibre en S(k) est le singleton {⋃M_k + a}
 REC_G_TOTALE T✗ | a n : ZRM1 | ha: a.OMEGA ; hn: n.OMEGA | ⊢ COUPLE(n,UNION(SEP(OMEGA,ESTMG,n,a))).REC_G(a) | g_a est totale sur ω : (n, ⋃M_n) ∈ g_a pour tout n ∈ ω
+REL D✓ | E F f : ZRM1 | h: f.REL(E, F) | ≝ EGAL(SEP(f,HORS,PRODUIT(E,F)),VIDE) | Graphe de représentation d'une relation de E dans F : f ⊆ E × F
+RET D? | E F : ZRM1, f : APP | h: f.RET(E, F) | ≝ f.APP(E, F) ; SEP(PARTIES(PRODUIT(F,E)),RETG,E,F,f).NA(VIDE) | Application admettant un inverse à gauche
+RETG D? | E F f g : ZRM1 | h: g.RETG(E, F, f) | ≝ g.APP(F, E) ; EGAL(COMP(g,f),SEP(PRODUIT(E,E),DIAGC,E)) | g : F → E inverse à gauche de f (g ∘ f = id_E)
 REUNION_ASSOC T✓ | a b c : ZRM1 | — | ⊢ EGAL(REUNION(REUNION(a,b),c),REUNION(a,REUNION(b,c))) | Associativité de la réunion : (a ∪ b) ∪ c = a ∪ (b ∪ c)
 REUNION_COMM T✓ | a b : ZRM1 | — | ⊢ EGAL(REUNION(a,b),REUNION(b,a)) | Commutativité de la réunion : a ∪ b = b ∪ a
 REUNION_IDEM T✓ | a : ZRM1 | — | ⊢ EGAL(REUNION(a,a),a) | Idempotence de la réunion : a ∪ a = a
@@ -211,13 +249,19 @@ RSF S✓ | a k u : ZRM1 | h: RSF(a,k,u).ZRM1 | ≝ EGAL(RSF(a,k,u),REUNION(SEP(R
 RSGF S✓ | a k u : ZRM1 | h: RSGF(a,k,u).ZRM1 | ≝ EGAL(RSGF(a,k,u),REUNION(SEP(REC_G(a),NAS2,k),SEP(REC_G(a),EGALCG,a,k,u))) | RSGF(a,k,u) = {p ∈ g_a | proj1(p) ≠ S(k) ou p = (S(k), u+a)}
 RZ S✓ | a : ZRM1 | h: RZ(a).ZRM1 | ≝ EGAL(RZ(a),REUNION(SEP(PRODUIT(OMEGA,OMEGA),EGALC,a),SEP(PRODUIT(OMEGA,OMEGA),NAS))) | RZ(a) = {p ∈ ω×ω | p = (0,a) ou proj1(p) ≠ 0}
 RZG S✓ | a : ZRM1 | h: RZG(a).ZRM1 | ≝ EGAL(RZG(a),REUNION(SEP(PRODUIT(OMEGA,OMEGA),EGALC,VIDE),SEP(PRODUIT(OMEGA,OMEGA),NAS))) | RZG(a) = {p ∈ ω×ω | p = (0,0) ou proj1(p) ≠ 0}
+SEC D? | E F : ZRM1, f : APP | h: f.SEC(E, F) | ≝ f.APP(E, F) ; SEP(PARTIES(PRODUIT(F,E)),SECG,E,F,f).NA(VIDE) | Application admettant une section
+SECG D? | E F f g : ZRM1 | h: g.SECG(E, F, f) | ≝ g.APP(F, E) ; EGAL(COMP(f,g),SEP(PRODUIT(F,F),DIAGC,F)) | g : F → E section de f (f ∘ g = id_F)
 SEP_INCL T✓ | A : ZRM1, z : SEP(A,STABLE) | — | ⊢ SEP(A,STABLE).INCL(A) | Le séparé est une partie de A : {x ∈ A | …} ⊆ A
 SEP_VIDE T✓ | z : SEP(VIDE,STABLE) | — | ⊢ EGAL(SEP(VIDE,STABLE),VIDE) | Séparé du vide : {x ∈ ∅ | …} = ∅
+SGL D✓ | E : ZRM1, x : E | h: E.SGL | ≝ EGAL(E,PAIRE(x,x)) | Ensemble réduit à un point
 SGRP_ASSOC4 T✓ | s : SGRP, loi = LOI(s), a b c d : s | — | ⊢ EGAL(LOI(s)(LOI(s)(LOI(s)(a,b),c),d),LOI(s)(a,LOI(s)(b,LOI(s)(c,d)))) | Associativité générale (semigroupe) : ((a·b)·c)·d = a·(b·(c·d))
 SINGLETON_ELEM T✓ | a : ZRM1, x : PAIRE(a,a) | — | ⊢ EGAL(x,a) | Contenu du singleton : x ∈ {a} ⇒ x = a
 SINGLETON_INJ T✓ | a b : ZRM1, z : PAIRE(b,b) | h: EGAL(PAIRE(a,a),PAIRE(b,b)) | ⊢ EGAL(a,b) | Injectivité du singleton : {a} = {b} ⇒ a = b
 SINGLETON_PAIRE_D T✓ | a b c : ZRM1, z : PAIRE(a,a) | h: EGAL(PAIRE(a,a),PAIRE(b,c)) | ⊢ EGAL(a,c) | Singleton égal à une paire (droite) : {a} = {b, c} ⇒ a = c
 SINGLETON_PAIRE_G T✓ | a b c : ZRM1, z : PAIRE(a,a) | h: EGAL(PAIRE(a,a),PAIRE(b,c)) | ⊢ EGAL(a,b) | Singleton égal à une paire (gauche) : {a} = {b, c} ⇒ a = b
+SNV D? | E F : ZRM1, f : APP | h: f.SNV(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,E),VIDE) | Application de source non vide
+SPF D? | E F : ZRM1, f : APP | h: f.SPF(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; EGAL(SEP(E,FIX,f),VIDE) | Application sans point fixe
+SQE D✓ | E : ZRM1 | h: E.SQE | ≝ SEP(PARTIES(PRODUIT(E,PRODUIT(E,E))),BIJ,E,PRODUIT(E,E)).NA(VIDE) | Équipotent à son carré cartésien
 STABLE D✓ | C : ZRM1, n : C | h: C.STABLE | ≝ SUCC(n).C | Ensemble stable par successeur : le successeur de tout élément de C est dans C
 SUCC S✓ | x : ZRM1 | h: SUCC(x).ZRM1 | ≝ EGAL(SUCC(x),REUNION(x,PAIRE(x,x))) | Définition du successeur (von Neumann) : S(x) = x ∪ {x}
 SUCCDE D✓ | x : ZRM1 | h: x.SUCCDE | ≝ EGAL(SUCC(UNION(x)),x) | Être un successeur : x = S(⋃x)
@@ -226,8 +270,12 @@ SUCC_INCL T✓ | x : ZRM1, z : x | — | ⊢ x.INCL(SUCC(x)) | x ⊆ S(x)
 SUCC_INJ T✓ | m n : OMEGA | h: EGAL(SUCC(m),SUCC(n)) | ⊢ EGAL(m,n) | Injectivité de S sur ω : S(m) = S(n) ⇒ m = n
 SUCC_INJ_H T✓ | m n : ZRM1, u : n | hm: m.OMEGA ; hn: n.OMEGA ; h: EGAL(SUCC(m),SUCC(n)) | ⊢ m.INCL(n) | Lemme d'injectivité de S : S(m) = S(n) ⇒ m ⊆ n
 SUCC_NON_VIDE T✓ | x : ZRM1 | h: EGAL(SUCC(x),VIDE) | ⊢ x.VIDE | S(x) n'est jamais vide
+SUR D✓ | E F : ZRM1, f : APP | h: f.SUR(E, F) | ≝ f.APP(E, F) ; EGAL(SEP(F,SURC2,E,F,f),VIDE) | Application surjective
+SURC2 D✓ | E F f : ZRM1, y : F | h: y.SURC2(E, F, f) | ≝ EGAL(SEP(E,ANT2,y,f),VIDE) | y ∈ F sans antécédent dans f
 TIERS_EXCLU A✓ | a b : ZRM1 | — | ⊢ a.REUNION(PAIRE(b,b),SEP(PAIRE(a,a),NA,b)) | Tiers exclu : a = b ou a ≠ b, codé par a ∈ {b} ∪ {x ∈ {a} | x ≠ b}
 TIERS_EXCLU_APPART T✓ | x A y : ZRM1 | — | ⊢ x.REUNION(A,SEP(PAIRE(x,x),HORS,A)) | Tiers exclu (appartenance) : x ∈ A ou x ∉ A, codé par x ∈ A ∪ {y ∈ {x} | y ∉ A}
+TOT2 D✓ | E F f : ZRM1 | h: f.TOT2(E, F) | ≝ EGAL(SEP(E,TOTX,E,F,f),VIDE) | Graphe de relation totalement défini : tout x ∈ E a une image dans F
+TOTX D✓ | E F f : ZRM1, x : E | h: x.TOTX(E, F, f) | ≝ EGAL(SEP(F,CPL2,x,f),VIDE) | x ∈ E sans image dans f (fibre vide)
 TRANS D✓ | n : ZRM1, m : n | h: n.TRANS | ≝ m.INCL(n) | Les n tels que tout élément de n est inclus dans n (ensembles transitifs)
 UNION_COUPLE T✓ | a b : ZRM1 | — | ⊢ EGAL(UNION(COUPLE(a,b)),PAIRE(a,b)) | Grande réunion d'une paire : ⋃(a, b) = {a, b}
 UNION_MONOTONE T✓ | X Y : ZRM1, w : X, u : w, z : UNION(X) | h: X.INCL(Y) | ⊢ UNION(X).INCL(UNION(Y)) | Monotonie de ⋃ : X ⊆ Y ⇒ ⋃X ⊆ ⋃Y
@@ -236,6 +284,7 @@ UNION_REUNION T✓ | a b : ZRM1, z : UNION(REUNION(a,b)), y : REUNION(a,b), w : 
 UNION_SINGLETON T✓ | a : ZRM1, y : PAIRE(a,a), z : UNION(PAIRE(a,a)), w : a | — | ⊢ EGAL(UNION(PAIRE(a,a)),a) | ⋃{a} = a
 UNION_SUCC T✓ | k : ZRM1, z : UNION(k), y : k | hk: k.OMEGA | ⊢ EGAL(UNION(SUCC(k)),k) | Grande réunion du successeur : ⋃S(k) = k
 UNION_VIDE T✓ | y : VIDE, z : UNION(VIDE) | — | ⊢ EGAL(UNION(VIDE),VIDE) | ⋃∅ = ∅
+UVQ D✓ | E F f : ZRM1 | h: f.UVQ(E, F) | ≝ EGAL(SEP(PRODUIT(f,f),BADF,f),VIDE) | Graphe de relation bien défini (univoque) : deux couples de f de même image ont même sourc
 W D✓ | x u p : ZRM1 | h: x.W(u, p) | ≝ x.SEP(UNION(p),DANSX,p) ; EGAL(x,u) ; EGAL(SEP(PAIRE(VIDE,VIDE),EQINT,p),VIDE) | Second élément d'une paire (cas non dégénéré) : x ∈ ⋂p, x = u, ⋃p ≠ ⋂p
 ZF_EXT A✓ | A B : ZRM1 | h1: A.INCL(B) ; h2: B.INCL(A) | ⊢ EGAL(A,B) | Axiome d'extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux
 ZF_INFINI A✓ |  | — | ⊢ OMEGA.ZRM1 ; VIDE.OMEGA | Axiome de l'infini (Zermelo) : il existe un ensemble ω qui contient ∅

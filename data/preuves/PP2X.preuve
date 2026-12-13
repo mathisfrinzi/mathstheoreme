@@ -1,0 +1,7 @@
+titre    x ∈ E de période 2 : (x,x) ∈ f∘f et (x,x) ∉ f
+variable E : ZRM1
+variable f : ZRM1
+variable x : E
+hyp      h : x.PP2X(E,f)
+sortie   : COUPLE(x, x).COMPN(f, f)
+sortie   : EGAL(SEP(f, EGALA, COUPLE(x, x)), VIDE)

@@ -1,0 +1,8 @@
+titre    Application sans point fixe
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+hyp      h : f.@SPF(E,F)
+sortie   : f.APP(E,F)
+sortie   : EGAL(E, F)
+sortie   : EGAL(SEP(E, FIX, f), VIDE) ; latex f.SPF(E,F) = E = F \\text{ et }\\ \\forall x \\in E,\\ (x, x) \\notin f

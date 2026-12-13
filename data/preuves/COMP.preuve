@@ -1,0 +1,5 @@
+titre    Composition de relations : COMP(g,f) = f ∘ g = {(x,z) | ∃y, (x,y) ∈ g et (y,z) ∈ f}
+variable g : ZRM1
+variable f : ZRM1
+hyp      h : COMP(g,f).ZRM1
+sortie   : EGAL(COMP(g,f), SEP(PARTIES(PRODUIT(UNION(g), UNION(f))), COMPN, g, f)) ; latex COMP(g,f) = f \\circ g

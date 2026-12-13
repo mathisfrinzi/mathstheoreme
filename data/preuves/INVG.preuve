@@ -1,0 +1,9 @@
+titre    g : F → E inverse de f (g ∘ f = id_E et f ∘ g = id_F)
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+variable g : ZRM1
+hyp      h : g.INVG(E,F,f)
+sortie   : g.APP(F, E)
+sortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E))
+sortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F))

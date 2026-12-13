@@ -1,0 +1,7 @@
+titre    c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+variable c : F
+hyp      h : c.CSTC(E,F,f)
+sortie   : EGAL(SEP(E, ANT2, c, f), VIDE)

@@ -1,0 +1,6 @@
+titre    Couple de couples de f de même seconde coordonnée et de premières distinctes
+variable f : ZRM1
+variable r : PRODUIT(f, f)
+hyp      h : r.BADF(f)
+sortie   : EGAL(PROJ2(PROJ1(r)), PROJ2(PROJ2(r)))
+sortie   : PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r)))

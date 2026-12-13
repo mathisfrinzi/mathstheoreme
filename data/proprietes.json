@@ -5525,6 +5525,24 @@
       "label": "commutative",
       "domaine": "LCI",
       "definition": "\\forall a, b,\\ a \\cdot b = b \\cdot a"
+    },
+    {
+      "id": "REL",
+      "label": "relation de E dans F (graphe de représentation)",
+      "domaine": "ZRM1",
+      "definition": "f \\subseteq E \\times F"
+    },
+    {
+      "id": "TOT2",
+      "label": "totalement défini (tout x ∈ E a une image dans F)",
+      "domaine": "ZRM1",
+      "definition": "\\forall x \\in E,\\ \\exists y \\in F,\\ (x, y) \\in f"
+    },
+    {
+      "id": "UVQ",
+      "label": "univoque (bien défini : une seule image par x ∈ E)",
+      "domaine": "ZRM1",
+      "definition": "\\forall x \\in E,\\ \\forall y_1, y_2 \\in F,\\ \\bigl((x, y_1) \\in f \\ \\text{et}\\ (x, y_2) \\in f\\bigr) \\Rightarrow y_1 = y_2"
     }
   ],
   "alias": {

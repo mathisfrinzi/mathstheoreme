@@ -1,0 +1,4 @@
+titre    Infini au sens de Dedekind : E contient une copie de ℕ
+variable E : ZRM1
+hyp      h : E.@DIF
+sortie   : SEP(PARTIES(PRODUIT(OMEGA, E)), INJ, OMEGA, E).NA(VIDE) ; latex E.DIF = \\exists f : \\mathbb{N} \\hookrightarrow E \\text{ injective}

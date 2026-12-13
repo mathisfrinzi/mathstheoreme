@@ -1,0 +1,7 @@
+titre    x ∈ E sans image dans f (fibre vide)
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+variable x : E
+hyp      h : x.TOTX(E,F,f)
+sortie   : EGAL(SEP(F, CPL2, x, f), VIDE)

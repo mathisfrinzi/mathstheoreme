@@ -19,9 +19,26 @@
     "\\(a \\in u\\)"
    ]
   },
+  "ANT2": {
+   "fichier": "ANT2.preuve",
+   "titre": "x est un antécédent de y dans f : (x, y) ∈ f",
+   "nom": "ANT2",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "y",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f",
+   "appartenances": [
+    "\\(\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f\\)"
+   ]
+  },
   "APP": {
    "fichier": "APP.preuve",
-   "titre": "Application",
+   "titre": "Application de E dans F : graphe de relation totale et univoque (ensemble de couples)",
    "nom": "Applications",
    "verifie": true,
    "structure": "ZRM1",
@@ -30,9 +47,14 @@
     "E",
     "F"
    ],
-   "formules_latex": [],
-   "latex_complet": "\\forall x \\in E,\\ f\\left(x\\right) \\in F",
+   "formules_latex": [
+    "\\{\\, y \\in f \\mid y \\notin \\left(E \\times F\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\forall x \\in E,\\ \\{\\, y \\in f \\mid y \\notin \\left(E \\times F\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing,\\ \\left(x, f\\left(x\\right)\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, f\\left(x\\right)\\right\\}\\right\\} \\in f,\\ f\\left(x\\right) \\in F",
    "appartenances": [
+    "\\(\\left(x, f\\left(x\\right)\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, f\\left(x\\right)\\right\\}\\right\\} \\in f\\)",
     "\\(f\\left(x\\right) \\in F\\)"
    ]
   },
@@ -53,6 +75,44 @@
    "latex_complet": "\\left(a + b\\right) + c = a + \\left(b + c\\right)",
    "appartenances": []
   },
+  "BADF": {
+   "fichier": "BADF.preuve",
+   "titre": "Couple de couples de f de même seconde coordonnée et de premières distinctes",
+   "nom": "BADF",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "r",
+   "parametres": [
+    "f"
+   ],
+   "formules_latex": [
+    "\\pi_2\\left(\\pi_1\\left(r\\right)\\right) = \\pi_2\\left(\\pi_2\\left(r\\right)\\right)"
+   ],
+   "latex_complet": "\\pi_2\\left(\\pi_1\\left(r\\right)\\right) = \\pi_2\\left(\\pi_2\\left(r\\right)\\right),\\ \\pi_1\\left(\\pi_1\\left(r\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(r\\right)\\right)",
+   "appartenances": [
+    "\\(\\pi_1\\left(\\pi_1\\left(r\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(r\\right)\\right)\\)"
+   ]
+  },
+  "BIJ": {
+   "fichier": "BIJ.preuve",
+   "titre": "Application bijective",
+   "nom": "bijective",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
   "CAS": {
    "fichier": "CAS.preuve",
    "titre": "Cas de récurrence sur ω : n est ∅ ou un successeur",
@@ -65,6 +125,56 @@
    "latex_complet": "n \\in \\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid y = S\\left(\\bigcup y\\right) \\,\\}",
    "appartenances": [
     "\\(n \\in \\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid y = S\\left(\\bigcup y\\right) \\,\\}\\)"
+   ]
+  },
+  "CMPY": {
+   "fichier": "CMPY.preuve",
+   "titre": "y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f",
+   "nom": "CMPY",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "p",
+    "g",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in g,\\ \\left(y, \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{y\\right\\}, \\left\\{y, \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f",
+   "appartenances": [
+    "\\(\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in g\\)",
+    "\\(\\left(y, \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{y\\right\\}, \\left\\{y, \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f\\)"
+   ]
+  },
+  "COM": {
+   "fichier": "COM.preuve",
+   "titre": "Magma commutatif",
+   "nom": "commutatif",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "s",
+   "parametres": [],
+   "formules_latex": [
+    "x \\cdot y = y \\cdot x"
+   ],
+   "latex_complet": "\\forall x, y,\\ x \\cdot y = y \\cdot x",
+   "appartenances": []
+  },
+  "COMPN": {
+   "fichier": "COMPN.preuve",
+   "titre": "p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f",
+   "nom": "COMPN",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "g",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\operatorname{CMPY}\\left(y, p, g, f\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\operatorname{CMPY}\\left(y, p, g, f\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "COUP": {
@@ -81,6 +191,77 @@
    "latex_complet": "z = \\left(\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(z\\right)\\right\\}, \\left\\{\\pi_1\\left(z\\right), \\pi_2\\left(z\\right)\\right\\}\\right\\}",
    "appartenances": []
   },
+  "CPL2": {
+   "fichier": "CPL2.preuve",
+   "titre": "y est l'image de x dans la relation f : (x, y) ∈ f",
+   "nom": "CPL2",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "x",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f",
+   "appartenances": [
+    "\\(\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f\\)"
+   ]
+  },
+  "CPLBOTH": {
+   "fichier": "CPLBOTH.preuve",
+   "titre": "y est image commune des deux composantes du couple p dans f",
+   "nom": "CPLBOTH",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "p",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), y\\right\\}\\right\\} \\in f",
+   "appartenances": [
+    "\\(\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in f\\)",
+    "\\(\\left(\\pi_2\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), y\\right\\}\\right\\} \\in f\\)"
+   ]
+  },
+  "CST": {
+   "fichier": "CST.preuve",
+   "titre": "Application constante",
+   "nom": "constante",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{CSTC}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)",
+    "\\(\\{\\, y \\in F \\mid \\operatorname{CSTC}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "CSTC": {
+   "fichier": "CSTC.preuve",
+   "titre": "c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f",
+   "nom": "CSTC",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in E \\mid (y, c) \\\\in f \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in E \\mid (y, c) \\\\in f \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "DANSX": {
    "fichier": "DANSX.preuve",
    "titre": "Être dans tous les éléments de X : z ∈ y pour tout y ∈ X",
@@ -95,6 +276,50 @@
    "latex_complet": "\\forall y \\in X,\\ z \\in y",
    "appartenances": [
     "\\(z \\in y\\)"
+   ]
+  },
+  "DIAGC": {
+   "fichier": "DIAGC.preuve",
+   "titre": "p = (x,x) : couple de la diagonale de E × E",
+   "nom": "DIAGC",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "E"
+   ],
+   "formules_latex": [
+    "\\pi_1\\left(p\\right) = \\pi_2\\left(p\\right)"
+   ],
+   "latex_complet": "\\pi_1\\left(p\\right) = \\pi_2\\left(p\\right)",
+   "appartenances": []
+  },
+  "DIF": {
+   "fichier": "DIF.preuve",
+   "titre": "Infini au sens de Dedekind : E contient une copie de ℕ",
+   "nom": "contenant une copie de ℕ (infini au sens de Dedekind)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "E",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid \\\\forall x_1, x_2 \\\\in \\omega,\\\\ y(x_1) = y(x_2) \\\\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid \\\\forall x_1, x_2 \\\\in \\omega,\\\\ y(x_1) = y(x_2) \\\\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "DNO": {
+   "fichier": "DNO.preuve",
+   "titre": "Au plus dénombrable : il existe une injection de E dans ℕ",
+   "nom": "au plus dénombrable",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "E",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid \\\\forall x_1, x_2 \\\\in E,\\\\ y(x_1) = y(x_2) \\\\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid \\\\forall x_1, x_2 \\\\in E,\\\\ y(x_1) = y(x_2) \\\\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "EGALA": {
@@ -262,6 +487,108 @@
    "latex_complet": "\\forall x,\\ x \\cdot x = e",
    "appartenances": []
   },
+  "FFI": {
+   "fichier": "FFI.preuve",
+   "titre": "Application à fibres finies",
+   "nom": "à fibres finies",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in F \\mid \\operatorname{FIBF}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{FIBF}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
+  "FIBF": {
+   "fichier": "FIBF.preuve",
+   "titre": "y ∈ F dont la fibre f⁻¹({y}) est infinie",
+   "nom": "FIBF",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [
+    "\\{\\, t \\in \\omega \\mid \\operatorname{FINN}\\left(t, \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\\\in f \\,\\}\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, t \\in \\omega \\mid \\operatorname{FINN}\\left(t, \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\\\in f \\,\\}\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "FIN": {
+   "fichier": "FIN.preuve",
+   "titre": "Ensemble fini : équipotent à un entier n ∈ ω",
+   "nom": "fini",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "E",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{FINN}\\left(y, E\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{FINN}\\left(y, E\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "FINN": {
+   "fichier": "FINN.preuve",
+   "titre": "n ∈ ω auquel E est équipotent (il existe une bijection E → n)",
+   "nom": "FINN",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "E"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid \\\\forall y \\\\in n,\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in y \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid \\\\forall y \\\\in n,\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in y \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "FIX": {
+   "fichier": "FIX.preuve",
+   "titre": "x est un point fixe de f : (x,x) ∈ f",
+   "nom": "FIX",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\in f",
+   "appartenances": [
+    "\\(\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\in f\\)"
+   ]
+  },
+  "FIX2": {
+   "fichier": "FIX2.preuve",
+   "titre": "Couple de points fixes distincts de f",
+   "nom": "FIX2",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "E",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right\\}\\right\\} \\in f,\\ \\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)",
+   "appartenances": [
+    "\\(\\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right\\}\\right\\} \\in f\\)",
+    "\\(\\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f\\)",
+    "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
+   ]
+  },
   "FONC": {
    "fichier": "FONC.preuve",
    "titre": "FONC(n,a) : la fibre M_n = {m | (n,m) ∈ f_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ f_a",
@@ -277,6 +604,27 @@
    "appartenances": [
     "\\(\\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\}\\)",
     "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right) = \\left\\{\\left\\{n\\right\\}, \\left\\{n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right\\}\\right\\} \\in f_{a}\\)"
+   ]
+  },
+  "FX1": {
+   "fichier": "FX1.preuve",
+   "titre": "Application ayant exactement un point fixe",
+   "nom": "ayant exactement un point fixe",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "E = F",
+    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{FIX2}\\left(y, E, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{FIX2}\\left(y, E, f\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)",
+    "\\(\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "GFONC": {
@@ -312,6 +660,80 @@
    "latex_complet": "\\{\\, y \\in A \\mid y = x \\,\\} = \\varnothing",
    "appartenances": []
   },
+  "IDP": {
+   "fichier": "IDP.preuve",
+   "titre": "Application idempotente",
+   "nom": "idempotente",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "E = F",
+    "f \\\\circ f = f"
+   ],
+   "latex_complet": "E = F,\\ f \\\\circ f = f",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
+  "IDT": {
+   "fichier": "IDT.preuve",
+   "titre": "Application égale à l'identité",
+   "nom": "égale à l'identité",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "E = F",
+    "f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}"
+   ],
+   "latex_complet": "E = F,\\ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
+  "IFI": {
+   "fichier": "IFI.preuve",
+   "titre": "Application à image finie",
+   "nom": "à image finie",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, z \\in \\omega \\mid \\operatorname{FINN}\\left(z, \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{IMGN}\\left(y, f\\right) \\,\\}\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)",
+    "\\(\\{\\, z \\in \\omega \\mid \\operatorname{FINN}\\left(z, \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{IMGN}\\left(y, f\\right) \\,\\}\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "IMGN": {
+   "fichier": "IMGN.preuve",
+   "titre": "y est dans l'image de f : ∃x, (x,y) ∈ f",
+   "nom": "IMGN",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\\\in f \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\\\in f \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
   "INCL": {
    "fichier": "INCL.preuve",
    "titre": "Inclusion : A ⊆ B (tout élément de A est dans B)",
@@ -328,6 +750,65 @@
     "\\(z \\in B\\)"
    ]
   },
+  "INJ": {
+   "fichier": "INJ.preuve",
+   "titre": "Application injective",
+   "nom": "injective",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
+  "INJC2": {
+   "fichier": "INJC2.preuve",
+   "titre": "Couple de points distincts de E ayant une image commune dans f",
+   "nom": "INJC2",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{CPLBOTH}\\left(y, p, f\\right) \\,\\} \\neq \\varnothing,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)",
+   "appartenances": [
+    "\\(\\{\\, y \\in F \\mid \\operatorname{CPLBOTH}\\left(y, p, f\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
+   ]
+  },
+  "INVG": {
+   "fichier": "INVG.preuve",
+   "titre": "g : F → E inverse de f (g ∘ f = id_E et f ∘ g = id_F)",
+   "nom": "INVG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "g",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [
+    "f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
+    "g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}"
+   ],
+   "latex_complet": "f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\},\\ g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}",
+   "appartenances": [
+    "\\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)"
+   ]
+  },
   "INVS": {
    "fichier": "INVS.preuve",
    "titre": "Inverse pour une loi",
@@ -342,7 +823,7 @@
    ],
    "latex_complet": "\\forall a,\\ a^{-1} \\cdot a = e,\\ a \\cdot a^{-1} = e",
    "appartenances": [
-    "\\(\\forall x \\in s,\\ x \\mapsto x^{-1}\\left(x\\right) \\in s\\)"
+    "\\(x \\mapsto x^{-1} \\\\subseteq s \\\\times s,\\\\ \\\\forall x \\\\in s,\\\\ \\\\exists! y \\\\in s,\\\\ (x, y) \\\\in x \\mapsto x^{-1}\\)"
    ]
   },
   "INX": {
@@ -361,6 +842,26 @@
     "\\(x \\in X\\)"
    ]
   },
+  "IVO": {
+   "fichier": "IVO.preuve",
+   "titre": "Application involutive",
+   "nom": "involutive",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "E = F",
+    "f \\\\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}"
+   ],
+   "latex_complet": "E = F,\\ f \\\\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
   "LCI": {
    "fichier": "LCI.preuve",
    "titre": "Loi de composition interne",
@@ -374,7 +875,7 @@
    "formules_latex": [],
    "latex_complet": "",
    "appartenances": [
-    "\\(\\forall x \\in X \\times X,\\ f\\left(x\\right) \\in X\\)"
+    "\\(f \\\\subseteq X \\times X \\\\times X,\\\\ \\\\forall x \\\\in X \\times X,\\\\ \\\\exists! y \\\\in X,\\\\ (x, y) \\\\in f\\)"
    ]
   },
   "MAJORE": {
@@ -517,6 +1018,20 @@
    "appartenances": [
     "\\(e \\in s\\)"
    ]
+  },
+  "NVD": {
+   "fichier": "NVD.preuve",
+   "titre": "Ensemble non vide",
+   "nom": "non vide",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "E",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing",
+   "appartenances": []
   },
   "ORDRE": {
    "fichier": "ORDRE.preuve",
@@ -726,6 +1241,85 @@
    "latex_complet": "\\{\\, y \\in \\{b + c\\} \\mid y = \\left(a + c\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
+  "PO1": {
+   "fichier": "PO1.preuve",
+   "titre": "Application omettant au plus une valeur",
+   "nom": "omettant au plus une valeur",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{PO1C}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{PO1C}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
+  "PO1C": {
+   "fichier": "PO1C.preuve",
+   "titre": "Couple de valeurs distinctes de F non atteintes par f",
+   "nom": "PO1C",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in E \\mid (y, \\pi_1\\left(p\\right)) \\\\in f \\,\\} = \\varnothing",
+    "\\{\\, y \\in E \\mid (y, \\pi_2\\left(p\\right)) \\\\in f \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in E \\mid (y, \\pi_1\\left(p\\right)) \\\\in f \\,\\} = \\varnothing,\\ \\{\\, y \\in E \\mid (y, \\pi_2\\left(p\\right)) \\\\in f \\,\\} = \\varnothing,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)",
+   "appartenances": [
+    "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
+   ]
+  },
+  "PP2": {
+   "fichier": "PP2.preuve",
+   "titre": "Application possédant un point de période 2",
+   "nom": "possédant un point de période 2",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "E = F"
+   ],
+   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{PP2X}\\left(y, E, f\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)",
+    "\\(\\{\\, y \\in E \\mid \\operatorname{PP2X}\\left(y, E, f\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "PP2X": {
+   "fichier": "PP2X.preuve",
+   "titre": "x ∈ E de période 2 : (x,x) ∈ f∘f et (x,x) ∉ f",
+   "nom": "PP2X",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "E",
+    "f"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in f \\mid y = \\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\in \\mathrm{COMPN}\\left(f, f\\right),\\ \\{\\, y \\in f \\mid y = \\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\}\\) est « COMPN \\(\\left(f, f\\right)\\) »"
+   ]
+  },
   "PSG": {
    "fichier": "PSG.preuve",
    "titre": "PSG(k,n) : S(k) + n = S(k + n)",
@@ -818,6 +1412,166 @@
     "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, \\left(\\pi_2\\left(p\\right) + a\\right)\\right) = \\left\\{\\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}\\right\\}, \\left\\{S\\left(\\pi_1\\left(p\\right)\\right) = \\pi_1\\left(p\\right) \\cup \\{\\pi_1\\left(p\\right)\\}, \\left(\\pi_2\\left(p\\right) + a\\right)\\right\\}\\right\\} \\in R\\)"
    ]
   },
+  "REL": {
+   "fichier": "REL.preuve",
+   "titre": "Graphe de représentation d'une relation de E dans F : f ⊆ E × F",
+   "nom": "relation de E dans F (graphe de représentation)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in f \\mid y \\notin \\left(E \\times F\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in f \\mid y \\notin \\left(E \\times F\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "RET": {
+   "fichier": "RET.preuve",
+   "titre": "Application admettant un inverse à gauche",
+   "nom": "admettant un inverse à gauche",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{RETG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)",
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{RETG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "RETG": {
+   "fichier": "RETG.preuve",
+   "titre": "g : F → E inverse à gauche de f (g ∘ f = id_E)",
+   "nom": "RETG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "g",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [
+    "f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}"
+   ],
+   "latex_complet": "f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
+   "appartenances": [
+    "\\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)"
+   ]
+  },
+  "SEC": {
+   "fichier": "SEC.preuve",
+   "titre": "Application admettant une section",
+   "nom": "admettant une section",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{SECG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)",
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{SECG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "SECG": {
+   "fichier": "SECG.preuve",
+   "titre": "g : F → E section de f (f ∘ g = id_F)",
+   "nom": "SECG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "g",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [
+    "g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}"
+   ],
+   "latex_complet": "g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}",
+   "appartenances": [
+    "\\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)"
+   ]
+  },
+  "SGL": {
+   "fichier": "SGL.preuve",
+   "titre": "Ensemble réduit à un point",
+   "nom": "réduit à un point",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "E",
+   "parametres": [],
+   "formules_latex": [
+    "E = \\{x\\}"
+   ],
+   "latex_complet": "\\forall x \\in E,\\ E = \\{x\\}",
+   "appartenances": []
+  },
+  "SNV": {
+   "fichier": "SNV.preuve",
+   "titre": "Application de source non vide",
+   "nom": "de source non vide",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
+  "SPF": {
+   "fichier": "SPF.preuve",
+   "titre": "Application sans point fixe",
+   "nom": "sans point fixe",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "E = F",
+    "\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
+  "SQE": {
+   "fichier": "SQE.preuve",
+   "titre": "Équipotent à son carré cartésien",
+   "nom": "équipotent à son carré cartésien",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "E",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\\\forall y \\\\in \\left(E \\times E\\right),\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in y \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\\\forall y \\\\in \\left(E \\times E\\right),\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in y \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
   "STABLE": {
    "fichier": "STABLE.preuve",
    "titre": "Ensemble stable par successeur : le successeur de tout élément de C est dans C",
@@ -846,6 +1600,78 @@
    "latex_complet": "S\\left(\\bigcup x\\right) = \\bigcup x \\cup \\{\\bigcup x\\} = x",
    "appartenances": []
   },
+  "SUR": {
+   "fichier": "SUR.preuve",
+   "titre": "Application surjective",
+   "nom": "surjective",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)"
+   ]
+  },
+  "SURC2": {
+   "fichier": "SURC2.preuve",
+   "titre": "y ∈ F sans antécédent dans f",
+   "nom": "SURC2",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in E \\mid (z, y) \\\\in f \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in E \\mid (z, y) \\\\in f \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "TOT2": {
+   "fichier": "TOT2.preuve",
+   "titre": "Graphe de relation totalement défini : tout x ∈ E a une image dans F",
+   "nom": "totalement défini (tout x ∈ E a une image dans F)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "TOTX": {
+   "fichier": "TOTX.preuve",
+   "titre": "x ∈ E sans image dans f (fibre vide)",
+   "nom": "TOTX",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "E",
+    "F",
+    "f"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in F \\mid (x, y) \\\\in f \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in F \\mid (x, y) \\\\in f \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "TRANS": {
    "fichier": "TRANS.preuve",
    "titre": "Les n tels que tout élément de n est inclus dans n (ensembles transitifs)",
@@ -859,6 +1685,23 @@
    "appartenances": [
     "\\(m \\subseteq n\\)"
    ]
+  },
+  "UVQ": {
+   "fichier": "UVQ.preuve",
+   "titre": "Graphe de relation bien défini (univoque) : deux couples de f de même image ont même source",
+   "nom": "univoque (bien défini : une seule image par x ∈ E)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing",
+   "appartenances": []
   },
   "W": {
    "fichier": "W.preuve",

@@ -1,0 +1,7 @@
+titre    y ∈ F dont la fibre f⁻¹({y}) est infinie
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+variable y : F
+hyp      h : y.FIBF(E,F,f)
+sortie   : EGAL(SEP(OMEGA, FINN, SEP(UNION(UNION(f)), ANT2, y, f)), VIDE)

@@ -1,0 +1,7 @@
+titre    Application de source non vide
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+hyp      h : f.@SNV(E,F)
+sortie   : f.APP(E,F)
+sortie   : EGAL(SEP(PAIRE(VIDE, VIDE), EGALA, E), VIDE) ; latex f.SNV(E,F) = E \\neq \\varnothing

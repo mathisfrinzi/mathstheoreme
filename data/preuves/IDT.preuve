@@ -1,0 +1,8 @@
+titre    Application égale à l'identité
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+hyp      h : f.@IDT(E,F)
+sortie   : f.APP(E,F)
+sortie   : EGAL(E, F)
+sortie   : EGAL(f, SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IDT(E,F) = E = F \\text{ et }\\ \\forall x \\in E,\\ (x, x) \\in f

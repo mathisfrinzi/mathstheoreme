@@ -1,0 +1,6 @@
+titre    y est l'image de x dans la relation f : (x, y) ∈ f
+variable x : ZRM1
+variable y : ZRM1
+variable f : ZRM1
+hyp      h : y.CPL2(x,f)
+sortie   : COUPLE(x, y).f ; latex y.CPL2(x,f) = (x, y) \\in f

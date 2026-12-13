@@ -1,0 +1,8 @@
+titre    Couple de points fixes distincts de f
+variable E : ZRM1
+variable f : ZRM1
+variable p : PRODUIT(E, E)
+hyp      h : p.FIX2(E,f)
+sortie   : COUPLE(PROJ1(p), PROJ1(p)).f
+sortie   : COUPLE(PROJ2(p), PROJ2(p)).f
+sortie   : PROJ1(p).NA(PROJ2(p))

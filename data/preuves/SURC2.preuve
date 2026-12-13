@@ -1,0 +1,7 @@
+titre    y ∈ F sans antécédent dans f
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+variable y : F
+hyp      h : y.SURC2(E,F,f)
+sortie   : EGAL(SEP(E, ANT2, y, f), VIDE)

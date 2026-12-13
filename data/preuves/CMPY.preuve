@@ -1,0 +1,8 @@
+titre    y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f
+variable y : ZRM1
+variable p : ZRM1
+variable g : ZRM1
+variable f : ZRM1
+hyp      h : y.CMPY(p,g,f)
+sortie   : COUPLE(PROJ1(p), y).g
+sortie   : COUPLE(y, PROJ2(p)).f

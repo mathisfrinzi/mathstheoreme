@@ -1,0 +1,6 @@
+titre    p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f
+variable p : ZRM1
+variable g : ZRM1
+variable f : ZRM1
+hyp      h : p.COMPN(g,f)
+sortie   : SEP(REUNION(UNION(g), UNION(f)), CMPY, p, g, f).NA(VIDE)

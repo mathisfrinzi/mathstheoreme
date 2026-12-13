@@ -1,0 +1,7 @@
+titre    Magma commutatif
+variable s : MAGM
+contexte loi = LOI(s)
+variable x : s
+variable y : s
+hyp      h : s.@COM
+sortie   : EGAL(loi(x,y), loi(y,x)) ; latex s.COM = \\forall x, y \\in M,\\ x \\cdot y = y \\cdot x

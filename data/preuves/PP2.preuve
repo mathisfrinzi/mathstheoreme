@@ -1,0 +1,8 @@
+titre    Application possédant un point de période 2
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+hyp      h : f.@PP2(E,F)
+sortie   : f.APP(E,F)
+sortie   : EGAL(E, F)
+sortie   : SEP(E, PP2X, E, f).NA(VIDE) ; latex f.PP2(E,F) = E = F \\text{ et }\\ \\exists x \\in E,\\ (x,x) \\in f \\circ f,\\ (x,x) \\notin f

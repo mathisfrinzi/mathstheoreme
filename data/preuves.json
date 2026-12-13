@@ -73,9 +73,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS",
     "RCO"
    ],
@@ -234,8 +236,8 @@
    ]
   },
   {
-   "id": "APP",
-   "titre": "Application",
+   "id": "ANT2",
+   "titre": "x est un antécédent de y dans f : (x, y) ∈ f",
    "genre": "definition",
    "dans": "ZRM1",
    "dans_label": "Ensembles",
@@ -243,7 +245,44 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nvariable x : E\nhyp      h : f.@APP(E, F)\nsortie   : f(x).F ; latex f.APP(E,F) = \\forall x \\in E,\\ f\\left(x\\right) \\in F\n",
+   "source": "titre    x est un antécédent de y dans f : (x, y) ∈ f\nvariable x : ZRM1\nvariable y : ZRM1\nvariable f : ZRM1\nhyp      h : x.ANT2(y,f)\nsortie   : COUPLE(x, y).f ; latex x.ANT2(y,f) = (x, y) \\\\in f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\((x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE"
+   ]
+  },
+  {
+   "id": "APP",
+   "titre": "Application de E dans F : graphe de relation totale et univoque (ensemble de couples)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application de E dans F : graphe de relation totale et univoque (ensemble de couples)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nvariable x : E\nhyp      h : f.@APP(E, F)\nsortie   : EGAL(SEP(f, HORS, PRODUIT(E, F)), VIDE)\nsortie   : EGAL(SEP(E, TOTX, E, F, f), VIDE)\nsortie   : EGAL(SEP(PRODUIT(f, f), BADF, f), VIDE)\nsortie   : COUPLE(x, f(x)).f\nsortie   : f(x).F ; latex f.APP(E,F) = f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\n",
    "latex": [
     {
      "ligne": 2,
@@ -263,10 +302,26 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(\\forall x \\in E,\\ f\\left(x\\right) \\in F\\)."
+     "html": "Supposons que \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
     },
     {
      "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in f \\mid y \\notin \\left(E \\times F\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 10,
+     "html": "Alors \\(\\left(x, f\\left(x\\right)\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, f\\left(x\\right)\\right\\}\\right\\} \\in f\\)."
+    },
+    {
+     "ligne": 11,
      "html": "Alors \\(f\\left(x\\right) \\in F\\)."
     }
    ],
@@ -278,6 +333,101 @@
     },
     {
      "type": "noeud",
+     "id": "APP#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#FFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INV",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IVO",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "BR1#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CR+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CRS+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#DCR+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "INVS",
      "role": "sert à définir"
     },
@@ -285,10 +435,54 @@
      "type": "noeud",
      "id": "LCI",
      "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S00A#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S00K#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#ISME+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "SUIT#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "Y32EB#IDP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
     }
    ],
    "aretes_def": [
     "e493"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT"
    ]
   },
   {
@@ -335,6 +529,136 @@
      "id": "X1_Nplus",
      "role": "énonce"
     }
+   ]
+  },
+  {
+   "id": "BADF",
+   "titre": "Couple de couples de f de même seconde coordonnée et de premières distinctes",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Couple de couples de f de même seconde coordonnée et de premières distinctes\nvariable f : ZRM1\nvariable r : PRODUIT(f, f)\nhyp      h : r.BADF(f)\nsortie   : EGAL(PROJ2(PROJ1(r)), PROJ2(PROJ2(r)))\nsortie   : PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r)))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(r\\) un élément de \\(f \\times f\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(r\\) est « <a class='plien' data-p='BADF'>BADF</a> \\(\\left(f\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\pi_2\\left(\\pi_1\\left(r\\right)\\right) = \\pi_2\\left(\\pi_2\\left(r\\right)\\right)\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\pi_1\\left(\\pi_1\\left(r\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(r\\right)\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP",
+     "role": "sert à définir"
+    }
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
+   "id": "BIJ",
+   "titre": "Application bijective",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application bijective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@BIJ(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE)\nsortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.BIJ(E,F) = \\\\forall y \\\\in F,\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\forall y \\\\in F,\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#BIJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#BIJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#BIJ",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#BIJ>APP",
+    "g:APP#BIJ>APP#INJ",
+    "g:APP#BIJ>P057E",
+    "g:FMET#BIJ>APP#BIJ",
+    "g:FMET#BIJ>APP#INJ+SUR",
+    "g:FMET#BIJ>FMET",
+    "g:FMET#BIJ>FMET#INJ",
+    "g:S06B#BIJ>S06B",
+    "g:S06B#BIJ>Y31BIJ",
+    "g:S06B#BIJ>Y31ISO"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
    ]
   },
   {
@@ -388,6 +712,213 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ]
+  },
+  {
+   "id": "CMPY",
+   "titre": "y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f\nvariable y : ZRM1\nvariable p : ZRM1\nvariable g : ZRM1\nvariable f : ZRM1\nhyp      h : y.CMPY(p,g,f)\nsortie   : COUPLE(PROJ1(p), y).g\nsortie   : COUPLE(y, PROJ2(p)).f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(y\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(p\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(g\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='CMPY'>CMPY</a> \\(\\left(p, g, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in g\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\left(y, \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{y\\right\\}, \\left\\{y, \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f\\)."
+    }
+   ],
+   "a_valider": [
+    "CMPY"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
+   "id": "COM",
+   "titre": "Magma commutatif",
+   "genre": "definition",
+   "dans": "MAGM",
+   "dans_label": "Magmas",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Magma commutatif\nvariable s : MAGM\ncontexte loi = LOI(s)\nvariable x : s\nvariable y : s\nhyp      h : s.@COM\nsortie   : EGAL(loi(x,y), loi(y,x)) ; latex s.COM = \\\\forall x, y \\\\in M,\\\\ x \\\\cdot y = y \\\\cdot x\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(s\\) un élément de <a class='nlien' data-n='MAGM'>Magmas</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(s\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(x\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(y\\) un élément de \\(s\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(\\\\forall x, y \\\\in M,\\\\ x \\\\cdot y = y \\\\cdot x\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(x \\cdot y = y \\cdot x\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "COUPLE",
+    "LCI",
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "COMP",
+   "titre": "Composition de relations : COMP(g,f) = f ∘ g = {(x,z) | ∃y, (x,y) ∈ g et (y,z) ∈ f}",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Composition de relations : COMP(g,f) = f ∘ g = {(x,z) | ∃y, (x,y) ∈ g et (y,z) ∈ f}\nvariable g : ZRM1\nvariable f : ZRM1\nhyp      h : COMP(g,f).ZRM1\nsortie   : EGAL(COMP(g,f), SEP(PARTIES(PRODUIT(UNION(g), UNION(f))), COMPN, g, f)) ; latex COMP(g,f) = f \\\\circ g\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(g\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Introduisons la notation \\(f \\\\circ g\\), un ensemble défini comme suit."
+    },
+    {
+     "ligne": 5,
+     "html": "Posons : \\(f \\\\circ g = \\{\\, y \\in \\mathcal{P}\\left(\\bigcup g \\times \\bigcup f\\right) \\mid \\operatorname{COMPN}\\left(y, g, f\\right) \\,\\}\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#IDP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IVO",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "Y32EB#IDP",
+     "role": "sert à définir"
+    }
+   ],
+   "a_valider": [
+    "COMP"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "COMPN",
+   "titre": "p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f\nvariable p : ZRM1\nvariable g : ZRM1\nvariable f : ZRM1\nhyp      h : p.COMPN(g,f)\nsortie   : SEP(REUNION(UNION(g), UNION(f)), CMPY, p, g, f).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(g\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='COMPN'>COMPN</a> \\(\\left(g, f\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\operatorname{CMPY}\\left(y, p, g, f\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "COMPN"
    ]
   },
   {
@@ -554,6 +1085,11 @@
     }
    ],
    "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP",
+     "role": "sert à définir"
+    },
     {
      "type": "noeud",
      "id": "COUP",
@@ -1374,6 +1910,242 @@
    ]
   },
   {
+   "id": "CPL2",
+   "titre": "y est l'image de x dans la relation f : (x, y) ∈ f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    y est l'image de x dans la relation f : (x, y) ∈ f\nvariable x : ZRM1\nvariable y : ZRM1\nvariable f : ZRM1\nhyp      h : y.CPL2(x,f)\nsortie   : COUPLE(x, y).f ; latex y.CPL2(x,f) = (x, y) \\\\in f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(y\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\((x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\left(x, y\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, y\\right\\}\\right\\} \\in f\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE"
+   ]
+  },
+  {
+   "id": "CPLBOTH",
+   "titre": "y est image commune des deux composantes du couple p dans f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    y est image commune des deux composantes du couple p dans f\nvariable y : ZRM1\nvariable p : ZRM1\nvariable f : ZRM1\nhyp      h : y.CPLBOTH(p,f)\nsortie   : COUPLE(PROJ1(p), y).f\nsortie   : COUPLE(PROJ2(p), y).f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(y\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(p\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='CPLBOTH'>CPLBOTH</a> \\(\\left(p, f\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\left(\\pi_1\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), y\\right\\}\\right\\} \\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\left(\\pi_2\\left(p\\right), y\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), y\\right\\}\\right\\} \\in f\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
+   "id": "CST",
+   "titre": "Application constante",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application constante\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@CST(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(F, CSTC, E, F, f).NA(VIDE) ; latex f.CST(E,F) = \\\\exists c \\\\in F,\\\\ \\\\forall x \\\\in E,\\\\ (x, c) \\\\in f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\exists c \\\\in F,\\\\ \\\\forall x \\\\in E,\\\\ (x, c) \\\\in f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{CSTC}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#CST",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "S00K#CST",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "SUIT#CST",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "S00A#CST",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#CST>APP",
+    "g:S00A#CST>APP#CST",
+    "g:S00A#CST>S00A",
+    "g:S00K#CST>APP#CST",
+    "g:S00K#CST>S00K",
+    "g:SUIT#CST>APP#CST",
+    "g:SUIT#CST>SUIT"
+   ],
+   "a_valider": [
+    "CST"
+   ]
+  },
+  {
+   "id": "CSTC",
+   "titre": "c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable c : F\nhyp      h : c.CSTC(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, c, f), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(c\\) un élément de \\(F\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(c\\) est « <a class='plien' data-p='CSTC'>CSTC</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in E \\mid (y, c) \\\\in f \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S00A#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S00K#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "SUIT#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "CSTC"
+   ]
+  },
+  {
    "id": "CYL1#EXD=2_ABG1",
    "titre": "Un groupe d'exposant 2 est abélien",
    "genre": "theoreme",
@@ -1460,10 +2232,12 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "EXD=2",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS",
     "RCO"
    ],
@@ -1584,6 +2358,168 @@
    ]
   },
   {
+   "id": "DIAGC",
+   "titre": "p = (x,x) : couple de la diagonale de E × E",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    p = (x,x) : couple de la diagonale de E × E\nvariable p : ZRM1\nvariable E : ZRM1\nhyp      h : p.DIAGC(E)\nsortie   : EGAL(PROJ1(p), PROJ2(p))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(p\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='DIAGC'>DIAGC</a> \\(\\left(E\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\pi_1\\left(p\\right) = \\pi_2\\left(p\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#IDT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IVO",
+     "role": "sert à définir"
+    }
+   ],
+   "a_valider": [
+    "DIAGC"
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
+   "id": "DIF",
+   "titre": "Infini au sens de Dedekind : E contient une copie de ℕ",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Infini au sens de Dedekind : E contient une copie de ℕ\nvariable E : ZRM1\nhyp      h : E.@DIF\nsortie   : SEP(PARTIES(PRODUIT(OMEGA, E)), INJ, OMEGA, E).NA(VIDE) ; latex E.DIF = \\\\exists f : \\\\mathbb{N} \\\\hookrightarrow E \\\\text{ injective}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(\\\\exists f : \\\\mathbb{N} \\\\hookrightarrow E \\\\text{ injective}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid \\\\forall x_1, x_2 \\\\in \\omega,\\\\ y(x_1) = y(x_2) \\\\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "DNO",
+   "titre": "Au plus dénombrable : il existe une injection de E dans ℕ",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Au plus dénombrable : il existe une injection de E dans ℕ\nvariable E : ZRM1\nhyp      h : E.@DNO\nsortie   : SEP(PARTIES(PRODUIT(E, OMEGA)), INJ, E, OMEGA).NA(VIDE) ; latex E.DNO = \\\\exists \\\\text{ injection } E \\\\hookrightarrow \\\\mathbb{N}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(\\\\exists \\\\text{ injection } E \\\\hookrightarrow \\\\mathbb{N}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid \\\\forall x_1, x_2 \\\\in E,\\\\ y(x_1) = y(x_2) \\\\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "EGALA",
    "titre": "Singleton : les y tels que y = a",
    "genre": "definition",
@@ -1616,6 +2552,11 @@
     {
      "type": "noeud",
      "id": "ENV1",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "VARTOP#CPT+DIM:3+NVD+SCN",
      "role": "sert à définir"
     }
    ]
@@ -2881,8 +3822,10 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "LCI",
-    "NEUT"
+    "NEUT",
+    "PRODUIT"
    ]
   },
   {
@@ -2936,10 +3879,12 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "EXD=2",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ]
   },
@@ -2994,10 +3939,12 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "EXD=2",
     "INVS",
     "LCI",
-    "NEUT"
+    "NEUT",
+    "PRODUIT"
    ]
   },
   {
@@ -3059,10 +4006,12 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "EXD=2",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ],
    "axiomes": [
@@ -3196,6 +4145,356 @@
    ]
   },
   {
+   "id": "FFI",
+   "titre": "Application à fibres finies",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application à fibres finies\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@FFI(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(F, FIBF, E, F, f), VIDE) ; latex f.FFI(E,F) = \\\\forall y \\\\in F,\\\\ f^{-1}(\\\\{y\\\\}) \\\\text{ est fini}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\forall y \\\\in F,\\\\ f^{-1}(\\\\{y\\\\}) \\\\text{ est fini}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{FIBF}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#FFI",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#FFI>APP"
+   ],
+   "a_valider": [
+    "FFI"
+   ]
+  },
+  {
+   "id": "FIBF",
+   "titre": "y ∈ F dont la fibre f⁻¹({y}) est infinie",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    y ∈ F dont la fibre f⁻¹({y}) est infinie\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable y : F\nhyp      h : y.FIBF(E,F,f)\nsortie   : EGAL(SEP(OMEGA, FINN, SEP(UNION(UNION(f)), ANT2, y, f)), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(y\\) un élément de \\(F\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='FIBF'>FIBF</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, t \\in \\omega \\mid \\operatorname{FINN}\\left(t, \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\\\in f \\,\\}\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#FFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "FIBF"
+   ]
+  },
+  {
+   "id": "FIN",
+   "titre": "Ensemble fini : équipotent à un entier n ∈ ω",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Ensemble fini : équipotent à un entier n ∈ ω\nvariable E : ZRM1\nhyp      h : E.@FIN\nsortie   : SEP(OMEGA, FINN, E).NA(VIDE) ; latex E.FIN = \\\\exists n \\\\in \\\\mathbb{N},\\\\ \\\\exists \\\\text{ bijection } E \\\\to \\\\{1, \\\\dots, n\\\\}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(\\\\exists n \\\\in \\\\mathbb{N},\\\\ \\\\exists \\\\text{ bijection } E \\\\to \\\\{1, \\\\dots, n\\\\}\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, y \\in \\omega \\mid \\operatorname{FINN}\\left(y, E\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "TOPO#FIN",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "ANE#FIN",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:ANE#FIN>ANE",
+    "g:ANE#FIN>P028A",
+    "g:TOPO#FIN>P028A",
+    "g:TOPO#FIN>TOPO"
+   ]
+  },
+  {
+   "id": "FINN",
+   "titre": "n ∈ ω auquel E est équipotent (il existe une bijection E → n)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    n ∈ ω auquel E est équipotent (il existe une bijection E → n)\nvariable E : ZRM1\nvariable n : OMEGA\nhyp      h : n.FINN(E)\nsortie   : SEP(PARTIES(PRODUIT(E, n)), BIJ, E, n).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(n\\) un élément de \\(OMEGA\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(n\\) est « <a class='plien' data-p='FINN'>FINN</a> \\(\\left(E\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid \\\\forall y \\\\in n,\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in y \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "ANE#FIN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "TOPO#FIN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "FIX",
+   "titre": "x est un point fixe de f : (x,x) ∈ f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x est un point fixe de f : (x,x) ∈ f\nvariable x : ZRM1\nvariable f : ZRM1\nhyp      h : x.FIX(f)\nsortie   : COUPLE(x, x).f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(x\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='FIX'>FIX</a> \\(\\left(f\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\in f\\)."
+    }
+   ],
+   "a_valider": [
+    "FIX"
+   ],
+   "definitions_utilisees": [
+    "COUPLE"
+   ]
+  },
+  {
+   "id": "FIX2",
+   "titre": "Couple de points fixes distincts de f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Couple de points fixes distincts de f\nvariable E : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(E, E)\nhyp      h : p.FIX2(E,f)\nsortie   : COUPLE(PROJ1(p), PROJ1(p)).f\nsortie   : COUPLE(PROJ2(p), PROJ2(p)).f\nsortie   : PROJ1(p).NA(PROJ2(p))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(p\\) un élément de \\(E \\times E\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='FIX2'>FIX2</a> \\(\\left(E, f\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_1\\left(p\\right)\\right\\}, \\left\\{\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right\\}\\right\\} \\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{\\pi_2\\left(p\\right)\\right\\}, \\left\\{\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)."
+    }
+   ],
+   "a_valider": [
+    "FIX2"
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
    "id": "FONC",
    "titre": "FONC(n,a) : la fibre M_n = {m | (n,m) ∈ f_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ f_a",
    "genre": "definition",
@@ -3250,6 +4549,70 @@
     "INTER",
     "PRODUIT",
     "REC_F"
+   ]
+  },
+  {
+   "id": "FX1",
+   "titre": "Application ayant exactement un point fixe",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application ayant exactement un point fixe\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@FX1(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : SEP(E, FIX, f).NA(VIDE)\nsortie   : EGAL(SEP(PRODUIT(E, E), FIX2, E, f), VIDE) ; latex f.FX1(E,F) = E = F \\\\text{ et }\\\\ \\\\exists! x \\\\in E,\\\\ (x, x) \\\\in f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ \\\\exists! x \\\\in E,\\\\ (x, x) \\\\in f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(E = F\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} \\neq \\varnothing\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{FIX2}\\left(y, E, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "FX1"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
    ]
   },
   {
@@ -3380,9 +4743,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ],
    "axiomes": [
@@ -3468,9 +4833,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ],
    "axiomes": [
@@ -3524,9 +4891,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ]
   },
@@ -3581,9 +4950,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
-    "NEUT"
+    "NEUT",
+    "PRODUIT"
    ],
    "axiomes": [
     "LOG_REFL"
@@ -3672,9 +5043,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ],
    "axiomes": [
@@ -3780,9 +5153,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ],
    "axiomes": [
@@ -3896,9 +5271,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ],
    "axiomes": [
@@ -3935,6 +5312,11 @@
     }
    ],
    "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP",
+     "role": "sert à définir"
+    },
     {
      "type": "exemple",
      "id": "X10_ENS_VIDE",
@@ -4018,6 +5400,273 @@
    ],
    "axiomes": [
     "LOG_REFL"
+   ]
+  },
+  {
+   "id": "IDP",
+   "titre": "Application idempotente",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application idempotente\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IDP(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(COMP(f, f), f) ; latex f.IDP(E,F) = E = F \\\\text{ et }\\\\ f \\\\circ f = f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ f \\\\circ f = f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(E = F\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(f \\\\circ f = f\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#IDP",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+INJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+SUR",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "Y32EB#IDP",
+     "role": "définit"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#IDP+INJ>APP#IDP",
+    "g:APP#IDP+INJ>APP#INJ",
+    "g:APP#IDP+INJ>APP#IVO",
+    "g:APP#IDP+SUR>APP#IDP",
+    "g:APP#IDP+SUR>APP#IVO",
+    "g:APP#IDP+SUR>P057E",
+    "g:APP#IDP>APP",
+    "g:Y32EB#IDP>Y31PRC",
+    "g:Y32EB#IDP>Y32EB"
+   ],
+   "a_valider": [
+    "COMP",
+    "IDP"
+   ],
+   "definitions_utilisees": [
+    "COMP",
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "IDT",
+   "titre": "Application égale à l'identité",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application égale à l'identité\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IDT(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(f, SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IDT(E,F) = E = F \\\\text{ et }\\\\ \\\\forall x \\\\in E,\\\\ (x, x) \\\\in f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ \\\\forall x \\\\in E,\\\\ (x, x) \\\\in f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(E = F\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#IDT",
+     "role": "définit"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#IDT>APP"
+   ],
+   "a_valider": [
+    "IDT"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "IFI",
+   "titre": "Application à image finie",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application à image finie\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IFI(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(OMEGA, FINN, SEP(UNION(UNION(f)), IMGN, f)).NA(VIDE) ; latex f.IFI(E,F) = f(E) \\\\text{ est fini}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(f(E) \\\\text{ est fini}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, z \\in \\omega \\mid \\operatorname{FINN}\\left(z, \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{IMGN}\\left(y, f\\right) \\,\\}\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#IFI",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_N",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X4_Nens",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "NATL",
+     "role": "énonce"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#IFI>APP"
+   ],
+   "a_valider": [
+    "IFI"
+   ]
+  },
+  {
+   "id": "IMGN",
+   "titre": "y est dans l'image de f : ∃x, (x,y) ∈ f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    y est dans l'image de f : ∃x, (x,y) ∈ f\nvariable y : ZRM1\nvariable f : ZRM1\nhyp      h : y.IMGN(f)\nsortie   : SEP(UNION(UNION(f)), ANT2, y, f).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(y\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='IMGN'>IMGN</a> \\(\\left(f\\right)\\) »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\\\in f \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#IFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "IMGN"
    ]
   },
   {
@@ -4353,6 +6002,243 @@
    ]
   },
   {
+   "id": "INJ",
+   "titre": "Application injective",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application injective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@INJ(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE) ; latex f.INJ(E,F) = \\\\forall x_1, x_2 \\\\in E,\\\\ f(x_1) = f(x_2) \\\\Rightarrow x_1 = x_2\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\forall x_1, x_2 \\\\in E,\\\\ f(x_1) = f(x_2) \\\\Rightarrow x_1 = x_2\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "INJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ+SUR",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+INJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CRS+INJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "F#DCR+INJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CR+INJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "BR1#INJ",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#INJ",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "e758",
+    "g:APP#IDP+INJ>APP#IDP",
+    "g:APP#IDP+INJ>APP#INJ",
+    "g:APP#IDP+INJ>APP#IVO",
+    "g:APP#INJ+SUR>APP#INJ",
+    "g:APP#INJ+SUR>P057E",
+    "g:APP#INJ>APP",
+    "g:BR1#INJ>APP#INJ",
+    "g:BR1#INJ>BR1",
+    "g:F#CR+INJ>C",
+    "g:F#CR+INJ>P014D",
+    "g:F#CR+INJ>Y28MD",
+    "g:F#CRS+INJ>F#CRS",
+    "g:F#CRS+INJ>P014D",
+    "g:F#DCR+INJ>M",
+    "g:F#DCR+INJ>P014D",
+    "g:FMET#INJ>APP#INJ",
+    "g:FMET#INJ>FMET"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "INJC2",
+   "titre": "Couple de points distincts de E ayant une image commune dans f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Couple de points distincts de E ayant une image commune dans f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(E, E)\nhyp      h : p.INJC2(E,F,f)\nsortie   : SEP(F, CPLBOTH, p, f).NA(VIDE)\nsortie   : PROJ1(p).NA(PROJ2(p))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(p\\) un élément de \\(E \\times E\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='INJC2'>INJC2</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{CPLBOTH}\\left(y, p, f\\right) \\,\\} \\neq \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "BR1#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CR+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CRS+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#DCR+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
    "id": "INTER",
    "titre": "Définition de l'intersection : ⋂X = {z ∈ ⋃X | z ∈ y pour tout y ∈ X}",
    "genre": "definition",
@@ -4653,6 +6539,78 @@
    ]
   },
   {
+   "id": "INV",
+   "titre": "Application inversible (admet une application réciproque)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": false,
+   "erreurs": [
+    "INV.preuve : « INV » est déjà un objet de contexte ou un mot réservé",
+    "INV.preuve : définition non retenue (voir les erreurs de définitions)"
+   ],
+   "source": "titre    Application inversible (admet une application réciproque)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@INV(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), INVG, E, F, f).NA(VIDE) ; latex f.INV(E,F) = \\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E \\\\text{ et }\\\\ f \\\\circ g = \\\\mathrm{id}_F\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E \\\\text{ et }\\\\ f \\\\circ g = \\\\mathrm{id}_F\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{INVG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#INV",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "INVS",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#INV>APP"
+   ],
+   "a_valider": [
+    "INV"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "INVERSE_PRODUIT",
    "titre": "Inverse d'un produit : (ab)⁻¹ = b⁻¹a⁻¹",
    "genre": "theoreme",
@@ -4735,9 +6693,11 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
    ]
   },
@@ -4820,10 +6780,73 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "INVS",
     "LCI",
     "NEUT",
+    "PRODUIT",
     "RAS"
+   ]
+  },
+  {
+   "id": "INVG",
+   "titre": "g : F → E inverse de f (g ∘ f = id_E et f ∘ g = id_F)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    g : F → E inverse de f (g ∘ f = id_E et f ∘ g = id_F)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.INVG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E))\nsortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(g\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='INVG'>INVG</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#INV",
+     "role": "sert à définir"
+    }
+   ],
+   "a_valider": [
+    "COMP",
+    "INVG"
+   ],
+   "definitions_utilisees": [
+    "COMP",
+    "PRODUIT"
    ]
   },
   {
@@ -4864,7 +6887,7 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(\\forall x \\in s,\\ x \\mapsto x^{-1}\\left(x\\right) \\in s\\)."
+     "html": "Alors \\(x \\mapsto x^{-1} \\\\subseteq s \\\\times s,\\\\ \\\\forall x \\\\in s,\\\\ \\\\exists! y \\\\in s,\\\\ (x, y) \\\\in x \\mapsto x^{-1}\\)."
     },
     {
      "ligne": 9,
@@ -4887,8 +6910,10 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "LCI",
-    "NEUT"
+    "NEUT",
+    "PRODUIT"
    ]
   },
   {
@@ -4922,6 +6947,66 @@
    ]
   },
   {
+   "id": "IVO",
+   "titre": "Application involutive",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application involutive\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IVO(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(COMP(f, f), SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IVO(E,F) = E = F \\\\text{ et }\\\\ f \\\\circ f = \\\\mathrm{id}_E\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ f \\\\circ f = \\\\mathrm{id}_E\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(E = F\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(f \\\\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#IVO",
+     "role": "définit"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#IVO>APP"
+   ],
+   "a_valider": [
+    "COMP",
+    "IVO"
+   ],
+   "definitions_utilisees": [
+    "COMP",
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "LCI",
    "titre": "Loi de composition interne",
    "genre": "definition",
@@ -4947,7 +7032,7 @@
     },
     {
      "ligne": 5,
-     "html": "Alors \\(\\forall x \\in X \\times X,\\ f\\left(x\\right) \\in X\\)."
+     "html": "Alors \\(f \\\\subseteq X \\times X \\\\times X,\\\\ \\\\forall x \\\\in X \\times X,\\\\ \\\\exists! y \\\\in X,\\\\ (x, y) \\\\in f\\)."
     }
    ],
    "graphe": [
@@ -5120,7 +7205,9 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "LCI",
+    "PRODUIT",
     "RAS",
     "RCO"
    ],
@@ -5187,8 +7274,10 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "LCI",
-    "NEUT"
+    "NEUT",
+    "PRODUIT"
    ],
    "axiomes": [
     "LOG_REFL"
@@ -7505,6 +9594,46 @@
     }
    ],
    "graphe": [
+    {
+     "type": "noeud",
+     "id": "ANE#FIN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INV",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S00A#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S00K#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "SUIT#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "TOPO#FIN",
+     "role": "sert à définir"
+    },
     {
      "type": "exemple",
      "id": "X10_ENS_VIDE",
@@ -11686,7 +13815,9 @@
    ],
    "definitions_utilisees": [
     "APP",
-    "LCI"
+    "COUPLE",
+    "LCI",
+    "PRODUIT"
    ]
   },
   {
@@ -11736,8 +13867,10 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "LCI",
-    "NEUT"
+    "NEUT",
+    "PRODUIT"
    ]
   },
   {
@@ -11824,6 +13957,53 @@
     "ZF_PAIRE",
     "ZF_PAIRE_MIN",
     "ZF_VIDE_MIN"
+   ]
+  },
+  {
+   "id": "NVD",
+   "titre": "Ensemble non vide",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Ensemble non vide\nvariable E : ZRM1\nhyp      h : E.@NVD\nsortie   : EGAL(SEP(PAIRE(VIDE, VIDE), EGALA, E), VIDE) ; latex E.NVD = E \\\\neq \\\\varnothing\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(E \\\\neq \\\\varnothing\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "VARTOP#CPT+DIM:3+NVD+SCN",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:VARTOP#CPT+DIM:3+NVD+SCN>ENV1",
+    "g:VARTOP#CPT+DIM:3+NVD+SCN>VSIMP"
    ]
   },
   {
@@ -14848,6 +17028,241 @@
    ]
   },
   {
+   "id": "PO1",
+   "titre": "Application omettant au plus une valeur",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application omettant au plus une valeur\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@PO1(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(F, F), PO1C, E, F, f), VIDE) ; latex f.PO1(E,F) = \\\\#\\\\bigl(F \\\\setminus f(E)\\\\bigr) \\\\le 1\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(f\\) est « <a class='plien' data-p='PO1'>omettant au plus une valeur</a> \\(\\left(E, F\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{PO1C}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "PO1"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "PO1C",
+   "titre": "Couple de valeurs distinctes de F non atteintes par f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Couple de valeurs distinctes de F non atteintes par f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(F, F)\nhyp      h : p.PO1C(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, PROJ1(p), f), VIDE)\nsortie   : EGAL(SEP(E, ANT2, PROJ2(p), f), VIDE)\nsortie   : PROJ1(p).NA(PROJ2(p))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(p\\) un élément de \\(F \\times F\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='PO1C'>PO1C</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in E \\mid (y, \\pi_1\\left(p\\right)) \\\\in f \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in E \\mid (y, \\pi_2\\left(p\\right)) \\\\in f \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "PO1C"
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
+   "id": "PP2",
+   "titre": "Application possédant un point de période 2",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application possédant un point de période 2\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@PP2(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : SEP(E, PP2X, E, f).NA(VIDE) ; latex f.PP2(E,F) = E = F \\\\text{ et }\\\\ \\\\exists x \\\\in E,\\\\ (x,x) \\\\in f \\\\circ f,\\\\ (x,x) \\\\notin f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ \\\\exists x \\\\in E,\\\\ (x,x) \\\\in f \\\\circ f,\\\\ (x,x) \\\\notin f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(E = F\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{PP2X}\\left(y, E, f\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "PP2"
+   ]
+  },
+  {
+   "id": "PP2X",
+   "titre": "x ∈ E de période 2 : (x,x) ∈ f∘f et (x,x) ∉ f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x ∈ E de période 2 : (x,x) ∈ f∘f et (x,x) ∉ f\nvariable E : ZRM1\nvariable f : ZRM1\nvariable x : E\nhyp      h : x.PP2X(E,f)\nsortie   : COUPLE(x, x).COMPN(f, f)\nsortie   : EGAL(SEP(f, EGALA, COUPLE(x, x)), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(x\\) un élément de \\(E\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='PP2X'>PP2X</a> \\(\\left(E, f\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\}\\) est « <a class='plien' data-p='COMPN'>COMPN</a> \\(\\left(f, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in f \\mid y = \\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "PP2X"
+   ],
+   "definitions_utilisees": [
+    "COUPLE"
+   ]
+  },
+  {
    "id": "PRODUIT",
    "titre": "Produit cartésien : A × B = {p ∈ P(P(A ∪ B)) | p = (a, b), a ∈ A, b ∈ B}",
    "genre": "definition",
@@ -14874,6 +17289,88 @@
     {
      "ligne": 5,
      "html": "Posons : \\(A \\times B = \\{\\, y \\in \\mathcal{P}\\left(\\mathcal{P}\\left(A \\cup B\\right)\\right) \\mid \\pi_1\\left(y\\right) \\in A,\\ \\pi_2\\left(y\\right) \\in B \\,\\}\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDT",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INV",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IVO",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "BR1#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CR+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CRS+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#DCR+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#BIJ",
+     "role": "sert à définir"
     }
    ]
   },
@@ -16237,7 +18734,9 @@
    ],
    "definitions_utilisees": [
     "APP",
-    "LCI"
+    "COUPLE",
+    "LCI",
+    "PRODUIT"
    ]
   },
   {
@@ -16289,7 +18788,9 @@
    ],
    "definitions_utilisees": [
     "APP",
-    "LCI"
+    "COUPLE",
+    "LCI",
+    "PRODUIT"
    ]
   },
   {
@@ -28027,6 +30528,161 @@
    ]
   },
   {
+   "id": "REL",
+   "titre": "Graphe de représentation d'une relation de E dans F : f ⊆ E × F",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Graphe de représentation d'une relation de E dans F : f ⊆ E × F\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nhyp      h : f.@REL(E,F)\nsortie   : EGAL(SEP(f, HORS, PRODUIT(E, F)), VIDE) ; latex f.REL(E,F) = f \\\\subseteq E \\\\times F\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(f \\\\subseteq E \\\\times F\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in f \\mid y \\notin \\left(E \\times F\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "RET",
+   "titre": "Application admettant un inverse à gauche",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application admettant un inverse à gauche\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@RET(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), RETG, E, F, f).NA(VIDE) ; latex f.RET(E,F) = \\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{RETG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "RET"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "RETG",
+   "titre": "g : F → E inverse à gauche de f (g ∘ f = id_E)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    g : F → E inverse à gauche de f (g ∘ f = id_E)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.RETG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(g\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='RETG'>RETG</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+    }
+   ],
+   "a_valider": [
+    "COMP",
+    "RETG"
+   ],
+   "definitions_utilisees": [
+    "COMP",
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "REUNION_ASSOC",
    "titre": "Associativité de la réunion : (a ∪ b) ∪ c = a ∪ (b ∪ c)",
    "genre": "theoreme",
@@ -28692,6 +31348,112 @@
    ]
   },
   {
+   "id": "SEC",
+   "titre": "Application admettant une section",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application admettant une section\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SEC(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), SECG, E, F, f).NA(VIDE) ; latex f.SEC(E,F) = \\\\exists g : F \\\\to E,\\\\ f \\\\circ g = \\\\mathrm{id}_F\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\exists g : F \\\\to E,\\\\ f \\\\circ g = \\\\mathrm{id}_F\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{SECG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "SEC"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "SECG",
+   "titre": "g : F → E section de f (f ∘ g = id_F)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    g : F → E section de f (f ∘ g = id_F)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.SECG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(g\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='SECG'>SECG</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(g \\\\subseteq F \\\\times E,\\\\ \\\\forall x \\\\in F,\\\\ \\\\exists! y \\\\in E,\\\\ (x, y) \\\\in g\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
+    }
+   ],
+   "a_valider": [
+    "COMP",
+    "SECG"
+   ],
+   "definitions_utilisees": [
+    "COMP",
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "SEP_INCL",
    "titre": "Le séparé est une partie de A : {x ∈ A | …} ⊆ A",
    "genre": "theoreme",
@@ -28794,6 +31556,36 @@
    ]
   },
   {
+   "id": "SGL",
+   "titre": "Ensemble réduit à un point",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Ensemble réduit à un point\nvariable E : ZRM1\nvariable x : E\nhyp      h : E.@SGL\nsortie   : EGAL(E, PAIRE(x,x)) ; latex E.SGL = \\\\exists x,\\\\ E = \\\\{x\\\\}\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(x\\) un élément de \\(E\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(\\\\exists x,\\\\ E = \\\\{x\\\\}\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(E = \\{x\\}\\)."
+    }
+   ]
+  },
+  {
    "id": "SGRP_ASSOC4",
    "titre": "Associativité générale (semigroupe) : ((a·b)·c)·d = a·(b·(c·d))",
    "genre": "theoreme",
@@ -28848,7 +31640,9 @@
    ],
    "definitions_utilisees": [
     "APP",
+    "COUPLE",
     "LCI",
+    "PRODUIT",
     "RAS"
    ],
    "axiomes": [
@@ -29169,6 +31963,157 @@
     "LOG_REFL",
     "ZF_PAIRE",
     "ZF_PAIRE_MIN"
+   ]
+  },
+  {
+   "id": "SNV",
+   "titre": "Application de source non vide",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application de source non vide\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SNV(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PAIRE(VIDE, VIDE), EGALA, E), VIDE) ; latex f.SNV(E,F) = E \\\\neq \\\\varnothing\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(E \\\\neq \\\\varnothing\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "SNV"
+   ]
+  },
+  {
+   "id": "SPF",
+   "titre": "Application sans point fixe",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application sans point fixe\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SPF(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(SEP(E, FIX, f), VIDE) ; latex f.SPF(E,F) = E = F \\\\text{ et }\\\\ \\\\forall x \\\\in E,\\\\ (x, x) \\\\notin f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(E = F \\\\text{ et }\\\\ \\\\forall x \\\\in E,\\\\ (x, x) \\\\notin f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(E = F\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "a_valider": [
+    "SPF"
+   ]
+  },
+  {
+   "id": "SQE",
+   "titre": "Équipotent à son carré cartésien",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Équipotent à son carré cartésien\nvariable E : ZRM1\nhyp      h : E.@SQE\nsortie   : SEP(PARTIES(PRODUIT(E, PRODUIT(E, E))), BIJ, E, PRODUIT(E, E)).NA(VIDE) ; latex E.SQE = \\\\exists \\\\text{ bijection } E \\\\to E \\\\times E\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Supposons que \\(\\\\exists \\\\text{ bijection } E \\\\to E \\\\times E\\)."
+    },
+    {
+     "ligne": 4,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\\\forall y \\\\in \\left(E \\times E\\right),\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in y \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
    ]
   },
   {
@@ -29613,6 +32558,160 @@
    ]
   },
   {
+   "id": "SUR",
+   "titre": "Application surjective",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application surjective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SUR(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.SUR(E,F) = \\\\forall y \\\\in F,\\\\ \\\\exists x \\\\in E,\\\\ (x, y) \\\\in f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\forall y \\\\in F,\\\\ \\\\exists x \\\\in E,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#INJ+SUR",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+SUR",
+     "role": "définit"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#ISME+SUR",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:APP#IDP+SUR>APP#IDP",
+    "g:APP#IDP+SUR>APP#IVO",
+    "g:APP#IDP+SUR>P057E",
+    "g:APP#INJ+SUR>APP#INJ",
+    "g:APP#INJ+SUR>P057E",
+    "g:S06B#ISME+SUR>HOLDISB",
+    "g:S06B#ISME+SUR>S06B#ISME"
+   ]
+  },
+  {
+   "id": "SURC2",
+   "titre": "y ∈ F sans antécédent dans f",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    y ∈ F sans antécédent dans f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable y : F\nhyp      h : y.SURC2(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, y, f), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(y\\) un élément de \\(F\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='SURC2'>SURC2</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, z \\in E \\mid (z, y) \\\\in f \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#ISME+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
    "id": "TIERS_EXCLU",
    "titre": "Tiers exclu : a = b ou a ≠ b, codé par a ∈ {b} ∪ {x ∈ {a} | x ≠ b}",
    "genre": "axiome",
@@ -29766,6 +32865,107 @@
     "ZF_PAIRE_MIN",
     "ZF_REUNION_D",
     "ZF_REUNION_G"
+   ]
+  },
+  {
+   "id": "TOT2",
+   "titre": "Graphe de relation totalement défini : tout x ∈ E a une image dans F",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Graphe de relation totalement défini : tout x ∈ E a une image dans F\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nhyp      h : f.@TOT2(E,F)\nsortie   : EGAL(SEP(E, TOTX, E, F, f), VIDE) ; latex f.TOT2(E,F) = \\\\forall x \\\\in E,\\\\ \\\\exists y \\\\in F,\\\\ (x, y) \\\\in f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\forall x \\\\in E,\\\\ \\\\exists y \\\\in F,\\\\ (x, y) \\\\in f\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "TOTX",
+   "titre": "x ∈ E sans image dans f (fibre vide)",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    x ∈ E sans image dans f (fibre vide)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable x : E\nhyp      h : x.TOTX(E,F,f)\nsortie   : EGAL(SEP(F, CPL2, x, f), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(x\\) un élément de \\(E\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='TOTX'>TOTX</a> \\(\\left(E, F, f\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in F \\mid (x, y) \\\\in f \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
    ]
   },
   {
@@ -30675,6 +33875,55 @@
    ]
   },
   {
+   "id": "UVQ",
+   "titre": "Graphe de relation bien défini (univoque) : deux couples de f de même image ont même source",
+   "genre": "definition",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Graphe de relation bien défini (univoque) : deux couples de f de même image ont même source\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nhyp      h : f.@UVQ(E,F)\nsortie   : EGAL(SEP(PRODUIT(f, f), BADF, f), VIDE) ; latex f.UVQ(E,F) = \\\\forall p, q \\\\in f,\\\\ \\\\pi_2(p) = \\\\pi_2(q) \\\\Rightarrow \\\\pi_1(p) = \\\\pi_1(q)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(F\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(\\\\forall p, q \\\\in f,\\\\ \\\\pi_2(p) = \\\\pi_2(q) \\\\Rightarrow \\\\pi_1(p) = \\\\pi_1(q)\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
    "id": "W",
    "titre": "Second élément d'une paire (cas non dégénéré) : x ∈ ⋂p, x = u, ⋃p ≠ ⋂p",
    "genre": "definition",
@@ -30784,6 +34033,21 @@
     }
    ],
    "graphe": [
+    {
+     "type": "noeud",
+     "id": "ANE#FIN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "TOPO#FIN",
+     "role": "sert à définir"
+    },
     {
      "type": "exemple",
      "id": "X10_ENS_N",
@@ -30952,6 +34216,11 @@
      "type": "noeud",
      "id": "ENV1",
      "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "VARTOP#CPT+DIM:3+NVD+SCN",
+     "role": "sert à définir"
     }
    ]
   },
@@ -31020,6 +34289,13 @@
     {
      "ligne": 3,
      "html": "Admis : \\(\\mathcal{P}\\left(A\\right)\\) est « Ensembles »."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#INV",
+     "role": "sert à définir"
     }
    ]
   },
@@ -31243,6 +34519,13 @@
      "ligne": 3,
      "html": "Admis : \\(\\bigcup X\\) est « Ensembles »."
     }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "APP#IFI",
+     "role": "sert à définir"
+    }
    ]
   },
   {
@@ -31341,7 +34624,132 @@
    "graphe": [
     {
      "type": "noeud",
+     "id": "ANE#FIN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#FFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IDP+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#IFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INJ+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "APP#INV",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "BR1#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "ENV1",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CR+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#CRS+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "F#DCR+INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "FMET#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S00A#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S00K#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S06B#ISME+SUR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "SUIT#CST",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "TOPO#FIN",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "VARTOP#CPT+DIM:3+NVD+SCN",
      "role": "sert à définir"
     },
     {

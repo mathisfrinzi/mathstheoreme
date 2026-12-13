@@ -1,0 +1,6 @@
+titre    Graphe de représentation d'une relation de E dans F : f ⊆ E × F
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+hyp      h : f.@REL(E,F)
+sortie   : EGAL(SEP(f, HORS, PRODUIT(E, F)), VIDE) ; latex f.REL(E,F) = f \\subseteq E \\times F

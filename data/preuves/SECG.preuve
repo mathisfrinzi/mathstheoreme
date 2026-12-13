@@ -1,0 +1,8 @@
+titre    g : F → E section de f (f ∘ g = id_F)
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+variable g : ZRM1
+hyp      h : g.SECG(E,F,f)
+sortie   : g.APP(F, E)
+sortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F))

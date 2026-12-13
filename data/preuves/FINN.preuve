@@ -1,0 +1,5 @@
+titre    n ∈ ω auquel E est équipotent (il existe une bijection E → n)
+variable E : ZRM1
+variable n : OMEGA
+hyp      h : n.FINN(E)
+sortie   : SEP(PARTIES(PRODUIT(E, n)), BIJ, E, n).NA(VIDE)

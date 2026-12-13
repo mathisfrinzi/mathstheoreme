@@ -1,0 +1,7 @@
+titre    y est image commune des deux composantes du couple p dans f
+variable y : ZRM1
+variable p : ZRM1
+variable f : ZRM1
+hyp      h : y.CPLBOTH(p,f)
+sortie   : COUPLE(PROJ1(p), y).f
+sortie   : COUPLE(PROJ2(p), y).f

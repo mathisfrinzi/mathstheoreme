@@ -1,7 +1,11 @@
-titre    Application
+titre    Application de E dans F : graphe de relation totale et univoque (ensemble de couples)
 variable E : ZRM1
 variable F : ZRM1
 variable f : APP
 variable x : E
 hyp      h : f.@APP(E, F)
-sortie   : f(x).F ; latex f.APP(E,F) = \forall x \in E,\ f\left(x\right) \in F
+sortie   : EGAL(SEP(f, HORS, PRODUIT(E, F)), VIDE)
+sortie   : EGAL(SEP(E, TOTX, E, F, f), VIDE)
+sortie   : EGAL(SEP(PRODUIT(f, f), BADF, f), VIDE)
+sortie   : COUPLE(x, f(x)).f
+sortie   : f(x).F ; latex f.APP(E,F) = f \\subseteq E \\times F,\\ \\forall x \\in E,\\ \\exists! y \\in F,\\ (x, y) \\in f

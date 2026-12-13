@@ -1,0 +1,4 @@
+titre    Ensemble non vide
+variable E : ZRM1
+hyp      h : E.@NVD
+sortie   : EGAL(SEP(PAIRE(VIDE, VIDE), EGALA, E), VIDE) ; latex E.NVD = E \\neq \\varnothing

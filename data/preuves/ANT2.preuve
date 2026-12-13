@@ -1,0 +1,6 @@
+titre    x est un antécédent de y dans f : (x, y) ∈ f
+variable x : ZRM1
+variable y : ZRM1
+variable f : ZRM1
+hyp      h : x.ANT2(y,f)
+sortie   : COUPLE(x, y).f ; latex x.ANT2(y,f) = (x, y) \\in f

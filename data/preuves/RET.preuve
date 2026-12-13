@@ -1,0 +1,7 @@
+titre    Application admettant un inverse à gauche
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+hyp      h : f.@RET(E,F)
+sortie   : f.APP(E,F)
+sortie   : SEP(PARTIES(PRODUIT(F, E)), RETG, E, F, f).NA(VIDE) ; latex f.RET(E,F) = \\exists g : F \\to E,\\ g \\circ f = \\mathrm{id}_E

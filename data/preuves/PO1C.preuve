@@ -1,0 +1,9 @@
+titre    Couple de valeurs distinctes de F non atteintes par f
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+variable p : PRODUIT(F, F)
+hyp      h : p.PO1C(E,F,f)
+sortie   : EGAL(SEP(E, ANT2, PROJ1(p), f), VIDE)
+sortie   : EGAL(SEP(E, ANT2, PROJ2(p), f), VIDE)
+sortie   : PROJ1(p).NA(PROJ2(p))

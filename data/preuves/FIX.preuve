@@ -1,0 +1,5 @@
+titre    x est un point fixe de f : (x,x) ∈ f
+variable x : ZRM1
+variable f : ZRM1
+hyp      h : x.FIX(f)
+sortie   : COUPLE(x, x).f

@@ -1,0 +1,8 @@
+titre    Couple de points distincts de E ayant une image commune dans f
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+variable p : PRODUIT(E, E)
+hyp      h : p.INJC2(E,F,f)
+sortie   : SEP(F, CPLBOTH, p, f).NA(VIDE)
+sortie   : PROJ1(p).NA(PROJ2(p))

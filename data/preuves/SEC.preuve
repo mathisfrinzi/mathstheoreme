@@ -1,0 +1,7 @@
+titre    Application admettant une section
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+hyp      h : f.@SEC(E,F)
+sortie   : f.APP(E,F)
+sortie   : SEP(PARTIES(PRODUIT(F, E)), SECG, E, F, f).NA(VIDE) ; latex f.SEC(E,F) = \\exists g : F \\to E,\\ f \\circ g = \\mathrm{id}_F

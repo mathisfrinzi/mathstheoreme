@@ -1,0 +1,6 @@
+titre    Graphe de relation totalement défini : tout x ∈ E a une image dans F
+variable E : ZRM1
+variable F : ZRM1
+variable f : ZRM1
+hyp      h : f.@TOT2(E,F)
+sortie   : EGAL(SEP(E, TOTX, E, F, f), VIDE) ; latex f.TOT2(E,F) = \\forall x \\in E,\\ \\exists y \\in F,\\ (x, y) \\in f

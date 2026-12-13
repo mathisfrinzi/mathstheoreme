@@ -1,0 +1,8 @@
+titre    Application idempotente
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+hyp      h : f.@IDP(E,F)
+sortie   : f.APP(E,F)
+sortie   : EGAL(E, F)
+sortie   : EGAL(COMP(f, f), f) ; latex f.IDP(E,F) = E = F \\text{ et }\\ f \\circ f = f
