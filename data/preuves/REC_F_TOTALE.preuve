@@ -1,0 +1,8 @@
+titre    f_a est totale sur ω : (n, ⋃M_n) ∈ f_a pour tout n ∈ ω
+variable a : ZRM1
+variable n : ZRM1
+hyp      ha : a.OMEGA
+hyp      hn : n.OMEGA
+etape 1 : n.FONC(a)    par REC_F_FONC [ha, hn]
+etape 2 : COUPLE(n, UNION(SEP(OMEGA, ESTM, n, a))).REC_F(a)    par FONC [1]
+sortie   : COUPLE(n, UNION(SEP(OMEGA, ESTM, n, a))).REC_F(a)    par 2

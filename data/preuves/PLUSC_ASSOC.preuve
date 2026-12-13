@@ -1,0 +1,40 @@
+titre    (a + b) + n = a + (b + n) pour a, b, n ∈ ω
+variable a : ZRM1
+variable b : ZRM1
+variable n : ZRM1
+variable k : SEP(OMEGA, PASSOC, a, b)
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+hyp      hn : n.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : PLUSC(a,b).OMEGA    par PLUSC_DANS [ha, hb]
+etape 3 : PLUSC(b,k).OMEGA    par PLUSC_DANS [hb, 9]
+etape 4 : EGAL(PLUSC(PLUSC(a,b),VIDE), PLUSC(a,b))    par PLUSC_ZERO [2]
+etape 5 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb]
+etape 6 : EGAL(PLUSC(a,PLUSC(b,VIDE)), PLUSC(a,PLUSC(b,VIDE)))    par LOG_REFL
+etape 7 : EGAL(PLUSC(a,PLUSC(b,VIDE)), PLUSC(a,b))    par SUBST [5, 6]
+etape 8 : EGAL(PLUSC(PLUSC(a,b),VIDE), PLUSC(a,PLUSC(b,VIDE)))    par EG_TRANS [4, 7]
+etape 9 : VIDE.PASSOC(a,b)    par PASSOC [8]
+etape 10 : VIDE.SEP(OMEGA, PASSOC, a, b)    par SEP [1, 9]
+etape 11 : k.SEP(OMEGA, PASSOC, a, b)    par TYPE
+etape 12 : k.OMEGA    par SEP [11]
+etape 13 : k.PASSOC(a,b)    par SEP [11]
+etape 14 : EGAL(PLUSC(PLUSC(a,b),k), PLUSC(a,PLUSC(b,k)))    par PASSOC [13]
+etape 15 : EGAL(PLUSC(PLUSC(a,b), SUCC(k)), SUCC(PLUSC(PLUSC(a,b),k)))    par PLUSC_SUCC [2, 12]
+etape 16 : EGAL(PLUSC(b, SUCC(k)), SUCC(PLUSC(b,k)))    par PLUSC_SUCC [hb, 12]
+etape 17 : EGAL(PLUSC(a, SUCC(PLUSC(b,k))), SUCC(PLUSC(a,PLUSC(b,k))))    par PLUSC_SUCC [ha, 3]
+etape 18 : EGAL(PLUSC(a,PLUSC(b, SUCC(k))), PLUSC(a, SUCC(PLUSC(b,k))))    par SUBST [16, 17]
+etape 19 : EGAL(PLUSC(a,PLUSC(b, SUCC(k))), SUCC(PLUSC(a,PLUSC(b,k))))    par EG_TRANS [18, 17]
+etape 20 : EGAL(SUCC(PLUSC(PLUSC(a,b),k)), SUCC(PLUSC(a,PLUSC(b,k))))    par EG_SUCC [14]
+etape 21 : EGAL(PLUSC(PLUSC(a,b), SUCC(k)), SUCC(PLUSC(a,PLUSC(b,k))))    par EG_TRANS [15, 20]
+etape 22 : EGAL(SUCC(PLUSC(a,PLUSC(b,k))), PLUSC(a,PLUSC(b, SUCC(k))))    par EG_SYM [19]
+etape 23 : EGAL(PLUSC(PLUSC(a,b), SUCC(k)), PLUSC(a,PLUSC(b, SUCC(k))))    par EG_TRANS [21, 22]
+etape 24 : SUCC(k).PASSOC(a,b)    par PASSOC [23]
+etape 25 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [12]
+etape 26 : SUCC(k).SEP(OMEGA, PASSOC, a, b)    par SEP [25, 24]
+etape 27 : SEP(OMEGA, PASSOC, a, b).STABLE    par STABLE [26]
+etape 28 : OMEGA.INCL(SEP(OMEGA, PASSOC, a, b))    par ZF_INFINI_REC [10, 27]
+etape 29 : n.SEP(OMEGA, PASSOC, a, b)    par INCL [28]
+etape 30 : n.PASSOC(a,b)    par SEP [29]
+etape 31 : EGAL(PLUSC(PLUSC(a,b),n), PLUSC(a,PLUSC(b,n)))    par PASSOC [30]
+sortie   : EGAL(PLUSC(PLUSC(a,b),n), PLUSC(a,PLUSC(b,n)))    par 31

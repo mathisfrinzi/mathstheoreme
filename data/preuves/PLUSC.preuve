@@ -1,0 +1,5 @@
+titre    PLUSC(a,b) = ⋃{m ∈ ω | (b,m) ∈ f_a} : valeur en b de la fonction récurrente de base a
+variable a : ZRM1
+variable b : ZRM1
+hyp      h : PLUSC(a,b).ZRM1
+sortie   : EGAL(PLUSC(a,b), UNION(SEP(OMEGA, ESTM, b, a)))

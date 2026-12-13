@@ -1,0 +1,20 @@
+titre    Un ensemble qui a un élément n'est pas vide : a ∈ E ⇒ E ≠ ∅
+variable E : ZRM1
+variable a : ZRM1
+variable x : SEP(PAIRE(VIDE,VIDE), EGALA, E)
+hyp      h : a.E
+etape 1 : x.SEP(PAIRE(VIDE,VIDE), EGALA, E)           par TYPE
+etape 2 : x.PAIRE(VIDE,VIDE)                          par SEP [1]
+etape 3 : EGAL(x, VIDE)                               par SINGLETON_ELEM
+etape 4 : x.EGALA(E)                                  par SEP [1]
+etape 5 : EGAL(x, E)                                  par EGALA [4]
+etape 6 : EGAL(E, x)                                  par EG_SYM [5]
+etape 7 : EGAL(E, VIDE)                               par EG_TRANS [6, 3]
+etape 8 : a.VIDE                                      par SUBST [7, h]
+etape 9 : a.PAIRE(x,x)                                par ZF_VIDE_MIN [8]
+etape 10 : EGAL(a, x)                                 par SINGLETON_ELEM
+etape 11 : x.VIDE                                     par SUBST [10, 8]
+etape 12 : SEP(PAIRE(VIDE,VIDE), EGALA, E).INCL(VIDE) par INCL [11]
+etape 13 : EGAL(SEP(PAIRE(VIDE,VIDE), EGALA, E), VIDE)    par INCL_VIDE_EGAL [12]
+etape 14 : E.NA(VIDE)                                 par NA [13]
+sortie   : E.NA(VIDE)    par 14

@@ -1,0 +1,11 @@
+titre    MULT(a, S(k)) = MULT(a, k) + a
+variable a : ZRM1
+variable k : ZRM1
+hyp      ha : a.OMEGA
+hyp      hk : k.OMEGA
+etape 1 : EGAL(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)), PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a))    par REC_G_STEP [ha, hk]
+etape 2 : EGAL(MULT(a, SUCC(k)), UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par MULT
+etape 3 : EGAL(MULT(a, k), UNION(SEP(OMEGA, ESTMG, k, a)))    par MULT
+etape 4 : EGAL(MULT(a, SUCC(k)), PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a))    par SUBST [2, 1]
+etape 5 : EGAL(MULT(a, SUCC(k)), PLUSC(MULT(a,k), a))    par SUBST [3, 4]
+sortie   : EGAL(MULT(a, SUCC(k)), PLUSC(MULT(a,k), a))    par 5

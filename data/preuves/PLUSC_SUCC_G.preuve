@@ -1,0 +1,34 @@
+titre    S(k) + n = S(k + n) pour k, n ∈ ω
+variable k : ZRM1
+variable n : ZRM1
+variable k2 : SEP(OMEGA, PSG, k)
+hyp      hk : k.OMEGA
+hyp      hn : n.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [hk]
+etape 3 : EGAL(PLUSC(SUCC(k),VIDE), SUCC(k))    par PLUSC_ZERO [2]
+etape 4 : EGAL(PLUSC(k,VIDE), k)    par PLUSC_ZERO [hk]
+etape 5 : EGAL(SUCC(PLUSC(k,VIDE)), SUCC(k))    par EG_SUCC [4]
+etape 6 : EGAL(PLUSC(SUCC(k),VIDE), SUCC(PLUSC(k,VIDE)))    par EG_TRANS [3, 5]
+etape 7 : VIDE.PSG(k)    par PSG [6]
+etape 8 : VIDE.SEP(OMEGA, PSG, k)    par SEP [1, 7]
+etape 9 : k2.SEP(OMEGA, PSG, k)    par TYPE
+etape 10 : k2.OMEGA    par SEP [9]
+etape 11 : k2.PSG(k)    par SEP [9]
+etape 12 : EGAL(PLUSC(SUCC(k),k2), SUCC(PLUSC(k,k2)))    par PSG [11]
+etape 13 : EGAL(PLUSC(SUCC(k), SUCC(k2)), SUCC(PLUSC(SUCC(k),k2)))    par PLUSC_SUCC [2, 10]
+etape 14 : EGAL(PLUSC(k, SUCC(k2)), SUCC(PLUSC(k,k2)))    par PLUSC_SUCC [hk, 10]
+etape 15 : EGAL(SUCC(PLUSC(k, SUCC(k2))), SUCC(SUCC(PLUSC(k,k2))))    par EG_SUCC [14]
+etape 16 : EGAL(SUCC(PLUSC(SUCC(k),k2)), SUCC(SUCC(PLUSC(k,k2))))    par EG_SUCC [12]
+etape 17 : EGAL(PLUSC(SUCC(k), SUCC(k2)), SUCC(PLUSC(k, SUCC(k2))))    par EG_TRANS [13, 16]
+etape 18 : EGAL(SUCC(PLUSC(k, SUCC(k2))), SUCC(PLUSC(SUCC(k), SUCC(k2))))    par EG_SYM [17]
+etape 19 : EGAL(PLUSC(SUCC(k), SUCC(k2)), SUCC(PLUSC(k, SUCC(k2))))    par EG_TRANS [17, 18]
+etape 20 : SUCC(k2).PSG(k)    par PSG [19]
+etape 21 : SUCC(k2).OMEGA    par ZF_INFINI_SUCC [10]
+etape 22 : SUCC(k2).SEP(OMEGA, PSG, k)    par SEP [21, 20]
+etape 23 : SEP(OMEGA, PSG, k).STABLE    par STABLE [22]
+etape 24 : OMEGA.INCL(SEP(OMEGA, PSG, k))    par ZF_INFINI_REC [8, 23]
+etape 25 : n.SEP(OMEGA, PSG, k)    par INCL [24]
+etape 26 : n.PSG(k)    par SEP [25]
+etape 27 : EGAL(PLUSC(SUCC(k),n), SUCC(PLUSC(k,n)))    par PSG [26]
+sortie   : EGAL(PLUSC(SUCC(k),n), SUCC(PLUSC(k,n)))    par 27

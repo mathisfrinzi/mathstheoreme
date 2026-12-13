@@ -1,0 +1,49 @@
+titre    REC_G_STEP : la fibre en S(k) est le singleton {⋃M_k + a}
+variable a : ZRM1
+variable k : ZRM1
+variable m1 : SEP(OMEGA, ESTMG, SUCC(k), a)
+variable zV : UNION(SEP(OMEGA, ESTMG, SUCC(k), a))
+variable wB : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a)
+hyp      ha : a.OMEGA
+hyp      hk : k.OMEGA
+etape 1 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [hk]
+etape 2 : SUCC(k).GFONC(a)    par REC_G_FONC [ha, 1]
+etape 3 : SEP(OMEGA, ESTMG, SUCC(k), a).INCL(PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)), UNION(SEP(OMEGA, ESTMG, SUCC(k), a))))    par GFONC [2]
+etape 4 : COUPLE(SUCC(k), UNION(SEP(OMEGA, ESTMG, SUCC(k), a))).REC_G(a)    par GFONC [2]
+etape 5 : k.GFONC(a)    par REC_G_FONC [ha, hk]
+etape 6 : COUPLE(k, UNION(SEP(OMEGA, ESTMG, k, a))).REC_G(a)    par GFONC [5]
+etape 7 : REC_G(a).REC_G_CLOS(a)    par REC_G_CLOS_T
+etape 8 : COUPLE(SUCC(k), PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a)).REC_G(a)    par REC_G_CLOS [7]
+etape 9 : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a).OMEGA    par PLUSC_DANS [10, ha]
+etape 10 : UNION(SEP(OMEGA, ESTMG, k, a)).OMEGA    par ESCOU [11]
+etape 11 : COUPLE(k, UNION(SEP(OMEGA, ESTMG, k, a))).ESCOU(OMEGA,OMEGA)    par INCL [12]
+etape 12 : REC_G(a).INCL(PRODUIT(OMEGA,OMEGA))    par REC_G_PP [ha]
+etape 13 : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a).ESTMG(SUCC(k),a)    par ESTMG [8]
+etape 14 : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a).SEP(OMEGA, ESTMG, SUCC(k), a)    par SEP [9, 13]
+etape 15 : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a).PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)), UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par INCL [3]
+etape 16 : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a).PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)),UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par ZF_PAIRE
+etape 17 : EGAL(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)), UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par LOG_REFL
+etape 18 : UNION(SEP(OMEGA, ESTMG, SUCC(k), a)).EGALA(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par EGALA [17]
+etape 19 : UNION(SEP(OMEGA, ESTMG, SUCC(k), a)).SEP(PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)),UNION(SEP(OMEGA, ESTMG, SUCC(k), a))), EGALA, UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par SEP [16, 18]
+etape 20 : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a).SEP(PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)),UNION(SEP(OMEGA, ESTMG, SUCC(k), a))), EGALA, UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par ZF_PAIRE_MIN [15, 19, 19]
+etape 21 : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a).EGALA(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par SEP [20]
+etape 22 : EGAL(PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a), UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par EGALA [21]
+etape 23 : m1.ESTMG(SUCC(k),a)    par SEP [24]
+etape 24 : m1.SEP(OMEGA, ESTMG, SUCC(k), a)    par TYPE
+etape 25 : m1.PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)), UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par INCL [3]
+etape 26 : UNION(SEP(OMEGA, ESTMG, SUCC(k), a)).PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)),UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par ZF_PAIRE
+etape 27 : UNION(SEP(OMEGA, ESTMG, SUCC(k), a)).EGALA(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par EGALA [17]
+etape 28 : UNION(SEP(OMEGA, ESTMG, SUCC(k), a)).SEP(PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)),UNION(SEP(OMEGA, ESTMG, SUCC(k), a))), EGALA, UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par SEP [26, 27]
+etape 29 : m1.SEP(PAIRE(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)),UNION(SEP(OMEGA, ESTMG, SUCC(k), a))), EGALA, UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par ZF_PAIRE_MIN [25, 28, 28]
+etape 30 : m1.EGALA(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par SEP [29]
+etape 31 : EGAL(m1, UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par EGALA [30]
+etape 32 : m1.INCL(PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a))    par SUBST [22, 31]
+etape 33 : SEP(OMEGA, ESTMG, SUCC(k), a).MAJORE(PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a))    par MAJORE [32]
+etape 34 : zV.UNION(SEP(OMEGA, ESTMG, SUCC(k), a))    par TYPE
+etape 35 : zV.PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a)    par ZF_UNION_MIN [34, 33]
+etape 36 : UNION(SEP(OMEGA, ESTMG, SUCC(k), a)).INCL(PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a))    par INCL [35]
+etape 37 : wB.PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a)    par TYPE
+etape 38 : wB.UNION(SEP(OMEGA, ESTMG, SUCC(k), a))    par ZF_UNION_INTRO [37, 14]
+etape 39 : PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a).INCL(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)))    par INCL [38]
+etape 40 : EGAL(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)), PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a))    par ZF_EXT [36, 39]
+sortie   : EGAL(UNION(SEP(OMEGA, ESTMG, SUCC(k), a)), PLUSC(UNION(SEP(OMEGA, ESTMG, k, a)), a))    par 40

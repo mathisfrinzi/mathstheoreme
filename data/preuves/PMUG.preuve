@@ -1,0 +1,4 @@
+titre    PMUG(n) : 1 · n = n
+variable n : ZRM1
+hyp      h : n.PMUG
+sortie   : EGAL(MULT(SUCC(VIDE),n), n)

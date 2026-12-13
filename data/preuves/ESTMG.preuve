@@ -1,0 +1,6 @@
+titre    ESTMG(m,n,a) : (n, m) ∈ g_a
+variable m : ZRM1
+variable n : ZRM1
+variable a : ZRM1
+hyp      h : m.ESTMG(n,a)
+sortie   : COUPLE(n,m).REC_G(a)

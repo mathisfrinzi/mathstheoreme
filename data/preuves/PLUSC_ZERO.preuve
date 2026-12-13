@@ -1,0 +1,35 @@
+titre    PLUSC(a, ∅) = a
+variable a : ZRM1
+variable y : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)
+variable m0 : SEP(OMEGA, ESTM, VIDE, a)
+variable zU : UNION(SEP(OMEGA, ESTM, VIDE, a))
+hyp      ha : a.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : EGAL(REC_F(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par REC_F
+etape 3 : y.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par TYPE
+etape 4 : y.REC_CLOS(a)    par SEP [3]
+etape 5 : COUPLE(VIDE,a).y    par REC_CLOS [4]
+etape 6 : y.ADE(COUPLE(VIDE,a))    par ADE [5]
+etape 7 : COUPLE(VIDE,a).DANSX(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par DANSX [6]
+etape 8 : COUPLE(VIDE,a).UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par ZF_UNION_INTRO [5, 3]
+etape 9 : COUPLE(VIDE,a).SEP(UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), DANSX, SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SEP [8, 7]
+etape 10 : EGAL(INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), SEP(UNION(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)), DANSX, SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)))    par INTER
+etape 11 : COUPLE(VIDE,a).INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a))    par SUBST [10, 9]
+etape 12 : COUPLE(VIDE,a).REC_F(a)    par SUBST [2, 11]
+etape 13 : a.ESTM(VIDE,a)    par ESTM [12]
+etape 14 : a.SEP(OMEGA, ESTM, VIDE, a)    par SEP [1, 13]
+etape 15 : m0.SEP(OMEGA, ESTM, VIDE, a)    par TYPE
+etape 16 : a.UNION(SEP(OMEGA, ESTM, VIDE, a))    par ZF_UNION_INTRO [14, 15]
+etape 17 : a.INCL(UNION(SEP(OMEGA, ESTM, VIDE, a)))    par INCL [16]
+etape 18 : m0.ESTM(VIDE,a)    par SEP [15]
+etape 19 : COUPLE(VIDE,m0).REC_F(a)    par ESTM [18]
+etape 20 : EGAL(m0, a)    par REC_F_FONCTION [ha, 1, 19, 12]
+etape 21 : m0.INCL(a)    par EGAL_INCL [20]
+etape 22 : SEP(OMEGA, ESTM, VIDE, a).MAJORE(a)    par MAJORE [21]
+etape 23 : zU.UNION(SEP(OMEGA, ESTM, VIDE, a))    par TYPE
+etape 24 : zU.a    par ZF_UNION_MIN [23, 22]
+etape 25 : UNION(SEP(OMEGA, ESTM, VIDE, a)).INCL(a)    par INCL [24]
+etape 26 : EGAL(UNION(SEP(OMEGA, ESTM, VIDE, a)), a)    par ZF_EXT [25, 17]
+etape 27 : EGAL(PLUSC(a,VIDE), UNION(SEP(OMEGA, ESTM, VIDE, a)))    par PLUSC
+etape 28 : EGAL(PLUSC(a,VIDE), a)    par SUBST [27, 26]
+sortie   : EGAL(PLUSC(a,VIDE), a)    par 28

@@ -129,6 +129,24 @@
    "latex_complet": "p = \\left(\\varnothing, a\\right)",
    "appartenances": []
   },
+  "EGALCG": {
+   "fichier": "EGALCG.preuve",
+   "titre": "EGALCG(p,a,k,u) : p = (S(k), u + a)",
+   "nom": "EGALCG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [
+    "a",
+    "k",
+    "u"
+   ],
+   "formules_latex": [
+    "p = \\left(S\\left(k\\right), \\operatorname{PLUSC}\\left(u, a\\right)\\right)"
+   ],
+   "latex_complet": "p = \\left(S\\left(k\\right), \\operatorname{PLUSC}\\left(u, a\\right)\\right)",
+   "appartenances": []
+  },
   "EGALCS": {
    "fichier": "EGALCS.preuve",
    "titre": "EGALCS(p,k,u) : p = (S(k), S(u))",
@@ -199,6 +217,23 @@
     "\\(\\left(n, m\\right) \\in \\operatorname{REC_F}\\left(a\\right)\\)"
    ]
   },
+  "ESTMG": {
+   "fichier": "ESTMG.preuve",
+   "titre": "ESTMG(m,n,a) : (n, m) ∈ g_a",
+   "nom": "ESTMG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "m",
+   "parametres": [
+    "n",
+    "a"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(n, m\\right) \\in \\operatorname{REC_G}\\left(a\\right)",
+   "appartenances": [
+    "\\(\\left(n, m\\right) \\in \\operatorname{REC_G}\\left(a\\right)\\)"
+   ]
+  },
   "EXD:2": {
    "fichier": "EXD=2.preuve",
    "titre": "Groupe d'exposant 2",
@@ -228,6 +263,23 @@
    "appartenances": [
     "\\(\\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\) est « INCL \\(\\left(\\{\\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right), \\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\}\\right)\\) »",
     "\\(\\left(n, \\bigcup \\operatorname{SEP}\\left(\\omega, ESTM, n, a\\right)\\right) \\in \\operatorname{REC_F}\\left(a\\right)\\)"
+   ]
+  },
+  "GFONC": {
+   "fichier": "GFONC.preuve",
+   "titre": "GFONC(n,a) : la fibre M_n = {m | (n,m) ∈ g_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ g_a",
+   "nom": "GFONC",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right) \\subseteq \\{\\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right), \\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\},\\ \\left(n, \\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\right) \\in \\operatorname{REC_G}\\left(a\\right)",
+   "appartenances": [
+    "\\(\\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\) est « INCL \\(\\left(\\{\\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right), \\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\}\\right)\\) »",
+    "\\(\\left(n, \\bigcup \\operatorname{SEP}\\left(\\omega, ESTMG, n, a\\right)\\right) \\in \\operatorname{REC_G}\\left(a\\right)\\)"
    ]
   },
   "INCL": {
@@ -452,6 +504,23 @@
     "\\(z \\in n\\)"
    ]
   },
+  "PASSOC": {
+   "fichier": "PASSOC.preuve",
+   "titre": "PASSOC(a,b,n) : (a + b) + n = a + (b + n)",
+   "nom": "PASSOC",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "a",
+    "b"
+   ],
+   "formules_latex": [
+    "\\operatorname{PLUSC}\\left(\\operatorname{PLUSC}\\left(a, b\\right), n\\right) = \\operatorname{PLUSC}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right)"
+   ],
+   "latex_complet": "\\operatorname{PLUSC}\\left(\\operatorname{PLUSC}\\left(a, b\\right), n\\right) = \\operatorname{PLUSC}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right)",
+   "appartenances": []
+  },
   "PLUSCOMM": {
    "fichier": "PLUSCOMM.preuve",
    "titre": "Commutativité de l'addition : a + c = c + a",
@@ -483,6 +552,67 @@
    "appartenances": [
     "\\(a + c \\in \\omega\\)"
    ]
+  },
+  "PMUG": {
+   "fichier": "PMUG.preuve",
+   "titre": "PMUG(n) : 1 · n = n",
+   "nom": "PMUG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [
+    "\\operatorname{MULT}\\left(1, n\\right) = n"
+   ],
+   "latex_complet": "\\operatorname{MULT}\\left(1, n\\right) = n",
+   "appartenances": []
+  },
+  "PNM": {
+   "fichier": "PNM.preuve",
+   "titre": "PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)",
+   "nom": "PNM",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "c",
+   "parametres": [
+    "a",
+    "b"
+   ],
+   "formules_latex": [
+    "\\operatorname{SEP}\\left(\\{\\operatorname{PLUSC}\\left(b, c\\right), \\operatorname{PLUSC}\\left(b, c\\right)\\}, EGALA, \\operatorname{PLUSC}\\left(a, c\\right)\\right) = \\varnothing"
+   ],
+   "latex_complet": "\\operatorname{SEP}\\left(\\{\\operatorname{PLUSC}\\left(b, c\\right), \\operatorname{PLUSC}\\left(b, c\\right)\\}, EGALA, \\operatorname{PLUSC}\\left(a, c\\right)\\right) = \\varnothing",
+   "appartenances": []
+  },
+  "PSG": {
+   "fichier": "PSG.preuve",
+   "titre": "PSG(k,n) : S(k) + n = S(k + n)",
+   "nom": "PSG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [
+    "k"
+   ],
+   "formules_latex": [
+    "\\operatorname{PLUSC}\\left(S\\left(k\\right), n\\right) = S\\left(\\operatorname{PLUSC}\\left(k, n\\right)\\right)"
+   ],
+   "latex_complet": "\\operatorname{PLUSC}\\left(S\\left(k\\right), n\\right) = S\\left(\\operatorname{PLUSC}\\left(k, n\\right)\\right)",
+   "appartenances": []
+  },
+  "PV": {
+   "fichier": "PV.preuve",
+   "titre": "PV(n) : 0 + n = n",
+   "nom": "PV",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "n",
+   "parametres": [],
+   "formules_latex": [
+    "\\operatorname{PLUSC}\\left(\\varnothing, n\\right) = n"
+   ],
+   "latex_complet": "\\operatorname{PLUSC}\\left(\\varnothing, n\\right) = n",
+   "appartenances": []
   },
   "RAS": {
    "fichier": "RAS.preuve",
@@ -527,6 +657,23 @@
    "appartenances": [
     "\\(\\left(\\varnothing, a\\right) \\in R\\)",
     "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in R\\)"
+   ]
+  },
+  "REC_G_CLOS": {
+   "fichier": "REC_G_CLOS.preuve",
+   "titre": "Clôture de récurrence (multiplication) : R contient (0,0) et est stable par p ↦ (S(proj1 p), proj2 p + a)",
+   "nom": "REC_G_CLOS",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "R",
+   "parametres": [
+    "a"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\forall p \\in R,\\ \\left(\\varnothing, \\varnothing\\right) \\in R,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), \\operatorname{PLUSC}\\left(\\pi_2\\left(p\\right), a\\right)\\right) \\in R",
+   "appartenances": [
+    "\\(\\left(\\varnothing, \\varnothing\\right) \\in R\\)",
+    "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right), \\operatorname{PLUSC}\\left(\\pi_2\\left(p\\right), a\\right)\\right) \\in R\\)"
    ]
   },
   "STABLE": {

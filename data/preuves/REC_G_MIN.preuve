@@ -1,0 +1,8 @@
+titre    Minimalité de g_a : g_a ⊆ R pour toute partie close R
+variable a : ZRM1
+variable R : SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)
+etape 1 : EGAL(REC_G(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)))    par REC_G
+etape 2 : R.SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)    par TYPE
+etape 3 : INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)).INCL(R)    par INTER_INCL
+etape 4 : REC_G(a).INCL(R)    par SUBST [1, 3]
+sortie   : REC_G(a).INCL(R)    par 4

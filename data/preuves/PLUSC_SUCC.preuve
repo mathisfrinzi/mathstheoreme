@@ -1,0 +1,11 @@
+titre    PLUSC(a, S(k)) = S(PLUSC(a, k))
+variable a : ZRM1
+variable k : ZRM1
+hyp      ha : a.OMEGA
+hyp      hk : k.OMEGA
+etape 1 : EGAL(UNION(SEP(OMEGA, ESTM, SUCC(k), a)), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par REC_F_STEP [ha, hk]
+etape 2 : EGAL(PLUSC(a, SUCC(k)), UNION(SEP(OMEGA, ESTM, SUCC(k), a)))    par PLUSC
+etape 3 : EGAL(PLUSC(a, k), UNION(SEP(OMEGA, ESTM, k, a)))    par PLUSC
+etape 4 : EGAL(PLUSC(a, SUCC(k)), SUCC(UNION(SEP(OMEGA, ESTM, k, a))))    par SUBST [2, 1]
+etape 5 : EGAL(PLUSC(a, SUCC(k)), SUCC(PLUSC(a, k)))    par SUBST [3, 4]
+sortie   : EGAL(PLUSC(a, SUCC(k)), SUCC(PLUSC(a, k)))    par 5

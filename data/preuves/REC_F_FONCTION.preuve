@@ -1,0 +1,30 @@
+titre    f_a est une fonction : deux valeurs en n ∈ ω coincident
+variable a : ZRM1
+variable n : ZRM1
+variable m : ZRM1
+variable m2 : ZRM1
+hyp      ha : a.OMEGA
+hyp      hn : n.OMEGA
+hyp      h1 : COUPLE(n,m).REC_F(a)
+hyp      h2 : COUPLE(n,m2).REC_F(a)
+etape 1 : n.FONC(a)    par REC_F_FONC [ha, hn]
+etape 2 : SEP(OMEGA, ESTM, n, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTM, n, a)), UNION(SEP(OMEGA, ESTM, n, a))))    par FONC [1]
+etape 3 : m.ESTM(n,a)    par ESTM [h1]
+etape 4 : m.SEP(OMEGA, ESTM, n, a)    par SEP [hn, 3]
+etape 5 : m.PAIRE(UNION(SEP(OMEGA, ESTM, n, a)), UNION(SEP(OMEGA, ESTM, n, a)))    par INCL [2]
+etape 6 : m2.ESTM(n,a)    par ESTM [h2]
+etape 7 : m2.SEP(OMEGA, ESTM, n, a)    par SEP [hn, 6]
+etape 8 : m2.PAIRE(UNION(SEP(OMEGA, ESTM, n, a)), UNION(SEP(OMEGA, ESTM, n, a)))    par INCL [2]
+etape 9 : UNION(SEP(OMEGA, ESTM, n, a)).PAIRE(UNION(SEP(OMEGA, ESTM, n, a)),UNION(SEP(OMEGA, ESTM, n, a)))    par ZF_PAIRE
+etape 10 : EGAL(UNION(SEP(OMEGA, ESTM, n, a)), UNION(SEP(OMEGA, ESTM, n, a)))    par LOG_REFL
+etape 11 : UNION(SEP(OMEGA, ESTM, n, a)).EGALA(UNION(SEP(OMEGA, ESTM, n, a)))    par EGALA [10]
+etape 12 : UNION(SEP(OMEGA, ESTM, n, a)).SEP(PAIRE(UNION(SEP(OMEGA, ESTM, n, a)),UNION(SEP(OMEGA, ESTM, n, a))), EGALA, UNION(SEP(OMEGA, ESTM, n, a)))    par SEP [9, 11]
+etape 13 : m.SEP(PAIRE(UNION(SEP(OMEGA, ESTM, n, a)),UNION(SEP(OMEGA, ESTM, n, a))), EGALA, UNION(SEP(OMEGA, ESTM, n, a)))    par ZF_PAIRE_MIN [5, 12, 12]
+etape 14 : m.EGALA(UNION(SEP(OMEGA, ESTM, n, a)))    par SEP [13]
+etape 15 : EGAL(m, UNION(SEP(OMEGA, ESTM, n, a)))    par EGALA [14]
+etape 16 : m2.SEP(PAIRE(UNION(SEP(OMEGA, ESTM, n, a)),UNION(SEP(OMEGA, ESTM, n, a))), EGALA, UNION(SEP(OMEGA, ESTM, n, a)))    par ZF_PAIRE_MIN [8, 12, 12]
+etape 17 : m2.EGALA(UNION(SEP(OMEGA, ESTM, n, a)))    par SEP [16]
+etape 18 : EGAL(m2, UNION(SEP(OMEGA, ESTM, n, a)))    par EGALA [17]
+etape 19 : EGAL(UNION(SEP(OMEGA, ESTM, n, a)), m2)    par EG_SYM [18]
+etape 20 : EGAL(m, m2)    par EG_TRANS [15, 19]
+sortie   : EGAL(m, m2)    par 20

@@ -1,0 +1,6 @@
+titre    RSGF(a,k,u) = {p ∈ g_a | proj1(p) ≠ S(k) ou p = (S(k), u+a)}
+variable a : ZRM1
+variable k : ZRM1
+variable u : ZRM1
+hyp      h : RSGF(a,k,u).ZRM1
+sortie   : EGAL(RSGF(a,k,u), REUNION(SEP(REC_G(a), NAS2, k), SEP(REC_G(a), EGALCG, a, k, u)))

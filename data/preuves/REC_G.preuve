@@ -1,0 +1,4 @@
+titre    Fonction par récurrence (multiplication) : g_a = ⋂{R ∈ P(ω × ω) | R close pour a}
+variable a : ZRM1
+hyp      h : REC_G(a).ZRM1
+sortie   : EGAL(REC_G(a), INTER(SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_G_CLOS, a)))

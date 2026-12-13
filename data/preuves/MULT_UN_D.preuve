@@ -1,0 +1,11 @@
+titre    MULT(a, 1) = a
+variable a : ZRM1
+hyp      ha : a.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : EGAL(MULT(a, SUCC(VIDE)), PLUSC(MULT(a,VIDE), a))    par MULT_SUCC [ha, 1]
+etape 3 : EGAL(MULT(a,VIDE), VIDE)    par MULT_ZERO [ha]
+etape 4 : EGAL(PLUSC(MULT(a,VIDE), a), PLUSC(VIDE, a))    par SUBST [3, 2]
+etape 5 : EGAL(MULT(a, SUCC(VIDE)), PLUSC(VIDE, a))    par SUBST [2, 4]
+etape 6 : EGAL(PLUSC(VIDE,a), a)    par PLUSC_VIDE_G [ha]
+etape 7 : EGAL(MULT(a, SUCC(VIDE)), a)    par SUBST [6, 5]
+sortie   : EGAL(MULT(a, SUCC(VIDE)), a)    par 7

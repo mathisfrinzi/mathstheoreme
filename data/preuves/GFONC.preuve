@@ -1,0 +1,6 @@
+titre    GFONC(n,a) : la fibre M_n = {m | (n,m) ∈ g_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ g_a
+variable n : ZRM1
+variable a : ZRM1
+hyp      h : n.GFONC(a)
+sortie   : SEP(OMEGA, ESTMG, n, a).INCL(PAIRE(UNION(SEP(OMEGA, ESTMG, n, a)), UNION(SEP(OMEGA, ESTMG, n, a))))
+sortie   : COUPLE(n, UNION(SEP(OMEGA, ESTMG, n, a))).REC_G(a)

@@ -1,0 +1,7 @@
+titre    EGALCG(p,a,k,u) : p = (S(k), u + a)
+variable p : ZRM1
+variable a : ZRM1
+variable k : ZRM1
+variable u : ZRM1
+hyp      h : p.EGALCG(a,k,u)
+sortie   : EGAL(p, COUPLE(SUCC(k), PLUSC(u,a)))

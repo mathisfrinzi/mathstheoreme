@@ -1,0 +1,7 @@
+titre    Clôture de récurrence (multiplication) : R contient (0,0) et est stable par p ↦ (S(proj1 p), proj2 p + a)
+variable R : ZRM1
+variable a : ZRM1
+variable p : R
+hyp      h : R.REC_G_CLOS(a)
+sortie   : COUPLE(VIDE,VIDE).R
+sortie   : COUPLE(SUCC(PROJ1(p)), PLUSC(PROJ2(p),a)).R

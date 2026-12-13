@@ -1,0 +1,13 @@
+titre    Un ensemble qui contient un ensemble non vide est non vide : E ≠ ∅, E ⊆ F ⇒ F ≠ ∅
+variable E : ZRM1
+variable F : ZRM1
+variable a : ZRM1
+hyp      h1 : E.NA(VIDE)
+hyp      h2 : E.INCL(F)
+etape 1 : EGAL(E, E)    par LOG_REFL
+sous-hyp-condition 2 : E.NA(VIDE)    par SUBST [1, h1]
+sous-hyp  ha : a.E
+etape 3 : a.F           par INCL_APPART [h2]
+etape 4 : F.NA(VIDE)    par ELEM_NONVIDE [3]
+sous-sortie 5 : F.NA(VIDE)    par 4
+sortie   : F.NA(VIDE)    par 5

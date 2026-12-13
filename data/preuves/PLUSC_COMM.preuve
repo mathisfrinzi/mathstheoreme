@@ -1,0 +1,28 @@
+titre    a + n = n + a pour a, n ∈ ω
+variable a : ZRM1
+variable n : ZRM1
+variable k : SEP(OMEGA, PCX, a)
+hyp      ha : a.OMEGA
+hyp      hn : n.OMEGA
+etape 1 : VIDE.OMEGA    par ZF_INFINI
+etape 2 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha]
+etape 3 : EGAL(PLUSC(VIDE,a), a)    par PLUSC_VIDE_G [ha]
+etape 4 : EGAL(PLUSC(a,VIDE), PLUSC(VIDE,a))    par EG_TRANS [2, 3]
+etape 5 : VIDE.PCX(a)    par PCX [4]
+etape 6 : VIDE.SEP(OMEGA, PCX, a)    par SEP [1, 5]
+etape 7 : k.SEP(OMEGA, PCX, a)    par TYPE
+etape 8 : k.OMEGA    par SEP [7]
+etape 9 : k.PCX(a)    par SEP [7]
+etape 10 : EGAL(PLUSC(a,k), PLUSC(k,a))    par PCX [9]
+etape 11 : EGAL(PLUSC(a, SUCC(k)), SUCC(PLUSC(a,k)))    par PLUSC_SUCC [ha, 8]
+etape 12 : EGAL(PLUSC(SUCC(k),a), SUCC(PLUSC(k,a)))    par PLUSC_SUCC_G [8, ha]
+etape 13 : EGAL(PLUSC(a, SUCC(k)), PLUSC(SUCC(k),a))    par EG_TRANS [11, 12]
+etape 14 : SUCC(k).PCX(a)    par PCX [13]
+etape 15 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [8]
+etape 16 : SUCC(k).SEP(OMEGA, PCX, a)    par SEP [15, 14]
+etape 17 : SEP(OMEGA, PCX, a).STABLE    par STABLE [16]
+etape 18 : OMEGA.INCL(SEP(OMEGA, PCX, a))    par ZF_INFINI_REC [6, 17]
+etape 19 : n.SEP(OMEGA, PCX, a)    par INCL [18]
+etape 20 : n.PCX(a)    par SEP [19]
+etape 21 : EGAL(PLUSC(a,n), PLUSC(n,a))    par PCX [20]
+sortie   : EGAL(PLUSC(a,n), PLUSC(n,a))    par 21

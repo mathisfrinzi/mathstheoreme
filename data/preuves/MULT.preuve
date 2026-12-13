@@ -1,0 +1,5 @@
+titre    MULT(a,b) = ⋃{m ∈ ω | (b,m) ∈ g_a} : valeur en b de la fonction récurrente de multiplication par a
+variable a : ZRM1
+variable b : ZRM1
+hyp      h : MULT(a,b).ZRM1
+sortie   : EGAL(MULT(a,b), UNION(SEP(OMEGA, ESTMG, b, a)))

@@ -1,0 +1,4 @@
+titre    RZG(a) = {p ∈ ω×ω | p = (0,0) ou proj1(p) ≠ 0}
+variable a : ZRM1
+hyp      h : RZG(a).ZRM1
+sortie   : EGAL(RZG(a), REUNION(SEP(PRODUIT(OMEGA,OMEGA), EGALC, VIDE), SEP(PRODUIT(OMEGA,OMEGA), NAS)))

@@ -1,0 +1,15 @@
+titre    MULT(a,b) ∈ ω pour a, b ∈ ω
+variable a : ZRM1
+variable b : ZRM1
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+etape 1 : COUPLE(b, UNION(SEP(OMEGA, ESTMG, b, a))).REC_G(a)    par REC_G_TOTALE [ha, hb]
+etape 2 : REC_G(a).INCL(PRODUIT(OMEGA,OMEGA))    par REC_G_PP [ha]
+etape 3 : COUPLE(b, UNION(SEP(OMEGA, ESTMG, b, a))).PRODUIT(OMEGA,OMEGA)    par INCL [2]
+etape 4 : EGAL(PRODUIT(OMEGA,OMEGA), SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA))    par PRODUIT
+etape 5 : COUPLE(b, UNION(SEP(OMEGA, ESTMG, b, a))).SEP(PARTIES(PARTIES(REUNION(OMEGA,OMEGA))), ESCOU, OMEGA, OMEGA)    par SUBST [4, 3]
+etape 6 : COUPLE(b, UNION(SEP(OMEGA, ESTMG, b, a))).ESCOU(OMEGA,OMEGA)    par SEP [5]
+etape 7 : UNION(SEP(OMEGA, ESTMG, b, a)).OMEGA    par ESCOU [6]
+etape 8 : EGAL(MULT(a,b), UNION(SEP(OMEGA, ESTMG, b, a)))    par MULT
+etape 9 : MULT(a,b).OMEGA    par SUBST [8, 7]
+sortie   : MULT(a,b).OMEGA    par 9
