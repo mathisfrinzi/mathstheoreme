@@ -142,9 +142,9 @@
     "u"
    ],
    "formules_latex": [
-    "p = \\left(S\\left(k\\right), \\operatorname{PLUSC}\\left(u, a\\right)\\right)"
+    "p = \\left(S\\left(k\\right), \\left(u + a\\right)\\right)"
    ],
-   "latex_complet": "p = \\left(S\\left(k\\right), \\operatorname{PLUSC}\\left(u, a\\right)\\right)",
+   "latex_complet": "p = \\left(S\\left(k\\right), \\left(u + a\\right)\\right)",
    "appartenances": []
   },
   "EGALCS": {
@@ -546,9 +546,9 @@
     "b"
    ],
    "formules_latex": [
-    "\\operatorname{PLUSC}\\left(\\operatorname{PLUSC}\\left(a, b\\right), n\\right) = \\operatorname{PLUSC}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right)"
+    "\\left(a + b\\right) + n = a + \\left(b + n\\right)"
    ],
-   "latex_complet": "\\operatorname{PLUSC}\\left(\\operatorname{PLUSC}\\left(a, b\\right), n\\right) = \\operatorname{PLUSC}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right)",
+   "latex_complet": "\\left(a + b\\right) + n = a + \\left(b + n\\right)",
    "appartenances": []
   },
   "PCOMM": {
@@ -562,9 +562,9 @@
     "a"
    ],
    "formules_latex": [
-    "\\operatorname{PLUSC}\\left(a, n\\right) = \\operatorname{PLUSC}\\left(n, a\\right)"
+    "a + n = n + a"
    ],
-   "latex_complet": "\\operatorname{PLUSC}\\left(a, n\\right) = \\operatorname{PLUSC}\\left(n, a\\right)",
+   "latex_complet": "a + n = n + a",
    "appartenances": []
   },
   "PDIST": {
@@ -579,9 +579,9 @@
     "b"
    ],
    "formules_latex": [
-    "\\operatorname{MULT}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right) = \\operatorname{PLUSC}\\left(\\operatorname{MULT}\\left(a, b\\right), \\operatorname{MULT}\\left(a, n\\right)\\right)"
+    "a \\times \\left(b + n\\right) = \\left(a \\times b\\right) + \\left(a \\times n\\right)"
    ],
-   "latex_complet": "\\operatorname{MULT}\\left(a, \\operatorname{PLUSC}\\left(b, n\\right)\\right) = \\operatorname{PLUSC}\\left(\\operatorname{MULT}\\left(a, b\\right), \\operatorname{MULT}\\left(a, n\\right)\\right)",
+   "latex_complet": "a \\times \\left(b + n\\right) = \\left(a \\times b\\right) + \\left(a \\times n\\right)",
    "appartenances": []
   },
   "PLUSCOMM": {
@@ -628,9 +628,9 @@
     "b"
    ],
    "formules_latex": [
-    "\\operatorname{MULT}\\left(\\operatorname{MULT}\\left(a, b\\right), n\\right) = \\operatorname{MULT}\\left(a, \\operatorname{MULT}\\left(b, n\\right)\\right)"
+    "\\left(a \\times b\\right) \\times n = a \\times \\left(b \\times n\\right)"
    ],
-   "latex_complet": "\\operatorname{MULT}\\left(\\operatorname{MULT}\\left(a, b\\right), n\\right) = \\operatorname{MULT}\\left(a, \\operatorname{MULT}\\left(b, n\\right)\\right)",
+   "latex_complet": "\\left(a \\times b\\right) \\times n = a \\times \\left(b \\times n\\right)",
    "appartenances": []
   },
   "PMSG": {
@@ -644,9 +644,9 @@
     "k"
    ],
    "formules_latex": [
-    "\\operatorname{MULT}\\left(S\\left(k\\right), n\\right) = \\operatorname{PLUSC}\\left(\\operatorname{MULT}\\left(k, n\\right), n\\right)"
+    "S\\left(k\\right) \\times n = \\left(k \\times n\\right) + n"
    ],
-   "latex_complet": "\\operatorname{MULT}\\left(S\\left(k\\right), n\\right) = \\operatorname{PLUSC}\\left(\\operatorname{MULT}\\left(k, n\\right), n\\right)",
+   "latex_complet": "S\\left(k\\right) \\times n = \\left(k \\times n\\right) + n",
    "appartenances": []
   },
   "PMUC": {
@@ -660,9 +660,9 @@
     "a"
    ],
    "formules_latex": [
-    "\\operatorname{MULT}\\left(a, n\\right) = \\operatorname{MULT}\\left(n, a\\right)"
+    "a \\times n = n \\times a"
    ],
-   "latex_complet": "\\operatorname{MULT}\\left(a, n\\right) = \\operatorname{MULT}\\left(n, a\\right)",
+   "latex_complet": "a \\times n = n \\times a",
    "appartenances": []
   },
   "PMUG": {
@@ -674,9 +674,9 @@
    "sujet": "n",
    "parametres": [],
    "formules_latex": [
-    "\\operatorname{MULT}\\left(1, n\\right) = n"
+    "1 \\times n = n"
    ],
-   "latex_complet": "\\operatorname{MULT}\\left(1, n\\right) = n",
+   "latex_complet": "1 \\times n = n",
    "appartenances": []
   },
   "PMZG": {
@@ -688,9 +688,9 @@
    "sujet": "n",
    "parametres": [],
    "formules_latex": [
-    "\\operatorname{MULT}\\left(\\varnothing, n\\right) = \\varnothing"
+    "\\varnothing \\times n = \\varnothing"
    ],
-   "latex_complet": "\\operatorname{MULT}\\left(\\varnothing, n\\right) = \\varnothing",
+   "latex_complet": "\\varnothing \\times n = \\varnothing",
    "appartenances": []
   },
   "PNM": {
@@ -705,9 +705,9 @@
     "b"
    ],
    "formules_latex": [
-    "\\{\\, y \\in \\{\\operatorname{PLUSC}\\left(b, c\\right)\\} \\mid y = \\operatorname{PLUSC}\\left(a, c\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in \\{b + c\\} \\mid y = \\left(a + c\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in \\{\\operatorname{PLUSC}\\left(b, c\\right)\\} \\mid y = \\operatorname{PLUSC}\\left(a, c\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\{b + c\\} \\mid y = \\left(a + c\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "PSG": {
@@ -721,9 +721,9 @@
     "k"
    ],
    "formules_latex": [
-    "\\operatorname{PLUSC}\\left(S\\left(k\\right), n\\right) = S\\left(\\operatorname{PLUSC}\\left(k, n\\right)\\right)"
+    "S\\left(k\\right) + n = S\\left(k + n\\right)"
    ],
-   "latex_complet": "\\operatorname{PLUSC}\\left(S\\left(k\\right), n\\right) = S\\left(\\operatorname{PLUSC}\\left(k, n\\right)\\right)",
+   "latex_complet": "S\\left(k\\right) + n = S\\left(k + n\\right)",
    "appartenances": []
   },
   "PV": {
@@ -735,9 +735,9 @@
    "sujet": "n",
    "parametres": [],
    "formules_latex": [
-    "\\operatorname{PLUSC}\\left(\\varnothing, n\\right) = n"
+    "\\varnothing + n = n"
    ],
-   "latex_complet": "\\operatorname{PLUSC}\\left(\\varnothing, n\\right) = n",
+   "latex_complet": "\\varnothing + n = n",
    "appartenances": []
   },
   "RAS": {
@@ -796,10 +796,10 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\forall p \\in R,\\ \\left(\\varnothing, \\varnothing\\right) \\in R,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), \\operatorname{PLUSC}\\left(\\pi_2\\left(p\\right), a\\right)\\right) \\in R",
+   "latex_complet": "\\forall p \\in R,\\ \\left(\\varnothing, \\varnothing\\right) \\in R,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), \\left(\\pi_2\\left(p\\right) + a\\right)\\right) \\in R",
    "appartenances": [
     "\\(\\left(\\varnothing, \\varnothing\\right) \\in R\\)",
-    "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right), \\operatorname{PLUSC}\\left(\\pi_2\\left(p\\right), a\\right)\\right) \\in R\\)"
+    "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right), \\left(\\pi_2\\left(p\\right) + a\\right)\\right) \\in R\\)"
    ]
   },
   "STABLE": {

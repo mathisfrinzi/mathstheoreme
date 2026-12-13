@@ -757,6 +757,8 @@ function nodeHtml(n) {
   var nex = (EX.byNode[n.id] || []).length;
   var nform = formulasFor(n.id).length;
   var tabs = [["desc", "Description"], ["thm", "Théorèmes", nthm || ""], ["def", "Définitions", ndef || ""], ["ex", "Exemples", nex || ""], ["form", "Formules", nform || ""], ["crumb", "Fil d'Ariane"]];
+  var nel = exemplesDuNoeud(n.id).length;
+  if (nel) { tabs.splice(1, 0, ["elem", "Comme élément", ""]); }
   if (n.nature !== "classe") { tabs.push(["card", "Dénombrabilité"]); }
   tabs.push(["ctx", "Contexte"]);
   if (nodePropsInfo(n)) { tabs.splice(1, 0, ["props", "Propriétés", (nodePropsInfo(n).verifiees || []).length || (nodePropsInfo(n).jetons || []).length || ""]); }
@@ -765,7 +767,7 @@ function nodeHtml(n) {
   h.push("<span data-sel='n:" + esc(n.id) + "' hidden></span>");
   h.push(tabsHtml("n", tabs));
   h.push("<div class='body'>");
-  h.push(cur === "props" ? nodePropsHtml(n) : cur === "thm" ? nodeThmHtml(n, false) : cur === "def" ? nodeThmHtml(n, true) : cur === "ex" ? nodeExHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
+  h.push(cur === "elem" ? nodeElemHtml(n) : cur === "props" ? nodePropsHtml(n) : cur === "thm" ? nodeThmHtml(n, false) : cur === "def" ? nodeThmHtml(n, true) : cur === "ex" ? nodeExHtml(n) : cur === "form" ? nodeFormHtml(n) : cur === "crumb" ? nodeCrumbHtml(n) : cur === "card" ? nodeCardHtml(n) : cur === "ctx" ? nodeCtxHtml(n) : nodeDescHtml(n));
   h.push("</div>");
   return h.join("");
 }
@@ -1359,6 +1361,7 @@ window.addEventListener("popstate", function () {
   if (!applyHash()) { NAV_SILENT = true; try { window.clearSelection(); } finally { NAV_SILENT = false; } }
 });
 function goToNode2d(id) {
+  if (EX.byId[id] && EX.byId[id].noeud) { id = EX.byId[id].noeud; }   // « L'ensemble ℕ » : c'est le nœud ℕ
   var c = cy.getElementById(id);
   if (!c || !c.length) { return; }
   markNav("n", id);
@@ -1587,22 +1590,24 @@ function exElements(g) {
   EX.list.forEach(function (x) {
     var b = N[x.base] || {}, ds = domainStyle(b.domain);
     idToLabel[x.id] = x.label;
+    if (x.noeud && N[x.noeud]) { return; }            // l'exemple EST un nœud du graphe (ℕ, ℝ, ∅…) : pas de point à part
     out.push({ classes: "exemple", data: { id: x.id, label: x.label, domain: b.domain, color: ds.bg, borderColor: ds.border, card: b.card || "",
       size: 9, ex: 1, description: x.explication || "", notes: "", example: "" } });
   });
   EX.list.forEach(function (x) {
-    var dom = (N[x.base] || {}).domain || "", vus = {};
+    var dom = (N[x.base] || {}).domain || "", vus = {}, src = x.noeud && N[x.noeud] ? x.noeud : x.id;
     (x.relations || []).forEach(function (r) {
       var cible = (r.kind === "egal_conjecture" || r.kind === "different_de") ? EX.byId[r.vers] : N[r.vers];
       if (!cible) { return; }
       vus[r.vers] = true;
-      out.push({ classes: "exedge exe-" + r.kind, data: { id: r.id, source: x.id, target: r.vers, from: x.id, to: r.vers, kind: "exlien", rkind: r.kind,
+      out.push({ classes: "exedge exe-" + r.kind, data: { id: r.id, source: src, target: r.vers, from: x.id, to: r.vers, kind: "exlien", rkind: r.kind,
         theorem: r.theorem, statement: r.statement, depth: r.depth, domain: r.domain || dom, mathlib: r.mathlib || "",
         counterexample: r.counterexample || "", strictnessExample: r.strictnessExample || "", notes: r.notes || "", annee: r.annee == null ? null : r.annee } });
     });
     exMinimaux(x).forEach(function (nid) {
       if (vus[nid] || !N[nid]) { return; }
-      out.push({ classes: "exedge exe-deduit", data: { id: "xd:" + x.id + ":" + nid, source: x.id, target: nid, from: x.id, to: nid, kind: "exlien", rkind: "deduit",
+      if (nid === src) { return; }
+      out.push({ classes: "exedge exe-deduit", data: { id: "xd:" + x.id + ":" + nid, source: src, target: nid, from: x.id, to: nid, kind: "exlien", rkind: "deduit",
         theorem: "Appartenance déduite", depth: "facile", domain: dom, annee: null, mathlib: "",
         statement: "« " + x.label + " » appartient à « " + N[nid].label + " » : c'est l'un des plus petits ensembles du graphe qui le contiennent (déduit des relations stockées et des inclusions)." } });
     });
@@ -1614,6 +1619,7 @@ function exElements(g) {
 function exPositions(P) {
   var grappes = {}, pos = {};
   EX.list.forEach(function (x) {
+    if (x.noeud) { return; }                          // c'est la bulle du nœud
     if (x.position_carte) { pos[x.id] = { x: x.position_carte[0], y: x.position_carte[1] }; return; }
     var mins = exMinimaux(x), pts = [];
     mins.forEach(function (m) { var p = P(m); if (p) { pts.push(p); } });
@@ -1707,6 +1713,47 @@ function relHtml(d) {
     if (r && r.origine) { h.push("<p class='note'>Ancienne arête « " + esc(r.origine) + " » du graphe, devenue relation de l'exemple (même identifiant " + esc(r.id) + ").</p>"); }
   }
   h.push("</div>");
+  return h.join("");
+}
+// Un nœud qui est un ensemble (ℕ, ℝ, ∅…) est aussi un ÉLÉMENT d'autres nœuds : ses exemples « L'ensemble ℕ » (champ
+// « noeud » de data/exemples.json) ne sont pas des points à part, leurs appartenances s'affichent ici.
+function exemplesDuNoeud(id) { return EX.list.filter(function (x) { return x.noeud === id; }); }
+function nodeElemHtml(n) {
+  var xs = exemplesDuNoeud(n.id), mins = [], dans = [], vr = [], fx = [], rels = [], h = [];
+  function ajoute(t, v) { if (t.indexOf(v) < 0) { t.push(v); } }
+  xs.forEach(function (x) {
+    var d = exDed(x.id);
+    exMinimaux(x).forEach(function (m) { ajoute(mins, m); });
+    ((d && d.appartient) || []).forEach(function (m) { ajoute(dans, m); });
+    ((d ? d.verifie : x.verifie) || []).forEach(function (t) { ajoute(vr, t); });
+    ((d ? d.ne_verifie_pas : x.ne_verifie_pas) || []).forEach(function (t) { ajoute(fx, t); });
+    (x.relations || []).forEach(function (r) { if (EX_REL[r.kind]) { rels.push(r); } });
+  });
+  h.push("<p class='note'>« " + esc(n.label) + " » est une collection (ses éléments sont dans l'onglet Exemples), et c'est aussi un ensemble : " +
+    "un élément d'autres ensembles du graphe.</p>");
+  if (xs.some(function (x) { return x.latex; })) { h.push("<div class='prop'>\\(" + xs.filter(function (x) { return x.latex; })[0].latex + "\\)</div>"); }
+  h.push(sousTitre("Appartient aux plus petits ensembles du graphe", mins.length));
+  h.push("<ul>" + mins.map(function (m) { return "<li>" + nl(m) + "</li>"; }).join("") + "</ul>");
+  var autres = dans.filter(function (m) { return mins.indexOf(m) < 0 && m !== n.id; });
+  if (autres.length) {
+    h.push("<details><summary>et de ce fait à " + autres.length + " autre" + (autres.length > 1 ? "s" : "") + " ensemble" + (autres.length > 1 ? "s" : "") + "</summary><ul>" +
+      autres.map(function (m) { return "<li>" + nl(m) + "</li>"; }).join("") + "</ul></details>");
+  }
+  if (rels.length) {
+    h.push("<div class='sub'>Théorèmes</div><ul>");
+    rels.forEach(function (r) {
+      var K = EX_REL[r.kind];
+      h.push("<li" + (/n_appartient_pas|non_unique|different_de|conjecture/.test(r.kind) ? " class='antiitem'" : "") + ">" + esc(K.verb) + " " + nl(r.vers) + " — " + elink(r) + "</li>");
+    });
+    h.push("</ul>");
+  }
+  var P = (window.ETIQUETTES && ETIQUETTES.proprietes) || {};
+  var tokItem = function (t, cls) {
+    var core = t.charAt(0) === "~" ? t.slice(1) : t, pid = core.replace(/[:(].*$/, ""), ok = core === pid && P[pid];
+    return listeItem(propDomain(pid), esc(exTokLabel(t)), ok ? propDefCourte(P[pid]) : "", ok ? ["p", pid] : null, { cls: cls, f: exTokLabel(t) });
+  };
+  if (vr.length) { h.push("<details open><summary><b>Vérifie</b> (" + vr.length + ")</summary>" + listeHtml(vr.map(function (t) { return tokItem(t, ""); }), { search: false }) + "</details>"); }
+  if (fx.length) { h.push("<details><summary><b>Ne vérifie pas</b> (" + fx.length + ")</summary>" + listeHtml(fx.map(function (t) { return tokItem(t, "neg"); }), { search: false }) + "</details>"); }
   return h.join("");
 }
 function nodeExHtml(n) {

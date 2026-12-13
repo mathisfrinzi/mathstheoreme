@@ -1221,6 +1221,7 @@
     },
     {
       "id": "Y20PS",
+      "noeud": "A2",
       "label": "L'ensemble des nombres premiers",
       "latex": "\\mathbb{P}\\subset\\mathbb{N}^*",
       "base": "PDR",
@@ -18409,6 +18410,7 @@
     },
     {
       "id": "X4_Nstar",
+      "noeud": "A1",
       "label": "L'ensemble ℕ*",
       "latex": "\\mathbb{N}^{*}",
       "base": "PDR",
@@ -18441,6 +18443,7 @@
     },
     {
       "id": "X4_Nens",
+      "noeud": "NATL",
       "label": "L'ensemble ℕ",
       "latex": "\\mathbb{N}",
       "base": "PNAT",
@@ -41568,6 +41571,7 @@
     },
     {
       "id": "X10_ENS_N",
+      "noeud": "NATL",
       "label": "L'ensemble ℕ",
       "latex": "\\mathbb{N}",
       "base": "ZRM1",
@@ -41607,6 +41611,7 @@
     },
     {
       "id": "X10_ENS_R",
+      "noeud": "REEL",
       "label": "L'ensemble ℝ",
       "latex": "\\mathbb{R}",
       "base": "ZRM1",
@@ -41635,6 +41640,7 @@
     },
     {
       "id": "X10_ENS_VIDE",
+      "noeud": "AXV1",
       "label": "L'ensemble vide",
       "latex": "\\varnothing",
       "base": "ZRM1",
