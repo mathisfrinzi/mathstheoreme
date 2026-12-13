@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : APP
 hyp      h : f.@SUR(E,F)
 sortie   : f.APP(E,F)
-sortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.SUR(E,F) = \\forall y \\in F,\\ \\exists x \\in E,\\ (x, y) \\in f
+sortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.SUR(E,F) = f \text{ surjective}

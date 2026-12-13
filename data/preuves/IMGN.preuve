@@ -2,4 +2,4 @@ titre    y est dans l'image de f : ∃x, (x,y) ∈ f
 variable y : ZRM1
 variable f : ZRM1
 hyp      h : y.IMGN(f)
-sortie   : SEP(UNION(UNION(f)), ANT2, y, f).NA(VIDE)
+sortie   : SEP(UNION(UNION(f)), ANT2, y, f).NA(VIDE) ; latex y.IMGN(f) = y \in \mathrm{Im}\left(f\right)

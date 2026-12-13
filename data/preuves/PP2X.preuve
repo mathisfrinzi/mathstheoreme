@@ -4,4 +4,4 @@ variable f : ZRM1
 variable x : E
 hyp      h : x.PP2X(E,f)
 sortie   : COUPLE(x, x).COMPN(f, f)
-sortie   : EGAL(SEP(f, EGALA, COUPLE(x, x)), VIDE)
+sortie   : EGAL(SEP(f, EGALA, COUPLE(x, x)), VIDE) ; latex x.PP2X(E,f) = \left(x, x\right) \in f \circ f,\ \left(x, x\right) \notin f

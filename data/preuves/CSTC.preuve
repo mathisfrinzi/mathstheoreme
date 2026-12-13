@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : ZRM1
 variable c : F
 hyp      h : c.CSTC(E,F,f)
-sortie   : EGAL(SEP(E, ANT2, c, f), VIDE)
+sortie   : EGAL(SEP(E, ANT2, c, f), VIDE) ; latex c.CSTC(E,F,f) = E \times \left\{c\right\} \subseteq f

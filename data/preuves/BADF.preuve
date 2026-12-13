@@ -3,4 +3,4 @@ variable f : ZRM1
 variable r : PRODUIT(f, f)
 hyp      h : r.BADF(f)
 sortie   : EGAL(PROJ2(PROJ1(r)), PROJ2(PROJ2(r)))
-sortie   : PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r)))
+sortie   : PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r))) ; latex r.BADF(f) = \pi_2\left(\pi_1\left(r\right)\right) = \pi_2\left(\pi_2\left(r\right)\right),\ \pi_1\left(\pi_1\left(r\right)\right) \neq \pi_1\left(\pi_2\left(r\right)\right)

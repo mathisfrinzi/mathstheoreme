@@ -2,4 +2,4 @@ titre    p = (x,x) : couple de la diagonale de E × E
 variable p : ZRM1
 variable E : ZRM1
 hyp      h : p.DIAGC(E)
-sortie   : EGAL(PROJ1(p), PROJ2(p))
+sortie   : EGAL(PROJ1(p), PROJ2(p)) ; latex p.DIAGC(E) = \pi_1\left(p\right) = \pi_2\left(p\right)

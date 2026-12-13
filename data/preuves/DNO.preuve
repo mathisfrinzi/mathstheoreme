@@ -1,4 +1,4 @@
 titre    Au plus dénombrable : il existe une injection de E dans ℕ
 variable E : ZRM1
 hyp      h : E.@DNO
-sortie   : SEP(PARTIES(PRODUIT(E, OMEGA)), INJ, E, OMEGA).NA(VIDE) ; latex E.DNO = \\exists \\text{ injection } E \\hookrightarrow \\mathbb{N}
+sortie   : SEP(PARTIES(PRODUIT(E, OMEGA)), INJ, E, OMEGA).NA(VIDE) ; latex E.DNO = E \text{ au plus dénombrable}

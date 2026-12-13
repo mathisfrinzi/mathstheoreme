@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : APP
 hyp      h : f.@CST(E,F)
 sortie   : f.APP(E,F)
-sortie   : SEP(F, CSTC, E, F, f).NA(VIDE) ; latex f.CST(E,F) = \\exists c \\in F,\\ \\forall x \\in E,\\ (x, c) \\in f
+sortie   : SEP(F, CSTC, E, F, f).NA(VIDE) ; latex f.CST(E,F) = f \text{ constante}

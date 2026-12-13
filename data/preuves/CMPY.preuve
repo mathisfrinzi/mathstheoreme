@@ -5,4 +5,4 @@ variable g : ZRM1
 variable f : ZRM1
 hyp      h : y.CMPY(p,g,f)
 sortie   : COUPLE(PROJ1(p), y).g
-sortie   : COUPLE(y, PROJ2(p)).f
+sortie   : COUPLE(y, PROJ2(p)).f ; latex y.CMPY(p,g,f) = \left(\pi_1\left(p\right), y\right) \in g,\ \left(y, \pi_2\left(p\right)\right) \in f

@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : APP
 hyp      h : f.@FFI(E,F)
 sortie   : f.APP(E,F)
-sortie   : EGAL(SEP(F, FIBF, E, F, f), VIDE) ; latex f.FFI(E,F) = \\forall y \\in F,\\ f^{-1}(\\{y\\}) \\text{ est fini}
+sortie   : EGAL(SEP(F, FIBF, E, F, f), VIDE) ; latex f.FFI(E,F) = f \text{ à fibres finies}

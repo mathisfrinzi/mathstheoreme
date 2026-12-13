@@ -4,4 +4,5 @@ variable F : ZRM1
 variable f : APP
 hyp      h : f.@IFI(E,F)
 sortie   : f.APP(E,F)
-sortie   : SEP(OMEGA, FINN, SEP(UNION(UNION(f)), IMGN, f)).NA(VIDE) ; latex f.IFI(E,F) = f(E) \\text{ est fini}
+sortie   : SEP(OMEGA, FINN, SEP(UNION(UNION(f)), IMGN, f)).NA(VIDE) ; latex f.IFI(E,F) = f\left(E
+ight) \text{ fini}

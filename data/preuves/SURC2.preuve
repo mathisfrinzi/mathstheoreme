@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : ZRM1
 variable y : F
 hyp      h : y.SURC2(E,F,f)
-sortie   : EGAL(SEP(E, ANT2, y, f), VIDE)
+sortie   : EGAL(SEP(E, ANT2, y, f), VIDE) ; latex y.SURC2(E,F,f) = y \notin \mathrm{Im}\left(f\right)

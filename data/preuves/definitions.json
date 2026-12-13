@@ -100,10 +100,10 @@
     "F"
    ],
    "formules_latex": [
-    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
-    "\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\exists y \\in F,\\ \\left(\\pi_1\\left(y\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), y\\right) \\in f \\,\\} = \\varnothing",
+    "\\{\\, y \\in F \\mid y \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\exists y \\in F,\\ \\left(\\pi_1\\left(y\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), y\\right) \\in f \\,\\} = \\varnothing,\\ \\{\\, y \\in F \\mid y \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)"
    ]
@@ -133,9 +133,9 @@
     "G"
    ],
    "formules_latex": [
-    "\\{\\, y \\in G \\mid \\operatorname{CPLG}\\left(y, x, G\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in G \\mid x \\cdot y \\neq y \\cdot x \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{CPLG}\\left(y, x, G\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in G \\mid x \\cdot y \\neq y \\cdot x \\,\\} = \\varnothing",
    "appartenances": []
   },
   "CMPY": {
@@ -183,9 +183,9 @@
     "f"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\operatorname{CMPY}\\left(y, p, g, f\\right) \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\left(\\pi_1\\left(p\\right), y\\right) \\in g,\\ \\left(y, \\pi_2\\left(p\\right)\\right) \\in f \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\operatorname{CMPY}\\left(y, p, g, f\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\left(\\pi_1\\left(p\\right), y\\right) \\in g,\\ \\left(y, \\pi_2\\left(p\\right)\\right) \\in f \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "CONJ": {
@@ -283,10 +283,10 @@
     "F"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{CSTC}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in F \\mid E \\times \\left\\{y\\right\\} \\subseteq f \\,\\} \\neq \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)",
-    "\\(\\{\\, y \\in F \\mid \\operatorname{CSTC}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in F \\mid E \\times \\left\\{y\\right\\} \\subseteq f \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "CSTC": {
@@ -332,9 +332,9 @@
    "sujet": "G",
    "parametres": [],
    "formules_latex": [
-    "\\{\\, y \\in G \\mid \\operatorname{NCCA}\\left(y, G\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in G \\mid \\forall b \\in G,\\ \\left[y, b\\right] \\in Z\\left(G\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{NCCA}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in G \\mid \\forall b \\in G,\\ \\left[y, b\\right] \\in Z\\left(G\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "DIAGC": {
@@ -362,9 +362,9 @@
    "sujet": "E",
    "parametres": [],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid \\forall x_1, x_2 \\in \\omega,\\ y(x_1) = y(x_2) \\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid y \\text{ injective} \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid \\forall x_1, x_2 \\in \\omega,\\ y(x_1) = y(x_2) \\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid y \\text{ injective} \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "DNO": {
@@ -376,9 +376,9 @@
    "sujet": "E",
    "parametres": [],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid \\forall x_1, x_2 \\in E,\\ y(x_1) = y(x_2) \\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid y \\text{ injective} \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid \\forall x_1, x_2 \\in E,\\ y(x_1) = y(x_2) \\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid y \\text{ injective} \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "EGALA": {
@@ -558,9 +558,9 @@
     "F"
    ],
    "formules_latex": [
-    "\\{\\, y \\in F \\mid \\operatorname{FIBF}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in F \\mid f^{-1}\\left(\\left\\{y\\right\\}\\right) \\text{ infinie} \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{FIBF}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in F \\mid f^{-1}\\left(\\left\\{y\\right\\}\\right) \\text{ infinie} \\,\\} = \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)"
    ]
@@ -578,9 +578,9 @@
     "f"
    ],
    "formules_latex": [
-    "\\{\\, t \\in \\omega \\mid \\operatorname{FINN}\\left(t, \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\}\\right) \\,\\} = \\varnothing"
+    "\\{\\, t \\in \\omega \\mid \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\} \\simeq t \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, t \\in \\omega \\mid \\operatorname{FINN}\\left(t, \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\}\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, t \\in \\omega \\mid \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\} \\simeq t \\,\\} = \\varnothing",
    "appartenances": []
   },
   "FIN": {
@@ -592,9 +592,9 @@
    "sujet": "E",
    "parametres": [],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{FINN}\\left(y, E\\right) \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\omega \\mid E \\simeq y \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{FINN}\\left(y, E\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\omega \\mid E \\simeq y \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "FINN": {
@@ -608,9 +608,9 @@
     "E"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid \\forall y \\in n,\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid y : E \\xrightarrow{\\sim} n \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid \\forall y \\in n,\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid y : E \\xrightarrow{\\sim} n \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "FIX": {
@@ -678,12 +678,12 @@
    ],
    "formules_latex": [
     "E = F",
-    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{FIX2}\\left(y, E, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\left(\\pi_1\\left(y\\right), \\pi_1\\left(y\\right)\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), \\pi_2\\left(y\\right)\\right) \\in f,\\ \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{FIX2}\\left(y, E, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\,\\} \\neq \\varnothing,\\ \\{\\, y \\in \\left(E \\times E\\right) \\mid \\left(\\pi_1\\left(y\\right), \\pi_1\\left(y\\right)\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), \\pi_2\\left(y\\right)\\right) \\in f,\\ \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right) \\,\\} = \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)",
-    "\\(\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "GFONC": {
@@ -752,9 +752,9 @@
    ],
    "formules_latex": [
     "E = F",
-    "f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}"
+    "f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}"
    ],
-   "latex_complet": "E = F,\\ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
+   "latex_complet": "E = F,\\ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}",
    "appartenances": [
     "\\(f : E \\to F\\)"
    ]
@@ -763,7 +763,7 @@
    "fichier": "IFI.preuve",
    "titre": "Application à image finie",
    "nom": "à image finie",
-   "verifie": true,
+   "verifie": false,
    "structure": "ZRM1",
    "sujet": "f",
    "parametres": [
@@ -771,10 +771,10 @@
     "F"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, z \\in \\omega \\mid \\operatorname{FINN}\\left(z, \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{IMGN}\\left(y, f\\right) \\,\\}\\right) \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, z \\in \\omega \\mid \\{\\, y \\in \\bigcup \\bigcup f \\mid y \\in \\mathrm{Im}\\left(f\\right) \\,\\} \\simeq z \\,\\} \\neq \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)",
-    "\\(\\{\\, z \\in \\omega \\mid \\operatorname{FINN}\\left(z, \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{IMGN}\\left(y, f\\right) \\,\\}\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, z \\in \\omega \\mid \\{\\, y \\in \\bigcup \\bigcup f \\mid y \\in \\mathrm{Im}\\left(f\\right) \\,\\} \\simeq z \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "IMGN": {
@@ -821,9 +821,9 @@
     "F"
    ],
    "formules_latex": [
-    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\exists y \\in F,\\ \\left(\\pi_1\\left(y\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), y\\right) \\in f \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\exists y \\in F,\\ \\left(\\pi_1\\left(y\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), y\\right) \\in f \\,\\} = \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)"
    ]
@@ -841,9 +841,9 @@
     "f"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{CPLBOTH}\\left(y, p, f\\right) \\,\\} \\neq \\varnothing,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)",
+   "latex_complet": "\\{\\, y \\in F \\mid \\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f \\,\\} \\neq \\varnothing,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)",
    "appartenances": [
-    "\\(\\{\\, y \\in F \\mid \\operatorname{CPLBOTH}\\left(y, p, f\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, y \\in F \\mid \\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f \\,\\} \\neq \\varnothing\\)",
     "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
    ]
   },
@@ -859,10 +859,10 @@
     "F"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{INVG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid y = f^{-1} \\,\\} \\neq \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)",
-    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{INVG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid y = f^{-1} \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "INVG": {
@@ -878,10 +878,10 @@
     "f"
    ],
    "formules_latex": [
-    "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
-    "g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}"
+    "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}",
+    "g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}"
    ],
-   "latex_complet": "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\},\\ g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}",
+   "latex_complet": "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\},\\ g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}",
    "appartenances": [
     "\\(g : F \\to E\\)"
    ]
@@ -932,9 +932,9 @@
    ],
    "formules_latex": [
     "E = F",
-    "f \\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}"
+    "f \\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}"
    ],
-   "latex_complet": "E = F,\\ f \\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
+   "latex_complet": "E = F,\\ f \\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}",
    "appartenances": [
     "\\(f : E \\to F\\)"
    ]
@@ -1022,7 +1022,7 @@
    "fichier": "MBLC.preuve",
    "titre": "Pour ce c, tout commutateur [a,b] commute avec [c,d] (tout d)",
    "nom": "MBLC",
-   "verifie": false,
+   "verifie": true,
    "structure": "CYL1",
    "sujet": "c",
    "parametres": [
@@ -1030,9 +1030,30 @@
     "b",
     "G"
    ],
-   "formules_latex": [],
-   "latex_complet": "",
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid \\operatorname{MBLD}\\left(y, a, b, c, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{MBLD}\\left(y, a, b, c, G\\right) \\,\\} = \\varnothing",
    "appartenances": []
+  },
+  "MBLD": {
+   "fichier": "MBLD.preuve",
+   "titre": "Les commutateurs [a,b] et [c,d] ne commutent pas : [a,b]·[c,d] ≠ [c,d]·[a,b]",
+   "nom": "MBLD",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "d",
+   "parametres": [
+    "a",
+    "b",
+    "c",
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right) \\cdot \\left(\\left(\\left(c \\cdot d\\right) \\cdot c^{-1}\\right) \\cdot d^{-1}\\right) \\neq \\left(\\left(\\left(c \\cdot d\\right) \\cdot c^{-1}\\right) \\cdot d^{-1}\\right) \\cdot \\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right)",
+   "appartenances": [
+    "\\(\\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right) \\cdot \\left(\\left(\\left(c \\cdot d\\right) \\cdot c^{-1}\\right) \\cdot d^{-1}\\right) \\neq \\left(\\left(\\left(c \\cdot d\\right) \\cdot c^{-1}\\right) \\cdot d^{-1}\\right) \\cdot \\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right)\\)"
+   ]
   },
   "MSG": {
    "fichier": "MSG.preuve",
@@ -1137,9 +1158,9 @@
     "G"
    ],
    "formules_latex": [
-    "\\{\\, y \\in G \\mid \\operatorname{NCCB}\\left(y, a, G\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in G \\mid \\forall c \\in G,\\ \\left[a, y\\right] \\cdot c = c \\cdot \\left[a, y\\right] \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{NCCB}\\left(y, a, G\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in G \\mid \\forall c \\in G,\\ \\left[a, y\\right] \\cdot c = c \\cdot \\left[a, y\\right] \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NCCB": {
@@ -1154,9 +1175,9 @@
     "G"
    ],
    "formules_latex": [
-    "\\{\\, y \\in G \\mid \\operatorname{NCCC}\\left(y, a, b, G\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in G \\mid y \\cdot \\left[a, b\\right] \\neq \\left[a, b\\right] \\cdot y \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{NCCC}\\left(y, a, b, G\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in G \\mid y \\cdot \\left[a, b\\right] \\neq \\left[a, b\\right] \\cdot y \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NCCC": {
@@ -1221,9 +1242,9 @@
     "G"
    ],
    "formules_latex": [
-    "\\{\\, y \\in G \\mid \\operatorname{CONJ}\\left(y, g, G\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in G \\mid g = y \\cdot g^{-1} \\cdot y^{-1} \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{CONJ}\\left(y, g, G\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in G \\mid g = y \\cdot g^{-1} \\cdot y^{-1} \\,\\} = \\varnothing",
    "appartenances": []
   },
   "NRMA": {
@@ -1509,9 +1530,9 @@
     "F"
    ],
    "formules_latex": [
-    "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{PO1C}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\pi_1\\left(y\\right) \\notin \\mathrm{Im}\\left(f\\right),\\ \\pi_2\\left(y\\right) \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{PO1C}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\pi_1\\left(y\\right) \\notin \\mathrm{Im}\\left(f\\right),\\ \\pi_2\\left(y\\right) \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)"
    ]
@@ -1551,10 +1572,10 @@
    "formules_latex": [
     "E = F"
    ],
-   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{PP2X}\\left(y, E, f\\right) \\,\\} \\neq \\varnothing",
+   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\circ f,\\ \\left(y, y\\right) \\notin f \\,\\} \\neq \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)",
-    "\\(\\{\\, y \\in E \\mid \\operatorname{PP2X}\\left(y, E, f\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\circ f,\\ \\left(y, y\\right) \\notin f \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "PP2X": {
@@ -1571,9 +1592,9 @@
    "formules_latex": [
     "\\{\\, y \\in f \\mid y = \\left(x, x\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\left(x, x\\right) \\in \\mathrm{COMPN}\\left(f, f\\right),\\ \\{\\, y \\in f \\mid y = \\left(x, x\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\left(x, x\\right) \\in f \\circ f,\\ \\{\\, y \\in f \\mid y = \\left(x, x\\right) \\,\\} = \\varnothing",
    "appartenances": [
-    "\\(\\left(x, x\\right)\\) est « COMPN \\(\\left(f, f\\right)\\) »"
+    "\\(\\left(x, x\\right) \\in f \\circ f\\)"
    ]
   },
   "PSG": {
@@ -1629,9 +1650,9 @@
    "sujet": "G",
    "parametres": [],
    "formules_latex": [
-    "\\{\\, y \\in G \\mid \\operatorname{NRCL}\\left(y, G\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in G \\mid \\forall h \\in G,\\ y \\neq h \\cdot y^{-1} \\cdot h^{-1} \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{NRCL}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in G \\mid \\forall h \\in G,\\ y \\neq h \\cdot y^{-1} \\cdot h^{-1} \\,\\} = \\varnothing",
    "appartenances": []
   },
   "RCO": {
@@ -1711,10 +1732,10 @@
     "F"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{RETG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid y \\circ f = \\mathrm{id}_{E} \\,\\} \\neq \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)",
-    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{RETG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid y \\circ f = \\mathrm{id}_{E} \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "RETG": {
@@ -1730,9 +1751,9 @@
     "f"
    ],
    "formules_latex": [
-    "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}"
+    "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}"
    ],
-   "latex_complet": "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}",
+   "latex_complet": "f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}",
    "appartenances": [
     "\\(g : F \\to E\\)"
    ]
@@ -1749,10 +1770,10 @@
     "F"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{SECG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid f \\circ y = \\mathrm{id}_{F} \\,\\} \\neq \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)",
-    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{SECG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid f \\circ y = \\mathrm{id}_{F} \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "SECG": {
@@ -1768,9 +1789,9 @@
     "f"
    ],
    "formules_latex": [
-    "g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}"
+    "g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}"
    ],
-   "latex_complet": "g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}",
+   "latex_complet": "g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}",
    "appartenances": [
     "\\(g : F \\to E\\)"
    ]
@@ -1839,9 +1860,9 @@
    ],
    "formules_latex": [
     "E = F",
-    "\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\,\\} = \\varnothing"
    ],
-   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "E = F,\\ \\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\,\\} = \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)"
    ]
@@ -1855,9 +1876,9 @@
    "sujet": "E",
    "parametres": [],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\forall y \\in \\left(E \\times E\\right),\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid y : E \\xrightarrow{\\sim} \\left(E \\times E\\right) \\,\\} \\neq \\varnothing",
    "appartenances": [
-    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\forall y \\in \\left(E \\times E\\right),\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing\\)"
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid y : E \\xrightarrow{\\sim} \\left(E \\times E\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
   "SSG": {
@@ -1953,9 +1974,9 @@
     "F"
    ],
    "formules_latex": [
-    "\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in F \\mid y \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in F \\mid y \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing",
    "appartenances": [
     "\\(f : E \\to F\\)"
    ]
@@ -1990,9 +2011,9 @@
     "F"
    ],
    "formules_latex": [
-    "\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in E \\mid \\forall y \\in F,\\ \\left(y, y\\right) \\notin f \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in E \\mid \\forall y \\in F,\\ \\left(y, y\\right) \\notin f \\,\\} = \\varnothing",
    "appartenances": []
   },
   "TOTX": {
@@ -2039,9 +2060,9 @@
     "F"
    ],
    "formules_latex": [
-    "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing"
+    "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\pi_2\\left(\\pi_1\\left(y\\right)\\right) = \\pi_2\\left(\\pi_2\\left(y\\right)\\right),\\ \\pi_1\\left(\\pi_1\\left(y\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(y\\right)\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\pi_2\\left(\\pi_1\\left(y\\right)\\right) = \\pi_2\\left(\\pi_2\\left(y\\right)\\right),\\ \\pi_1\\left(\\pi_1\\left(y\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(y\\right)\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "W": {
@@ -2103,9 +2124,9 @@
    "sujet": "G",
    "parametres": [],
    "formules_latex": [
-    "\\{\\, y \\in G \\mid \\operatorname{CENT}\\left(y, G\\right) \\,\\} = \\{e\\}"
+    "\\{\\, y \\in G \\mid y \\in Z\\left(G\\right) \\,\\} = \\{e\\}"
    ],
-   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{CENT}\\left(y, G\\right) \\,\\} = \\{e\\}",
+   "latex_complet": "\\{\\, y \\in G \\mid y \\in Z\\left(G\\right) \\,\\} = \\{e\\}",
    "appartenances": []
   }
  }

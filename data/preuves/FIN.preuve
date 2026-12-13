@@ -1,4 +1,4 @@
 titre    Ensemble fini : équipotent à un entier n ∈ ω
 variable E : ZRM1
 hyp      h : E.@FIN
-sortie   : SEP(OMEGA, FINN, E).NA(VIDE) ; latex E.FIN = \\exists n \\in \\mathbb{N},\\ \\exists \\text{ bijection } E \\to \\{1, \\dots, n\\}
+sortie   : SEP(OMEGA, FINN, E).NA(VIDE) ; latex E.FIN = E \text{ fini}

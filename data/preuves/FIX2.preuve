@@ -5,4 +5,4 @@ variable p : PRODUIT(E, E)
 hyp      h : p.FIX2(E,f)
 sortie   : COUPLE(PROJ1(p), PROJ1(p)).f
 sortie   : COUPLE(PROJ2(p), PROJ2(p)).f
-sortie   : PROJ1(p).NA(PROJ2(p))
+sortie   : PROJ1(p).NA(PROJ2(p)) ; latex p.FIX2(E,f) = \left(\pi_1\left(p\right), \pi_1\left(p\right)\right) \in f,\ \left(\pi_2\left(p\right), \pi_2\left(p\right)\right) \in f,\ \pi_1\left(p\right) \neq \pi_2\left(p\right)

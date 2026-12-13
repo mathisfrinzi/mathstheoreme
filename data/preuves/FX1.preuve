@@ -6,4 +6,4 @@ hyp      h : f.@FX1(E,F)
 sortie   : f.APP(E,F)
 sortie   : EGAL(E, F)
 sortie   : SEP(E, FIX, f).NA(VIDE)
-sortie   : EGAL(SEP(PRODUIT(E, E), FIX2, E, f), VIDE) ; latex f.FX1(E,F) = E = F \\text{ et }\\ \\exists! x \\in E,\\ (x, x) \\in f
+sortie   : EGAL(SEP(PRODUIT(E, E), FIX2, E, f), VIDE) ; latex f.FX1(E,F) = f \text{ a exactement un point fixe}

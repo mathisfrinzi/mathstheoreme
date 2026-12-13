@@ -6,4 +6,4 @@ variable g : ZRM1
 hyp      h : g.INVG(E,F,f)
 sortie   : g.APP(F, E)
 sortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E))
-sortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F))
+sortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F)) ; latex g.INVG(E,F,f) = g = f^{-1}

@@ -5,4 +5,4 @@ contexte inv = INV(G)
 variable g : G
 variable h : G
 hyp      hy : h.CONJ(g,G)
-sortie   : EGAL(g, loi(loi(h, inv(g)), inv(h)))
+sortie   : EGAL(g, loi(loi(h, inv(g)), inv(h))) ; latex h.CONJ(g,G) = g = h \cdot g^{-1} \cdot h^{-1}

@@ -5,4 +5,4 @@ variable f : APP
 hyp      h : f.@BIJ(E,F)
 sortie   : f.APP(E,F)
 sortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE)
-sortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.BIJ(E,F) = \\forall y \\in F,\\ \\exists! x \\in E,\\ (x, y) \\in f
+sortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.BIJ(E,F) = f : E \xrightarrow{\sim} F

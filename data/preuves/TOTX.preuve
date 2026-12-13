@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : ZRM1
 variable x : E
 hyp      h : x.TOTX(E,F,f)
-sortie   : EGAL(SEP(F, CPL2, x, f), VIDE)
+sortie   : EGAL(SEP(F, CPL2, x, f), VIDE) ; latex x.TOTX(E,F,f) = \forall y \in F,\ \left(x, y\right) \notin f

@@ -4,4 +4,4 @@ contexte loi = LOI(G)
 variable x : G
 variable y : G
 hyp      h : y.CPLG(x,G)
-sortie   : loi(x, y).NA(loi(y, x))
+sortie   : loi(x, y).NA(loi(y, x)) ; latex y.CPLG(x,G) = x \cdot y \neq y \cdot x

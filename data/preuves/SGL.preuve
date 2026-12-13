@@ -2,4 +2,4 @@ titre    Ensemble réduit à un point
 variable E : ZRM1
 variable x : E
 hyp      h : E.@SGL
-sortie   : EGAL(E, PAIRE(x,x)) ; latex E.SGL = \\exists x,\\ E = \\{x\\}
+sortie   : EGAL(E, PAIRE(x,x)) ; latex E.SGL = E = \{x\}

@@ -3,4 +3,4 @@ variable G : CYL1
 contexte loi = LOI(G)
 variable g : G
 hyp      h : g.NRCL(G)
-sortie   : EGAL(SEP(G, CONJ, g, G), VIDE)
+sortie   : EGAL(SEP(G, CONJ, g, G), VIDE) ; latex g.NRCL(G) = \forall h \in G,\ g \neq h \cdot g^{-1} \cdot h^{-1}

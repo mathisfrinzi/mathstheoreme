@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : APP
 hyp      h : f.@INJ(E,F)
 sortie   : f.APP(E,F)
-sortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE) ; latex f.INJ(E,F) = \\forall x_1, x_2 \\in E,\\ f(x_1) = f(x_2) \\Rightarrow x_1 = x_2
+sortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE) ; latex f.INJ(E,F) = f \text{ injective}

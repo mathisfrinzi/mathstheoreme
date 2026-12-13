@@ -5,4 +5,4 @@ variable f : APP
 hyp      h : f.@IVO(E,F)
 sortie   : f.APP(E,F)
 sortie   : EGAL(E, F)
-sortie   : EGAL(COMP(f, f), SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IVO(E,F) = E = F \\text{ et }\\ f \\circ f = \\mathrm{id}_E
+sortie   : EGAL(COMP(f, f), SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IVO(E,F) = f \text{ involutive}

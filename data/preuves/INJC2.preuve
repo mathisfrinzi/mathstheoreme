@@ -5,4 +5,4 @@ variable f : ZRM1
 variable p : PRODUIT(E, E)
 hyp      h : p.INJC2(E,F,f)
 sortie   : SEP(F, CPLBOTH, p, f).NA(VIDE)
-sortie   : PROJ1(p).NA(PROJ2(p))
+sortie   : PROJ1(p).NA(PROJ2(p)) ; latex p.INJC2(E,F,f) = \pi_1\left(p\right) \neq \pi_2\left(p\right),\ \exists y \in F,\ \left(\pi_1\left(p\right), y\right) \in f,\ \left(\pi_2\left(p\right), y\right) \in f

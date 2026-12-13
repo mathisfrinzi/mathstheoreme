@@ -1,4 +1,4 @@
 titre    Équipotent à son carré cartésien
 variable E : ZRM1
 hyp      h : E.@SQE
-sortie   : SEP(PARTIES(PRODUIT(E, PRODUIT(E, E))), BIJ, E, PRODUIT(E, E)).NA(VIDE) ; latex E.SQE = \\exists \\text{ bijection } E \\to E \\times E
+sortie   : SEP(PARTIES(PRODUIT(E, PRODUIT(E, E))), BIJ, E, PRODUIT(E, E)).NA(VIDE) ; latex E.SQE = E \simeq E \times E

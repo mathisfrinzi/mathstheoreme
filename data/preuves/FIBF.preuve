@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : ZRM1
 variable y : F
 hyp      h : y.FIBF(E,F,f)
-sortie   : EGAL(SEP(OMEGA, FINN, SEP(UNION(UNION(f)), ANT2, y, f)), VIDE)
+sortie   : EGAL(SEP(OMEGA, FINN, SEP(UNION(UNION(f)), ANT2, y, f)), VIDE) ; latex y.FIBF(E,F,f) = f^{-1}\left(\left\{y\right\}\right) \text{ infinie}

@@ -3,4 +3,4 @@ variable E : ZRM1
 variable F : ZRM1
 variable f : ZRM1
 hyp      h : f.@UVQ(E,F)
-sortie   : EGAL(SEP(PRODUIT(f, f), BADF, f), VIDE) ; latex f.UVQ(E,F) = \\forall p, q \\in f,\\ \\pi_2(p) = \\pi_2(q) \\Rightarrow \\pi_1(p) = \\pi_1(q)
+sortie   : EGAL(SEP(PRODUIT(f, f), BADF, f), VIDE) ; latex f.UVQ(E,F) = f \text{ univoque}

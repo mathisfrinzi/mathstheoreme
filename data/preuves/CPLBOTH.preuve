@@ -4,4 +4,4 @@ variable p : ZRM1
 variable f : ZRM1
 hyp      h : y.CPLBOTH(p,f)
 sortie   : COUPLE(PROJ1(p), y).f
-sortie   : COUPLE(PROJ2(p), y).f
+sortie   : COUPLE(PROJ2(p), y).f ; latex y.CPLBOTH(p,f) = \left(\pi_1\left(p\right), y\right) \in f,\ \left(\pi_2\left(p\right), y\right) \in f

@@ -4,4 +4,4 @@ contexte loi = LOI(G)
 variable a : G
 variable b : G
 hyp      h : b.NCCB(a,G)
-sortie   : EGAL(SEP(G, NCCC, a, b, G), VIDE)
+sortie   : EGAL(SEP(G, NCCC, a, b, G), VIDE) ; latex b.NCCB(a,G) = \forall c \in G,\ \left[a, b\right] \cdot c = c \cdot \left[a, b\right]

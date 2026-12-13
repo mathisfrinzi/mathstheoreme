@@ -6,4 +6,4 @@ variable a : G
 variable b : G
 variable c : G
 hyp      hy : c.NCCC(a,b,G)
-sortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), c).NA(loi(c, loi(loi(loi(a, b), inv(a)), inv(b))))
+sortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), c).NA(loi(c, loi(loi(loi(a, b), inv(a)), inv(b)))) ; latex c.NCCC(a,b,G) = c \cdot \left[a, b\right] \neq \left[a, b\right] \cdot c

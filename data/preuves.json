@@ -517,7 +517,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Couple de couples de f de même seconde coordonnée et de premières distinctes\nvariable f : ZRM1\nvariable r : PRODUIT(f, f)\nhyp      h : r.BADF(f)\nsortie   : EGAL(PROJ2(PROJ1(r)), PROJ2(PROJ2(r)))\nsortie   : PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r)))\n",
+   "source": "titre    Couple de couples de f de même seconde coordonnée et de premières distinctes\nvariable f : ZRM1\nvariable r : PRODUIT(f, f)\nhyp      h : r.BADF(f)\nsortie   : EGAL(PROJ2(PROJ1(r)), PROJ2(PROJ2(r)))\nsortie   : PROJ1(PROJ1(r)).NA(PROJ1(PROJ2(r))) ; latex r.BADF(f) = \\pi_2\\left(\\pi_1\\left(r\\right)\\right) = \\pi_2\\left(\\pi_2\\left(r\\right)\\right),\\ \\pi_1\\left(\\pi_1\\left(r\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(r\\right)\\right)\n",
    "latex": [
     {
      "ligne": 2,
@@ -529,7 +529,7 @@
     },
     {
      "ligne": 4,
-     "html": "Supposons que \\(r\\) est « <a class='plien' data-p='BADF'>BADF</a> \\(\\left(f\\right)\\) »."
+     "html": "Supposons que \\(\\pi_2\\left(\\pi_1\\left(r\\right)\\right) = \\pi_2\\left(\\pi_2\\left(r\\right)\\right),\\ \\pi_1\\left(\\pi_1\\left(r\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(r\\right)\\right)\\)."
     },
     {
      "ligne": 5,
@@ -539,6 +539,9 @@
      "ligne": 6,
      "html": "Alors \\(\\pi_1\\left(\\pi_1\\left(r\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(r\\right)\\right)\\)."
     }
+   ],
+   "a_valider": [
+    "BADF"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -556,7 +559,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application bijective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@BIJ(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE)\nsortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.BIJ(E,F) = \\\\forall y \\\\in F,\\\\ \\\\exists! x \\\\in E,\\\\ (x, y) \\\\in f\n",
+   "source": "titre    Application bijective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@BIJ(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE)\nsortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.BIJ(E,F) = f : E \\xrightarrow{\\sim} F\n",
    "latex": [
     {
      "ligne": 2,
@@ -572,7 +575,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\forall y \\in F,\\ \\exists! x \\in E,\\ (x, y) \\in f\\)."
+     "html": "Supposons que \\(f : E \\xrightarrow{\\sim} F\\)."
     },
     {
      "ligne": 6,
@@ -580,11 +583,11 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\exists y \\in F,\\ \\left(\\pi_1\\left(y\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), y\\right) \\in f \\,\\} = \\varnothing\\)."
     },
     {
      "ligne": 8,
-     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in F \\mid y \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -625,6 +628,9 @@
     "g:S06B#BIJ>S06B",
     "g:S06B#BIJ>Y31BIJ",
     "g:S06B#BIJ>Y31ISO"
+   ],
+   "a_valider": [
+    "BIJ"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -693,7 +699,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    x est dans le centre de G : x commute avec tout élément de G\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable x : G\nhyp      h : x.CENT(G)\nsortie   : EGAL(SEP(G, CPLG, x, G), VIDE)\n",
+   "source": "titre    x est dans le centre de G : x commute avec tout élément de G\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable x : G\nhyp      h : x.CENT(G)\nsortie   : EGAL(SEP(G, CPLG, x, G), VIDE) ; latex x.CENT(G) = x \\in Z\\left(G\\right)\n",
    "latex": [
     {
      "ligne": 2,
@@ -709,11 +715,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='CENT'>CENT</a> \\(\\left(G\\right)\\) »."
+     "html": "Supposons que \\(x \\in Z\\left(G\\right)\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{CPLG}\\left(y, x, G\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in G \\mid x \\cdot y \\neq y \\cdot x \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -727,6 +733,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "CENT"
    ]
   },
   {
@@ -739,7 +748,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f\nvariable y : ZRM1\nvariable p : ZRM1\nvariable g : ZRM1\nvariable f : ZRM1\nhyp      h : y.CMPY(p,g,f)\nsortie   : COUPLE(PROJ1(p), y).g\nsortie   : COUPLE(y, PROJ2(p)).f\n",
+   "source": "titre    y est un intermédiaire pour p = (x,z) : (x,y) ∈ g et (y,z) ∈ f\nvariable y : ZRM1\nvariable p : ZRM1\nvariable g : ZRM1\nvariable f : ZRM1\nhyp      h : y.CMPY(p,g,f)\nsortie   : COUPLE(PROJ1(p), y).g\nsortie   : COUPLE(y, PROJ2(p)).f ; latex y.CMPY(p,g,f) = \\left(\\pi_1\\left(p\\right), y\\right) \\in g,\\ \\left(y, \\pi_2\\left(p\\right)\\right) \\in f\n",
    "latex": [
     {
      "ligne": 2,
@@ -759,7 +768,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='CMPY'>CMPY</a> \\(\\left(p, g, f\\right)\\) »."
+     "html": "Supposons que \\(\\left(\\pi_1\\left(p\\right), y\\right) \\in g,\\ \\left(y, \\pi_2\\left(p\\right)\\right) \\in f\\)."
     },
     {
      "ligne": 7,
@@ -771,6 +780,7 @@
     }
    ],
    "a_valider": [
+    "CMPY",
     "COUPLE"
    ],
    "definitions_utilisees": [
@@ -790,7 +800,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Magma commutatif\nvariable s : MAGM\ncontexte loi = LOI(s)\nvariable x : s\nvariable y : s\nhyp      h : s.@COM\nsortie   : EGAL(loi(x,y), loi(y,x)) ; latex s.COM = \\\\forall x, y \\\\in M,\\\\ x \\\\cdot y = y \\\\cdot x\n",
+   "source": "titre    Magma commutatif\nvariable s : MAGM\ncontexte loi = LOI(s)\nvariable x : s\nvariable y : s\nhyp      h : s.@COM\nsortie   : EGAL(loi(x,y), loi(y,x)) ; latex s.COM = s \\text{ commutatif}\n",
    "latex": [
     {
      "ligne": 2,
@@ -810,7 +820,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(\\forall x, y \\in M,\\ x \\cdot y = y \\cdot x\\)."
+     "html": "Supposons que \\(s \\text{ commutatif}\\)."
     },
     {
      "ligne": 7,
@@ -818,7 +828,8 @@
     }
    ],
    "a_valider": [
-    "APP"
+    "APP",
+    "COM"
    ],
    "definitions_utilisees": [
     "APP",
@@ -851,7 +862,7 @@
     },
     {
      "ligne": 5,
-     "html": "Posons : \\(f \\circ g = \\{\\, y \\in \\mathcal{P}\\left(\\bigcup g \\times \\bigcup f\\right) \\mid \\operatorname{COMPN}\\left(y, g, f\\right) \\,\\}\\)."
+     "html": "Posons : \\(f \\circ g = \\{\\, y \\in \\mathcal{P}\\left(\\bigcup g \\times \\bigcup f\\right) \\mid y \\in f \\circ g \\,\\}\\)."
     }
    ],
    "graphe": [
@@ -895,7 +906,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f\nvariable p : ZRM1\nvariable g : ZRM1\nvariable f : ZRM1\nhyp      h : p.COMPN(g,f)\nsortie   : SEP(REUNION(UNION(g), UNION(f)), CMPY, p, g, f).NA(VIDE)\n",
+   "source": "titre    p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f\nvariable p : ZRM1\nvariable g : ZRM1\nvariable f : ZRM1\nhyp      h : p.COMPN(g,f)\nsortie   : SEP(REUNION(UNION(g), UNION(f)), CMPY, p, g, f).NA(VIDE) ; latex p.COMPN(g,f) = p \\in f \\circ g\n",
    "latex": [
     {
      "ligne": 2,
@@ -911,11 +922,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='COMPN'>COMPN</a> \\(\\left(g, f\\right)\\) »."
+     "html": "Supposons que \\(p \\in f \\circ g\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\operatorname{CMPY}\\left(y, p, g, f\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\left(\\bigcup g \\cup \\bigcup f\\right) \\mid \\left(\\pi_1\\left(p\\right), y\\right) \\in g,\\ \\left(y, \\pi_2\\left(p\\right)\\right) \\in f \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -929,6 +940,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "COMPN"
    ]
   },
   {
@@ -941,7 +955,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    h conjugue g en g⁻¹ : g = h·g⁻¹·h⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte inv = INV(G)\nvariable g : G\nvariable h : G\nhyp      hy : h.CONJ(g,G)\nsortie   : EGAL(g, loi(loi(h, inv(g)), inv(h)))\n",
+   "source": "titre    h conjugue g en g⁻¹ : g = h·g⁻¹·h⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte inv = INV(G)\nvariable g : G\nvariable h : G\nhyp      hy : h.CONJ(g,G)\nsortie   : EGAL(g, loi(loi(h, inv(g)), inv(h))) ; latex h.CONJ(g,G) = g = h \\cdot g^{-1} \\cdot h^{-1}\n",
    "latex": [
     {
      "ligne": 2,
@@ -965,7 +979,7 @@
     },
     {
      "ligne": 7,
-     "html": "Supposons que \\(h\\) est « <a class='plien' data-p='CONJ'>CONJ</a> \\(\\left(g, G\\right)\\) »."
+     "html": "Supposons que \\(g = h \\cdot g^{-1} \\cdot h^{-1}\\)."
     },
     {
      "ligne": 8,
@@ -974,6 +988,7 @@
    ],
    "a_valider": [
     "APP",
+    "CONJ",
     "INVS",
     "NEUT"
    ],
@@ -2038,7 +2053,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    y est image commune des deux composantes du couple p dans f\nvariable y : ZRM1\nvariable p : ZRM1\nvariable f : ZRM1\nhyp      h : y.CPLBOTH(p,f)\nsortie   : COUPLE(PROJ1(p), y).f\nsortie   : COUPLE(PROJ2(p), y).f\n",
+   "source": "titre    y est image commune des deux composantes du couple p dans f\nvariable y : ZRM1\nvariable p : ZRM1\nvariable f : ZRM1\nhyp      h : y.CPLBOTH(p,f)\nsortie   : COUPLE(PROJ1(p), y).f\nsortie   : COUPLE(PROJ2(p), y).f ; latex y.CPLBOTH(p,f) = \\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f\n",
    "latex": [
     {
      "ligne": 2,
@@ -2054,7 +2069,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='CPLBOTH'>CPLBOTH</a> \\(\\left(p, f\\right)\\) »."
+     "html": "Supposons que \\(\\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f\\)."
     },
     {
      "ligne": 6,
@@ -2066,7 +2081,8 @@
     }
    ],
    "a_valider": [
-    "COUPLE"
+    "COUPLE",
+    "CPLBOTH"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -2085,7 +2101,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    y ne commute pas avec x : x·y ≠ y·x\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable x : G\nvariable y : G\nhyp      h : y.CPLG(x,G)\nsortie   : loi(x, y).NA(loi(y, x))\n",
+   "source": "titre    y ne commute pas avec x : x·y ≠ y·x\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable x : G\nvariable y : G\nhyp      h : y.CPLG(x,G)\nsortie   : loi(x, y).NA(loi(y, x)) ; latex y.CPLG(x,G) = x \\cdot y \\neq y \\cdot x\n",
    "latex": [
     {
      "ligne": 2,
@@ -2105,7 +2121,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='CPLG'>CPLG</a> \\(\\left(x, G\\right)\\) »."
+     "html": "Supposons que \\(x \\cdot y \\neq y \\cdot x\\)."
     },
     {
      "ligne": 7,
@@ -2113,7 +2129,8 @@
     }
    ],
    "a_valider": [
-    "APP"
+    "APP",
+    "CPLG"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2130,7 +2147,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application constante\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@CST(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(F, CSTC, E, F, f).NA(VIDE) ; latex f.CST(E,F) = \\\\exists c \\\\in F,\\\\ \\\\forall x \\\\in E,\\\\ (x, c) \\\\in f\n",
+   "source": "titre    Application constante\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@CST(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(F, CSTC, E, F, f).NA(VIDE) ; latex f.CST(E,F) = f \\text{ constante}\n",
    "latex": [
     {
      "ligne": 2,
@@ -2146,7 +2163,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\exists c \\in F,\\ \\forall x \\in E,\\ (x, c) \\in f\\)."
+     "html": "Supposons que \\(f \\text{ constante}\\)."
     },
     {
      "ligne": 6,
@@ -2154,7 +2171,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{CSTC}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in F \\mid E \\times \\left\\{y\\right\\} \\subseteq f \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -2197,6 +2214,9 @@
     "g:S00K#CST>S00K",
     "g:SUIT#CST>APP#CST",
     "g:SUIT#CST>SUIT"
+   ],
+   "a_valider": [
+    "CST"
    ]
   },
   {
@@ -2209,7 +2229,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable c : F\nhyp      h : c.CSTC(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, c, f), VIDE)\n",
+   "source": "titre    c ∈ F atteinte par tout x ∈ E : ∀x ∈ E, (x,c) ∈ f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable c : F\nhyp      h : c.CSTC(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, c, f), VIDE) ; latex c.CSTC(E,F,f) = E \\times \\left\\{c\\right\\} \\subseteq f\n",
    "latex": [
     {
      "ligne": 2,
@@ -2229,7 +2249,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(c\\) est « <a class='plien' data-p='CSTC'>CSTC</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(E \\times \\left\\{c\\right\\} \\subseteq f\\)."
     },
     {
      "ligne": 7,
@@ -2267,6 +2287,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "CSTC"
    ]
   },
   {
@@ -2523,7 +2546,7 @@
     },
     {
      "ligne": 5,
-     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NCCA}\\left(y, G\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\forall b \\in G,\\ \\left[y, b\\right] \\in Z\\left(G\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -2557,7 +2580,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    p = (x,x) : couple de la diagonale de E × E\nvariable p : ZRM1\nvariable E : ZRM1\nhyp      h : p.DIAGC(E)\nsortie   : EGAL(PROJ1(p), PROJ2(p))\n",
+   "source": "titre    p = (x,x) : couple de la diagonale de E × E\nvariable p : ZRM1\nvariable E : ZRM1\nhyp      h : p.DIAGC(E)\nsortie   : EGAL(PROJ1(p), PROJ2(p)) ; latex p.DIAGC(E) = \\pi_1\\left(p\\right) = \\pi_2\\left(p\\right)\n",
    "latex": [
     {
      "ligne": 2,
@@ -2569,7 +2592,7 @@
     },
     {
      "ligne": 4,
-     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='DIAGC'>DIAGC</a> \\(\\left(E\\right)\\) »."
+     "html": "Supposons que \\(\\pi_1\\left(p\\right) = \\pi_2\\left(p\\right)\\)."
     },
     {
      "ligne": 5,
@@ -2588,6 +2611,9 @@
      "role": "sert à définir"
     }
    ],
+   "a_valider": [
+    "DIAGC"
+   ],
    "definitions_utilisees": [
     "INTER",
     "PROJ1",
@@ -2604,7 +2630,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Infini au sens de Dedekind : E contient une copie de ℕ\nvariable E : ZRM1\nhyp      h : E.@DIF\nsortie   : SEP(PARTIES(PRODUIT(OMEGA, E)), INJ, OMEGA, E).NA(VIDE) ; latex E.DIF = \\\\exists f : \\\\mathbb{N} \\\\hookrightarrow E \\\\text{ injective}\n",
+   "source": "titre    Infini au sens de Dedekind : E contient une copie de ℕ\nvariable E : ZRM1\nhyp      h : E.@DIF\nsortie   : SEP(PARTIES(PRODUIT(OMEGA, E)), INJ, OMEGA, E).NA(VIDE) ; latex E.DIF = \\mathbb{N} \\hookrightarrow E\n",
    "latex": [
     {
      "ligne": 2,
@@ -2612,11 +2638,11 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(\\exists f : \\mathbb{N} \\hookrightarrow E \\text{ injective}\\)."
+     "html": "Supposons que \\(\\mathbb{N} \\hookrightarrow E\\)."
     },
     {
      "ligne": 4,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid \\forall x_1, x_2 \\in \\omega,\\ y(x_1) = y(x_2) \\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times E\\right) \\mid y \\text{ injective} \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -2645,6 +2671,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "DIF"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -2660,7 +2689,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Au plus dénombrable : il existe une injection de E dans ℕ\nvariable E : ZRM1\nhyp      h : E.@DNO\nsortie   : SEP(PARTIES(PRODUIT(E, OMEGA)), INJ, E, OMEGA).NA(VIDE) ; latex E.DNO = \\\\exists \\\\text{ injection } E \\\\hookrightarrow \\\\mathbb{N}\n",
+   "source": "titre    Au plus dénombrable : il existe une injection de E dans ℕ\nvariable E : ZRM1\nhyp      h : E.@DNO\nsortie   : SEP(PARTIES(PRODUIT(E, OMEGA)), INJ, E, OMEGA).NA(VIDE) ; latex E.DNO = E \\text{ au plus dénombrable}\n",
    "latex": [
     {
      "ligne": 2,
@@ -2668,11 +2697,11 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(\\exists \\text{ injection } E \\hookrightarrow \\mathbb{N}\\)."
+     "html": "Supposons que \\(E \\text{ au plus dénombrable}\\)."
     },
     {
      "ligne": 4,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid \\forall x_1, x_2 \\in E,\\ y(x_1) = y(x_2) \\Rightarrow x_1 = x_2 \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\omega\\right) \\mid y \\text{ injective} \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -2701,6 +2730,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "DNO"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -4393,7 +4425,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application à fibres finies\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@FFI(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(F, FIBF, E, F, f), VIDE) ; latex f.FFI(E,F) = \\\\forall y \\\\in F,\\\\ f^{-1}(\\\\{y\\\\}) \\\\text{ est fini}\n",
+   "source": "titre    Application à fibres finies\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@FFI(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(F, FIBF, E, F, f), VIDE) ; latex f.FFI(E,F) = f \\text{ à fibres finies}\n",
    "latex": [
     {
      "ligne": 2,
@@ -4409,7 +4441,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\forall y \\in F,\\ f^{-1}(\\{y\\}) \\text{ est fini}\\)."
+     "html": "Supposons que \\(f \\text{ à fibres finies}\\)."
     },
     {
      "ligne": 6,
@@ -4417,7 +4449,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{FIBF}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in F \\mid f^{-1}\\left(\\left\\{y\\right\\}\\right) \\text{ infinie} \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -4439,6 +4471,9 @@
    ],
    "aretes_def": [
     "g:APP#FFI>APP"
+   ],
+   "a_valider": [
+    "FFI"
    ]
   },
   {
@@ -4451,7 +4486,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    y ∈ F dont la fibre f⁻¹({y}) est infinie\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable y : F\nhyp      h : y.FIBF(E,F,f)\nsortie   : EGAL(SEP(OMEGA, FINN, SEP(UNION(UNION(f)), ANT2, y, f)), VIDE)\n",
+   "source": "titre    y ∈ F dont la fibre f⁻¹({y}) est infinie\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable y : F\nhyp      h : y.FIBF(E,F,f)\nsortie   : EGAL(SEP(OMEGA, FINN, SEP(UNION(UNION(f)), ANT2, y, f)), VIDE) ; latex y.FIBF(E,F,f) = f^{-1}\\left(\\left\\{y\\right\\}\\right) \\text{ infinie}\n",
    "latex": [
     {
      "ligne": 2,
@@ -4471,11 +4506,11 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='FIBF'>FIBF</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(f^{-1}\\left(\\left\\{y\\right\\}\\right) \\text{ infinie}\\)."
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, t \\in \\omega \\mid \\operatorname{FINN}\\left(t, \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\}\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, t \\in \\omega \\mid \\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\} \\simeq t \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -4509,6 +4544,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "FIBF"
    ]
   },
   {
@@ -4521,7 +4559,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Ensemble fini : équipotent à un entier n ∈ ω\nvariable E : ZRM1\nhyp      h : E.@FIN\nsortie   : SEP(OMEGA, FINN, E).NA(VIDE) ; latex E.FIN = \\\\exists n \\\\in \\\\mathbb{N},\\\\ \\\\exists \\\\text{ bijection } E \\\\to \\\\{1, \\\\dots, n\\\\}\n",
+   "source": "titre    Ensemble fini : équipotent à un entier n ∈ ω\nvariable E : ZRM1\nhyp      h : E.@FIN\nsortie   : SEP(OMEGA, FINN, E).NA(VIDE) ; latex E.FIN = E \\text{ fini}\n",
    "latex": [
     {
      "ligne": 2,
@@ -4529,11 +4567,11 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(\\exists n \\in \\mathbb{N},\\ \\exists \\text{ bijection } E \\to \\{1, \\dots, n\\}\\)."
+     "html": "Supposons que \\(E \\text{ fini}\\)."
     },
     {
      "ligne": 4,
-     "html": "Alors \\(\\{\\, y \\in \\omega \\mid \\operatorname{FINN}\\left(y, E\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\omega \\mid E \\simeq y \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -4578,6 +4616,9 @@
     "g:ANE#FIN>P028A",
     "g:TOPO#FIN>P028A",
     "g:TOPO#FIN>TOPO"
+   ],
+   "a_valider": [
+    "FIN"
    ]
   },
   {
@@ -4590,7 +4631,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    n ∈ ω auquel E est équipotent (il existe une bijection E → n)\nvariable E : ZRM1\nvariable n : OMEGA\nhyp      h : n.FINN(E)\nsortie   : SEP(PARTIES(PRODUIT(E, n)), BIJ, E, n).NA(VIDE)\n",
+   "source": "titre    n ∈ ω auquel E est équipotent (il existe une bijection E → n)\nvariable E : ZRM1\nvariable n : OMEGA\nhyp      h : n.FINN(E)\nsortie   : SEP(PARTIES(PRODUIT(E, n)), BIJ, E, n).NA(VIDE) ; latex n.FINN(E) = E \\simeq n\n",
    "latex": [
     {
      "ligne": 2,
@@ -4602,11 +4643,11 @@
     },
     {
      "ligne": 4,
-     "html": "Supposons que \\(n\\) est « <a class='plien' data-p='FINN'>FINN</a> \\(\\left(E\\right)\\) »."
+     "html": "Supposons que \\(E \\simeq n\\)."
     },
     {
      "ligne": 5,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid \\forall y \\in n,\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times n\\right) \\mid y : E \\xrightarrow{\\sim} n \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -4636,6 +4677,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "FINN"
+   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -4650,7 +4694,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    x est un point fixe de f : (x,x) ∈ f\nvariable x : ZRM1\nvariable f : ZRM1\nhyp      h : x.FIX(f)\nsortie   : COUPLE(x, x).f\n",
+   "source": "titre    x est un point fixe de f : (x,x) ∈ f\nvariable x : ZRM1\nvariable f : ZRM1\nhyp      h : x.FIX(f)\nsortie   : COUPLE(x, x).f ; latex x.FIX(f) = \\left(x, x\\right) \\in f\n",
    "latex": [
     {
      "ligne": 2,
@@ -4662,7 +4706,7 @@
     },
     {
      "ligne": 4,
-     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='FIX'>FIX</a> \\(\\left(f\\right)\\) »."
+     "html": "Supposons que \\(\\left(x, x\\right) \\in f\\)."
     },
     {
      "ligne": 5,
@@ -4670,7 +4714,8 @@
     }
    ],
    "a_valider": [
-    "COUPLE"
+    "COUPLE",
+    "FIX"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -4686,7 +4731,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Couple de points fixes distincts de f\nvariable E : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(E, E)\nhyp      h : p.FIX2(E,f)\nsortie   : COUPLE(PROJ1(p), PROJ1(p)).f\nsortie   : COUPLE(PROJ2(p), PROJ2(p)).f\nsortie   : PROJ1(p).NA(PROJ2(p))\n",
+   "source": "titre    Couple de points fixes distincts de f\nvariable E : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(E, E)\nhyp      h : p.FIX2(E,f)\nsortie   : COUPLE(PROJ1(p), PROJ1(p)).f\nsortie   : COUPLE(PROJ2(p), PROJ2(p)).f\nsortie   : PROJ1(p).NA(PROJ2(p)) ; latex p.FIX2(E,f) = \\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) \\in f,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\n",
    "latex": [
     {
      "ligne": 2,
@@ -4702,7 +4747,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='FIX2'>FIX2</a> \\(\\left(E, f\\right)\\) »."
+     "html": "Supposons que \\(\\left(\\pi_1\\left(p\\right), \\pi_1\\left(p\\right)\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), \\pi_2\\left(p\\right)\\right) \\in f,\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)."
     },
     {
      "ligne": 6,
@@ -4718,7 +4763,8 @@
     }
    ],
    "a_valider": [
-    "COUPLE"
+    "COUPLE",
+    "FIX2"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -4797,7 +4843,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application ayant exactement un point fixe\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@FX1(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : SEP(E, FIX, f).NA(VIDE)\nsortie   : EGAL(SEP(PRODUIT(E, E), FIX2, E, f), VIDE) ; latex f.FX1(E,F) = E = F \\\\text{ et }\\\\ \\\\exists! x \\\\in E,\\\\ (x, x) \\\\in f\n",
+   "source": "titre    Application ayant exactement un point fixe\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@FX1(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : SEP(E, FIX, f).NA(VIDE)\nsortie   : EGAL(SEP(PRODUIT(E, E), FIX2, E, f), VIDE) ; latex f.FX1(E,F) = f \\text{ a exactement un point fixe}\n",
    "latex": [
     {
      "ligne": 2,
@@ -4813,7 +4859,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\text{ et }\\ \\exists! x \\in E,\\ (x, x) \\in f\\)."
+     "html": "Supposons que \\(f \\text{ a exactement un point fixe}\\)."
     },
     {
      "ligne": 6,
@@ -4825,11 +4871,11 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\,\\} \\neq \\varnothing\\)."
     },
     {
      "ligne": 9,
-     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{FIX2}\\left(y, E, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\left(\\pi_1\\left(y\\right), \\pi_1\\left(y\\right)\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), \\pi_2\\left(y\\right)\\right) \\in f,\\ \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -4843,6 +4889,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "FX1"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -5670,7 +5719,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application idempotente\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IDP(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(COMP(f, f), f) ; latex f.IDP(E,F) = E = F \\\\text{ et }\\\\ f \\\\circ f = f\n",
+   "source": "titre    Application idempotente\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IDP(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(COMP(f, f), f) ; latex f.IDP(E,F) = f \\circ f = f\n",
    "latex": [
     {
      "ligne": 2,
@@ -5686,7 +5735,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\text{ et }\\ f \\circ f = f\\)."
+     "html": "Supposons que \\(f \\circ f = f\\)."
     },
     {
      "ligne": 6,
@@ -5734,6 +5783,9 @@
     "g:Y32EB#IDP>Y31PRC",
     "g:Y32EB#IDP>Y32EB"
    ],
+   "a_valider": [
+    "IDP"
+   ],
    "definitions_utilisees": [
     "COMP",
     "PRODUIT"
@@ -5749,7 +5801,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application égale à l'identité\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IDT(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(f, SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IDT(E,F) = E = F \\\\text{ et }\\\\ \\\\forall x \\\\in E,\\\\ (x, x) \\\\in f\n",
+   "source": "titre    Application égale à l'identité\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IDT(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(f, SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IDT(E,F) = f = \\mathrm{id}_{E}\n",
    "latex": [
     {
      "ligne": 2,
@@ -5765,7 +5817,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\text{ et }\\ \\forall x \\in E,\\ (x, x) \\in f\\)."
+     "html": "Supposons que \\(f = \\mathrm{id}_{E}\\)."
     },
     {
      "ligne": 6,
@@ -5777,7 +5829,7 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+     "html": "Alors \\(f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}\\)."
     }
    ],
    "graphe": [
@@ -5789,6 +5841,9 @@
    ],
    "aretes_def": [
     "g:APP#IDT>APP"
+   ],
+   "a_valider": [
+    "IDT"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -5802,9 +5857,11 @@
    "dans_label": "Ensembles",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": true,
-   "erreurs": [],
-   "source": "titre    Application à image finie\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IFI(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(OMEGA, FINN, SEP(UNION(UNION(f)), IMGN, f)).NA(VIDE) ; latex f.IFI(E,F) = f(E) \\\\text{ est fini}\n",
+   "verifiee": false,
+   "erreurs": [
+    "IFI.preuve ligne 8 : « ight) » interdit (mots autorisés : contexte, variable, etape, axiome, titre, hyp, hyp-prop, sortie, sous-hyp-condition, sous-hyp, sous-sortie)"
+   ],
+   "source": "titre    Application à image finie\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IFI(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(OMEGA, FINN, SEP(UNION(UNION(f)), IMGN, f)).NA(VIDE) ; latex f.IFI(E,F) = f\\left(E\night) \\text{ fini}\n",
    "latex": [
     {
      "ligne": 2,
@@ -5820,7 +5877,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(f(E) \\text{ est fini}\\)."
+     "html": "Supposons que \\(f\\left(E\\)."
     },
     {
      "ligne": 6,
@@ -5828,7 +5885,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, z \\in \\omega \\mid \\operatorname{FINN}\\left(z, \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{IMGN}\\left(y, f\\right) \\,\\}\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, z \\in \\omega \\mid \\{\\, y \\in \\bigcup \\bigcup f \\mid y \\in \\mathrm{Im}\\left(f\\right) \\,\\} \\simeq z \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -5865,6 +5922,9 @@
    ],
    "aretes_def": [
     "g:APP#IFI>APP"
+   ],
+   "a_valider": [
+    "IFI"
    ]
   },
   {
@@ -5877,7 +5937,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    y est dans l'image de f : ∃x, (x,y) ∈ f\nvariable y : ZRM1\nvariable f : ZRM1\nhyp      h : y.IMGN(f)\nsortie   : SEP(UNION(UNION(f)), ANT2, y, f).NA(VIDE)\n",
+   "source": "titre    y est dans l'image de f : ∃x, (x,y) ∈ f\nvariable y : ZRM1\nvariable f : ZRM1\nhyp      h : y.IMGN(f)\nsortie   : SEP(UNION(UNION(f)), ANT2, y, f).NA(VIDE) ; latex y.IMGN(f) = y \\in \\mathrm{Im}\\left(f\\right)\n",
    "latex": [
     {
      "ligne": 2,
@@ -5889,7 +5949,7 @@
     },
     {
      "ligne": 4,
-     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='IMGN'>IMGN</a> \\(\\left(f\\right)\\) »."
+     "html": "Supposons que \\(y \\in \\mathrm{Im}\\left(f\\right)\\)."
     },
     {
      "ligne": 5,
@@ -5912,6 +5972,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "IMGN"
    ]
   },
   {
@@ -6256,7 +6319,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application injective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@INJ(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE) ; latex f.INJ(E,F) = \\\\forall x_1, x_2 \\\\in E,\\\\ f(x_1) = f(x_2) \\\\Rightarrow x_1 = x_2\n",
+   "source": "titre    Application injective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@INJ(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(E,E), INJC2, E, F, f), VIDE) ; latex f.INJ(E,F) = f \\text{ injective}\n",
    "latex": [
     {
      "ligne": 2,
@@ -6272,7 +6335,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\forall x_1, x_2 \\in E,\\ f(x_1) = f(x_2) \\Rightarrow x_1 = x_2\\)."
+     "html": "Supposons que \\(f \\text{ injective}\\)."
     },
     {
      "ligne": 6,
@@ -6280,7 +6343,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{INJC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\exists y \\in F,\\ \\left(\\pi_1\\left(y\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(y\\right), y\\right) \\in f \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -6360,6 +6423,9 @@
     "g:FMET#INJ>APP#INJ",
     "g:FMET#INJ>FMET"
    ],
+   "a_valider": [
+    "INJ"
+   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -6374,7 +6440,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Couple de points distincts de E ayant une image commune dans f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(E, E)\nhyp      h : p.INJC2(E,F,f)\nsortie   : SEP(F, CPLBOTH, p, f).NA(VIDE)\nsortie   : PROJ1(p).NA(PROJ2(p))\n",
+   "source": "titre    Couple de points distincts de E ayant une image commune dans f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(E, E)\nhyp      h : p.INJC2(E,F,f)\nsortie   : SEP(F, CPLBOTH, p, f).NA(VIDE)\nsortie   : PROJ1(p).NA(PROJ2(p)) ; latex p.INJC2(E,F,f) = \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right),\\ \\exists y \\in F,\\ \\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f\n",
    "latex": [
     {
      "ligne": 2,
@@ -6394,11 +6460,11 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='INJC2'>INJC2</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right),\\ \\exists y \\in F,\\ \\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f\\)."
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{CPLBOTH}\\left(y, p, f\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in F \\mid \\left(\\pi_1\\left(p\\right), y\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), y\\right) \\in f \\,\\} \\neq \\varnothing\\)."
     },
     {
      "ligne": 8,
@@ -6476,6 +6542,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "INJC2"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -6801,7 +6870,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application inversible (admet une application réciproque)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@INV2(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), INVG, E, F, f).NA(VIDE) ; latex f.INV2(E,F) = \\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E \\\\text{ et }\\\\ f \\\\circ g = \\\\mathrm{id}_F\n",
+   "source": "titre    Application inversible (admet une application réciproque)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@INV2(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), INVG, E, F, f).NA(VIDE) ; latex f.INV2(E,F) = f \\text{ inversible}\n",
    "latex": [
     {
      "ligne": 2,
@@ -6817,7 +6886,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\exists g : F \\to E,\\ g \\circ f = \\mathrm{id}_E \\text{ et }\\ f \\circ g = \\mathrm{id}_F\\)."
+     "html": "Supposons que \\(f \\text{ inversible}\\)."
     },
     {
      "ligne": 6,
@@ -6825,7 +6894,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{INVG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid y = f^{-1} \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -6839,6 +6908,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "INV2"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -7040,7 +7112,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    g : F → E inverse de f (g ∘ f = id_E et f ∘ g = id_F)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.INVG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E))\nsortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F))\n",
+   "source": "titre    g : F → E inverse de f (g ∘ f = id_E et f ∘ g = id_F)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.INVG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E))\nsortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F)) ; latex g.INVG(E,F,f) = g = f^{-1}\n",
    "latex": [
     {
      "ligne": 2,
@@ -7060,7 +7132,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='INVG'>INVG</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(g = f^{-1}\\)."
     },
     {
      "ligne": 7,
@@ -7068,12 +7140,15 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+     "html": "Alors \\(f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}\\)."
     },
     {
      "ligne": 9,
-     "html": "Alors \\(g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
+     "html": "Alors \\(g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}\\)."
     }
+   ],
+   "a_valider": [
+    "INVG"
    ],
    "definitions_utilisees": [
     "COMP",
@@ -7190,7 +7265,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application involutive\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IVO(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(COMP(f, f), SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IVO(E,F) = E = F \\\\text{ et }\\\\ f \\\\circ f = \\\\mathrm{id}_E\n",
+   "source": "titre    Application involutive\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@IVO(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(COMP(f, f), SEP(PRODUIT(E, E), DIAGC, E)) ; latex f.IVO(E,F) = f \\text{ involutive}\n",
    "latex": [
     {
      "ligne": 2,
@@ -7206,7 +7281,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\text{ et }\\ f \\circ f = \\mathrm{id}_E\\)."
+     "html": "Supposons que \\(f \\text{ involutive}\\)."
     },
     {
      "ligne": 6,
@@ -7218,7 +7293,7 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(f \\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+     "html": "Alors \\(f \\circ f = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}\\)."
     }
    ],
    "graphe": [
@@ -7230,6 +7305,9 @@
    ],
    "aretes_def": [
     "g:APP#IVO>APP"
+   ],
+   "a_valider": [
+    "IVO"
    ],
    "definitions_utilisees": [
     "COMP",
@@ -7503,10 +7581,8 @@
    "dans_label": "Groupes",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": false,
-   "erreurs": [
-    "MBLC.preuve ligne 8 : SEP(A, M, p…) : M doit être une notion définie (fichier M.preuve)"
-   ],
+   "verifiee": true,
+   "erreurs": [],
    "source": "titre    Pour ce c, tout commutateur [a,b] commute avec [c,d] (tout d)\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable a : G\nvariable b : G\nvariable c : G\nhyp      h : c.MBLC(a,b,G)\nsortie   : EGAL(SEP(G, MBLD, a, b, c, G), VIDE)\n",
    "latex": [
     {
@@ -7532,6 +7608,22 @@
     {
      "ligne": 7,
      "html": "Supposons que \\(c\\) est « <a class='plien' data-p='MBLC'>MBLC</a> \\(\\left(a, b, G\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{MBLD}\\left(y, a, b, c, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
     }
    ],
    "a_valider": [
@@ -7540,19 +7632,15 @@
   },
   {
    "id": "MBLD",
-   "titre": "Les commutateurs [a,b] et [c,d] ne commutent pas",
-   "genre": "theoreme",
+   "titre": "Les commutateurs [a,b] et [c,d] ne commutent pas : [a,b]·[c,d] ≠ [c,d]·[a,b]",
+   "genre": "definition",
    "dans": "CYL1",
    "dans_label": "Groupes",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": false,
-   "erreurs": [
-    "MBLD.preuve ligne 10 : texte en trop dans « loi(loi(loi(a, b), inv(a)), inv(b))) »",
-    "MBLD.preuve ligne 9 : « MBLD » n'est ni une variable-ensemble, ni une propriété, ni un nœud du graphe",
-    "MBLD.preuve : ni « sortie » ni « axiome »"
-   ],
-   "source": "titre    Les commutateurs [a,b] et [c,d] ne commutent pas\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte inv = INV(G)\nvariable a : G\nvariable b : G\nvariable c : G\nvariable d : G\nhyp      h : d.MBLD(a,b,c,G)\nsortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), loi(loi(loi(c, d), inv(c)), inv(d))).NA(loi(loi(loi(c, d), inv(c)), inv(d)), loi(loi(loi(a, b), inv(a)), inv(b))))\n",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Les commutateurs [a,b] et [c,d] ne commutent pas : [a,b]·[c,d] ≠ [c,d]·[a,b]\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte inv = INV(G)\nvariable a : G\nvariable b : G\nvariable c : G\nvariable d : G\nhyp      h : d.MBLD(a,b,c,G)\nsortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), loi(loi(loi(c, d), inv(c)), inv(d))).NA(loi(loi(loi(loi(c, d), inv(c)), inv(d)), loi(loi(loi(a, b), inv(a)), inv(b))))\n",
    "latex": [
     {
      "ligne": 2,
@@ -7581,7 +7669,27 @@
     {
      "ligne": 8,
      "html": "Soit \\(d\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Supposons que \\(d\\) est « <a class='plien' data-p='MBLD'>MBLD</a> \\(\\left(a, b, c, G\\right)\\) »."
+    },
+    {
+     "ligne": 10,
+     "html": "Alors \\(\\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right) \\cdot \\left(\\left(\\left(c \\cdot d\\right) \\cdot c^{-1}\\right) \\cdot d^{-1}\\right) \\neq \\left(\\left(\\left(c \\cdot d\\right) \\cdot c^{-1}\\right) \\cdot d^{-1}\\right) \\cdot \\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right)\\)."
     }
+   ],
+   "a_valider": [
+    "APP",
+    "INVS",
+    "MBLD",
+    "NEUT"
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "INVS",
+    "LCI",
+    "NEUT"
    ]
   },
   {
@@ -14416,7 +14524,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Tout commutateur [a,b] commute avec tout élément de G (pour ce a)\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable a : G\nhyp      h : a.NCCA(G)\nsortie   : EGAL(SEP(G, NCCB, a, G), VIDE)\n",
+   "source": "titre    Tout commutateur [a,b] commute avec tout élément de G (pour ce a)\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable a : G\nhyp      h : a.NCCA(G)\nsortie   : EGAL(SEP(G, NCCB, a, G), VIDE) ; latex a.NCCA(G) = \\forall b \\in G,\\ \\left[a, b\\right] \\in Z\\left(G\\right)\n",
    "latex": [
     {
      "ligne": 2,
@@ -14432,11 +14540,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(a\\) est « <a class='plien' data-p='NCCA'>NCCA</a> \\(\\left(G\\right)\\) »."
+     "html": "Supposons que \\(\\forall b \\in G,\\ \\left[a, b\\right] \\in Z\\left(G\\right)\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NCCB}\\left(y, a, G\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\forall c \\in G,\\ \\left[a, y\\right] \\cdot c = c \\cdot \\left[a, y\\right] \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -14455,6 +14563,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "NCCA"
    ]
   },
   {
@@ -14467,7 +14578,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Le commutateur [a,b] commute avec tout c ∈ G\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable a : G\nvariable b : G\nhyp      h : b.NCCB(a,G)\nsortie   : EGAL(SEP(G, NCCC, a, b, G), VIDE)\n",
+   "source": "titre    Le commutateur [a,b] commute avec tout c ∈ G\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable a : G\nvariable b : G\nhyp      h : b.NCCB(a,G)\nsortie   : EGAL(SEP(G, NCCC, a, b, G), VIDE) ; latex b.NCCB(a,G) = \\forall c \\in G,\\ \\left[a, b\\right] \\cdot c = c \\cdot \\left[a, b\\right]\n",
    "latex": [
     {
      "ligne": 2,
@@ -14487,11 +14598,11 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(b\\) est « <a class='plien' data-p='NCCB'>NCCB</a> \\(\\left(a, G\\right)\\) »."
+     "html": "Supposons que \\(\\forall c \\in G,\\ \\left[a, b\\right] \\cdot c = c \\cdot \\left[a, b\\right]\\)."
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NCCC}\\left(y, a, b, G\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in G \\mid y \\cdot \\left[a, b\\right] \\neq \\left[a, b\\right] \\cdot y \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -14505,6 +14616,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "NCCB"
    ]
   },
   {
@@ -14517,7 +14631,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    c ne commute pas avec le commutateur [a,b] = a·b·a⁻¹·b⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte inv = INV(G)\nvariable a : G\nvariable b : G\nvariable c : G\nhyp      hy : c.NCCC(a,b,G)\nsortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), c).NA(loi(c, loi(loi(loi(a, b), inv(a)), inv(b))))\n",
+   "source": "titre    c ne commute pas avec le commutateur [a,b] = a·b·a⁻¹·b⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte inv = INV(G)\nvariable a : G\nvariable b : G\nvariable c : G\nhyp      hy : c.NCCC(a,b,G)\nsortie   : loi(loi(loi(loi(a, b), inv(a)), inv(b)), c).NA(loi(c, loi(loi(loi(a, b), inv(a)), inv(b)))) ; latex c.NCCC(a,b,G) = c \\cdot \\left[a, b\\right] \\neq \\left[a, b\\right] \\cdot c\n",
    "latex": [
     {
      "ligne": 2,
@@ -14545,7 +14659,7 @@
     },
     {
      "ligne": 8,
-     "html": "Supposons que \\(c\\) est « <a class='plien' data-p='NCCC'>NCCC</a> \\(\\left(a, b, G\\right)\\) »."
+     "html": "Supposons que \\(c \\cdot \\left[a, b\\right] \\neq \\left[a, b\\right] \\cdot c\\)."
     },
     {
      "ligne": 9,
@@ -14555,6 +14669,7 @@
    "a_valider": [
     "APP",
     "INVS",
+    "NCCC",
     "NEUT"
    ],
    "definitions_utilisees": [
@@ -14821,7 +14936,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    g n'est conjugué à g⁻¹ par aucun élément : ∀h, g ≠ h·g⁻¹·h⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable g : G\nhyp      h : g.NRCL(G)\nsortie   : EGAL(SEP(G, CONJ, g, G), VIDE)\n",
+   "source": "titre    g n'est conjugué à g⁻¹ par aucun élément : ∀h, g ≠ h·g⁻¹·h⁻¹\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable g : G\nhyp      h : g.NRCL(G)\nsortie   : EGAL(SEP(G, CONJ, g, G), VIDE) ; latex g.NRCL(G) = \\forall h \\in G,\\ g \\neq h \\cdot g^{-1} \\cdot h^{-1}\n",
    "latex": [
     {
      "ligne": 2,
@@ -14837,11 +14952,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='NRCL'>NRCL</a> \\(\\left(G\\right)\\) »."
+     "html": "Supposons que \\(\\forall h \\in G,\\ g \\neq h \\cdot g^{-1} \\cdot h^{-1}\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{CONJ}\\left(y, g, G\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in G \\mid g = y \\cdot g^{-1} \\cdot y^{-1} \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -14860,6 +14975,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "NRCL"
    ]
   },
   {
@@ -18203,7 +18321,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application omettant au plus une valeur\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@PO1(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(F, F), PO1C, E, F, f), VIDE) ; latex f.PO1(E,F) = \\\\#\\\\bigl(F \\\\setminus f(E)\\\\bigr) \\\\le 1\n",
+   "source": "titre    Application omettant au plus une valeur\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@PO1(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(PRODUIT(F, F), PO1C, E, F, f), VIDE) ; latex f.PO1(E,F) = |F \\setminus f\\left(E\\right)| \\le 1\n",
    "latex": [
     {
      "ligne": 2,
@@ -18219,7 +18337,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\#\\bigl(F \\setminus f(E)\\bigr) \\le 1\\)."
+     "html": "Supposons que \\(|F \\setminus f\\left(E\\right)| \\le 1\\)."
     },
     {
      "ligne": 6,
@@ -18227,7 +18345,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{PO1C}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) \\neq \\pi_2\\left(y\\right),\\ \\pi_1\\left(y\\right) \\notin \\mathrm{Im}\\left(f\\right),\\ \\pi_2\\left(y\\right) \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -18241,6 +18359,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "PO1"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -18256,7 +18377,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Couple de valeurs distinctes de F non atteintes par f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(F, F)\nhyp      h : p.PO1C(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, PROJ1(p), f), VIDE)\nsortie   : EGAL(SEP(E, ANT2, PROJ2(p), f), VIDE)\nsortie   : PROJ1(p).NA(PROJ2(p))\n",
+   "source": "titre    Couple de valeurs distinctes de F non atteintes par f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable p : PRODUIT(F, F)\nhyp      h : p.PO1C(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, PROJ1(p), f), VIDE)\nsortie   : EGAL(SEP(E, ANT2, PROJ2(p), f), VIDE)\nsortie   : PROJ1(p).NA(PROJ2(p)) ; latex p.PO1C(E,F,f) = \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right),\\ \\pi_1\\left(p\\right) \\notin \\mathrm{Im}\\left(f\\right),\\ \\pi_2\\left(p\\right) \\notin \\mathrm{Im}\\left(f\\right)\n",
    "latex": [
     {
      "ligne": 2,
@@ -18276,7 +18397,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='PO1C'>PO1C</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right),\\ \\pi_1\\left(p\\right) \\notin \\mathrm{Im}\\left(f\\right),\\ \\pi_2\\left(p\\right) \\notin \\mathrm{Im}\\left(f\\right)\\)."
     },
     {
      "ligne": 7,
@@ -18303,6 +18424,9 @@
      "role": "énonce"
     }
    ],
+   "a_valider": [
+    "PO1C"
+   ],
    "definitions_utilisees": [
     "INTER",
     "PROJ1",
@@ -18319,7 +18443,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application possédant un point de période 2\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@PP2(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : SEP(E, PP2X, E, f).NA(VIDE) ; latex f.PP2(E,F) = E = F \\\\text{ et }\\\\ \\\\exists x \\\\in E,\\\\ (x,x) \\\\in f \\\\circ f,\\\\ (x,x) \\\\notin f\n",
+   "source": "titre    Application possédant un point de période 2\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@PP2(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : SEP(E, PP2X, E, f).NA(VIDE) ; latex f.PP2(E,F) = f \\text{ a un point de période } 2\n",
    "latex": [
     {
      "ligne": 2,
@@ -18335,7 +18459,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\text{ et }\\ \\exists x \\in E,\\ (x,x) \\in f \\circ f,\\ (x,x) \\notin f\\)."
+     "html": "Supposons que \\(f \\text{ a un point de période } 2\\)."
     },
     {
      "ligne": 6,
@@ -18347,7 +18471,7 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{PP2X}\\left(y, E, f\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\circ f,\\ \\left(y, y\\right) \\notin f \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -18361,6 +18485,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "PP2"
    ]
   },
   {
@@ -18373,7 +18500,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    x ∈ E de période 2 : (x,x) ∈ f∘f et (x,x) ∉ f\nvariable E : ZRM1\nvariable f : ZRM1\nvariable x : E\nhyp      h : x.PP2X(E,f)\nsortie   : COUPLE(x, x).COMPN(f, f)\nsortie   : EGAL(SEP(f, EGALA, COUPLE(x, x)), VIDE)\n",
+   "source": "titre    x ∈ E de période 2 : (x,x) ∈ f∘f et (x,x) ∉ f\nvariable E : ZRM1\nvariable f : ZRM1\nvariable x : E\nhyp      h : x.PP2X(E,f)\nsortie   : COUPLE(x, x).COMPN(f, f)\nsortie   : EGAL(SEP(f, EGALA, COUPLE(x, x)), VIDE) ; latex x.PP2X(E,f) = \\left(x, x\\right) \\in f \\circ f,\\ \\left(x, x\\right) \\notin f\n",
    "latex": [
     {
      "ligne": 2,
@@ -18389,11 +18516,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='PP2X'>PP2X</a> \\(\\left(E, f\\right)\\) »."
+     "html": "Supposons que \\(\\left(x, x\\right) \\in f \\circ f,\\ \\left(x, x\\right) \\notin f\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\left(x, x\\right)\\) est « <a class='plien' data-p='COMPN'>COMPN</a> \\(\\left(f, f\\right)\\) »."
+     "html": "Alors \\(\\left(x, x\\right) \\in f \\circ f\\)."
     },
     {
      "ligne": 7,
@@ -18413,7 +18540,8 @@
     }
    ],
    "a_valider": [
-    "COUPLE"
+    "COUPLE",
+    "PP2X"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -19948,7 +20076,7 @@
     },
     {
      "ligne": 5,
-     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NRCL}\\left(y, G\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\forall h \\in G,\\ y \\neq h \\cdot y^{-1} \\cdot h^{-1} \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -31956,7 +32084,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application admettant un inverse à gauche\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@RET(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), RETG, E, F, f).NA(VIDE) ; latex f.RET(E,F) = \\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E\n",
+   "source": "titre    Application admettant un inverse à gauche\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@RET(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), RETG, E, F, f).NA(VIDE) ; latex f.RET(E,F) = f \\text{ admet un inverse à gauche}\n",
    "latex": [
     {
      "ligne": 2,
@@ -31972,7 +32100,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\exists g : F \\to E,\\ g \\circ f = \\mathrm{id}_E\\)."
+     "html": "Supposons que \\(f \\text{ admet un inverse à gauche}\\)."
     },
     {
      "ligne": 6,
@@ -31980,7 +32108,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{RETG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid y \\circ f = \\mathrm{id}_{E} \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -31994,6 +32122,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "RET"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -32009,7 +32140,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    g : F → E inverse à gauche de f (g ∘ f = id_E)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.RETG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E))\n",
+   "source": "titre    g : F → E inverse à gauche de f (g ∘ f = id_E)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.RETG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E)) ; latex g.RETG(E,F,f) = g \\circ f = \\mathrm{id}_{E}\n",
    "latex": [
     {
      "ligne": 2,
@@ -32029,7 +32160,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='RETG'>RETG</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(g \\circ f = \\mathrm{id}_{E}\\)."
     },
     {
      "ligne": 7,
@@ -32037,8 +32168,11 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
+     "html": "Alors \\(f \\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}\\)."
     }
+   ],
+   "a_valider": [
+    "RETG"
    ],
    "definitions_utilisees": [
     "COMP",
@@ -32720,7 +32854,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application admettant une section\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SEC(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), SECG, E, F, f).NA(VIDE) ; latex f.SEC(E,F) = \\\\exists g : F \\\\to E,\\\\ f \\\\circ g = \\\\mathrm{id}_F\n",
+   "source": "titre    Application admettant une section\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SEC(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), SECG, E, F, f).NA(VIDE) ; latex f.SEC(E,F) = f \\text{ admet une section}\n",
    "latex": [
     {
      "ligne": 2,
@@ -32736,7 +32870,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\exists g : F \\to E,\\ f \\circ g = \\mathrm{id}_F\\)."
+     "html": "Supposons que \\(f \\text{ admet une section}\\)."
     },
     {
      "ligne": 6,
@@ -32744,7 +32878,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{SECG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid f \\circ y = \\mathrm{id}_{F} \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -32758,6 +32892,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SEC"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -32773,7 +32910,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    g : F → E section de f (f ∘ g = id_F)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.SECG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F))\n",
+   "source": "titre    g : F → E section de f (f ∘ g = id_F)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable g : ZRM1\nhyp      h : g.SECG(E,F,f)\nsortie   : g.APP(F, E)\nsortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F)) ; latex g.SECG(E,F,f) = f \\circ g = \\mathrm{id}_{F}\n",
    "latex": [
     {
      "ligne": 2,
@@ -32793,7 +32930,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='SECG'>SECG</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(f \\circ g = \\mathrm{id}_{F}\\)."
     },
     {
      "ligne": 7,
@@ -32801,8 +32938,11 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
+     "html": "Alors \\(g \\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\pi_1\\left(y\\right) = \\pi_2\\left(y\\right) \\,\\}\\)."
     }
+   ],
+   "a_valider": [
+    "SECG"
    ],
    "definitions_utilisees": [
     "COMP",
@@ -32921,7 +33061,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Ensemble réduit à un point\nvariable E : ZRM1\nvariable x : E\nhyp      h : E.@SGL\nsortie   : EGAL(E, PAIRE(x,x)) ; latex E.SGL = \\\\exists x,\\\\ E = \\\\{x\\\\}\n",
+   "source": "titre    Ensemble réduit à un point\nvariable E : ZRM1\nvariable x : E\nhyp      h : E.@SGL\nsortie   : EGAL(E, PAIRE(x,x)) ; latex E.SGL = E = \\{x\\}\n",
    "latex": [
     {
      "ligne": 2,
@@ -32933,12 +33073,15 @@
     },
     {
      "ligne": 4,
-     "html": "Supposons que \\(\\exists x,\\ E = \\{x\\}\\)."
+     "html": "Supposons que \\(E = \\{x\\}\\)."
     },
     {
      "ligne": 5,
      "html": "Alors \\(E = \\{x\\}\\)."
     }
+   ],
+   "a_valider": [
+    "SGL"
    ]
   },
   {
@@ -33440,7 +33583,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application sans point fixe\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SPF(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(SEP(E, FIX, f), VIDE) ; latex f.SPF(E,F) = E = F \\\\text{ et }\\\\ \\\\forall x \\\\in E,\\\\ (x, x) \\\\notin f\n",
+   "source": "titre    Application sans point fixe\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SPF(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(E, F)\nsortie   : EGAL(SEP(E, FIX, f), VIDE) ; latex f.SPF(E,F) = f \\text{ sans point fixe}\n",
    "latex": [
     {
      "ligne": 2,
@@ -33456,7 +33599,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(E = F \\text{ et }\\ \\forall x \\in E,\\ (x, x) \\notin f\\)."
+     "html": "Supposons que \\(f \\text{ sans point fixe}\\)."
     },
     {
      "ligne": 6,
@@ -33468,7 +33611,7 @@
     },
     {
      "ligne": 8,
-     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{FIX}\\left(y, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -33482,6 +33625,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SPF"
    ]
   },
   {
@@ -33494,7 +33640,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Équipotent à son carré cartésien\nvariable E : ZRM1\nhyp      h : E.@SQE\nsortie   : SEP(PARTIES(PRODUIT(E, PRODUIT(E, E))), BIJ, E, PRODUIT(E, E)).NA(VIDE) ; latex E.SQE = \\\\exists \\\\text{ bijection } E \\\\to E \\\\times E\n",
+   "source": "titre    Équipotent à son carré cartésien\nvariable E : ZRM1\nhyp      h : E.@SQE\nsortie   : SEP(PARTIES(PRODUIT(E, PRODUIT(E, E))), BIJ, E, PRODUIT(E, E)).NA(VIDE) ; latex E.SQE = E \\simeq E \\times E\n",
    "latex": [
     {
      "ligne": 2,
@@ -33502,11 +33648,11 @@
     },
     {
      "ligne": 3,
-     "html": "Supposons que \\(\\exists \\text{ bijection } E \\to E \\times E\\)."
+     "html": "Supposons que \\(E \\simeq E \\times E\\)."
     },
     {
      "ligne": 4,
-     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid \\forall y \\in \\left(E \\times E\\right),\\ \\exists! x \\in E,\\ (x, y) \\in y \\,\\} \\neq \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(E \\times \\left(E \\times E\\right)\\right) \\mid y : E \\xrightarrow{\\sim} \\left(E \\times E\\right) \\,\\} \\neq \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -33520,6 +33666,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SQE"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -34176,7 +34325,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Application surjective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SUR(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.SUR(E,F) = \\\\forall y \\\\in F,\\\\ \\\\exists x \\\\in E,\\\\ (x, y) \\\\in f\n",
+   "source": "titre    Application surjective\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@SUR(E,F)\nsortie   : f.APP(E,F)\nsortie   : EGAL(SEP(F, SURC2, E, F, f), VIDE) ; latex f.SUR(E,F) = f \\text{ surjective}\n",
    "latex": [
     {
      "ligne": 2,
@@ -34192,7 +34341,7 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\forall y \\in F,\\ \\exists x \\in E,\\ (x, y) \\in f\\)."
+     "html": "Supposons que \\(f \\text{ surjective}\\)."
     },
     {
      "ligne": 6,
@@ -34200,7 +34349,7 @@
     },
     {
      "ligne": 7,
-     "html": "Alors \\(\\{\\, y \\in F \\mid \\operatorname{SURC2}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in F \\mid y \\notin \\mathrm{Im}\\left(f\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -34238,6 +34387,9 @@
     "g:APP#INJ+SUR>P057E",
     "g:S06B#ISME+SUR>HOLDISB",
     "g:S06B#ISME+SUR>S06B#ISME"
+   ],
+   "a_valider": [
+    "SUR"
    ]
   },
   {
@@ -34250,7 +34402,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    y ∈ F sans antécédent dans f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable y : F\nhyp      h : y.SURC2(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, y, f), VIDE)\n",
+   "source": "titre    y ∈ F sans antécédent dans f\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable y : F\nhyp      h : y.SURC2(E,F,f)\nsortie   : EGAL(SEP(E, ANT2, y, f), VIDE) ; latex y.SURC2(E,F,f) = y \\notin \\mathrm{Im}\\left(f\\right)\n",
    "latex": [
     {
      "ligne": 2,
@@ -34270,7 +34422,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='SURC2'>SURC2</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(y \\notin \\mathrm{Im}\\left(f\\right)\\)."
     },
     {
      "ligne": 7,
@@ -34318,6 +34470,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "SURC2"
    ]
   },
   {
@@ -34486,7 +34641,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Graphe de relation totalement défini : tout x ∈ E a une image dans F\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nhyp      h : f.@TOT2(E,F)\nsortie   : EGAL(SEP(E, TOTX, E, F, f), VIDE) ; latex f.TOT2(E,F) = \\\\forall x \\\\in E,\\\\ \\\\exists y \\\\in F,\\\\ (x, y) \\\\in f\n",
+   "source": "titre    Graphe de relation totalement défini : tout x ∈ E a une image dans F\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nhyp      h : f.@TOT2(E,F)\nsortie   : EGAL(SEP(E, TOTX, E, F, f), VIDE) ; latex f.TOT2(E,F) = f \\text{ totale}\n",
    "latex": [
     {
      "ligne": 2,
@@ -34502,11 +34657,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\forall x \\in E,\\ \\exists y \\in F,\\ (x, y) \\in f\\)."
+     "html": "Supposons que \\(f \\text{ totale}\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\{\\, y \\in E \\mid \\operatorname{TOTX}\\left(y, E, F, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in E \\mid \\forall y \\in F,\\ \\left(y, y\\right) \\notin f \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -34520,6 +34675,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "TOT2"
    ]
   },
   {
@@ -34532,7 +34690,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    x ∈ E sans image dans f (fibre vide)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable x : E\nhyp      h : x.TOTX(E,F,f)\nsortie   : EGAL(SEP(F, CPL2, x, f), VIDE)\n",
+   "source": "titre    x ∈ E sans image dans f (fibre vide)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nvariable x : E\nhyp      h : x.TOTX(E,F,f)\nsortie   : EGAL(SEP(F, CPL2, x, f), VIDE) ; latex x.TOTX(E,F,f) = \\forall y \\in F,\\ \\left(x, y\\right) \\notin f\n",
    "latex": [
     {
      "ligne": 2,
@@ -34552,7 +34710,7 @@
     },
     {
      "ligne": 6,
-     "html": "Supposons que \\(x\\) est « <a class='plien' data-p='TOTX'>TOTX</a> \\(\\left(E, F, f\\right)\\) »."
+     "html": "Supposons que \\(\\forall y \\in F,\\ \\left(x, y\\right) \\notin f\\)."
     },
     {
      "ligne": 7,
@@ -34570,6 +34728,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "TOTX"
    ]
   },
   {
@@ -35516,7 +35677,7 @@
    "auteur": "preuve formelle",
    "verifiee": true,
    "erreurs": [],
-   "source": "titre    Graphe de relation bien défini (univoque) : deux couples de f de même image ont même source\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nhyp      h : f.@UVQ(E,F)\nsortie   : EGAL(SEP(PRODUIT(f, f), BADF, f), VIDE) ; latex f.UVQ(E,F) = \\\\forall p, q \\\\in f,\\\\ \\\\pi_2(p) = \\\\pi_2(q) \\\\Rightarrow \\\\pi_1(p) = \\\\pi_1(q)\n",
+   "source": "titre    Graphe de relation bien défini (univoque) : deux couples de f de même image ont même source\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : ZRM1\nhyp      h : f.@UVQ(E,F)\nsortie   : EGAL(SEP(PRODUIT(f, f), BADF, f), VIDE) ; latex f.UVQ(E,F) = f \\text{ univoque}\n",
    "latex": [
     {
      "ligne": 2,
@@ -35532,11 +35693,11 @@
     },
     {
      "ligne": 5,
-     "html": "Supposons que \\(\\forall p, q \\in f,\\ \\pi_2(p) = \\pi_2(q) \\Rightarrow \\pi_1(p) = \\pi_1(q)\\)."
+     "html": "Supposons que \\(f \\text{ univoque}\\)."
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\{\\, y \\in \\left(f \\times f\\right) \\mid \\operatorname{BADF}\\left(y, f\\right) \\,\\} = \\varnothing\\)."
+     "html": "Alors \\(\\{\\, y \\in \\left(f \\times f\\right) \\mid \\pi_2\\left(\\pi_1\\left(y\\right)\\right) = \\pi_2\\left(\\pi_2\\left(y\\right)\\right),\\ \\pi_1\\left(\\pi_1\\left(y\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(y\\right)\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -35550,6 +35711,9 @@
      "id": "AXV1",
      "role": "énonce"
     }
+   ],
+   "a_valider": [
+    "UVQ"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -36575,7 +36739,7 @@
     },
     {
      "ligne": 6,
-     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{CENT}\\left(y, G\\right) \\,\\} = \\{e\\}\\)."
+     "html": "Alors \\(\\{\\, y \\in G \\mid y \\in Z\\left(G\\right) \\,\\} = \\{e\\}\\)."
     }
    ],
    "a_valider": [

@@ -4,4 +4,4 @@ variable F : ZRM1
 variable f : APP
 hyp      h : f.@PO1(E,F)
 sortie   : f.APP(E,F)
-sortie   : EGAL(SEP(PRODUIT(F, F), PO1C, E, F, f), VIDE) ; latex f.PO1(E,F) = \\#\\bigl(F \\setminus f(E)\\bigr) \\le 1
+sortie   : EGAL(SEP(PRODUIT(F, F), PO1C, E, F, f), VIDE) ; latex f.PO1(E,F) = |F \setminus f\left(E\right)| \le 1

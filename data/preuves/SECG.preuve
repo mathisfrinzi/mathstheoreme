@@ -5,4 +5,4 @@ variable f : ZRM1
 variable g : ZRM1
 hyp      h : g.SECG(E,F,f)
 sortie   : g.APP(F, E)
-sortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F))
+sortie   : EGAL(COMP(f, g), SEP(PRODUIT(F, F), DIAGC, F)) ; latex g.SECG(E,F,f) = f \circ g = \mathrm{id}_{F}

@@ -3,4 +3,4 @@ variable p : ZRM1
 variable g : ZRM1
 variable f : ZRM1
 hyp      h : p.COMPN(g,f)
-sortie   : SEP(REUNION(UNION(g), UNION(f)), CMPY, p, g, f).NA(VIDE)
+sortie   : SEP(REUNION(UNION(g), UNION(f)), CMPY, p, g, f).NA(VIDE) ; latex p.COMPN(g,f) = p \in f \circ g

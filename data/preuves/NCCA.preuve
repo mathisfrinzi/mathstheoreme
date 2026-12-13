@@ -3,4 +3,4 @@ variable G : CYL1
 contexte loi = LOI(G)
 variable a : G
 hyp      h : a.NCCA(G)
-sortie   : EGAL(SEP(G, NCCB, a, G), VIDE)
+sortie   : EGAL(SEP(G, NCCB, a, G), VIDE) ; latex a.NCCA(G) = \forall b \in G,\ \left[a, b\right] \in Z\left(G\right)

@@ -5,4 +5,4 @@ variable f : ZRM1
 variable g : ZRM1
 hyp      h : g.RETG(E,F,f)
 sortie   : g.APP(F, E)
-sortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E))
+sortie   : EGAL(COMP(g, f), SEP(PRODUIT(E, E), DIAGC, E)) ; latex g.RETG(E,F,f) = g \circ f = \mathrm{id}_{E}
