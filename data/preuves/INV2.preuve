@@ -1,0 +1,7 @@
+titre    Application inversible (admet une application réciproque)
+variable E : ZRM1
+variable F : ZRM1
+variable f : APP
+hyp      h : f.@INV2(E,F)
+sortie   : f.APP(E,F)
+sortie   : SEP(PARTIES(PRODUIT(F, E)), INVG, E, F, f).NA(VIDE) ; latex f.INV2(E,F) = \\exists g : F \\to E,\\ g \\circ f = \\mathrm{id}_E \\text{ et }\\ f \\circ g = \\mathrm{id}_F

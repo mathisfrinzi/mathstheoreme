@@ -5263,7 +5263,7 @@
       "definition": "\\nexists (x_n)_{n \\in \\mathbb{N}},\\ \\forall n,\\ x_{n+1} R x_n"
     },
     {
-      "id": "INV",
+      "id": "INV2",
       "label": "inversible (admet une application réciproque)",
       "domaine": "APP",
       "definition": "\\exists g : Y \\to X,\\ g \\circ f = \\mathrm{id}_X \\ \\text{ et }\\ f \\circ g = \\mathrm{id}_Y"
@@ -13342,7 +13342,7 @@
     },
     {
       "id": "v6",
-      "gauche": "APP#INV",
+      "gauche": "APP#INV2",
       "droite": "APP#BIJ",
       "kind": "inclusion",
       "theoreme": "Inversible ⇒ bijective",

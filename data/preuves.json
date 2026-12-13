@@ -383,11 +383,6 @@
     },
     {
      "type": "noeud",
-     "id": "APP#INV",
-     "role": "sert à définir"
-    },
-    {
-     "type": "noeud",
      "id": "APP#IVO",
      "role": "sert à définir"
     },
@@ -755,9 +750,6 @@
      "html": "Alors \\(\\left(y, \\pi_2\\left(p\\right)\\right) = \\left\\{\\left\\{y\\right\\}, \\left\\{y, \\pi_2\\left(p\\right)\\right\\}\\right\\} \\in f\\)."
     }
    ],
-   "a_valider": [
-    "CMPY"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "INTER",
@@ -865,9 +857,6 @@
      "role": "sert à définir"
     }
    ],
-   "a_valider": [
-    "COMP"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -916,9 +905,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "COMPN"
    ]
   },
   {
@@ -2067,9 +2053,6 @@
     "g:S00K#CST>S00K",
     "g:SUIT#CST>APP#CST",
     "g:SUIT#CST>SUIT"
-   ],
-   "a_valider": [
-    "CST"
    ]
   },
   {
@@ -2140,9 +2123,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "CSTC"
    ]
   },
   {
@@ -2397,9 +2377,6 @@
      "id": "APP#IVO",
      "role": "sert à définir"
     }
-   ],
-   "a_valider": [
-    "DIAGC"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -4200,9 +4177,6 @@
    ],
    "aretes_def": [
     "g:APP#FFI>APP"
-   ],
-   "a_valider": [
-    "FFI"
    ]
   },
   {
@@ -4273,9 +4247,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "FIBF"
    ]
   },
   {
@@ -4436,9 +4407,6 @@
      "html": "Alors \\(\\left(x, x\\right) = \\left\\{\\left\\{x\\right\\}, \\left\\{x, x\\right\\}\\right\\} \\in f\\)."
     }
    ],
-   "a_valider": [
-    "FIX"
-   ],
    "definitions_utilisees": [
     "COUPLE"
    ]
@@ -4483,9 +4451,6 @@
      "ligne": 8,
      "html": "Alors \\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "FIX2"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -4607,9 +4572,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "FX1"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -5476,10 +5438,6 @@
     "g:Y32EB#IDP>Y31PRC",
     "g:Y32EB#IDP>Y32EB"
    ],
-   "a_valider": [
-    "COMP",
-    "IDP"
-   ],
    "definitions_utilisees": [
     "COMP",
     "PRODUIT"
@@ -5535,9 +5493,6 @@
    ],
    "aretes_def": [
     "g:APP#IDT>APP"
-   ],
-   "a_valider": [
-    "IDT"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -5614,9 +5569,6 @@
    ],
    "aretes_def": [
     "g:APP#IFI>APP"
-   ],
-   "a_valider": [
-    "IFI"
    ]
   },
   {
@@ -5664,9 +5616,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "IMGN"
    ]
   },
   {
@@ -6539,19 +6488,16 @@
    ]
   },
   {
-   "id": "INV",
+   "id": "INV2",
    "titre": "Application inversible (admet une application réciproque)",
    "genre": "definition",
    "dans": "ZRM1",
    "dans_label": "Ensembles",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": false,
-   "erreurs": [
-    "INV.preuve : « INV » est déjà un objet de contexte ou un mot réservé",
-    "INV.preuve : définition non retenue (voir les erreurs de définitions)"
-   ],
-   "source": "titre    Application inversible (admet une application réciproque)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@INV(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), INVG, E, F, f).NA(VIDE) ; latex f.INV(E,F) = \\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E \\\\text{ et }\\\\ f \\\\circ g = \\\\mathrm{id}_F\n",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Application inversible (admet une application réciproque)\nvariable E : ZRM1\nvariable F : ZRM1\nvariable f : APP\nhyp      h : f.@INV2(E,F)\nsortie   : f.APP(E,F)\nsortie   : SEP(PARTIES(PRODUIT(F, E)), INVG, E, F, f).NA(VIDE) ; latex f.INV2(E,F) = \\\\exists g : F \\\\to E,\\\\ g \\\\circ f = \\\\mathrm{id}_E \\\\text{ et }\\\\ f \\\\circ g = \\\\mathrm{id}_F\n",
    "latex": [
     {
      "ligne": 2,
@@ -6580,16 +6526,6 @@
    ],
    "graphe": [
     {
-     "type": "noeud",
-     "id": "APP#INV",
-     "role": "définit"
-    },
-    {
-     "type": "noeud",
-     "id": "INVS",
-     "role": "sert à définir"
-    },
-    {
      "type": "exemple",
      "id": "X10_ENS_VIDE",
      "role": "énonce"
@@ -6599,12 +6535,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "aretes_def": [
-    "g:APP#INV>APP"
-   ],
-   "a_valider": [
-    "INV"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -6833,17 +6763,6 @@
      "html": "Alors \\(g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
     }
    ],
-   "graphe": [
-    {
-     "type": "noeud",
-     "id": "APP#INV",
-     "role": "sert à définir"
-    }
-   ],
-   "a_valider": [
-    "COMP",
-    "INVG"
-   ],
    "definitions_utilisees": [
     "COMP",
     "PRODUIT"
@@ -6996,10 +6915,6 @@
    ],
    "aretes_def": [
     "g:APP#IVO>APP"
-   ],
-   "a_valider": [
-    "COMP",
-    "IVO"
    ],
    "definitions_utilisees": [
     "COMP",
@@ -9607,11 +9522,6 @@
     {
      "type": "noeud",
      "id": "APP#IFI",
-     "role": "sert à définir"
-    },
-    {
-     "type": "noeud",
-     "id": "APP#INV",
      "role": "sert à définir"
     },
     {
@@ -17076,9 +16986,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "PO1"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -17140,9 +17047,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "PO1C"
-   ],
    "definitions_utilisees": [
     "INTER",
     "PROJ1",
@@ -17201,9 +17105,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "PP2"
    ]
   },
   {
@@ -17254,9 +17155,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "PP2X"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -17320,11 +17218,6 @@
     {
      "type": "noeud",
      "id": "APP#INJ+SUR",
-     "role": "sert à définir"
-    },
-    {
-     "type": "noeud",
-     "id": "APP#INV",
      "role": "sert à définir"
     },
     {
@@ -30625,9 +30518,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "RET"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -30672,10 +30562,6 @@
      "ligne": 8,
      "html": "Alors \\(f \\\\circ g = \\{\\, y \\in \\left(E \\times E\\right) \\mid \\operatorname{DIAGC}\\left(y, E\\right) \\,\\}\\)."
     }
-   ],
-   "a_valider": [
-    "COMP",
-    "RETG"
    ],
    "definitions_utilisees": [
     "COMP",
@@ -31396,9 +31282,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SEC"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -31443,10 +31326,6 @@
      "ligne": 8,
      "html": "Alors \\(g \\\\circ f = \\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{DIAGC}\\left(y, F\\right) \\,\\}\\)."
     }
-   ],
-   "a_valider": [
-    "COMP",
-    "SECG"
    ],
    "definitions_utilisees": [
     "COMP",
@@ -32013,9 +31892,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SNV"
    ]
   },
   {
@@ -32070,9 +31946,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SPF"
    ]
   },
   {
@@ -34290,13 +34163,6 @@
      "ligne": 3,
      "html": "Admis : \\(\\mathcal{P}\\left(A\\right)\\) est « Ensembles »."
     }
-   ],
-   "graphe": [
-    {
-     "type": "noeud",
-     "id": "APP#INV",
-     "role": "sert à définir"
-    }
    ]
   },
   {
@@ -34670,11 +34536,6 @@
     {
      "type": "noeud",
      "id": "APP#INJ+SUR",
-     "role": "sert à définir"
-    },
-    {
-     "type": "noeud",
-     "id": "APP#INV",
      "role": "sert à définir"
     },
     {

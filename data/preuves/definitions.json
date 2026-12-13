@@ -788,6 +788,24 @@
     "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
    ]
   },
+  "INV2": {
+   "fichier": "INV2.preuve",
+   "titre": "Application inversible (admet une application réciproque)",
+   "nom": "inversible (admet une application réciproque)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [
+    "E",
+    "F"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{INVG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(f \\\\subseteq E \\\\times F,\\\\ \\\\forall x \\\\in E,\\\\ \\\\exists! y \\\\in F,\\\\ (x, y) \\\\in f\\)",
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(F \\times E\\right) \\mid \\operatorname{INVG}\\left(y, E, F, f\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
   "INVG": {
    "fichier": "INVG.preuve",
    "titre": "g : F → E inverse de f (g ∘ f = id_E et f ∘ g = id_F)",
