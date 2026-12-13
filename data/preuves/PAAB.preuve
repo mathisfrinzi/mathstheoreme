@@ -1,0 +1,13 @@
+titre    A et B sous-groupes abéliens de G avec G = A·B
+variable G : CYL1
+contexte loi = LOI(G)
+variable A : ZRM1
+variable B : ZRM1
+hyp      h : A.PAAB(B,G)
+sortie   : EGAL(SEP(A, HORS, G), VIDE)
+sortie   : EGAL(SEP(A, SSGA, A, G), VIDE)
+sortie   : EGAL(SEP(B, HORS, G), VIDE)
+sortie   : EGAL(SEP(B, SSGA, B, G), VIDE)
+sortie   : EGAL(SEP(A, PABL, A, G), VIDE)
+sortie   : EGAL(SEP(B, PABL, B, G), VIDE)
+sortie   : EGAL(G, SEP(G, PAAD, A, B, G))

@@ -4,30 +4,8 @@ variable b : ZRM1
 variable c : ZRM1
 variable d : ZRM1
 hyp      h : EGAL(COUPLE(a,b), COUPLE(c,d))
-etape 1 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE
-etape 2 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), COUPLE(a,b))    par EG_SYM [1]
-etape 3 : EGAL(COUPLE(c,d), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par COUPLE
-etape 4 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), COUPLE(c,d))    par EG_TRANS [2, h]
-etape 5 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par EG_TRANS [4, 3]
-etape 6 : PAIRE(a,a).PAIRE(PAIRE(a,a),PAIRE(a,b))    par ZF_PAIRE
-etape 7 : PAIRE(a,a).PAIRE(PAIRE(c,c),PAIRE(c,d))    par SUBST [5, 6]
-etape 8 : c.PAIRE(c,c)  par ZF_PAIRE
-etape 9 : PAIRE(c,c).PAIRE(PAIRE(c,c),PAIRE(c,d))    par ZF_PAIRE
-etape 10 : PAIRE(c,c).ADE(c)    par ADE [8]
-etape 11 : PAIRE(c,c).SEP(PAIRE(PAIRE(c,c),PAIRE(c,d)), ADE, c)    par SEP [9, 10]
-etape 12 : c.PAIRE(c,d)  par ZF_PAIRE
-etape 13 : PAIRE(c,d).PAIRE(PAIRE(c,c),PAIRE(c,d))    par ZF_PAIRE
-etape 14 : PAIRE(c,d).ADE(c)    par ADE [12]
-etape 15 : PAIRE(c,d).SEP(PAIRE(PAIRE(c,c),PAIRE(c,d)), ADE, c)    par SEP [13, 14]
-etape 16 : PAIRE(a,a).SEP(PAIRE(PAIRE(c,c),PAIRE(c,d)), ADE, c)    par ZF_PAIRE_MIN [7, 11, 15]
-etape 17 : PAIRE(a,a).ADE(c)    par SEP [16]
-etape 18 : c.PAIRE(a,a)  par ADE [17]
-etape 19 : EGAL(a,a)     par LOG_REFL
-etape 20 : a.EGALA(a)    par EGALA [19]
-etape 21 : a.PAIRE(a,a)  par ZF_PAIRE
-etape 22 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [21, 20]
-etape 23 : c.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [18, 22, 22]
-etape 24 : c.EGALA(a)    par SEP [23]
-etape 25 : EGAL(c, a)    par EGALA [24]
-etape 26 : EGAL(a, c)    par EG_SYM [25]
-sortie   : EGAL(a, c)     par 26
+etape 1 : EGAL(PROJ1(COUPLE(a,b)), a)    par PROJ1_COUPLE
+etape 2 : EGAL(PROJ1(COUPLE(c,d)), a)    par SUBST [h, 1]
+etape 3 : EGAL(PROJ1(COUPLE(c,d)), c)    par PROJ1_COUPLE
+etape 4 : EGAL(a, c)    par EG_TRANS [EG_SYM [2], 3]
+sortie   : EGAL(a, c)    par 4

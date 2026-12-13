@@ -1,0 +1,7 @@
+titre    a commute avec tout élément de A
+variable G : CYL1
+contexte loi = LOI(G)
+variable A : ZRM1
+variable a : G
+hyp      h : a.PABL(A,G)
+sortie   : EGAL(SEP(A, CPLG, a, G), VIDE)

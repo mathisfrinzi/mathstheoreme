@@ -1,0 +1,8 @@
+titre    a de A tel qu'il existe b dans B avec g = a·b
+variable G : CYL1
+contexte loi = LOI(G)
+variable B : ZRM1
+variable g : G
+variable a : G
+hyp      h : a.PAAE(g,B,G)
+sortie   : SEP(B, PAAF, a, g, G).NA(VIDE)

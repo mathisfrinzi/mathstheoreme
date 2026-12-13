@@ -1,0 +1,10 @@
+titre    H sous-groupe propre maximal de G qui n'est pas normal
+variable G : CYL1
+contexte loi = LOI(G)
+variable H : ZRM1
+hyp      h : H.MXNA(G)
+sortie   : EGAL(SEP(H, HORS, G), VIDE)
+sortie   : EGAL(SEP(PAIRE(G, G), EGALA, H), VIDE)
+sortie   : EGAL(SEP(H, SSGA, H, G), VIDE)
+sortie   : EGAL(SEP(PARTIES(G), MXNB, H, G), VIDE)
+sortie   : SEP(G, NRMA, H, G).NA(VIDE)

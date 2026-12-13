@@ -1,0 +1,8 @@
+titre    g élément de G décomposable en a·b avec a dans A et b dans B
+variable G : CYL1
+contexte loi = LOI(G)
+variable A : ZRM1
+variable B : ZRM1
+variable g : G
+hyp      h : g.PAAD(A,B,G)
+sortie   : SEP(A, PAAE, g, B, G).NA(VIDE)

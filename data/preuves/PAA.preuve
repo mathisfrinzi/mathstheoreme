@@ -1,0 +1,5 @@
+titre    G produit de deux sous-groupes abéliens : il existe A, B abéliens, G = A·B
+variable G : CYL1
+contexte loi = LOI(G)
+hyp      h : G.@PAA
+sortie   : SEP(PARTIES(G), PAAA, G).NA(VIDE)

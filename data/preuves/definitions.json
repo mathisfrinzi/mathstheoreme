@@ -205,6 +205,54 @@
    "latex_complet": "g = \\left(h \\cdot g^{-1}\\right) \\cdot h^{-1}",
    "appartenances": []
   },
+  "COR": {
+   "fichier": "COR.preuve",
+   "titre": "G est un corps : tout élément non nul est inversible",
+   "nom": "corps (commutatif, tout élément non nul inversible)",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid \\operatorname{CORA}\\left(y, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{CORA}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "CORA": {
+   "fichier": "CORA.preuve",
+   "titre": "a non nul dont aucun élément de G n'est inverse à droite",
+   "nom": "CORA",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "a",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\{e\\} \\mid y = a \\,\\} = \\varnothing",
+    "\\{\\, y \\in G \\mid \\operatorname{CORB}\\left(y, a, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\{e\\} \\mid y = a \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid \\operatorname{CORB}\\left(y, a, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "CORB": {
+   "fichier": "CORB.preuve",
+   "titre": "a·b différent de l'élément neutre",
+   "nom": "CORB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "b",
+   "parametres": [
+    "a",
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "a \\cdot b \\neq e",
+   "appartenances": [
+    "\\(a \\cdot b \\neq e\\)"
+   ]
+  },
   "COUP": {
    "fichier": "COUP.preuve",
    "titre": "Être un couple : z = (proj1(z), proj2(z))",
@@ -752,6 +800,93 @@
     "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right) \\in g_{a}\\)"
    ]
   },
+  "HOP": {
+   "fichier": "HOP.preuve",
+   "titre": "G hopfien : tout endomorphisme surjectif de G est injectif",
+   "nom": "hopfien",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\mathcal{P}\\left(G \\times G\\right) \\mid \\operatorname{HOPA}\\left(y, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(G \\times G\\right) \\mid \\operatorname{HOPA}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "HOPA": {
+   "fichier": "HOPA.preuve",
+   "titre": "f application surjective de G dans G qui n'est pas injective",
+   "nom": "HOPA",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "f",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in G \\mid \\operatorname{HOPB}\\left(y, f, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in G \\mid \\operatorname{HOPB}\\left(y, f, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\left(G \\times G\\right) \\mid \\operatorname{HOPD}\\left(y, f, G\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(f : G \\to G\\)",
+    "\\(\\{\\, y \\in \\left(G \\times G\\right) \\mid \\operatorname{HOPD}\\left(y, f, G\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "HOPB": {
+   "fichier": "HOPB.preuve",
+   "titre": "y de G ayant un antécédent dans f (f surjective)",
+   "nom": "HOPB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "y",
+   "parametres": [
+    "f",
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "HOPD": {
+   "fichier": "HOPD.preuve",
+   "titre": "p = (x, y) couple de G×G avec x ≠ y et une même image dans f",
+   "nom": "HOPD",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "p",
+   "parametres": [
+    "f",
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right),\\ \\{\\, y \\in G \\mid \\operatorname{HOPE}\\left(y, p, f, G\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)",
+    "\\(\\{\\, y \\in G \\mid \\operatorname{HOPE}\\left(y, p, f, G\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "HOPE": {
+   "fichier": "HOPE.preuve",
+   "titre": "z image commune de x et y dans f",
+   "nom": "HOPE",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "z",
+   "parametres": [
+    "p",
+    "f",
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(\\pi_1\\left(p\\right), z\\right) \\in f,\\ \\left(\\pi_2\\left(p\\right), z\\right) \\in f",
+   "appartenances": [
+    "\\(\\left(\\pi_1\\left(p\\right), z\\right) \\in f\\)",
+    "\\(\\left(\\pi_2\\left(p\\right), z\\right) \\in f\\)"
+   ]
+  },
   "HORS": {
    "fichier": "HORS.preuve",
    "titre": "Non-appartenance : x ∉ A, c'est-à-dire {y ∈ A | y = x} = ∅",
@@ -1171,6 +1306,62 @@
     "\\(m \\subseteq m + c\\)"
    ]
   },
+  "MXN": {
+   "fichier": "MXN.preuve",
+   "titre": "Tout sous-groupe maximal de G est normal dans G",
+   "nom": "dont tout sous-groupe maximal est normal",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{MXNA}\\left(y, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{MXNA}\\left(y, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "MXNA": {
+   "fichier": "MXNA.preuve",
+   "titre": "H sous-groupe propre maximal de G qui n'est pas normal",
+   "nom": "MXNA",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "H",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{G\\} \\mid y = H \\,\\} = \\varnothing",
+    "\\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{MXNB}\\left(y, H, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{G\\} \\mid y = H \\,\\} = \\varnothing,\\ \\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{MXNB}\\left(y, H, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "MXNB": {
+   "fichier": "MXNB.preuve",
+   "titre": "K sous-groupe de G strictement intermédiaire entre H et G",
+   "nom": "MXNB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "K",
+   "parametres": [
+    "H",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in H \\mid y \\notin K \\,\\} = \\varnothing",
+    "\\{\\, y \\in K \\mid y \\notin G \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{H\\} \\mid y = K \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{G\\} \\mid y = K \\,\\} = \\varnothing",
+    "\\{\\, y \\in K \\mid \\operatorname{SSGA}\\left(y, K, G\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in H \\mid y \\notin K \\,\\} = \\varnothing,\\ \\{\\, y \\in K \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{H\\} \\mid y = K \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{G\\} \\mid y = K \\,\\} = \\varnothing,\\ \\{\\, y \\in K \\mid \\operatorname{SSGA}\\left(y, K, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "NA": {
    "fichier": "NA.preuve",
    "titre": "Différence de a : les u tels que u ≠ a",
@@ -1425,6 +1616,130 @@
    "appartenances": [
     "\\(z \\in n\\)"
    ]
+  },
+  "PAA": {
+   "fichier": "PAA.preuve",
+   "titre": "G produit de deux sous-groupes abéliens : il existe A, B abéliens, G = A·B",
+   "nom": "produit de deux sous-groupes abéliens",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{PAAA}\\left(y, G\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{PAAA}\\left(y, G\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "PAAA": {
+   "fichier": "PAAA.preuve",
+   "titre": "A sous-ensemble de G tel qu'il existe B convenable",
+   "nom": "PAAA",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "A",
+   "parametres": [
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{PAAB}\\left(y, A, G\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{PAAB}\\left(y, A, G\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "PAAB": {
+   "fichier": "PAAB.preuve",
+   "titre": "A et B sous-groupes abéliens de G avec G = A·B",
+   "nom": "PAAB",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "A",
+   "parametres": [
+    "B",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in A \\mid y \\notin G \\,\\} = \\varnothing",
+    "\\{\\, y \\in A \\mid \\operatorname{SSGA}\\left(y, A, G\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in B \\mid y \\notin G \\,\\} = \\varnothing",
+    "\\{\\, y \\in B \\mid \\operatorname{SSGA}\\left(y, B, G\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in A \\mid \\operatorname{PABL}\\left(y, A, G\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in B \\mid \\operatorname{PABL}\\left(y, B, G\\right) \\,\\} = \\varnothing",
+    "G = \\{\\, y \\in G \\mid \\operatorname{PAAD}\\left(y, A, B, G\\right) \\,\\}"
+   ],
+   "latex_complet": "\\{\\, y \\in A \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in A \\mid \\operatorname{SSGA}\\left(y, A, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in B \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in B \\mid \\operatorname{SSGA}\\left(y, B, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in A \\mid \\operatorname{PABL}\\left(y, A, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in B \\mid \\operatorname{PABL}\\left(y, B, G\\right) \\,\\} = \\varnothing,\\ G = \\{\\, y \\in G \\mid \\operatorname{PAAD}\\left(y, A, B, G\\right) \\,\\}",
+   "appartenances": []
+  },
+  "PAAD": {
+   "fichier": "PAAD.preuve",
+   "titre": "g élément de G décomposable en a·b avec a dans A et b dans B",
+   "nom": "PAAD",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "g",
+   "parametres": [
+    "A",
+    "B",
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in A \\mid \\operatorname{PAAE}\\left(y, g, B, G\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in A \\mid \\operatorname{PAAE}\\left(y, g, B, G\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "PAAE": {
+   "fichier": "PAAE.preuve",
+   "titre": "a de A tel qu'il existe b dans B avec g = a·b",
+   "nom": "PAAE",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "a",
+   "parametres": [
+    "g",
+    "B",
+    "G"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in B \\mid \\operatorname{PAAF}\\left(y, a, g, G\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in B \\mid \\operatorname{PAAF}\\left(y, a, g, G\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "PAAF": {
+   "fichier": "PAAF.preuve",
+   "titre": "g = a·b avec b dans B",
+   "nom": "PAAF",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "b",
+   "parametres": [
+    "a",
+    "g",
+    "G"
+   ],
+   "formules_latex": [
+    "a \\cdot b = g"
+   ],
+   "latex_complet": "a \\cdot b = g",
+   "appartenances": []
+  },
+  "PABL": {
+   "fichier": "PABL.preuve",
+   "titre": "a commute avec tout élément de A",
+   "nom": "PABL",
+   "verifie": true,
+   "structure": "CYL1",
+   "sujet": "a",
+   "parametres": [
+    "A",
+    "G"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in A \\mid a \\cdot y \\neq y \\cdot a \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in A \\mid a \\cdot y \\neq y \\cdot a \\,\\} = \\varnothing",
+   "appartenances": []
   },
   "PASSOC": {
    "fichier": "PASSOC.preuve",

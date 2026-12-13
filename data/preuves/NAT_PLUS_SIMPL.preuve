@@ -2,119 +2,20 @@ titre    NAT_PLUS_SIMPL : si a + c = b + c alors a = b (récurrence sur c)
 variable a : ZRM1
 variable b : ZRM1
 variable c : ZRM1
-variable k : SEP(OMEGA, PNM, a, b)
-variable z : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k)))
-variable tmpv : ZRM1
 hyp      ha : a.OMEGA
 hyp      hb : b.OMEGA
 hyp      hc : c.OMEGA
 hyp      h : EGAL(PLUSC(a,c), PLUSC(b,c))
 sous-hyp-condition 1 : a.REUNION(PAIRE(b,b), SEP(PAIRE(a,a), NA, b))    par TIERS_EXCLU
-sous-hyp  hA : a.PAIRE(b,b)
-etape 2 : b.PAIRE(b,b)    par ZF_PAIRE
-etape 3 : EGAL(b,b)    par LOG_REFL
-etape 4 : b.EGALA(b)    par EGALA [3]
-etape 5 : b.SEP(PAIRE(b,b), EGALA, b)    par SEP [2, 4]
-etape 6 : a.SEP(PAIRE(b,b), EGALA, b)    par ZF_PAIRE_MIN [hA, 5, 5]
-etape 7 : a.EGALA(b)    par SEP [6]
-etape 8 : EGAL(a, b)    par EGALA [7]
-sous-sortie 900 : EGAL(a,b)    par 8
-sous-hyp  hB : a.SEP(PAIRE(a,a), NA, b)
-etape 9 : a.NA(b)    par SEP [hB]
-etape 10 : EGAL(SEP(PAIRE(b,b), EGALA, a), VIDE)    par NA [9]
-etape 11 : VIDE.OMEGA    par ZF_INFINI
-etape 9001 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par REC_CLOS_WITNESS [ha]
-etape 12 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha, 9001]
-etape 9002 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, b)    par REC_CLOS_WITNESS [hb]
-etape 13 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb, 9002]
-etape 14 : EGAL(a, PLUSC(a,VIDE))    par EG_SYM [12]
-etape 15 : EGAL(SEP(PAIRE(b,b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [14, 10]
-etape 16 : EGAL(b, PLUSC(b,VIDE))    par EG_SYM [13]
-etape 17 : EGAL(SEP(PAIRE(PLUSC(b,VIDE),b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [16, 15]
-etape 18 : EGAL(SEP(PAIRE(PLUSC(b,VIDE),PLUSC(b,VIDE)), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [16, 17]
-etape 19 : VIDE.PNM(a,b)    par PNM [18]
-etape 20 : VIDE.SEP(OMEGA, PNM, a, b)    par SEP [11, 19]
-etape 21 : k.SEP(OMEGA, PNM, a, b)    par TYPE
-etape 22 : k.OMEGA    par SEP [21]
-etape 23 : k.PNM(a,b)    par SEP [21]
-etape 24 : EGAL(SEP(PAIRE(PLUSC(b,k),PLUSC(b,k)), EGALA, PLUSC(a,k)), VIDE)    par PNM [23]
-etape 25 : EGAL(PLUSC(a, SUCC(k)), SUCC(PLUSC(a,k)))    par PLUSC_SUCC [ha, 22]
-etape 26 : EGAL(PLUSC(b, SUCC(k)), SUCC(PLUSC(b,k)))    par PLUSC_SUCC [hb, 22]
-etape 27 : PLUSC(a,k).OMEGA    par PLUSC_DANS [ha, 22]
-etape 28 : PLUSC(b,k).OMEGA    par PLUSC_DANS [hb, 22]
-etape 29 : z.SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k)))    par TYPE
-etape 30 : z.PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k)))    par SEP [29]
-etape 31 : z.EGALA(SUCC(PLUSC(a,k)))    par SEP [29]
-etape 32 : EGAL(z, SUCC(PLUSC(a,k)))    par EGALA [31]
-etape 33 : SUCC(PLUSC(b,k)).PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k)))    par ZF_PAIRE
-etape 34 : EGAL(SUCC(PLUSC(b,k)), SUCC(PLUSC(b,k)))    par LOG_REFL
-etape 35 : SUCC(PLUSC(b,k)).EGALA(SUCC(PLUSC(b,k)))    par EGALA [34]
-etape 36 : SUCC(PLUSC(b,k)).SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(b,k)))    par SEP [33, 35]
-etape 37 : z.SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(b,k)))    par ZF_PAIRE_MIN [30, 36, 36]
-etape 38 : z.EGALA(SUCC(PLUSC(b,k)))    par SEP [37]
-etape 39 : EGAL(z, SUCC(PLUSC(b,k)))    par EGALA [38]
-etape 40 : EGAL(SUCC(PLUSC(a,k)), z)    par EG_SYM [32]
-etape 41 : EGAL(SUCC(PLUSC(a,k)), SUCC(PLUSC(b,k)))    par EG_TRANS [40, 39]
-etape 42 : PLUSC(a,k).INCL(PLUSC(b,k))    par SUCC_INJ_H [27, 28, 41]
-etape 43 : EGAL(SUCC(PLUSC(b,k)), SUCC(PLUSC(a,k)))    par EG_SYM [41]
-etape 44 : PLUSC(b,k).INCL(PLUSC(a,k))    par SUCC_INJ_H [28, 27, 43]
-etape 45 : EGAL(PLUSC(a,k), PLUSC(b,k))    par INCL_ANTISYM [42, 44]
-etape 46 : PLUSC(a,k).NA(PLUSC(b,k))    par NA [24]
-etape 47 : PLUSC(a,k).VIDE    par NA_CONTR [46, 45]
-etape 48 : PLUSC(a,k).PAIRE(z,z)    par ZF_VIDE_MIN [47]
-etape 49 : z.PAIRE(z,z)    par ZF_PAIRE
-etape 50 : EGAL(z,z)    par LOG_REFL
-etape 51 : z.EGALA(z)    par EGALA [50]
-etape 52 : z.SEP(PAIRE(z,z), EGALA, z)    par SEP [49, 51]
-etape 53 : PLUSC(a,k).SEP(PAIRE(z,z), EGALA, z)    par ZF_PAIRE_MIN [48, 52, 52]
-etape 54 : PLUSC(a,k).EGALA(z)    par SEP [53]
-etape 55 : EGAL(PLUSC(a,k), z)    par EGALA [54]
-etape 56 : EGAL(z, PLUSC(a,k))    par EG_SYM [55]
-etape 57 : z.VIDE    par SUBST [56, 47]
-etape 58 : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))).INCL(VIDE)    par INCL [57]
-etape 59 : VIDE.INCL(SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))))    par INCL_VIDE
-etape 60 : EGAL(SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))), VIDE)    par ZF_EXT [58, 59]
-etape 61 : EGAL(SUCC(PLUSC(b,k)), PLUSC(b,SUCC(k)))    par EG_SYM [26]
-etape 62 : EGAL(SEP(PAIRE(PLUSC(b,SUCC(k)),PLUSC(b,SUCC(k))), EGALA, SUCC(PLUSC(a,k))), VIDE)    par SUBST [61, 60]
-etape 63 : EGAL(SUCC(PLUSC(a,k)), PLUSC(a,SUCC(k)))    par EG_SYM [25]
-etape 64 : EGAL(SEP(PAIRE(PLUSC(b,SUCC(k)),PLUSC(b,SUCC(k))), EGALA, PLUSC(a,SUCC(k))), VIDE)    par SUBST [63, 62]
-etape 65 : SUCC(k).PNM(a,b)    par PNM [64]
-etape 66 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [22]
-etape 67 : SUCC(k).SEP(OMEGA, PNM, a, b)    par SEP [66, 65]
-etape 68 : SEP(OMEGA, PNM, a, b).STABLE    par STABLE [67]
-etape 69 : OMEGA.INCL(SEP(OMEGA, PNM, a, b))    par ZF_INFINI_REC [20, 68]
-etape 70 : c.SEP(OMEGA, PNM, a, b)    par INCL [69]
-etape 71 : c.PNM(a,b)    par SEP [70]
-etape 72 : EGAL(SEP(PAIRE(PLUSC(b,c),PLUSC(b,c)), EGALA, PLUSC(a,c)), VIDE)    par PNM [71]
-etape 73 : PLUSC(a,c).NA(PLUSC(b,c))    par NA [72]
-etape 74 : PLUSC(a,c).VIDE    par NA_CONTR [73, h]
-etape 92 : PLUSC(a,c).PAIRE(tmpv,tmpv)    par ZF_VIDE_MIN [74]
-etape 93 : tmpv.PAIRE(tmpv,tmpv)    par ZF_PAIRE
-etape 94 : EGAL(tmpv,tmpv)    par LOG_REFL
-etape 95 : tmpv.EGALA(tmpv)    par EGALA [94]
-etape 96 : tmpv.SEP(PAIRE(tmpv,tmpv),EGALA,tmpv)    par SEP [93, 95]
-etape 97 : PLUSC(a,c).SEP(PAIRE(tmpv,tmpv),EGALA,tmpv)    par ZF_PAIRE_MIN [92, 96, 96]
-etape 98 : PLUSC(a,c).EGALA(tmpv)    par SEP [97]
-etape 99 : EGAL(PLUSC(a,c), tmpv)    par EGALA [98]
-etape 100 : EGAL(tmpv, PLUSC(a,c))    par EG_SYM [99]
-etape 101 : tmpv.VIDE    par SUBST [100, 74]
-etape 102 : tmpv.PAIRE(a,a)    par ZF_VIDE_MIN [101]
-etape 103 : a.PAIRE(a,a)    par ZF_PAIRE
-etape 104 : EGAL(a,a)    par LOG_REFL
-etape 105 : a.EGALA(a)    par EGALA [104]
-etape 106 : a.SEP(PAIRE(a,a),EGALA,a)    par SEP [103, 105]
-etape 107 : tmpv.SEP(PAIRE(a,a),EGALA,a)    par ZF_PAIRE_MIN [102, 106, 106]
-etape 108 : tmpv.EGALA(a)    par SEP [107]
-etape 109 : EGAL(tmpv, a)    par EGALA [108]
-etape 110 : EGAL(a, tmpv)    par EG_SYM [109]
-etape 111 : a.VIDE    par SUBST [110, 101]
-etape 112 : a.PAIRE(b,b)    par ZF_VIDE_MIN [111]
-etape 113 : b.PAIRE(b,b)    par ZF_PAIRE
-etape 114 : EGAL(b,b)    par LOG_REFL
-etape 115 : b.EGALA(b)    par EGALA [114]
-etape 116 : b.SEP(PAIRE(b,b),EGALA,b)    par SEP [113, 115]
-etape 117 : a.SEP(PAIRE(b,b),EGALA,b)    par ZF_PAIRE_MIN [112, 116, 116]
-etape 118 : a.EGALA(b)    par SEP [117]
-etape 119 : EGAL(a,b)    par EGALA [118]
-sous-sortie 900 : EGAL(a,b)    par 119
-sortie   : EGAL(a,b)    par 900
+sous-hyp  hAB : a.PAIRE(b,b)
+etape 2 : EGAL(a, b)    par SINGLETON_ELEM [hAB]
+sous-sortie 100 : EGAL(a, b)    par 2
+sous-hyp  hNA : a.SEP(PAIRE(a,a), NA, b)
+etape 3 : a.NA(b)    par SEP [hNA]
+etape 4 : c.PNM(a,b)    par NA_PNM [ha, hb, hc, 3]
+etape 5 : EGAL(SEP(PAIRE(PLUSC(b,c),PLUSC(b,c)), EGALA, PLUSC(a,c)), VIDE)    par PNM [4]
+etape 6 : PLUSC(a,c).NA(PLUSC(b,c))    par NA [5]
+etape 7 : PLUSC(a,c).VIDE    par NA_CONTR [6, h]
+etape 8 : EGAL(a, b)    par EXPLOSION [7]
+sous-sortie 100 : EGAL(a, b)    par 8
+sortie   : EGAL(a, b)    par 100

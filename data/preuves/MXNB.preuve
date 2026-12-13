@@ -1,0 +1,11 @@
+titre    K sous-groupe de G strictement intermédiaire entre H et G
+variable G : CYL1
+contexte loi = LOI(G)
+variable H : ZRM1
+variable K : ZRM1
+hyp      h : K.MXNB(H,G)
+sortie   : EGAL(SEP(H, HORS, K), VIDE)
+sortie   : EGAL(SEP(K, HORS, G), VIDE)
+sortie   : EGAL(SEP(PAIRE(H, H), EGALA, K), VIDE)
+sortie   : EGAL(SEP(PAIRE(G, G), EGALA, K), VIDE)
+sortie   : EGAL(SEP(K, SSGA, K, G), VIDE)

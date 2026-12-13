@@ -23,13 +23,16 @@ COMP S✓ | g f : ZRM1 | h: COMP(g,f).ZRM1 | ≝ EGAL(COMP(g,f),SEP(PARTIES(PROD
 COMPN D✓ | p g f : ZRM1 | h: p.COMPN(g, f) | ≝ SEP(REUNION(UNION(g),UNION(f)),CMPY,p,g,f).NA(VIDE) | p = (x,z) appartient à la composée f ∘ g : ∃y, (x,y) ∈ g et (y,z) ∈ f
 CONJ D✓ | G : CYL1, loi = LOI(G), inv = INV(G), g h : G | hy: h.CONJ(g, G) | ≝ EGAL(g,LOI(G)(LOI(G)(h,INV(G)(g)),INV(G)(h))) | h conjugue g en g⁻¹ : g = h·g⁻¹·h⁻¹
 CONTRAPOSEE_INCL T✓ | A B x : ZRM1 | h1: A.INCL(B) ; h2: x.HORS(B) | ⊢ x.HORS(A) | Contraposée de l'inclusion : si A ⊆ B et x ∉ B, alors x ∉ A
+COR D✓ | G : CYL1, loi = LOI(G), e = NEU(G) | h: G.COR | ≝ EGAL(SEP(G,CORA,G),VIDE) | G est un corps : tout élément non nul est inversible
+CORA D✓ | G : CYL1, loi = LOI(G), e = NEU(G), a : G | h: a.CORA(G) | ≝ EGAL(SEP(PAIRE(NEU(G),NEU(G)),EGALA,a),VIDE) ; EGAL(SEP(G,CORB,a,G),VIDE) | a non nul dont aucun élément de G n'est inverse à droite
+CORB D✓ | G : CYL1, loi = LOI(G), e = NEU(G), a b : G | h: b.CORB(a, G) | ≝ LOI(G)(a,b).NA(NEU(G)) | a·b différent de l'élément neutre
 COUP D✓ | z : ZRM1 | h: z.COUP | ≝ EGAL(z,COUPLE(PROJ1(z),PROJ2(z))) | Être un couple : z = (proj1(z), proj2(z))
 COUPLE S✓ | a b : ZRM1 | h: COUPLE(a,b).ZRM1 | ≝ EGAL(COUPLE(a,b),PAIRE(PAIRE(a,a),PAIRE(a,b))) | Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}
 COUPLE_DANS_PP T✓ | a b A B : ZRM1 | ha: a.A ; hb: b.B | ⊢ COUPLE(a,b).PARTIES(PARTIES(REUNION(A,B))) | Couple de parties : a ∈ A, b ∈ B ⇒ (a, b) ∈ P(P(A ∪ B))
 COUPLE_ELEM T✓ | a b : ZRM1 | — | ⊢ PAIRE(a,a).COUPLE(a,b) | Premier élément du couple : {a} ∈ (a, b)
 COUPLE_ELEM_D T✓ | a b : ZRM1 | — | ⊢ PAIRE(a,b).COUPLE(a,b) | La paire du couple : {a, b} ∈ (a, b)
-COUPLE_INJ_D T✓ | a b c d : ZRM1 | h: EGAL(COUPLE(a,b),COUPLE(c,d)) | ⊢ EGAL(b,d) | Injectivité du couple (2e coordonnée) : (a, b) = (c, d) ⇒ b = d
-COUPLE_INJ_G T✓ | a b c d : ZRM1 | h: EGAL(COUPLE(a,b),COUPLE(c,d)) | ⊢ EGAL(a,c) | Injectivité du couple (1re coordonnée) : (a, b) = (c, d) ⇒ a = c
+COUPLE_INJ_D T✗ | a b c d : ZRM1 | h: EGAL(COUPLE(a,b),COUPLE(c,d)) | ⊢ EGAL(b,d) | Injectivité du couple (2e coordonnée) : (a, b) = (c, d) ⇒ b = d
+COUPLE_INJ_G T✗ | a b c d : ZRM1 | h: EGAL(COUPLE(a,b),COUPLE(c,d)) | ⊢ EGAL(a,c) | Injectivité du couple (1re coordonnée) : (a, b) = (c, d) ⇒ a = c
 CPL2 D✓ | x y f : ZRM1 | h: y.CPL2(x, f) | ≝ COUPLE(x,y).f | y est l'image de x dans la relation f : (x, y) ∈ f
 CPLBOTH D✓ | y p f : ZRM1 | h: y.CPLBOTH(p, f) | ≝ COUPLE(PROJ1(p),y).f ; COUPLE(PROJ2(p),y).f | y est image commune des deux composantes du couple p dans f
 CPLC D✓ | G : CYL1, loi = LOI(G), a : G | h: a.CPLC(G) | ≝ EGAL(SEP(G,CPLG,a,G),VIDE) | a commute avec tout élément de G
@@ -88,6 +91,11 @@ GRP_INV_NEUTRE T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s) | — | �
 GRP_NEUTRE_G T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a b : s | h: EGAL(LOI(s)(a,b),b) | ⊢ EGAL(a,NEU(s)) | Test du neutre à gauche : a·b = b ⇒ a = e
 GRP_SIMPL_D T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a b c : s | h: EGAL(LOI(s)(b,a),LOI(s)(c,a)) | ⊢ EGAL(b,c) | Simplification à droite dans un groupe : b·a = c·a ⇒ b = c
 GRP_SIMPL_G T✓ | s : CYL1, loi = LOI(s), e = NEU(s), inv = INV(s), a b c : s | h: EGAL(LOI(s)(a,b),LOI(s)(a,c)) | ⊢ EGAL(b,c) | Simplification à gauche dans un groupe : a·b = a·c ⇒ b = c
+HOP D✓ | G : CYL1, loi = LOI(G) | h: G.HOP | ≝ EGAL(SEP(PARTIES(PRODUIT(G,G)),HOPA,G),VIDE) | G hopfien : tout endomorphisme surjectif de G est injectif
+HOPA D✓ | G : CYL1, loi = LOI(G), f : APP | h: f.HOPA(G) | ≝ f.APP(G, G) ; EGAL(SEP(G,HOPB,f,G),VIDE) ; SEP(PRODUIT(G,G),HOPD,f,G).NA(VIDE) | f application surjective de G dans G qui n'est pas injective
+HOPB D✓ | G : CYL1, loi = LOI(G), f : APP, y : G | h: y.HOPB(f, G) | ≝ SEP(UNION(UNION(f)),ANT2,y,f).NA(VIDE) | y de G ayant un antécédent dans f (f surjective)
+HOPD D✓ | G : CYL1, loi = LOI(G), f : APP, p : PRODUIT(G,G) | h: p.HOPD(f, G) | ≝ PROJ1(p).NA(PROJ2(p)) ; SEP(G,HOPE,p,f,G).NA(VIDE) | p = (x, y) couple de G×G avec x ≠ y et une même image dans f
+HOPE D✓ | G : CYL1, loi = LOI(G), f : APP, p : PRODUIT(G,G), z : G | h: z.HOPE(p, f, G) | ≝ COUPLE(PROJ1(p),z).f ; COUPLE(PROJ2(p),z).f | z image commune de x et y dans f
 HORS D✓ | x A : ZRM1 | h: x.HORS(A) | ≝ EGAL(SEP(A,EGALA,x),VIDE) | Non-appartenance : x ∉ A, c'est-à-dire {y ∈ A | y = x} = ∅
 HORS_CONTR T✓ | x A : ZRM1 | h1: x.A ; h2: x.HORS(A) | ⊢ x.VIDE | Contradiction : x ∈ A et x ∉ A donnent x ∈ ∅ (d'où tout, par EXPLOSION)
 IDP D✓ | E F : ZRM1, f : APP | h: f.IDP(E, F) | ≝ f.APP(E, F) ; EGAL(E,F) ; EGAL(COMP(f,f),f) | Application idempotente
@@ -138,6 +146,9 @@ MULT_UN_D T✗ | a : ZRM1 | ha: a.OMEGA | ⊢ EGAL(MULT(a,SUCC(VIDE)),a) | MULT(
 MULT_UN_G T✗ | a : ZRM1, k : SEP(OMEGA,PMUG) | ha: a.OMEGA | ⊢ EGAL(MULT(SUCC(VIDE),a),a) | MULT(1, a) = a (récurrence sur a)
 MULT_ZERO T✗ | a : ZRM1 | ha: a.OMEGA | ⊢ EGAL(MULT(a,VIDE),VIDE) | MULT(a, ∅) = ∅
 MULT_ZERO_G T✗ | a : ZRM1, k : SEP(OMEGA,PMZG) | ha: a.OMEGA | ⊢ EGAL(MULT(VIDE,a),VIDE) | 0 . a = 0 pour a dans omega
+MXN D✓ | G : CYL1, loi = LOI(G) | h: G.MXN | ≝ EGAL(SEP(PARTIES(G),MXNA,G),VIDE) | Tout sous-groupe maximal de G est normal dans G
+MXNA D✓ | G : CYL1, loi = LOI(G), H : ZRM1 | h: H.MXNA(G) | ≝ EGAL(SEP(H,HORS,G),VIDE) ; EGAL(SEP(PAIRE(G,G),EGALA,H),VIDE) ; EGAL(SEP(H,SSGA,H,G),VIDE) ; EGAL(SEP(PARTIES(G),MXNB,H,G),VIDE) ; SEP(G,NRMA,H,G).NA(VIDE) | H sous-groupe propre maximal de G qui n'est pas normal
+MXNB D✓ | G : CYL1, loi = LOI(G), H K : ZRM1 | h: K.MXNB(H, G) | ≝ EGAL(SEP(H,HORS,K),VIDE) ; EGAL(SEP(K,HORS,G),VIDE) ; EGAL(SEP(PAIRE(H,H),EGALA,K),VIDE) ; EGAL(SEP(PAIRE(G,G),EGALA,K),VIDE) ; EGAL(SEP(K,SSGA,K,G),VIDE) | K sous-groupe de G strictement intermédiaire entre H et G
 NA D✓ | u a : ZRM1 | h: u.NA(a) | ≝ EGAL(SEP(PAIRE(a,a),EGALA,u),VIDE) | Différence de a : les u tels que u ≠ a
 NAS D✓ | p : ZRM1 | h: p.NAS | ≝ PROJ1(p).NA(VIDE) | NAS(p) : la première projection de p n'est pas 0
 NAS2 D✓ | p k : ZRM1 | h: p.NAS2(k) | ≝ PROJ1(p).NA(SUCC(k)) | NAS2(p,k) : la première projection de p n'est pas S(k)
@@ -156,7 +167,7 @@ NAT_PLUS_COMM T✓ | a b : ZRM1, n : SEP(OMEGA,PLUSCOMM,a) | ha: a.OMEGA ; hb: b
 NAT_PLUS_DANS T✓ | a c : ZRM1, n : SEP(OMEGA,PLUSDANS,a) | ha: a.OMEGA ; hc: c.OMEGA | ⊢ PLUS(a,c).OMEGA | Stabilité de ω par addition : a, c ∈ ω ⇒ a + c ∈ ω
 NAT_PLUS_NUL T✓ | a b : ZRM1, z : a | ha: a.OMEGA ; hb: b.OMEGA ; h: EGAL(PLUS(a,b),VIDE) | ⊢ EGAL(a,VIDE) | Somme nulle : a + b = 0 ⇒ a = 0
 NAT_PLUS_NUL_B T✓ | a b : ZRM1 | ha: a.OMEGA ; hb: b.OMEGA ; h: EGAL(PLUS(a,b),VIDE) | ⊢ EGAL(b,VIDE) | Somme nulle : a + b = 0 ⇒ b = 0
-NAT_PLUS_SIMPL T✗ | a b c : ZRM1, k : SEP(OMEGA,PNM,a,b), z : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))),EGALA,SUCC(PLUSC(a,k))), tmpv : ZRM1 | ha: a.OMEGA ; hb: b.OMEGA ; hc: c.OMEGA ; h: EGAL(PLUSC(a,c),PLUSC(b,c)) | ⊢ EGAL(a,b) | NAT_PLUS_SIMPL : si a + c = b + c alors a = b (récurrence sur c)
+NAT_PLUS_SIMPL T✗ | a b c : ZRM1 | ha: a.OMEGA ; hb: b.OMEGA ; hc: c.OMEGA ; h: EGAL(PLUSC(a,c),PLUSC(b,c)) | ⊢ EGAL(a,b) | NAT_PLUS_SIMPL : si a + c = b + c alors a = b (récurrence sur c)
 NAT_PLUS_SUCC A✓ | a b : ZRM1 | ha: a.OMEGA ; hb: b.OMEGA | ⊢ EGAL(PLUS(a,SUCC(b)),SUCC(PLUS(a,b))) | Addition, étape : a + S(b) = S(a + b)
 NAT_PLUS_SUCC_G T✓ | a b : ZRM1, n : SEP(OMEGA,ZSG,a) | ha: a.OMEGA ; hb: b.OMEGA | ⊢ EGAL(PLUS(SUCC(a),b),SUCC(PLUS(a,b))) | Successeur à gauche : S(a) + b = S(a + b)
 NAT_PLUS_UN T✓ | a : ZRM1 | ha: a.OMEGA | ⊢ EGAL(PLUS(a,SUCC(VIDE)),SUCC(a)) | a + 1 = S(a)
@@ -170,6 +181,7 @@ NAT_UN_PLUS_UN T✓ |  | — | ⊢ EGAL(PLUS(SUCC(VIDE),SUCC(VIDE)),SUCC(SUCC(VI
 NAT_ZERO_DANS_DEUX T✓ |  | — | ⊢ VIDE.SUCC(SUCC(VIDE)) | 0 ∈ 2
 NAT_ZERO_DANS_UN T✓ |  | — | ⊢ VIDE.SUCC(VIDE) | 0 ∈ 1
 NA_CONTR T✓ | u v : ZRM1 | h1: u.NA(v) ; h2: EGAL(u,v) | ⊢ u.VIDE | NA_CONTR : si u ≠ v et u = v alors u est vide (explosion)
+NA_PNM T✗ | a b c : ZRM1, k : SEP(OMEGA,PNM,a,b), z : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))),EGALA,SUCC(PLUSC(a,k))) | ha: a.OMEGA ; hb: b.OMEGA ; hc: c.OMEGA ; hNA: a.NA(b) | ⊢ c.PNM(a, b) | Si a ≠ b alors pour tout c ∈ ω, a+c ≠ b+c (c'est-à-dire c.PNM(a,b))
 NA_SUCC T✓ | x : ZRM1, z : SEP(PAIRE(VIDE,VIDE),EGALA,SUCC(x)) | — | ⊢ EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,SUCC(x)),VIDE) | NA_SUCC : S(x) ≠ ∅
 NA_SYM T✓ | u v : ZRM1 | h: u.NA(v) | ⊢ v.NA(u) | Symétrie de ≠ (par l'absurde) : si u ≠ v alors v ≠ u
 NA_VIDE_SUCC T✓ | k : ZRM1, z : SEP(PAIRE(SUCC(k),SUCC(k)),EGALA,VIDE) | — | ⊢ EGAL(SEP(PAIRE(SUCC(k),SUCC(k)),EGALA,VIDE),VIDE) | NA_VIDE_SUCC : ∅ ≠ S(k)
@@ -188,6 +200,13 @@ NTR D✓ | G : CYL1, e = NEU(G) | h: G.NTR | ≝ EGAL(SEP(PAIRE(NEU(G),NEU(G)),E
 NVD D✓ | E : ZRM1 | h: E.NVD | ≝ EGAL(SEP(PAIRE(VIDE,VIDE),EGALA,E),VIDE) | Ensemble non vide
 OMEGA_TRANSITIF T✓ | n : OMEGA, m : SEP(OMEGA,INCL,OMEGA) | — | ⊢ n.INCL(OMEGA) | ω est transitif : n ∈ ω ⇒ n ⊆ ω
 ORDRE D✓ | m n : ZRM1, z : m | h: m.ORDRE(n) | ≝ z.n | Ordre : m ≤ n si tout élément de m est dans n (m ⊆ n)
+PAA D✓ | G : CYL1, loi = LOI(G) | h: G.PAA | ≝ SEP(PARTIES(G),PAAA,G).NA(VIDE) | G produit de deux sous-groupes abéliens : il existe A, B abéliens, G = A·B
+PAAA D✓ | G : CYL1, loi = LOI(G), A : ZRM1 | h: A.PAAA(G) | ≝ SEP(PARTIES(G),PAAB,A,G).NA(VIDE) | A sous-ensemble de G tel qu'il existe B convenable
+PAAB D✓ | G : CYL1, loi = LOI(G), A B : ZRM1 | h: A.PAAB(B, G) | ≝ EGAL(SEP(A,HORS,G),VIDE) ; EGAL(SEP(A,SSGA,A,G),VIDE) ; EGAL(SEP(B,HORS,G),VIDE) ; EGAL(SEP(B,SSGA,B,G),VIDE) ; EGAL(SEP(A,PABL,A,G),VIDE) ; EGAL(SEP(B,PABL,B,G),VIDE) ; EGAL(G,SEP(G,PAAD,A,B,G)) | A et B sous-groupes abéliens de G avec G = A·B
+PAAD D✓ | G : CYL1, loi = LOI(G), A B : ZRM1, g : G | h: g.PAAD(A, B, G) | ≝ SEP(A,PAAE,g,B,G).NA(VIDE) | g élément de G décomposable en a·b avec a dans A et b dans B
+PAAE D✓ | G : CYL1, loi = LOI(G), B : ZRM1, g a : G | h: a.PAAE(g, B, G) | ≝ SEP(B,PAAF,a,g,G).NA(VIDE) | a de A tel qu'il existe b dans B avec g = a·b
+PAAF D✓ | G : CYL1, loi = LOI(G), g a b : G | h: b.PAAF(a, g, G) | ≝ EGAL(LOI(G)(a,b),g) | g = a·b avec b dans B
+PABL D✓ | G : CYL1, loi = LOI(G), A : ZRM1, a : G | h: a.PABL(A, G) | ≝ EGAL(SEP(A,CPLG,a,G),VIDE) | a commute avec tout élément de A
 PAIRE_CAS T✓ | a b C : ZRM1, x : PAIRE(a,b) | h1: a.C ; h2: b.C | ⊢ x.C | Disjonction sur la paire : x ∈ {a, b}, a, b ∈ C ⇒ x ∈ C
 PAIRE_CAS2 T✓ | a b C : ZRM1, x : PAIRE(a,b) | h1: a.C ; h2: b.C | ⊢ x.C | Disjonction de cas sur {a, b}
 PAIRE_COMM T✓ | a b : ZRM1 | — | ⊢ EGAL(PAIRE(a,b),PAIRE(b,a)) | Commutativité de la paire : {a, b} = {b, a}

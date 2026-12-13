@@ -1053,6 +1053,158 @@
    ]
   },
   {
+   "id": "COR",
+   "titre": "G est un corps : tout élément non nul est inversible",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    G est un corps : tout élément non nul est inversible\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte e = NEU(G)\nhyp      h : G.@COR\nsortie   : EGAL(SEP(G, CORA, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(G\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(G\\) est « <a class='plien' data-p='COR'>corps (commutatif, tout élément non nul inversible)</a> »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{CORA}\\left(y, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "CORA",
+   "titre": "a non nul dont aucun élément de G n'est inverse à droite",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    a non nul dont aucun élément de G n'est inverse à droite\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte e = NEU(G)\nvariable a : G\nhyp      h : a.CORA(G)\nsortie   : EGAL(SEP(PAIRE(e, e), EGALA, a), VIDE)\nsortie   : EGAL(SEP(G, CORB, a, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(G\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(a\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(a\\) est « <a class='plien' data-p='CORA'>CORA</a> \\(\\left(G\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\{e\\} \\mid y = a \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{CORB}\\left(y, a, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI",
+    "NEUT"
+   ]
+  },
+  {
+   "id": "CORB",
+   "titre": "a·b différent de l'élément neutre",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    a·b différent de l'élément neutre\nvariable G : CYL1\ncontexte loi = LOI(G)\ncontexte e = NEU(G)\nvariable a : G\nvariable b : G\nhyp      h : b.CORB(a,G)\nsortie   : loi(a, b).NA(e)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Dans \\(G\\), notons \\(e\\) : <a class='nlien' data-n='MONO'>Élément neutre de M</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(a\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(b\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(b\\) est « <a class='plien' data-p='CORB'>CORB</a> \\(\\left(a, G\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(a \\cdot b \\neq e\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI",
+    "NEUT"
+   ]
+  },
+  {
    "id": "COUP",
    "titre": "Être un couple : z = (proj1(z), proj2(z))",
    "genre": "definition",
@@ -1319,9 +1471,15 @@
    "dans_label": "Ensembles",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": true,
-   "erreurs": [],
-   "source": "titre    Injectivité du couple (2e coordonnée) : (a, b) = (c, d) ⇒ b = d\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nvariable d : ZRM1\nhyp      h : EGAL(COUPLE(a,b), COUPLE(c,d))\netape 1 : EGAL(a, c)    par COUPLE_INJ_G [h]\netape 2 : EGAL(COUPLE(c,d), COUPLE(a,b))    par EG_SYM [h]\netape 3 : PAIRE(c,d).COUPLE(c,d)    par COUPLE_ELEM_D\netape 4 : PAIRE(c,d).COUPLE(a,b)    par SUBST [2, 3]\netape 5 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE\netape 6 : PAIRE(c,d).PAIRE(PAIRE(a,a),PAIRE(a,b))    par SUBST [5, 4]\netape 7 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,b),PAIRE(a,b))))    par PAIRE_REUNION\netape 8 : PAIRE(c,d).REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,b),PAIRE(a,b)))    par SUBST [7, 6]\nsous-hyp-condition 9 : PAIRE(c,d).REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,b),PAIRE(a,b)))    par SUBST [7, 6]\nsous-hyp  hA : PAIRE(c,d).PAIRE(PAIRE(a,a),PAIRE(a,a))\netape 10 : PAIRE(a,a).PAIRE(PAIRE(a,a),PAIRE(a,a))    par ZF_PAIRE\netape 11 : EGAL(PAIRE(a,a), PAIRE(a,a))    par LOG_REFL\netape 12 : PAIRE(a,a).EGALA(PAIRE(a,a))    par EGALA [11]\netape 13 : PAIRE(a,a).SEP(PAIRE(PAIRE(a,a),PAIRE(a,a)), EGALA, PAIRE(a,a))    par SEP [10, 12]\netape 14 : PAIRE(c,d).SEP(PAIRE(PAIRE(a,a),PAIRE(a,a)), EGALA, PAIRE(a,a))    par ZF_PAIRE_MIN [hA, 13, 13]\netape 15 : PAIRE(c,d).EGALA(PAIRE(a,a))    par SEP [14]\netape 16 : EGAL(PAIRE(c,d), PAIRE(a,a))    par EGALA [15]\netape 17 : d.PAIRE(c,d)    par ZF_PAIRE\netape 18 : d.PAIRE(a,a)    par SUBST [16, 17]\netape 19 : a.PAIRE(a,a)    par ZF_PAIRE\netape 20 : EGAL(a,a)    par LOG_REFL\netape 21 : a.EGALA(a)    par EGALA [20]\netape 22 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [19, 21]\netape 23 : d.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [18, 22, 22]\netape 24 : d.EGALA(a)    par SEP [23]\netape 25 : EGAL(d, a)    par EGALA [24]\netape 26 : PAIRE(a,b).COUPLE(a,b)    par COUPLE_ELEM_D\netape 27 : PAIRE(a,b).COUPLE(c,d)    par SUBST [2, 26]\netape 28 : EGAL(COUPLE(c,d), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par COUPLE\netape 29 : PAIRE(a,b).PAIRE(PAIRE(c,c),PAIRE(c,d))    par SUBST [28, 27]\netape 30 : PAIRE(a,b).PAIRE(PAIRE(c,c),PAIRE(a,a))    par SUBST [16, 29]\netape 31 : PAIRE(a,b).PAIRE(PAIRE(a,a),PAIRE(a,a))    par SUBST [1, 30]\netape 32 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,a)), REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,a),PAIRE(a,a))))    par PAIRE_REUNION\netape 33 : PAIRE(a,b).REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,a),PAIRE(a,a)))    par SUBST [32, 31]\nsous-hyp-condition 34 : PAIRE(a,b).REUNION(PAIRE(PAIRE(a,a),PAIRE(a,a)), PAIRE(PAIRE(a,a),PAIRE(a,a)))    par SUBST [32, 31]\nsous-hyp  hA1 : PAIRE(a,b).PAIRE(PAIRE(a,a),PAIRE(a,a))\netape 35 : PAIRE(a,b).SEP(PAIRE(PAIRE(a,a),PAIRE(a,a)), EGALA, PAIRE(a,a))    par ZF_PAIRE_MIN [hA1, 13, 13]\netape 36 : PAIRE(a,b).EGALA(PAIRE(a,a))    par SEP [35]\netape 37 : EGAL(PAIRE(a,b), PAIRE(a,a))    par EGALA [36]\netape 38 : b.PAIRE(a,b)    par ZF_PAIRE\netape 39 : b.PAIRE(a,a)    par SUBST [37, 38]\netape 40 : b.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [39, 22, 22]\netape 41 : b.EGALA(a)    par SEP [40]\netape 42 : EGAL(b, a)    par EGALA [41]\netape 43 : EGAL(a, d)    par EG_SYM [25]\netape 44 : EGAL(b, d)    par EG_TRANS [42, 43]\nsous-sortie 890 : EGAL(b, d)    par 44\nsous-hyp  hA2 : PAIRE(a,b).PAIRE(PAIRE(a,a),PAIRE(a,a))\netape 45 : PAIRE(a,b).SEP(PAIRE(PAIRE(a,a),PAIRE(a,a)), EGALA, PAIRE(a,a))    par ZF_PAIRE_MIN [hA2, 13, 13]\netape 46 : PAIRE(a,b).EGALA(PAIRE(a,a))    par SEP [45]\netape 47 : EGAL(PAIRE(a,b), PAIRE(a,a))    par EGALA [46]\netape 48 : b.PAIRE(a,b)    par ZF_PAIRE\netape 49 : b.PAIRE(a,a)    par SUBST [47, 48]\netape 50 : b.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [49, 22, 22]\netape 51 : b.EGALA(a)    par SEP [50]\netape 52 : EGAL(b, a)    par EGALA [51]\netape 53 : EGAL(a, d)    par EG_SYM [25]\netape 54 : EGAL(b, d)    par EG_TRANS [52, 53]\nsous-sortie 890 : EGAL(b, d)    par 54\nsous-sortie 900 : EGAL(b, d)    par 890\nsous-hyp  hB : PAIRE(c,d).PAIRE(PAIRE(a,b),PAIRE(a,b))\netape 55 : PAIRE(a,b).PAIRE(PAIRE(a,b),PAIRE(a,b))    par ZF_PAIRE\netape 56 : EGAL(PAIRE(a,b), PAIRE(a,b))    par LOG_REFL\netape 57 : PAIRE(a,b).EGALA(PAIRE(a,b))    par EGALA [56]\netape 58 : PAIRE(a,b).SEP(PAIRE(PAIRE(a,b),PAIRE(a,b)), EGALA, PAIRE(a,b))    par SEP [55, 57]\netape 59 : PAIRE(c,d).SEP(PAIRE(PAIRE(a,b),PAIRE(a,b)), EGALA, PAIRE(a,b))    par ZF_PAIRE_MIN [hB, 58, 58]\netape 60 : PAIRE(c,d).EGALA(PAIRE(a,b))    par SEP [59]\netape 61 : EGAL(PAIRE(c,d), PAIRE(a,b))    par EGALA [60]\netape 62 : EGAL(PAIRE(a,b), PAIRE(c,d))    par EG_SYM [61]\netape 63 : b.PAIRE(a,b)    par ZF_PAIRE\netape 64 : b.PAIRE(c,d)    par SUBST [62, 63]\netape 65 : EGAL(PAIRE(c,d), REUNION(PAIRE(c,c), PAIRE(d,d)))    par PAIRE_REUNION\netape 66 : b.REUNION(PAIRE(c,c), PAIRE(d,d))    par SUBST [65, 64]\nsous-hyp-condition 67 : b.REUNION(PAIRE(c,c), PAIRE(d,d))    par SUBST [65, 64]\nsous-hyp  hB1 : b.PAIRE(c,c)\netape 68 : c.PAIRE(c,c)    par ZF_PAIRE\netape 69 : EGAL(c,c)    par LOG_REFL\netape 70 : c.EGALA(c)    par EGALA [69]\netape 71 : c.SEP(PAIRE(c,c), EGALA, c)    par SEP [68, 70]\netape 72 : b.SEP(PAIRE(c,c), EGALA, c)    par ZF_PAIRE_MIN [hB1, 71, 71]\netape 73 : b.EGALA(c)    par SEP [72]\netape 74 : EGAL(b, c)    par EGALA [73]\netape 75 : EGAL(c, a)    par EG_SYM [1]\netape 76 : EGAL(b, a)    par EG_TRANS [74, 75]\netape 77 : d.PAIRE(c,d)    par ZF_PAIRE\netape 78 : d.PAIRE(a,b)    par SUBST [61, 77]\netape 79 : d.PAIRE(a,a)    par SUBST [76, 78]\netape 80 : a.PAIRE(a,a)    par ZF_PAIRE\netape 81 : EGAL(a,a)    par LOG_REFL\netape 82 : a.EGALA(a)    par EGALA [81]\netape 83 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [80, 82]\netape 84 : d.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [79, 83, 83]\netape 85 : d.EGALA(a)    par SEP [84]\netape 86 : EGAL(d, a)    par EGALA [85]\netape 87 : EGAL(a, d)    par EG_SYM [86]\netape 88 : EGAL(b, d)    par EG_TRANS [76, 87]\nsous-sortie 860 : EGAL(b, d)    par 88\nsous-hyp  hB2 : b.PAIRE(d,d)\netape 89 : d.PAIRE(d,d)    par ZF_PAIRE\netape 90 : EGAL(d,d)    par LOG_REFL\netape 91 : d.EGALA(d)    par EGALA [90]\netape 92 : d.SEP(PAIRE(d,d), EGALA, d)    par SEP [89, 91]\netape 93 : b.SEP(PAIRE(d,d), EGALA, d)    par ZF_PAIRE_MIN [hB2, 92, 92]\netape 94 : b.EGALA(d)    par SEP [93]\netape 95 : EGAL(b, d)    par EGALA [94]\nsous-sortie 860 : EGAL(b, d)    par 95\nsous-sortie 900 : EGAL(b, d)    par 860\nsortie   : EGAL(b, d)    par 900\n",
+   "verifiee": false,
+   "erreurs": [
+    "COUPLE_INJ_D.preuve ligne 7 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "COUPLE_INJ_D.preuve ligne 8 : références inconnues (ou postérieures) : ['1']",
+    "COUPLE_INJ_D.preuve ligne 9 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "COUPLE_INJ_D.preuve ligne 10 : références inconnues (ou postérieures) : ['EG_SYM [2]', '3']",
+    "COUPLE_INJ_D.preuve ligne 11 : l'étape 4 ne prouve pas EGAL(b,d)"
+   ],
+   "source": "titre    Injectivité du couple (2e coordonnée) : (a, b) = (c, d) ⇒ b = d\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nvariable d : ZRM1\nhyp      h : EGAL(COUPLE(a,b), COUPLE(c,d))\netape 1 : EGAL(PROJ2(COUPLE(a,b)), b)    par PROJ2_COUPLE\netape 2 : EGAL(PROJ2(COUPLE(c,d)), b)    par SUBST [h, 1]\netape 3 : EGAL(PROJ2(COUPLE(c,d)), d)    par PROJ2_COUPLE\netape 4 : EGAL(b, d)    par EG_TRANS [EG_SYM [2], 3]\nsortie   : EGAL(b, d)    par 4\n",
    "latex": [
     {
      "ligne": 2,
@@ -1345,450 +1503,52 @@
     },
     {
      "ligne": 7,
-     "html": "(1) \\(a = c\\), d'après <a class='plien' data-p='COUPLE_INJ_G'>Injectivité du couple (1re coordonnée) : (a, b) = (c, d) ⇒ a = c</a> (h)"
+     "html": "(1) \\(\\pi_2\\left(\\left(a, b\\right)\\right) = b\\), d'après <a class='plien' data-p='PROJ2_COUPLE'>Seconde projection d&#x27;un couple : proj2((a, b)) = b</a>"
     },
     {
      "ligne": 8,
-     "html": "(2) \\(\\left(c, d\\right) = \\left(a, b\\right)\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (h)"
+     "html": "(2) \\(\\pi_2\\left(\\left(c, d\\right)\\right) = b\\), en remplaçant dans (1) grâce à (h)"
     },
     {
      "ligne": 9,
-     "html": "(3) \\(\\{c, d\\} \\in \\left(c, d\\right)\\), d'après <a class='plien' data-p='COUPLE_ELEM_D'>La paire du couple : {a, b} ∈ (a, b)</a>"
+     "html": "(3) \\(\\pi_2\\left(\\left(c, d\\right)\\right) = d\\), d'après <a class='plien' data-p='PROJ2_COUPLE'>Seconde projection d&#x27;un couple : proj2((a, b)) = b</a>"
     },
     {
      "ligne": 10,
-     "html": "(4) \\(\\{c, d\\} \\in \\left(a, b\\right)\\), en remplaçant dans (3) grâce à (2)"
+     "html": "(4) \\(b = d\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (EG_SYM [2], 3)"
     },
     {
      "ligne": 11,
-     "html": "(5) \\(\\left(a, b\\right) = \\{\\{a\\}, \\{a, b\\}\\}\\), d'après <a class='plien' data-p='COUPLE'>Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}</a>"
-    },
-    {
-     "ligne": 12,
-     "html": "(6) \\(\\{c, d\\} \\in \\{\\{a\\}, \\{a, b\\}\\}\\), en remplaçant dans (4) grâce à (5)"
-    },
-    {
-     "ligne": 13,
-     "html": "(7) \\(\\{\\{a\\}, \\{a, b\\}\\} = \\{\\{a\\}\\} \\cup \\{\\{a, b\\}\\}\\), d'après <a class='plien' data-p='PAIRE_REUNION'>Paire comme réunion de singletons : {a, b} = {a} ∪ {b}</a>"
-    },
-    {
-     "ligne": 14,
-     "html": "(8) \\(\\{c, d\\} \\in \\{\\{a\\}\\} \\cup \\{\\{a, b\\}\\}\\), en remplaçant dans (6) grâce à (7)"
-    },
-    {
-     "ligne": 15,
-     "html": "(9) \\(\\{c, d\\} \\in \\{\\{a\\}\\} \\cup \\{\\{a, b\\}\\}\\), en remplaçant dans (6) grâce à (7); distinguons deux cas"
-    },
-    {
-     "ligne": 16,
-     "html": "Cas : supposons que \\(\\{c, d\\} \\in \\{\\{a\\}\\}\\)."
-    },
-    {
-     "ligne": 17,
-     "html": "(10) \\(\\{a\\} \\in \\{\\{a\\}\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 18,
-     "html": "(11) \\(\\{a\\} = \\{a\\}\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 19,
-     "html": "(12) \\(\\{a\\} = \\{a\\}\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (11)"
-    },
-    {
-     "ligne": 20,
-     "html": "(13) \\(\\{a\\} \\in \\{\\, y \\in \\{\\{a\\}\\} \\mid y = \\{a\\} \\,\\}\\)"
-    },
-    {
-     "ligne": 21,
-     "html": "(14) \\(\\{c, d\\} \\in \\{\\, y \\in \\{\\{a\\}\\} \\mid y = \\{a\\} \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (hA, 13, 13)"
-    },
-    {
-     "ligne": 22,
-     "html": "(15) \\(\\{c, d\\} = \\{a\\}\\)"
-    },
-    {
-     "ligne": 23,
-     "html": "(16) \\(\\{c, d\\} = \\{a\\}\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (15)"
-    },
-    {
-     "ligne": 24,
-     "html": "(17) \\(d \\in \\{c, d\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 25,
-     "html": "(18) \\(d \\in \\{a\\}\\), en remplaçant dans (17) grâce à (16)"
-    },
-    {
-     "ligne": 26,
-     "html": "(19) \\(a \\in \\{a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 27,
-     "html": "(20) \\(a = a\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 28,
-     "html": "(21) \\(a = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (20)"
-    },
-    {
-     "ligne": 29,
-     "html": "(22) \\(a \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\)"
-    },
-    {
-     "ligne": 30,
-     "html": "(23) \\(d \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (18, 22, 22)"
-    },
-    {
-     "ligne": 31,
-     "html": "(24) \\(d = a\\)"
-    },
-    {
-     "ligne": 32,
-     "html": "(25) \\(d = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (24)"
-    },
-    {
-     "ligne": 33,
-     "html": "(26) \\(\\{a, b\\} \\in \\left(a, b\\right)\\), d'après <a class='plien' data-p='COUPLE_ELEM_D'>La paire du couple : {a, b} ∈ (a, b)</a>"
-    },
-    {
-     "ligne": 34,
-     "html": "(27) \\(\\{a, b\\} \\in \\left(c, d\\right)\\), en remplaçant dans (26) grâce à (2)"
-    },
-    {
-     "ligne": 35,
-     "html": "(28) \\(\\left(c, d\\right) = \\{\\{c\\}, \\{c, d\\}\\}\\), d'après <a class='plien' data-p='COUPLE'>Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}</a>"
-    },
-    {
-     "ligne": 36,
-     "html": "(29) \\(\\{a, b\\} \\in \\{\\{c\\}, \\{c, d\\}\\}\\), en remplaçant dans (27) grâce à (28)"
-    },
-    {
-     "ligne": 37,
-     "html": "(30) \\(\\{a, b\\} \\in \\{\\{c\\}, \\{a\\}\\}\\), en remplaçant dans (29) grâce à (16)"
-    },
-    {
-     "ligne": 38,
-     "html": "(31) \\(\\{a, b\\} \\in \\{\\{a\\}\\}\\), en remplaçant dans (30) grâce à (1)"
-    },
-    {
-     "ligne": 39,
-     "html": "(32) \\(\\{\\{a\\}\\} = \\{\\{a\\}\\} \\cup \\{\\{a\\}\\}\\), d'après <a class='plien' data-p='PAIRE_REUNION'>Paire comme réunion de singletons : {a, b} = {a} ∪ {b}</a>"
-    },
-    {
-     "ligne": 40,
-     "html": "(33) \\(\\{a, b\\} \\in \\{\\{a\\}\\} \\cup \\{\\{a\\}\\}\\), en remplaçant dans (31) grâce à (32)"
-    },
-    {
-     "ligne": 41,
-     "html": "(34) \\(\\{a, b\\} \\in \\{\\{a\\}\\} \\cup \\{\\{a\\}\\}\\), en remplaçant dans (31) grâce à (32); distinguons deux cas"
-    },
-    {
-     "ligne": 42,
-     "html": "Cas : supposons que \\(\\{a, b\\} \\in \\{\\{a\\}\\}\\)."
-    },
-    {
-     "ligne": 43,
-     "html": "(35) \\(\\{a, b\\} \\in \\{\\, y \\in \\{\\{a\\}\\} \\mid y = \\{a\\} \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (hA1, 13, 13)"
-    },
-    {
-     "ligne": 44,
-     "html": "(36) \\(\\{a, b\\} = \\{a\\}\\)"
-    },
-    {
-     "ligne": 45,
-     "html": "(37) \\(\\{a, b\\} = \\{a\\}\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (36)"
-    },
-    {
-     "ligne": 46,
-     "html": "(38) \\(b \\in \\{a, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 47,
-     "html": "(39) \\(b \\in \\{a\\}\\), en remplaçant dans (38) grâce à (37)"
-    },
-    {
-     "ligne": 48,
-     "html": "(40) \\(b \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (39, 22, 22)"
-    },
-    {
-     "ligne": 49,
-     "html": "(41) \\(b = a\\)"
-    },
-    {
-     "ligne": 50,
-     "html": "(42) \\(b = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (41)"
-    },
-    {
-     "ligne": 51,
-     "html": "(43) \\(a = d\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (25)"
-    },
-    {
-     "ligne": 52,
-     "html": "(44) \\(b = d\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (42, 43)"
-    },
-    {
-     "ligne": 53,
-     "html": "Dans ce cas, \\(b = d\\). (890)"
-    },
-    {
-     "ligne": 54,
-     "html": "Cas : supposons que \\(\\{a, b\\} \\in \\{\\{a\\}\\}\\)."
-    },
-    {
-     "ligne": 55,
-     "html": "(45) \\(\\{a, b\\} \\in \\{\\, y \\in \\{\\{a\\}\\} \\mid y = \\{a\\} \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (hA2, 13, 13)"
-    },
-    {
-     "ligne": 56,
-     "html": "(46) \\(\\{a, b\\} = \\{a\\}\\)"
-    },
-    {
-     "ligne": 57,
-     "html": "(47) \\(\\{a, b\\} = \\{a\\}\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (46)"
-    },
-    {
-     "ligne": 58,
-     "html": "(48) \\(b \\in \\{a, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 59,
-     "html": "(49) \\(b \\in \\{a\\}\\), en remplaçant dans (48) grâce à (47)"
-    },
-    {
-     "ligne": 60,
-     "html": "(50) \\(b \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (49, 22, 22)"
-    },
-    {
-     "ligne": 61,
-     "html": "(51) \\(b = a\\)"
-    },
-    {
-     "ligne": 62,
-     "html": "(52) \\(b = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (51)"
-    },
-    {
-     "ligne": 63,
-     "html": "(53) \\(a = d\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (25)"
-    },
-    {
-     "ligne": 64,
-     "html": "(54) \\(b = d\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (52, 53)"
-    },
-    {
-     "ligne": 65,
-     "html": "Dans ce cas, \\(b = d\\). (890)"
-    },
-    {
-     "ligne": 66,
-     "html": "Dans ce cas, \\(b = d\\). (900)"
-    },
-    {
-     "ligne": 67,
-     "html": "Cas : supposons que \\(\\{c, d\\} \\in \\{\\{a, b\\}\\}\\)."
-    },
-    {
-     "ligne": 68,
-     "html": "(55) \\(\\{a, b\\} \\in \\{\\{a, b\\}\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 69,
-     "html": "(56) \\(\\{a, b\\} = \\{a, b\\}\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 70,
-     "html": "(57) \\(\\{a, b\\} = \\{a, b\\}\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (56)"
-    },
-    {
-     "ligne": 71,
-     "html": "(58) \\(\\{a, b\\} \\in \\{\\, y \\in \\{\\{a, b\\}\\} \\mid y = \\{a, b\\} \\,\\}\\)"
-    },
-    {
-     "ligne": 72,
-     "html": "(59) \\(\\{c, d\\} \\in \\{\\, y \\in \\{\\{a, b\\}\\} \\mid y = \\{a, b\\} \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (hB, 58, 58)"
-    },
-    {
-     "ligne": 73,
-     "html": "(60) \\(\\{c, d\\} = \\{a, b\\}\\)"
-    },
-    {
-     "ligne": 74,
-     "html": "(61) \\(\\{c, d\\} = \\{a, b\\}\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (60)"
-    },
-    {
-     "ligne": 75,
-     "html": "(62) \\(\\{a, b\\} = \\{c, d\\}\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (61)"
-    },
-    {
-     "ligne": 76,
-     "html": "(63) \\(b \\in \\{a, b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 77,
-     "html": "(64) \\(b \\in \\{c, d\\}\\), en remplaçant dans (63) grâce à (62)"
-    },
-    {
-     "ligne": 78,
-     "html": "(65) \\(\\{c, d\\} = \\{c\\} \\cup \\{d\\}\\), d'après <a class='plien' data-p='PAIRE_REUNION'>Paire comme réunion de singletons : {a, b} = {a} ∪ {b}</a>"
-    },
-    {
-     "ligne": 79,
-     "html": "(66) \\(b \\in \\{c\\} \\cup \\{d\\}\\), en remplaçant dans (64) grâce à (65)"
-    },
-    {
-     "ligne": 80,
-     "html": "(67) \\(b \\in \\{c\\} \\cup \\{d\\}\\), en remplaçant dans (64) grâce à (65); distinguons deux cas"
-    },
-    {
-     "ligne": 81,
-     "html": "Cas : supposons que \\(b \\in \\{c\\}\\)."
-    },
-    {
-     "ligne": 82,
-     "html": "(68) \\(c \\in \\{c\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 83,
-     "html": "(69) \\(c = c\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 84,
-     "html": "(70) \\(c = c\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (69)"
-    },
-    {
-     "ligne": 85,
-     "html": "(71) \\(c \\in \\{\\, y \\in \\{c\\} \\mid y = c \\,\\}\\)"
-    },
-    {
-     "ligne": 86,
-     "html": "(72) \\(b \\in \\{\\, y \\in \\{c\\} \\mid y = c \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (hB1, 71, 71)"
-    },
-    {
-     "ligne": 87,
-     "html": "(73) \\(b = c\\)"
-    },
-    {
-     "ligne": 88,
-     "html": "(74) \\(b = c\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (73)"
-    },
-    {
-     "ligne": 89,
-     "html": "(75) \\(c = a\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (1)"
-    },
-    {
-     "ligne": 90,
-     "html": "(76) \\(b = a\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (74, 75)"
-    },
-    {
-     "ligne": 91,
-     "html": "(77) \\(d \\in \\{c, d\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 92,
-     "html": "(78) \\(d \\in \\{a, b\\}\\), en remplaçant dans (77) grâce à (61)"
-    },
-    {
-     "ligne": 93,
-     "html": "(79) \\(d \\in \\{a\\}\\), en remplaçant dans (78) grâce à (76)"
-    },
-    {
-     "ligne": 94,
-     "html": "(80) \\(a \\in \\{a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 95,
-     "html": "(81) \\(a = a\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 96,
-     "html": "(82) \\(a = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (81)"
-    },
-    {
-     "ligne": 97,
-     "html": "(83) \\(a \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\)"
-    },
-    {
-     "ligne": 98,
-     "html": "(84) \\(d \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (79, 83, 83)"
-    },
-    {
-     "ligne": 99,
-     "html": "(85) \\(d = a\\)"
-    },
-    {
-     "ligne": 100,
-     "html": "(86) \\(d = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (85)"
-    },
-    {
-     "ligne": 101,
-     "html": "(87) \\(a = d\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (86)"
-    },
-    {
-     "ligne": 102,
-     "html": "(88) \\(b = d\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (76, 87)"
-    },
-    {
-     "ligne": 103,
-     "html": "Dans ce cas, \\(b = d\\). (860)"
-    },
-    {
-     "ligne": 104,
-     "html": "Cas : supposons que \\(b \\in \\{d\\}\\)."
-    },
-    {
-     "ligne": 105,
-     "html": "(89) \\(d \\in \\{d\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 106,
-     "html": "(90) \\(d = d\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 107,
-     "html": "(91) \\(d = d\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (90)"
-    },
-    {
-     "ligne": 108,
-     "html": "(92) \\(d \\in \\{\\, y \\in \\{d\\} \\mid y = d \\,\\}\\)"
-    },
-    {
-     "ligne": 109,
-     "html": "(93) \\(b \\in \\{\\, y \\in \\{d\\} \\mid y = d \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (hB2, 92, 92)"
-    },
-    {
-     "ligne": 110,
-     "html": "(94) \\(b = d\\)"
-    },
-    {
-     "ligne": 111,
-     "html": "(95) \\(b = d\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (94)"
-    },
-    {
-     "ligne": 112,
-     "html": "Dans ce cas, \\(b = d\\). (860)"
-    },
-    {
-     "ligne": 113,
-     "html": "Dans ce cas, \\(b = d\\). (900)"
-    },
-    {
-     "ligne": 114,
      "html": "Donc \\(b = d\\)."
     }
    ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
+    "DANSX",
     "EGALA",
-    "INCL"
+    "EQINT",
+    "HORS",
+    "INCL",
+    "INTER",
+    "MAJORE",
+    "NA",
+    "NB",
+    "PROJ2",
+    "W"
    ],
    "axiomes": [
     "LOG_REFL",
+    "TIERS_EXCLU",
     "ZF_EXT",
     "ZF_PAIRE",
     "ZF_PAIRE_MIN",
     "ZF_REUNION_D",
-    "ZF_REUNION_G"
+    "ZF_REUNION_G",
+    "ZF_REUNION_MIN",
+    "ZF_UNION_INTRO",
+    "ZF_UNION_MIN",
+    "ZF_VIDE_MIN"
    ]
   },
   {
@@ -1799,9 +1559,12 @@
    "dans_label": "Ensembles",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": true,
-   "erreurs": [],
-   "source": "titre    Injectivité du couple (1re coordonnée) : (a, b) = (c, d) ⇒ a = c\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nvariable d : ZRM1\nhyp      h : EGAL(COUPLE(a,b), COUPLE(c,d))\netape 1 : EGAL(COUPLE(a,b), PAIRE(PAIRE(a,a),PAIRE(a,b)))    par COUPLE\netape 2 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), COUPLE(a,b))    par EG_SYM [1]\netape 3 : EGAL(COUPLE(c,d), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par COUPLE\netape 4 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), COUPLE(c,d))    par EG_TRANS [2, h]\netape 5 : EGAL(PAIRE(PAIRE(a,a),PAIRE(a,b)), PAIRE(PAIRE(c,c),PAIRE(c,d)))    par EG_TRANS [4, 3]\netape 6 : PAIRE(a,a).PAIRE(PAIRE(a,a),PAIRE(a,b))    par ZF_PAIRE\netape 7 : PAIRE(a,a).PAIRE(PAIRE(c,c),PAIRE(c,d))    par SUBST [5, 6]\netape 8 : c.PAIRE(c,c)  par ZF_PAIRE\netape 9 : PAIRE(c,c).PAIRE(PAIRE(c,c),PAIRE(c,d))    par ZF_PAIRE\netape 10 : PAIRE(c,c).ADE(c)    par ADE [8]\netape 11 : PAIRE(c,c).SEP(PAIRE(PAIRE(c,c),PAIRE(c,d)), ADE, c)    par SEP [9, 10]\netape 12 : c.PAIRE(c,d)  par ZF_PAIRE\netape 13 : PAIRE(c,d).PAIRE(PAIRE(c,c),PAIRE(c,d))    par ZF_PAIRE\netape 14 : PAIRE(c,d).ADE(c)    par ADE [12]\netape 15 : PAIRE(c,d).SEP(PAIRE(PAIRE(c,c),PAIRE(c,d)), ADE, c)    par SEP [13, 14]\netape 16 : PAIRE(a,a).SEP(PAIRE(PAIRE(c,c),PAIRE(c,d)), ADE, c)    par ZF_PAIRE_MIN [7, 11, 15]\netape 17 : PAIRE(a,a).ADE(c)    par SEP [16]\netape 18 : c.PAIRE(a,a)  par ADE [17]\netape 19 : EGAL(a,a)     par LOG_REFL\netape 20 : a.EGALA(a)    par EGALA [19]\netape 21 : a.PAIRE(a,a)  par ZF_PAIRE\netape 22 : a.SEP(PAIRE(a,a), EGALA, a)    par SEP [21, 20]\netape 23 : c.SEP(PAIRE(a,a), EGALA, a)    par ZF_PAIRE_MIN [18, 22, 22]\netape 24 : c.EGALA(a)    par SEP [23]\netape 25 : EGAL(c, a)    par EGALA [24]\netape 26 : EGAL(a, c)    par EG_SYM [25]\nsortie   : EGAL(a, c)     par 26\n",
+   "verifiee": false,
+   "erreurs": [
+    "COUPLE_INJ_G.preuve ligne 10 : références inconnues (ou postérieures) : ['EG_SYM [2]']",
+    "COUPLE_INJ_G.preuve ligne 11 : l'étape 4 ne prouve pas EGAL(a,c)"
+   ],
+   "source": "titre    Injectivité du couple (1re coordonnée) : (a, b) = (c, d) ⇒ a = c\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nvariable d : ZRM1\nhyp      h : EGAL(COUPLE(a,b), COUPLE(c,d))\netape 1 : EGAL(PROJ1(COUPLE(a,b)), a)    par PROJ1_COUPLE\netape 2 : EGAL(PROJ1(COUPLE(c,d)), a)    par SUBST [h, 1]\netape 3 : EGAL(PROJ1(COUPLE(c,d)), c)    par PROJ1_COUPLE\netape 4 : EGAL(a, c)    par EG_TRANS [EG_SYM [2], 3]\nsortie   : EGAL(a, c)    par 4\n",
    "latex": [
     {
      "ligne": 2,
@@ -1825,122 +1588,45 @@
     },
     {
      "ligne": 7,
-     "html": "(1) \\(\\left(a, b\\right) = \\{\\{a\\}, \\{a, b\\}\\}\\), d'après <a class='plien' data-p='COUPLE'>Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}</a>"
+     "html": "(1) \\(\\pi_1\\left(\\left(a, b\\right)\\right) = a\\), d'après <a class='plien' data-p='PROJ1_COUPLE'>Première projection d&#x27;un couple : proj1((a, b)) = a</a>"
     },
     {
      "ligne": 8,
-     "html": "(2) \\(\\{\\{a\\}, \\{a, b\\}\\} = \\left(a, b\\right)\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (1)"
+     "html": "(2) \\(\\pi_1\\left(\\left(c, d\\right)\\right) = a\\), en remplaçant dans (1) grâce à (h)"
     },
     {
      "ligne": 9,
-     "html": "(3) \\(\\left(c, d\\right) = \\{\\{c\\}, \\{c, d\\}\\}\\), d'après <a class='plien' data-p='COUPLE'>Définition du couple (Kuratowski) : (a, b) = {{a}, {a, b}}</a>"
+     "html": "(3) \\(\\pi_1\\left(\\left(c, d\\right)\\right) = c\\), d'après <a class='plien' data-p='PROJ1_COUPLE'>Première projection d&#x27;un couple : proj1((a, b)) = a</a>"
     },
     {
      "ligne": 10,
-     "html": "(4) \\(\\{\\{a\\}, \\{a, b\\}\\} = \\left(c, d\\right)\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (2, h)"
+     "html": "(4) \\(a = c\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (EG_SYM [2], 3)"
     },
     {
      "ligne": 11,
-     "html": "(5) \\(\\{\\{a\\}, \\{a, b\\}\\} = \\{\\{c\\}, \\{c, d\\}\\}\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (4, 3)"
-    },
-    {
-     "ligne": 12,
-     "html": "(6) \\(\\{a\\} \\in \\{\\{a\\}, \\{a, b\\}\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 13,
-     "html": "(7) \\(\\{a\\} \\in \\{\\{c\\}, \\{c, d\\}\\}\\), en remplaçant dans (6) grâce à (5)"
-    },
-    {
-     "ligne": 14,
-     "html": "(8) \\(c \\in \\{c\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 15,
-     "html": "(9) \\(\\{c\\} \\in \\{\\{c\\}, \\{c, d\\}\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 16,
-     "html": "(10) \\(\\{c\\} \\ni c\\), d'après <a class='plien' data-p='ADE'>Contenance : u contient a</a> (8)"
-    },
-    {
-     "ligne": 17,
-     "html": "(11) \\(\\{c\\} \\in \\{\\, y \\in \\{\\{c\\}, \\{c, d\\}\\} \\mid y \\ni c \\,\\}\\)"
-    },
-    {
-     "ligne": 18,
-     "html": "(12) \\(c \\in \\{c, d\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 19,
-     "html": "(13) \\(\\{c, d\\} \\in \\{\\{c\\}, \\{c, d\\}\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 20,
-     "html": "(14) \\(\\{c, d\\} \\ni c\\), d'après <a class='plien' data-p='ADE'>Contenance : u contient a</a> (12)"
-    },
-    {
-     "ligne": 21,
-     "html": "(15) \\(\\{c, d\\} \\in \\{\\, y \\in \\{\\{c\\}, \\{c, d\\}\\} \\mid y \\ni c \\,\\}\\)"
-    },
-    {
-     "ligne": 22,
-     "html": "(16) \\(\\{a\\} \\in \\{\\, y \\in \\{\\{c\\}, \\{c, d\\}\\} \\mid y \\ni c \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (7, 11, 15)"
-    },
-    {
-     "ligne": 23,
-     "html": "(17) \\(\\{a\\} \\ni c\\)"
-    },
-    {
-     "ligne": 24,
-     "html": "(18) \\(c \\in \\{a\\}\\), d'après <a class='plien' data-p='ADE'>Contenance : u contient a</a> (17)"
-    },
-    {
-     "ligne": 25,
-     "html": "(19) \\(a = a\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 26,
-     "html": "(20) \\(a = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (19)"
-    },
-    {
-     "ligne": 27,
-     "html": "(21) \\(a \\in \\{a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 28,
-     "html": "(22) \\(a \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\)"
-    },
-    {
-     "ligne": 29,
-     "html": "(23) \\(c \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (18, 22, 22)"
-    },
-    {
-     "ligne": 30,
-     "html": "(24) \\(c = a\\)"
-    },
-    {
-     "ligne": 31,
-     "html": "(25) \\(c = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (24)"
-    },
-    {
-     "ligne": 32,
-     "html": "(26) \\(a = c\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (25)"
-    },
-    {
-     "ligne": 33,
      "html": "Donc \\(a = c\\)."
     }
    ],
    "definitions_utilisees": [
     "ADE",
     "COUPLE",
-    "EGALA"
+    "DANSX",
+    "EGALA",
+    "INCL",
+    "INTER",
+    "MAJORE",
+    "PROJ1"
    ],
    "axiomes": [
     "LOG_REFL",
+    "ZF_EXT",
     "ZF_PAIRE",
-    "ZF_PAIRE_MIN"
+    "ZF_PAIRE_MIN",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G",
+    "ZF_REUNION_MIN",
+    "ZF_UNION_INTRO",
+    "ZF_UNION_MIN"
    ]
   },
   {
@@ -5523,6 +5209,282 @@
    ],
    "axiomes": [
     "LOG_REFL"
+   ]
+  },
+  {
+   "id": "HOP",
+   "titre": "G hopfien : tout endomorphisme surjectif de G est injectif",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    G hopfien : tout endomorphisme surjectif de G est injectif\nvariable G : CYL1\ncontexte loi = LOI(G)\nhyp      h : G.@HOP\nsortie   : EGAL(SEP(PARTIES(PRODUIT(G, G)), HOPA, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(G\\) est « <a class='plien' data-p='HOP'>hopfien</a> »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(G \\times G\\right) \\mid \\operatorname{HOPA}\\left(y, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#HOP",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:CYL1#HOP>CYL1"
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "HOPA",
+   "titre": "f application surjective de G dans G qui n'est pas injective",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    f application surjective de G dans G qui n'est pas injective\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable f : APP\nhyp      h : f.HOPA(G)\nsortie   : f.APP(G, G)\nsortie   : EGAL(SEP(G, HOPB, f, G), VIDE)\nsortie   : SEP(PRODUIT(G, G), HOPD, f, G).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(f\\) est « <a class='plien' data-p='HOPA'>HOPA</a> \\(\\left(G\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(f : G \\to G\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{HOPB}\\left(y, f, G\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in \\left(G \\times G\\right) \\mid \\operatorname{HOPD}\\left(y, f, G\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#HOP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "PRODUIT"
+   ]
+  },
+  {
+   "id": "HOPB",
+   "titre": "y de G ayant un antécédent dans f (f surjective)",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    y de G ayant un antécédent dans f (f surjective)\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable f : APP\nvariable y : G\nhyp      h : y.HOPB(f,G)\nsortie   : SEP(UNION(UNION(f)), ANT2, y, f).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(y\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(y\\) est « <a class='plien' data-p='HOPB'>HOPB</a> \\(\\left(f, G\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, z \\in \\bigcup \\bigcup f \\mid (z, y) \\in f \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "HOPD",
+   "titre": "p = (x, y) couple de G×G avec x ≠ y et une même image dans f",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    p = (x, y) couple de G×G avec x ≠ y et une même image dans f\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable f : APP\nvariable p : PRODUIT(G, G)\nhyp      h : p.HOPD(f,G)\nsortie   : PROJ1(p).NA(PROJ2(p))\nsortie   : SEP(G, HOPE, p, f, G).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(p\\) un élément de \\(G \\times G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(p\\) est « <a class='plien' data-p='HOPD'>HOPD</a> \\(\\left(f, G\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{HOPE}\\left(y, p, f, G\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "definitions_utilisees": [
+    "INTER",
+    "PROJ1",
+    "PROJ2"
+   ]
+  },
+  {
+   "id": "HOPE",
+   "titre": "z image commune de x et y dans f",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    z image commune de x et y dans f\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable f : APP\nvariable p : PRODUIT(G, G)\nvariable z : G\nhyp      h : z.HOPE(p,f,G)\nsortie   : COUPLE(PROJ1(p), z).f\nsortie   : COUPLE(PROJ2(p), z).f\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(f\\) un élément de <a class='nlien' data-n='APP'>Applications</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(p\\) un élément de \\(G \\times G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(z\\) est « <a class='plien' data-p='HOPE'>HOPE</a> \\(\\left(p, f, G\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\left(\\pi_1\\left(p\\right), z\\right) \\in f\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(\\left(\\pi_2\\left(p\\right), z\\right) \\in f\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "COUPLE",
+    "INTER",
+    "PROJ1",
+    "PROJ2"
    ]
   },
   {
@@ -10166,6 +10128,176 @@
    ]
   },
   {
+   "id": "MXN",
+   "titre": "Tout sous-groupe maximal de G est normal dans G",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Tout sous-groupe maximal de G est normal dans G\nvariable G : CYL1\ncontexte loi = LOI(G)\nhyp      h : G.@MXN\nsortie   : EGAL(SEP(PARTIES(G), MXNA, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(G\\) est « <a class='plien' data-p='MXN'>dont tout sous-groupe maximal est normal</a> »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{MXNA}\\left(y, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "MXNA",
+   "titre": "H sous-groupe propre maximal de G qui n'est pas normal",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    H sous-groupe propre maximal de G qui n'est pas normal\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable H : ZRM1\nhyp      h : H.MXNA(G)\nsortie   : EGAL(SEP(H, HORS, G), VIDE)\nsortie   : EGAL(SEP(PAIRE(G, G), EGALA, H), VIDE)\nsortie   : EGAL(SEP(H, SSGA, H, G), VIDE)\nsortie   : EGAL(SEP(PARTIES(G), MXNB, H, G), VIDE)\nsortie   : SEP(G, NRMA, H, G).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(H\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(H\\) est « <a class='plien' data-p='MXNA'>MXNA</a> \\(\\left(G\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\{G\\} \\mid y = H \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{MXNB}\\left(y, H, G\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 10,
+     "html": "Alors \\(\\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "MXNB",
+   "titre": "K sous-groupe de G strictement intermédiaire entre H et G",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    K sous-groupe de G strictement intermédiaire entre H et G\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable H : ZRM1\nvariable K : ZRM1\nhyp      h : K.MXNB(H,G)\nsortie   : EGAL(SEP(H, HORS, K), VIDE)\nsortie   : EGAL(SEP(K, HORS, G), VIDE)\nsortie   : EGAL(SEP(PAIRE(H, H), EGALA, K), VIDE)\nsortie   : EGAL(SEP(PAIRE(G, G), EGALA, K), VIDE)\nsortie   : EGAL(SEP(K, SSGA, K, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(H\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(K\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(K\\) est « <a class='plien' data-p='MXNB'>MXNB</a> \\(\\left(H, G\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in H \\mid y \\notin K \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in K \\mid y \\notin G \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(\\{\\, y \\in \\{H\\} \\mid y = K \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 10,
+     "html": "Alors \\(\\{\\, y \\in \\{G\\} \\mid y = K \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 11,
+     "html": "Alors \\(\\{\\, y \\in K \\mid \\operatorname{SSGA}\\left(y, K, G\\right) \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
    "id": "NA",
    "titre": "Différence de a : les u tels que u ≠ a",
    "genre": "definition",
@@ -10208,6 +10340,11 @@
     {
      "type": "noeud",
      "id": "APP#IFI",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "CYL1#PAA",
      "role": "sert à définir"
     },
     {
@@ -12110,66 +12247,17 @@
    "auteur": "preuve formelle",
    "verifiee": false,
    "erreurs": [
-    "NAT_PLUS_SIMPL.preuve ligne 26 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
-    "NAT_PLUS_SIMPL.preuve ligne 27 : références inconnues (ou postérieures) : ['9001']",
-    "NAT_PLUS_SIMPL.preuve ligne 28 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
-    "NAT_PLUS_SIMPL.preuve ligne 29 : références inconnues (ou postérieures) : ['9002']",
-    "NAT_PLUS_SIMPL.preuve ligne 30 : références inconnues (ou postérieures) : ['12']",
-    "NAT_PLUS_SIMPL.preuve ligne 31 : références inconnues (ou postérieures) : ['14']",
-    "NAT_PLUS_SIMPL.preuve ligne 32 : références inconnues (ou postérieures) : ['13']",
-    "NAT_PLUS_SIMPL.preuve ligne 33 : références inconnues (ou postérieures) : ['16', '15']",
-    "NAT_PLUS_SIMPL.preuve ligne 34 : références inconnues (ou postérieures) : ['16', '17']",
-    "NAT_PLUS_SIMPL.preuve ligne 35 : références inconnues (ou postérieures) : ['18']",
-    "NAT_PLUS_SIMPL.preuve ligne 36 : références inconnues (ou postérieures) : ['19']",
-    "NAT_PLUS_SIMPL.preuve ligne 41 : PLUSC_SUCC n'est pas vérifié : PLUSC_SUCC.preuve ligne 6 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
-    "NAT_PLUS_SIMPL.preuve ligne 42 : PLUSC_SUCC n'est pas vérifié : PLUSC_SUCC.preuve ligne 6 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
-    "NAT_PLUS_SIMPL.preuve ligne 43 : PLUSC_DANS n'est pas vérifié : PLUSC_DANS.preuve ligne 6 : REC_F_TOTALE n'est pas vérifié : REC_F_TOTALE.preuve ligne 6 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
-    "NAT_PLUS_SIMPL.preuve ligne 44 : PLUSC_DANS n'est pas vérifié : PLUSC_DANS.preuve ligne 6 : REC_F_TOTALE n'est pas vérifié : REC_F_TOTALE.preuve ligne 6 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
-    "NAT_PLUS_SIMPL.preuve ligne 58 : références inconnues (ou postérieures) : ['27', '28']",
-    "NAT_PLUS_SIMPL.preuve ligne 60 : références inconnues (ou postérieures) : ['28', '27']",
-    "NAT_PLUS_SIMPL.preuve ligne 61 : références inconnues (ou postérieures) : ['42', '44']",
-    "NAT_PLUS_SIMPL.preuve ligne 63 : références inconnues (ou postérieures) : ['45']",
-    "NAT_PLUS_SIMPL.preuve ligne 64 : références inconnues (ou postérieures) : ['47']",
-    "NAT_PLUS_SIMPL.preuve ligne 69 : références inconnues (ou postérieures) : ['48']",
-    "NAT_PLUS_SIMPL.preuve ligne 70 : références inconnues (ou postérieures) : ['53']",
-    "NAT_PLUS_SIMPL.preuve ligne 71 : références inconnues (ou postérieures) : ['54']",
-    "NAT_PLUS_SIMPL.preuve ligne 72 : références inconnues (ou postérieures) : ['55']",
-    "NAT_PLUS_SIMPL.preuve ligne 73 : références inconnues (ou postérieures) : ['56', '47']",
-    "NAT_PLUS_SIMPL.preuve ligne 74 : références inconnues (ou postérieures) : ['57']",
-    "NAT_PLUS_SIMPL.preuve ligne 76 : références inconnues (ou postérieures) : ['58']",
-    "NAT_PLUS_SIMPL.preuve ligne 77 : références inconnues (ou postérieures) : ['26']",
-    "NAT_PLUS_SIMPL.preuve ligne 78 : références inconnues (ou postérieures) : ['61', '60']",
-    "NAT_PLUS_SIMPL.preuve ligne 79 : références inconnues (ou postérieures) : ['25']",
-    "NAT_PLUS_SIMPL.preuve ligne 80 : références inconnues (ou postérieures) : ['63', '62']",
-    "NAT_PLUS_SIMPL.preuve ligne 81 : références inconnues (ou postérieures) : ['64']",
-    "NAT_PLUS_SIMPL.preuve ligne 83 : références inconnues (ou postérieures) : ['65']",
-    "NAT_PLUS_SIMPL.preuve ligne 84 : références inconnues (ou postérieures) : ['67']",
-    "NAT_PLUS_SIMPL.preuve ligne 85 : références inconnues (ou postérieures) : ['20', '68']",
-    "NAT_PLUS_SIMPL.preuve ligne 86 : références inconnues (ou postérieures) : ['69']",
-    "NAT_PLUS_SIMPL.preuve ligne 87 : références inconnues (ou postérieures) : ['70']",
-    "NAT_PLUS_SIMPL.preuve ligne 88 : références inconnues (ou postérieures) : ['71']",
-    "NAT_PLUS_SIMPL.preuve ligne 89 : références inconnues (ou postérieures) : ['72']",
-    "NAT_PLUS_SIMPL.preuve ligne 90 : références inconnues (ou postérieures) : ['73']",
-    "NAT_PLUS_SIMPL.preuve ligne 91 : références inconnues (ou postérieures) : ['74']",
-    "NAT_PLUS_SIMPL.preuve ligne 96 : références inconnues (ou postérieures) : ['92']",
-    "NAT_PLUS_SIMPL.preuve ligne 97 : références inconnues (ou postérieures) : ['97']",
-    "NAT_PLUS_SIMPL.preuve ligne 98 : références inconnues (ou postérieures) : ['98']",
-    "NAT_PLUS_SIMPL.preuve ligne 99 : références inconnues (ou postérieures) : ['99']",
-    "NAT_PLUS_SIMPL.preuve ligne 100 : références inconnues (ou postérieures) : ['100', '74']",
-    "NAT_PLUS_SIMPL.preuve ligne 101 : références inconnues (ou postérieures) : ['101']",
-    "NAT_PLUS_SIMPL.preuve ligne 106 : références inconnues (ou postérieures) : ['102']",
-    "NAT_PLUS_SIMPL.preuve ligne 107 : références inconnues (ou postérieures) : ['107']",
-    "NAT_PLUS_SIMPL.preuve ligne 108 : références inconnues (ou postérieures) : ['108']",
-    "NAT_PLUS_SIMPL.preuve ligne 109 : références inconnues (ou postérieures) : ['109']",
-    "NAT_PLUS_SIMPL.preuve ligne 110 : références inconnues (ou postérieures) : ['110', '101']",
-    "NAT_PLUS_SIMPL.preuve ligne 111 : références inconnues (ou postérieures) : ['111']",
-    "NAT_PLUS_SIMPL.preuve ligne 116 : références inconnues (ou postérieures) : ['112']",
-    "NAT_PLUS_SIMPL.preuve ligne 117 : références inconnues (ou postérieures) : ['117']",
-    "NAT_PLUS_SIMPL.preuve ligne 118 : références inconnues (ou postérieures) : ['118']",
-    "NAT_PLUS_SIMPL.preuve ligne 119 : sous-sortie : 119 ne prouve pas EGAL(a,b) dans ce cas",
-    "NAT_PLUS_SIMPL.preuve ligne 120 : l'étape 900 ne prouve pas EGAL(a,b)"
+    "NAT_PLUS_SIMPL.preuve ligne 11 : SINGLETON_ELEM demande 0 référence(s) (ses hyp), 1 donnée(s)",
+    "NAT_PLUS_SIMPL.preuve ligne 12 : sous-sortie : 2 ne prouve pas EGAL(a,b) dans ce cas",
+    "NAT_PLUS_SIMPL.preuve ligne 15 : NA_PNM n'est pas vérifié : NA_PNM.preuve ligne 13 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "NAT_PLUS_SIMPL.preuve ligne 16 : références inconnues (ou postérieures) : ['4']",
+    "NAT_PLUS_SIMPL.preuve ligne 17 : références inconnues (ou postérieures) : ['5']",
+    "NAT_PLUS_SIMPL.preuve ligne 18 : références inconnues (ou postérieures) : ['6']",
+    "NAT_PLUS_SIMPL.preuve ligne 19 : références inconnues (ou postérieures) : ['7']",
+    "NAT_PLUS_SIMPL.preuve ligne 20 : sous-sortie : 8 ne prouve pas EGAL(a,b) dans ce cas",
+    "NAT_PLUS_SIMPL.preuve ligne 21 : l'étape 100 ne prouve pas EGAL(a,b)"
    ],
-   "source": "titre    NAT_PLUS_SIMPL : si a + c = b + c alors a = b (récurrence sur c)\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nvariable k : SEP(OMEGA, PNM, a, b)\nvariable z : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k)))\nvariable tmpv : ZRM1\nhyp      ha : a.OMEGA\nhyp      hb : b.OMEGA\nhyp      hc : c.OMEGA\nhyp      h : EGAL(PLUSC(a,c), PLUSC(b,c))\nsous-hyp-condition 1 : a.REUNION(PAIRE(b,b), SEP(PAIRE(a,a), NA, b))    par TIERS_EXCLU\nsous-hyp  hA : a.PAIRE(b,b)\netape 2 : b.PAIRE(b,b)    par ZF_PAIRE\netape 3 : EGAL(b,b)    par LOG_REFL\netape 4 : b.EGALA(b)    par EGALA [3]\netape 5 : b.SEP(PAIRE(b,b), EGALA, b)    par SEP [2, 4]\netape 6 : a.SEP(PAIRE(b,b), EGALA, b)    par ZF_PAIRE_MIN [hA, 5, 5]\netape 7 : a.EGALA(b)    par SEP [6]\netape 8 : EGAL(a, b)    par EGALA [7]\nsous-sortie 900 : EGAL(a,b)    par 8\nsous-hyp  hB : a.SEP(PAIRE(a,a), NA, b)\netape 9 : a.NA(b)    par SEP [hB]\netape 10 : EGAL(SEP(PAIRE(b,b), EGALA, a), VIDE)    par NA [9]\netape 11 : VIDE.OMEGA    par ZF_INFINI\netape 9001 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par REC_CLOS_WITNESS [ha]\netape 12 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha, 9001]\netape 9002 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, b)    par REC_CLOS_WITNESS [hb]\netape 13 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb, 9002]\netape 14 : EGAL(a, PLUSC(a,VIDE))    par EG_SYM [12]\netape 15 : EGAL(SEP(PAIRE(b,b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [14, 10]\netape 16 : EGAL(b, PLUSC(b,VIDE))    par EG_SYM [13]\netape 17 : EGAL(SEP(PAIRE(PLUSC(b,VIDE),b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [16, 15]\netape 18 : EGAL(SEP(PAIRE(PLUSC(b,VIDE),PLUSC(b,VIDE)), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [16, 17]\netape 19 : VIDE.PNM(a,b)    par PNM [18]\netape 20 : VIDE.SEP(OMEGA, PNM, a, b)    par SEP [11, 19]\netape 21 : k.SEP(OMEGA, PNM, a, b)    par TYPE\netape 22 : k.OMEGA    par SEP [21]\netape 23 : k.PNM(a,b)    par SEP [21]\netape 24 : EGAL(SEP(PAIRE(PLUSC(b,k),PLUSC(b,k)), EGALA, PLUSC(a,k)), VIDE)    par PNM [23]\netape 25 : EGAL(PLUSC(a, SUCC(k)), SUCC(PLUSC(a,k)))    par PLUSC_SUCC [ha, 22]\netape 26 : EGAL(PLUSC(b, SUCC(k)), SUCC(PLUSC(b,k)))    par PLUSC_SUCC [hb, 22]\netape 27 : PLUSC(a,k).OMEGA    par PLUSC_DANS [ha, 22]\netape 28 : PLUSC(b,k).OMEGA    par PLUSC_DANS [hb, 22]\netape 29 : z.SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k)))    par TYPE\netape 30 : z.PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k)))    par SEP [29]\netape 31 : z.EGALA(SUCC(PLUSC(a,k)))    par SEP [29]\netape 32 : EGAL(z, SUCC(PLUSC(a,k)))    par EGALA [31]\netape 33 : SUCC(PLUSC(b,k)).PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k)))    par ZF_PAIRE\netape 34 : EGAL(SUCC(PLUSC(b,k)), SUCC(PLUSC(b,k)))    par LOG_REFL\netape 35 : SUCC(PLUSC(b,k)).EGALA(SUCC(PLUSC(b,k)))    par EGALA [34]\netape 36 : SUCC(PLUSC(b,k)).SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(b,k)))    par SEP [33, 35]\netape 37 : z.SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(b,k)))    par ZF_PAIRE_MIN [30, 36, 36]\netape 38 : z.EGALA(SUCC(PLUSC(b,k)))    par SEP [37]\netape 39 : EGAL(z, SUCC(PLUSC(b,k)))    par EGALA [38]\netape 40 : EGAL(SUCC(PLUSC(a,k)), z)    par EG_SYM [32]\netape 41 : EGAL(SUCC(PLUSC(a,k)), SUCC(PLUSC(b,k)))    par EG_TRANS [40, 39]\netape 42 : PLUSC(a,k).INCL(PLUSC(b,k))    par SUCC_INJ_H [27, 28, 41]\netape 43 : EGAL(SUCC(PLUSC(b,k)), SUCC(PLUSC(a,k)))    par EG_SYM [41]\netape 44 : PLUSC(b,k).INCL(PLUSC(a,k))    par SUCC_INJ_H [28, 27, 43]\netape 45 : EGAL(PLUSC(a,k), PLUSC(b,k))    par INCL_ANTISYM [42, 44]\netape 46 : PLUSC(a,k).NA(PLUSC(b,k))    par NA [24]\netape 47 : PLUSC(a,k).VIDE    par NA_CONTR [46, 45]\netape 48 : PLUSC(a,k).PAIRE(z,z)    par ZF_VIDE_MIN [47]\netape 49 : z.PAIRE(z,z)    par ZF_PAIRE\netape 50 : EGAL(z,z)    par LOG_REFL\netape 51 : z.EGALA(z)    par EGALA [50]\netape 52 : z.SEP(PAIRE(z,z), EGALA, z)    par SEP [49, 51]\netape 53 : PLUSC(a,k).SEP(PAIRE(z,z), EGALA, z)    par ZF_PAIRE_MIN [48, 52, 52]\netape 54 : PLUSC(a,k).EGALA(z)    par SEP [53]\netape 55 : EGAL(PLUSC(a,k), z)    par EGALA [54]\netape 56 : EGAL(z, PLUSC(a,k))    par EG_SYM [55]\netape 57 : z.VIDE    par SUBST [56, 47]\netape 58 : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))).INCL(VIDE)    par INCL [57]\netape 59 : VIDE.INCL(SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))))    par INCL_VIDE\netape 60 : EGAL(SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))), VIDE)    par ZF_EXT [58, 59]\netape 61 : EGAL(SUCC(PLUSC(b,k)), PLUSC(b,SUCC(k)))    par EG_SYM [26]\netape 62 : EGAL(SEP(PAIRE(PLUSC(b,SUCC(k)),PLUSC(b,SUCC(k))), EGALA, SUCC(PLUSC(a,k))), VIDE)    par SUBST [61, 60]\netape 63 : EGAL(SUCC(PLUSC(a,k)), PLUSC(a,SUCC(k)))    par EG_SYM [25]\netape 64 : EGAL(SEP(PAIRE(PLUSC(b,SUCC(k)),PLUSC(b,SUCC(k))), EGALA, PLUSC(a,SUCC(k))), VIDE)    par SUBST [63, 62]\netape 65 : SUCC(k).PNM(a,b)    par PNM [64]\netape 66 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [22]\netape 67 : SUCC(k).SEP(OMEGA, PNM, a, b)    par SEP [66, 65]\netape 68 : SEP(OMEGA, PNM, a, b).STABLE    par STABLE [67]\netape 69 : OMEGA.INCL(SEP(OMEGA, PNM, a, b))    par ZF_INFINI_REC [20, 68]\netape 70 : c.SEP(OMEGA, PNM, a, b)    par INCL [69]\netape 71 : c.PNM(a,b)    par SEP [70]\netape 72 : EGAL(SEP(PAIRE(PLUSC(b,c),PLUSC(b,c)), EGALA, PLUSC(a,c)), VIDE)    par PNM [71]\netape 73 : PLUSC(a,c).NA(PLUSC(b,c))    par NA [72]\netape 74 : PLUSC(a,c).VIDE    par NA_CONTR [73, h]\netape 92 : PLUSC(a,c).PAIRE(tmpv,tmpv)    par ZF_VIDE_MIN [74]\netape 93 : tmpv.PAIRE(tmpv,tmpv)    par ZF_PAIRE\netape 94 : EGAL(tmpv,tmpv)    par LOG_REFL\netape 95 : tmpv.EGALA(tmpv)    par EGALA [94]\netape 96 : tmpv.SEP(PAIRE(tmpv,tmpv),EGALA,tmpv)    par SEP [93, 95]\netape 97 : PLUSC(a,c).SEP(PAIRE(tmpv,tmpv),EGALA,tmpv)    par ZF_PAIRE_MIN [92, 96, 96]\netape 98 : PLUSC(a,c).EGALA(tmpv)    par SEP [97]\netape 99 : EGAL(PLUSC(a,c), tmpv)    par EGALA [98]\netape 100 : EGAL(tmpv, PLUSC(a,c))    par EG_SYM [99]\netape 101 : tmpv.VIDE    par SUBST [100, 74]\netape 102 : tmpv.PAIRE(a,a)    par ZF_VIDE_MIN [101]\netape 103 : a.PAIRE(a,a)    par ZF_PAIRE\netape 104 : EGAL(a,a)    par LOG_REFL\netape 105 : a.EGALA(a)    par EGALA [104]\netape 106 : a.SEP(PAIRE(a,a),EGALA,a)    par SEP [103, 105]\netape 107 : tmpv.SEP(PAIRE(a,a),EGALA,a)    par ZF_PAIRE_MIN [102, 106, 106]\netape 108 : tmpv.EGALA(a)    par SEP [107]\netape 109 : EGAL(tmpv, a)    par EGALA [108]\netape 110 : EGAL(a, tmpv)    par EG_SYM [109]\netape 111 : a.VIDE    par SUBST [110, 101]\netape 112 : a.PAIRE(b,b)    par ZF_VIDE_MIN [111]\netape 113 : b.PAIRE(b,b)    par ZF_PAIRE\netape 114 : EGAL(b,b)    par LOG_REFL\netape 115 : b.EGALA(b)    par EGALA [114]\netape 116 : b.SEP(PAIRE(b,b),EGALA,b)    par SEP [113, 115]\netape 117 : a.SEP(PAIRE(b,b),EGALA,b)    par ZF_PAIRE_MIN [112, 116, 116]\netape 118 : a.EGALA(b)    par SEP [117]\netape 119 : EGAL(a,b)    par EGALA [118]\nsous-sortie 900 : EGAL(a,b)    par 119\nsortie   : EGAL(a,b)    par 900\n",
+   "source": "titre    NAT_PLUS_SIMPL : si a + c = b + c alors a = b (récurrence sur c)\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nhyp      ha : a.OMEGA\nhyp      hb : b.OMEGA\nhyp      hc : c.OMEGA\nhyp      h : EGAL(PLUSC(a,c), PLUSC(b,c))\nsous-hyp-condition 1 : a.REUNION(PAIRE(b,b), SEP(PAIRE(a,a), NA, b))    par TIERS_EXCLU\nsous-hyp  hAB : a.PAIRE(b,b)\netape 2 : EGAL(a, b)    par SINGLETON_ELEM [hAB]\nsous-sortie 100 : EGAL(a, b)    par 2\nsous-hyp  hNA : a.SEP(PAIRE(a,a), NA, b)\netape 3 : a.NA(b)    par SEP [hNA]\netape 4 : c.PNM(a,b)    par NA_PNM [ha, hb, hc, 3]\netape 5 : EGAL(SEP(PAIRE(PLUSC(b,c),PLUSC(b,c)), EGALA, PLUSC(a,c)), VIDE)    par PNM [4]\netape 6 : PLUSC(a,c).NA(PLUSC(b,c))    par NA [5]\netape 7 : PLUSC(a,c).VIDE    par NA_CONTR [6, h]\netape 8 : EGAL(a, b)    par EXPLOSION [7]\nsous-sortie 100 : EGAL(a, b)    par 8\nsortie   : EGAL(a, b)    par 100\n",
    "latex": [
     {
      "ligne": 2,
@@ -12185,466 +12273,70 @@
     },
     {
      "ligne": 5,
-     "html": "Soit \\(k\\) un élément de \\(\\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\)."
-    },
-    {
-     "ligne": 6,
-     "html": "Soit \\(z\\) un élément de \\(\\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\}\\)."
-    },
-    {
-     "ligne": 7,
-     "html": "Soit \\(tmpv\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
-    },
-    {
-     "ligne": 8,
      "html": "Supposons que \\(a \\in \\omega\\)."
     },
     {
-     "ligne": 9,
+     "ligne": 6,
      "html": "Supposons que \\(b \\in \\omega\\)."
     },
     {
-     "ligne": 10,
+     "ligne": 7,
      "html": "Supposons que \\(c \\in \\omega\\)."
     },
     {
-     "ligne": 11,
+     "ligne": 8,
      "html": "Supposons que \\(a + c = b + c\\)."
     },
     {
-     "ligne": 12,
+     "ligne": 9,
      "html": "(1) \\(a \\in \\{b\\} \\cup \\{\\, y \\in \\{a\\} \\mid y \\neq b \\,\\}\\), d'après <a class='plien' data-p='TIERS_EXCLU'>Tiers exclu : a = b ou a ≠ b, codé par a ∈ {b} ∪ {x ∈ {a} | x ≠ b}</a>; distinguons deux cas"
     },
     {
-     "ligne": 13,
+     "ligne": 10,
      "html": "Cas : supposons que \\(a \\in \\{b\\}\\)."
     },
     {
-     "ligne": 14,
-     "html": "(2) \\(b \\in \\{b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
+     "ligne": 11,
+     "html": "(2) \\(a = b\\), d'après <a class='plien' data-p='SINGLETON_ELEM'>Contenu du singleton : x ∈ {a} ⇒ x = a</a> (hAB)"
     },
     {
-     "ligne": 15,
-     "html": "(3) \\(b = b\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
+     "ligne": 12,
+     "html": "Dans ce cas, \\(a = b\\). (100)"
     },
     {
-     "ligne": 16,
-     "html": "(4) \\(b = b\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (3)"
-    },
-    {
-     "ligne": 17,
-     "html": "(5) \\(b \\in \\{\\, y \\in \\{b\\} \\mid y = b \\,\\}\\)"
-    },
-    {
-     "ligne": 18,
-     "html": "(6) \\(a \\in \\{\\, y \\in \\{b\\} \\mid y = b \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (hA, 5, 5)"
-    },
-    {
-     "ligne": 19,
-     "html": "(7) \\(a = b\\)"
-    },
-    {
-     "ligne": 20,
-     "html": "(8) \\(a = b\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (7)"
-    },
-    {
-     "ligne": 21,
-     "html": "Dans ce cas, \\(a = b\\). (900)"
-    },
-    {
-     "ligne": 22,
+     "ligne": 13,
      "html": "Cas : supposons que \\(a \\in \\{\\, y \\in \\{a\\} \\mid y \\neq b \\,\\}\\)."
     },
     {
-     "ligne": 23,
-     "html": "(9) \\(a \\neq b\\)"
+     "ligne": 14,
+     "html": "(3) \\(a \\neq b\\)"
     },
     {
-     "ligne": 24,
-     "html": "(10) \\(\\{\\, y \\in \\{b\\} \\mid y = a \\,\\} = \\varnothing\\), d'après <a class='plien' data-p='NA'>Différence de a : les u tels que u ≠ a</a> (9)"
+     "ligne": 15,
+     "html": "(4) \\(a + c \\neq b + c\\), d'après <a class='plien' data-p='NA_PNM'>Si a ≠ b alors pour tout c ∈ ω, a+c ≠ b+c (c&#x27;est-à-dire c.PNM(a,b))</a> (ha, hb, hc, 3)"
     },
     {
-     "ligne": 25,
-     "html": "(11) \\(\\varnothing \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI'>Axiome de l&#x27;infini (Zermelo) : il existe un ensemble ω qui contient ∅</a>"
+     "ligne": 16,
+     "html": "(5) \\(\\{\\, y \\in \\{b + c\\} \\mid y = \\left(a + c\\right) \\,\\} = \\varnothing\\), d'après <a class='plien' data-p='PNM'>PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)</a> (4)"
     },
     {
-     "ligne": 26,
-     "html": "(9001) \\(\\omega \\times \\omega \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\left(\\varnothing, a\\right) \\in y,\\ \\forall p \\in y,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in y \\,\\}\\), d'après <a class='plien' data-p='REC_CLOS_WITNESS'>Témoin de non-vacuité : ω × ω est une partie de ω × ω close par récurrence</a> (ha)"
+     "ligne": 17,
+     "html": "(6) \\(a + c \\neq b + c\\), d'après <a class='plien' data-p='NA'>Différence de a : les u tels que u ≠ a</a> (5)"
     },
     {
-     "ligne": 27,
-     "html": "(12) \\(a + \\varnothing = a\\), d'après <a class='plien' data-p='PLUSC_ZERO'>PLUSC(a, ∅) = a</a> (ha, 9001)"
+     "ligne": 18,
+     "html": "(7) \\(a + c \\in \\varnothing\\), d'après <a class='plien' data-p='NA_CONTR'>NA_CONTR : si u ≠ v et u = v alors u est vide (explosion)</a> (6, h)"
     },
     {
-     "ligne": 28,
-     "html": "(9002) \\(\\omega \\times \\omega \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\left(\\varnothing, b\\right) \\in y,\\ \\forall p \\in y,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in y \\,\\}\\), d'après <a class='plien' data-p='REC_CLOS_WITNESS'>Témoin de non-vacuité : ω × ω est une partie de ω × ω close par récurrence</a> (hb)"
+     "ligne": 19,
+     "html": "(8) \\(a = b\\), d'après <a class='plien' data-p='EXPLOSION'>Explosion : si u ∈ ∅ (contradiction), alors b = c pour tous b, c</a> (7)"
     },
     {
-     "ligne": 29,
-     "html": "(13) \\(b + \\varnothing = b\\), d'après <a class='plien' data-p='PLUSC_ZERO'>PLUSC(a, ∅) = a</a> (hb, 9002)"
+     "ligne": 20,
+     "html": "Dans ce cas, \\(a = b\\). (100)"
     },
     {
-     "ligne": 30,
-     "html": "(14) \\(a = a + \\varnothing\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (12)"
-    },
-    {
-     "ligne": 31,
-     "html": "(15) \\(\\{\\, y \\in \\{b\\} \\mid y = \\left(a + \\varnothing\\right) \\,\\} = \\varnothing\\), en remplaçant dans (10) grâce à (14)"
-    },
-    {
-     "ligne": 32,
-     "html": "(16) \\(b = b + \\varnothing\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (13)"
-    },
-    {
-     "ligne": 33,
-     "html": "(17) \\(\\{\\, y \\in \\{b + \\varnothing, b\\} \\mid y = \\left(a + \\varnothing\\right) \\,\\} = \\varnothing\\), en remplaçant dans (15) grâce à (16)"
-    },
-    {
-     "ligne": 34,
-     "html": "(18) \\(\\{\\, y \\in \\{b + \\varnothing\\} \\mid y = \\left(a + \\varnothing\\right) \\,\\} = \\varnothing\\), en remplaçant dans (17) grâce à (16)"
-    },
-    {
-     "ligne": 35,
-     "html": "(19) \\(a + \\varnothing \\neq b + \\varnothing\\), d'après <a class='plien' data-p='PNM'>PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)</a> (18)"
-    },
-    {
-     "ligne": 36,
-     "html": "(20) \\(\\varnothing \\in \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\)"
-    },
-    {
-     "ligne": 37,
-     "html": "(21) \\(k \\in \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\)"
-    },
-    {
-     "ligne": 38,
-     "html": "(22) \\(k \\in \\omega\\)"
-    },
-    {
-     "ligne": 39,
-     "html": "(23) \\(a + k \\neq b + k\\)"
-    },
-    {
-     "ligne": 40,
-     "html": "(24) \\(\\{\\, y \\in \\{b + k\\} \\mid y = \\left(a + k\\right) \\,\\} = \\varnothing\\), d'après <a class='plien' data-p='PNM'>PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)</a> (23)"
-    },
-    {
-     "ligne": 41,
-     "html": "(25) \\(a + S\\left(k\\right) = S\\left(a + k\\right)\\), d'après <a class='plien' data-p='PLUSC_SUCC'>PLUSC(a, S(k)) = S(PLUSC(a, k))</a> (ha, 22)"
-    },
-    {
-     "ligne": 42,
-     "html": "(26) \\(b + S\\left(k\\right) = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='PLUSC_SUCC'>PLUSC(a, S(k)) = S(PLUSC(a, k))</a> (hb, 22)"
-    },
-    {
-     "ligne": 43,
-     "html": "(27) \\(a + k \\in \\omega\\), d'après <a class='plien' data-p='PLUSC_DANS'>PLUSC(a,b) ∈ ω pour a, b ∈ ω</a> (ha, 22)"
-    },
-    {
-     "ligne": 44,
-     "html": "(28) \\(b + k \\in \\omega\\), d'après <a class='plien' data-p='PLUSC_DANS'>PLUSC(a,b) ∈ ω pour a, b ∈ ω</a> (hb, 22)"
-    },
-    {
-     "ligne": 45,
-     "html": "(29) \\(z \\in \\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\}\\)"
-    },
-    {
-     "ligne": 46,
-     "html": "(30) \\(z \\in \\{S\\left(b + k\\right)\\}\\)"
-    },
-    {
-     "ligne": 47,
-     "html": "(31) \\(z = S\\left(a + k\\right)\\)"
-    },
-    {
-     "ligne": 48,
-     "html": "(32) \\(z = S\\left(a + k\\right)\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (31)"
-    },
-    {
-     "ligne": 49,
-     "html": "(33) \\(S\\left(b + k\\right) \\in \\{S\\left(b + k\\right)\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 50,
-     "html": "(34) \\(S\\left(b + k\\right) = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 51,
-     "html": "(35) \\(S\\left(b + k\\right) = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (34)"
-    },
-    {
-     "ligne": 52,
-     "html": "(36) \\(S\\left(b + k\\right) \\in \\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(b + k\\right) \\,\\}\\)"
-    },
-    {
-     "ligne": 53,
-     "html": "(37) \\(z \\in \\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(b + k\\right) \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (30, 36, 36)"
-    },
-    {
-     "ligne": 54,
-     "html": "(38) \\(z = S\\left(b + k\\right)\\)"
-    },
-    {
-     "ligne": 55,
-     "html": "(39) \\(z = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (38)"
-    },
-    {
-     "ligne": 56,
-     "html": "(40) \\(S\\left(a + k\\right) = z\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (32)"
-    },
-    {
-     "ligne": 57,
-     "html": "(41) \\(S\\left(a + k\\right) = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (40, 39)"
-    },
-    {
-     "ligne": 58,
-     "html": "(42) \\(a + k \\subseteq b + k\\), d'après <a class='plien' data-p='SUCC_INJ_H'>Lemme d&#x27;injectivité de S : S(m) = S(n) ⇒ m ⊆ n</a> (27, 28, 41)"
-    },
-    {
-     "ligne": 59,
-     "html": "(43) \\(S\\left(b + k\\right) = S\\left(a + k\\right)\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (41)"
-    },
-    {
-     "ligne": 60,
-     "html": "(44) \\(b + k \\subseteq a + k\\), d'après <a class='plien' data-p='SUCC_INJ_H'>Lemme d&#x27;injectivité de S : S(m) = S(n) ⇒ m ⊆ n</a> (28, 27, 43)"
-    },
-    {
-     "ligne": 61,
-     "html": "(45) \\(a + k = b + k\\), d'après <a class='plien' data-p='INCL_ANTISYM'>Antisymétrie de l&#x27;inclusion : A ⊆ B, B ⊆ A ⇒ A = B</a> (42, 44)"
-    },
-    {
-     "ligne": 62,
-     "html": "(46) \\(a + k \\neq b + k\\), d'après <a class='plien' data-p='NA'>Différence de a : les u tels que u ≠ a</a> (24)"
-    },
-    {
-     "ligne": 63,
-     "html": "(47) \\(a + k \\in \\varnothing\\), d'après <a class='plien' data-p='NA_CONTR'>NA_CONTR : si u ≠ v et u = v alors u est vide (explosion)</a> (46, 45)"
-    },
-    {
-     "ligne": 64,
-     "html": "(48) \\(a + k \\in \\{z\\}\\), d'après <a class='plien' data-p='ZF_VIDE_MIN'>Axiome de l&#x27;ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n&#x27;a donc aucun élément</a> (47)"
-    },
-    {
-     "ligne": 65,
-     "html": "(49) \\(z \\in \\{z\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 66,
-     "html": "(50) \\(z = z\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 67,
-     "html": "(51) \\(z = z\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (50)"
-    },
-    {
-     "ligne": 68,
-     "html": "(52) \\(z \\in \\{\\, y \\in \\{z\\} \\mid y = z \\,\\}\\)"
-    },
-    {
-     "ligne": 69,
-     "html": "(53) \\(a + k \\in \\{\\, y \\in \\{z\\} \\mid y = z \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (48, 52, 52)"
-    },
-    {
-     "ligne": 70,
-     "html": "(54) \\(a + k = z\\)"
-    },
-    {
-     "ligne": 71,
-     "html": "(55) \\(a + k = z\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (54)"
-    },
-    {
-     "ligne": 72,
-     "html": "(56) \\(z = a + k\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (55)"
-    },
-    {
-     "ligne": 73,
-     "html": "(57) \\(z \\in \\varnothing\\), en remplaçant dans (47) grâce à (56)"
-    },
-    {
-     "ligne": 74,
-     "html": "(58) \\(\\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\} \\subseteq \\varnothing\\), d'après <a class='plien' data-p='INCL'>Inclusion : A ⊆ B (tout élément de A est dans B)</a> (57)"
-    },
-    {
-     "ligne": 75,
-     "html": "(59) \\(\\varnothing \\subseteq \\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\}\\), d'après <a class='plien' data-p='INCL_VIDE'>Minimalité du vide : ∅ ⊆ A</a>"
-    },
-    {
-     "ligne": 76,
-     "html": "(60) \\(\\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\} = \\varnothing\\), d'après <a class='plien' data-p='ZF_EXT'>Axiome d&#x27;extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux</a> (58, 59)"
-    },
-    {
-     "ligne": 77,
-     "html": "(61) \\(S\\left(b + k\\right) = b + S\\left(k\\right)\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (26)"
-    },
-    {
-     "ligne": 78,
-     "html": "(62) \\(\\{\\, y \\in \\{b + S\\left(k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\} = \\varnothing\\), en remplaçant dans (60) grâce à (61)"
-    },
-    {
-     "ligne": 79,
-     "html": "(63) \\(S\\left(a + k\\right) = a + S\\left(k\\right)\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (25)"
-    },
-    {
-     "ligne": 80,
-     "html": "(64) \\(\\{\\, y \\in \\{b + S\\left(k\\right)\\} \\mid y = \\left(a + S\\left(k\\right)\\right) \\,\\} = \\varnothing\\), en remplaçant dans (62) grâce à (63)"
-    },
-    {
-     "ligne": 81,
-     "html": "(65) \\(a + S\\left(k\\right) \\neq b + S\\left(k\\right)\\), d'après <a class='plien' data-p='PNM'>PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)</a> (64)"
-    },
-    {
-     "ligne": 82,
-     "html": "(66) \\(S\\left(k\\right) \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI_SUCC'>Axiome de l&#x27;infini (suite) : ω contient le successeur de chacun de ses éléments</a> (22)"
-    },
-    {
-     "ligne": 83,
-     "html": "(67) \\(S\\left(k\\right) \\in \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\)"
-    },
-    {
-     "ligne": 84,
-     "html": "(68) \\(\\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\} \\text{ stable par } S\\), d'après <a class='plien' data-p='STABLE'>Ensemble stable par successeur : le successeur de tout élément de C est dans C</a> (67)"
-    },
-    {
-     "ligne": 85,
-     "html": "(69) \\(\\omega \\subseteq \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\), d'après <a class='plien' data-p='ZF_INFINI_REC'>Axiome de l&#x27;infini (suite) : ω est le plus petit ensemble qui contient ∅ et est stable par successeur (récurrence)</a> (20, 68)"
-    },
-    {
-     "ligne": 86,
-     "html": "(70) \\(c \\in \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\), d'après <a class='plien' data-p='INCL'>Inclusion : A ⊆ B (tout élément de A est dans B)</a> (69)"
-    },
-    {
-     "ligne": 87,
-     "html": "(71) \\(a + c \\neq b + c\\)"
-    },
-    {
-     "ligne": 88,
-     "html": "(72) \\(\\{\\, y \\in \\{b + c\\} \\mid y = \\left(a + c\\right) \\,\\} = \\varnothing\\), d'après <a class='plien' data-p='PNM'>PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)</a> (71)"
-    },
-    {
-     "ligne": 89,
-     "html": "(73) \\(a + c \\neq b + c\\), d'après <a class='plien' data-p='NA'>Différence de a : les u tels que u ≠ a</a> (72)"
-    },
-    {
-     "ligne": 90,
-     "html": "(74) \\(a + c \\in \\varnothing\\), d'après <a class='plien' data-p='NA_CONTR'>NA_CONTR : si u ≠ v et u = v alors u est vide (explosion)</a> (73, h)"
-    },
-    {
-     "ligne": 91,
-     "html": "(92) \\(a + c \\in \\{tmpv\\}\\), d'après <a class='plien' data-p='ZF_VIDE_MIN'>Axiome de l&#x27;ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n&#x27;a donc aucun élément</a> (74)"
-    },
-    {
-     "ligne": 92,
-     "html": "(93) \\(tmpv \\in \\{tmpv\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 93,
-     "html": "(94) \\(tmpv = tmpv\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 94,
-     "html": "(95) \\(tmpv = tmpv\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (94)"
-    },
-    {
-     "ligne": 95,
-     "html": "(96) \\(tmpv \\in \\{\\, y \\in \\{tmpv\\} \\mid y = tmpv \\,\\}\\)"
-    },
-    {
-     "ligne": 96,
-     "html": "(97) \\(a + c \\in \\{\\, y \\in \\{tmpv\\} \\mid y = tmpv \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (92, 96, 96)"
-    },
-    {
-     "ligne": 97,
-     "html": "(98) \\(a + c = tmpv\\)"
-    },
-    {
-     "ligne": 98,
-     "html": "(99) \\(a + c = tmpv\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (98)"
-    },
-    {
-     "ligne": 99,
-     "html": "(100) \\(tmpv = a + c\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (99)"
-    },
-    {
-     "ligne": 100,
-     "html": "(101) \\(tmpv \\in \\varnothing\\), en remplaçant dans (74) grâce à (100)"
-    },
-    {
-     "ligne": 101,
-     "html": "(102) \\(tmpv \\in \\{a\\}\\), d'après <a class='plien' data-p='ZF_VIDE_MIN'>Axiome de l&#x27;ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n&#x27;a donc aucun élément</a> (101)"
-    },
-    {
-     "ligne": 102,
-     "html": "(103) \\(a \\in \\{a\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 103,
-     "html": "(104) \\(a = a\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 104,
-     "html": "(105) \\(a = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (104)"
-    },
-    {
-     "ligne": 105,
-     "html": "(106) \\(a \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\)"
-    },
-    {
-     "ligne": 106,
-     "html": "(107) \\(tmpv \\in \\{\\, y \\in \\{a\\} \\mid y = a \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (102, 106, 106)"
-    },
-    {
-     "ligne": 107,
-     "html": "(108) \\(tmpv = a\\)"
-    },
-    {
-     "ligne": 108,
-     "html": "(109) \\(tmpv = a\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (108)"
-    },
-    {
-     "ligne": 109,
-     "html": "(110) \\(a = tmpv\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (109)"
-    },
-    {
-     "ligne": 110,
-     "html": "(111) \\(a \\in \\varnothing\\), en remplaçant dans (101) grâce à (110)"
-    },
-    {
-     "ligne": 111,
-     "html": "(112) \\(a \\in \\{b\\}\\), d'après <a class='plien' data-p='ZF_VIDE_MIN'>Axiome de l&#x27;ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n&#x27;a donc aucun élément</a> (111)"
-    },
-    {
-     "ligne": 112,
-     "html": "(113) \\(b \\in \\{b\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
-    },
-    {
-     "ligne": 113,
-     "html": "(114) \\(b = b\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
-    },
-    {
-     "ligne": 114,
-     "html": "(115) \\(b = b\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (114)"
-    },
-    {
-     "ligne": 115,
-     "html": "(116) \\(b \\in \\{\\, y \\in \\{b\\} \\mid y = b \\,\\}\\)"
-    },
-    {
-     "ligne": 116,
-     "html": "(117) \\(a \\in \\{\\, y \\in \\{b\\} \\mid y = b \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (112, 116, 116)"
-    },
-    {
-     "ligne": 117,
-     "html": "(118) \\(a = b\\)"
-    },
-    {
-     "ligne": 118,
-     "html": "(119) \\(a = b\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (118)"
-    },
-    {
-     "ligne": 119,
-     "html": "Dans ce cas, \\(a = b\\). (900)"
-    },
-    {
-     "ligne": 120,
+     "ligne": 21,
      "html": "Donc \\(a = b\\)."
     }
    ],
@@ -13861,6 +13553,366 @@
    "axiomes": [
     "LOG_REFL",
     "ZF_PAIRE"
+   ]
+  },
+  {
+   "id": "NA_PNM",
+   "titre": "Si a ≠ b alors pour tout c ∈ ω, a+c ≠ b+c (c'est-à-dire c.PNM(a,b))",
+   "genre": "theoreme",
+   "dans": "ZRM1",
+   "dans_label": "Ensembles",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": false,
+   "erreurs": [
+    "NA_PNM.preuve ligne 13 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "NA_PNM.preuve ligne 14 : références inconnues (ou postérieures) : ['3']",
+    "NA_PNM.preuve ligne 15 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "NA_PNM.preuve ligne 16 : références inconnues (ou postérieures) : ['5']",
+    "NA_PNM.preuve ligne 17 : références inconnues (ou postérieures) : ['4']",
+    "NA_PNM.preuve ligne 18 : références inconnues (ou postérieures) : ['7']",
+    "NA_PNM.preuve ligne 19 : références inconnues (ou postérieures) : ['6']",
+    "NA_PNM.preuve ligne 20 : références inconnues (ou postérieures) : ['9', '8']",
+    "NA_PNM.preuve ligne 21 : références inconnues (ou postérieures) : ['9', '10']",
+    "NA_PNM.preuve ligne 22 : références inconnues (ou postérieures) : ['11']",
+    "NA_PNM.preuve ligne 23 : références inconnues (ou postérieures) : ['12']",
+    "NA_PNM.preuve ligne 28 : PLUSC_SUCC n'est pas vérifié : PLUSC_SUCC.preuve ligne 6 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "NA_PNM.preuve ligne 29 : PLUSC_SUCC n'est pas vérifié : PLUSC_SUCC.preuve ligne 6 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "NA_PNM.preuve ligne 30 : PLUSC_DANS n'est pas vérifié : PLUSC_DANS.preuve ligne 6 : REC_F_TOTALE n'est pas vérifié : REC_F_TOTALE.preuve ligne 6 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "NA_PNM.preuve ligne 31 : PLUSC_DANS n'est pas vérifié : PLUSC_DANS.preuve ligne 6 : REC_F_TOTALE n'est pas vérifié : REC_F_TOTALE.preuve ligne 6 : REC_CLOS_WITNESS n'est pas vérifié : REC_CLOS_WITNESS.preuve ligne 6 : PRODUIT_INTRO n'est pas vérifié : PRODUIT_INTRO.preuve ligne 12 : PROJ2_COUPLE n'est pas vérifié : PROJ2_COUPLE.preuve ligne 6 : références inconnues (ou postérieures) : ['LOG_REFL']",
+    "NA_PNM.preuve ligne 45 : références inconnues (ou postérieures) : ['20', '21']",
+    "NA_PNM.preuve ligne 47 : références inconnues (ou postérieures) : ['21', '20']",
+    "NA_PNM.preuve ligne 48 : références inconnues (ou postérieures) : ['35', '37']",
+    "NA_PNM.preuve ligne 50 : références inconnues (ou postérieures) : ['38']",
+    "NA_PNM.preuve ligne 51 : références inconnues (ou postérieures) : ['40']",
+    "NA_PNM.preuve ligne 52 : références inconnues (ou postérieures) : ['41']",
+    "NA_PNM.preuve ligne 54 : références inconnues (ou postérieures) : ['42']",
+    "NA_PNM.preuve ligne 55 : références inconnues (ou postérieures) : ['19']",
+    "NA_PNM.preuve ligne 56 : références inconnues (ou postérieures) : ['45', '44']",
+    "NA_PNM.preuve ligne 57 : références inconnues (ou postérieures) : ['18']",
+    "NA_PNM.preuve ligne 58 : références inconnues (ou postérieures) : ['47', '46']",
+    "NA_PNM.preuve ligne 59 : références inconnues (ou postérieures) : ['48']",
+    "NA_PNM.preuve ligne 61 : références inconnues (ou postérieures) : ['49']",
+    "NA_PNM.preuve ligne 62 : références inconnues (ou postérieures) : ['51']",
+    "NA_PNM.preuve ligne 63 : références inconnues (ou postérieures) : ['13', '52']",
+    "NA_PNM.preuve ligne 64 : références inconnues (ou postérieures) : ['53']",
+    "NA_PNM.preuve ligne 65 : références inconnues (ou postérieures) : ['54']",
+    "NA_PNM.preuve ligne 66 : l'étape 55 ne prouve pas c.PNM(a, b)"
+   ],
+   "source": "titre    Si a ≠ b alors pour tout c ∈ ω, a+c ≠ b+c (c'est-à-dire c.PNM(a,b))\nvariable a : ZRM1\nvariable b : ZRM1\nvariable c : ZRM1\nvariable k : SEP(OMEGA, PNM, a, b)\nvariable z : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k)))\nhyp      ha : a.OMEGA\nhyp      hb : b.OMEGA\nhyp      hc : c.OMEGA\nhyp      hNA : a.NA(b)\netape 1 : EGAL(SEP(PAIRE(b,b), EGALA, a), VIDE)    par NA [hNA]\netape 2 : VIDE.OMEGA    par ZF_INFINI\netape 3 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par REC_CLOS_WITNESS [ha]\netape 4 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha, 3]\netape 5 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, b)    par REC_CLOS_WITNESS [hb]\netape 6 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb, 5]\netape 7 : EGAL(a, PLUSC(a,VIDE))    par EG_SYM [4]\netape 8 : EGAL(SEP(PAIRE(b,b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [7, 1]\netape 9 : EGAL(b, PLUSC(b,VIDE))    par EG_SYM [6]\netape 10 : EGAL(SEP(PAIRE(PLUSC(b,VIDE),b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [9, 8]\netape 11 : EGAL(SEP(PAIRE(PLUSC(b,VIDE),PLUSC(b,VIDE)), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [9, 10]\netape 12 : VIDE.PNM(a,b)    par PNM [11]\netape 13 : VIDE.SEP(OMEGA, PNM, a, b)    par SEP [2, 12]\netape 14 : k.SEP(OMEGA, PNM, a, b)    par TYPE\netape 15 : k.OMEGA    par SEP [14]\netape 16 : k.PNM(a,b)    par SEP [14]\netape 17 : EGAL(SEP(PAIRE(PLUSC(b,k),PLUSC(b,k)), EGALA, PLUSC(a,k)), VIDE)    par PNM [16]\netape 18 : EGAL(PLUSC(a, SUCC(k)), SUCC(PLUSC(a,k)))    par PLUSC_SUCC [ha, 15]\netape 19 : EGAL(PLUSC(b, SUCC(k)), SUCC(PLUSC(b,k)))    par PLUSC_SUCC [hb, 15]\netape 20 : PLUSC(a,k).OMEGA    par PLUSC_DANS [ha, 15]\netape 21 : PLUSC(b,k).OMEGA    par PLUSC_DANS [hb, 15]\netape 22 : z.SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k)))    par TYPE\netape 23 : z.PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k)))    par SEP [22]\netape 24 : z.EGALA(SUCC(PLUSC(a,k)))    par SEP [22]\netape 25 : EGAL(z, SUCC(PLUSC(a,k)))    par EGALA [24]\netape 26 : SUCC(PLUSC(b,k)).PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k)))    par ZF_PAIRE\netape 27 : EGAL(SUCC(PLUSC(b,k)), SUCC(PLUSC(b,k)))    par LOG_REFL\netape 28 : SUCC(PLUSC(b,k)).EGALA(SUCC(PLUSC(b,k)))    par EGALA [27]\netape 29 : SUCC(PLUSC(b,k)).SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(b,k)))    par SEP [26, 28]\netape 30 : z.SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(b,k)))    par ZF_PAIRE_MIN [23, 29, 29]\netape 31 : z.EGALA(SUCC(PLUSC(b,k)))    par SEP [30]\netape 32 : EGAL(z, SUCC(PLUSC(b,k)))    par EGALA [31]\netape 33 : EGAL(SUCC(PLUSC(a,k)), z)    par EG_SYM [25]\netape 34 : EGAL(SUCC(PLUSC(a,k)), SUCC(PLUSC(b,k)))    par EG_TRANS [33, 32]\netape 35 : PLUSC(a,k).INCL(PLUSC(b,k))    par SUCC_INJ_H [20, 21, 34]\netape 36 : EGAL(SUCC(PLUSC(b,k)), SUCC(PLUSC(a,k)))    par EG_SYM [34]\netape 37 : PLUSC(b,k).INCL(PLUSC(a,k))    par SUCC_INJ_H [21, 20, 36]\netape 38 : EGAL(PLUSC(a,k), PLUSC(b,k))    par INCL_ANTISYM [35, 37]\netape 39 : PLUSC(a,k).NA(PLUSC(b,k))    par NA [17]\netape 40 : PLUSC(a,k).VIDE    par NA_CONTR [39, 38]\netape 41 : z.VIDE    par ZF_VIDE_MIN [40]\netape 42 : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))).INCL(VIDE)    par INCL [41]\netape 43 : VIDE.INCL(SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))))    par INCL_VIDE\netape 44 : EGAL(SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))), VIDE)    par ZF_EXT [42, 43]\netape 45 : EGAL(SUCC(PLUSC(b,k)), PLUSC(b,SUCC(k)))    par EG_SYM [19]\netape 46 : EGAL(SEP(PAIRE(PLUSC(b,SUCC(k)),PLUSC(b,SUCC(k))), EGALA, SUCC(PLUSC(a,k))), VIDE)    par SUBST [45, 44]\netape 47 : EGAL(SUCC(PLUSC(a,k)), PLUSC(a,SUCC(k)))    par EG_SYM [18]\netape 48 : EGAL(SEP(PAIRE(PLUSC(b,SUCC(k)),PLUSC(b,SUCC(k))), EGALA, PLUSC(a,SUCC(k))), VIDE)    par SUBST [47, 46]\netape 49 : SUCC(k).PNM(a,b)    par PNM [48]\netape 50 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [15]\netape 51 : SUCC(k).SEP(OMEGA, PNM, a, b)    par SEP [50, 49]\netape 52 : SEP(OMEGA, PNM, a, b).STABLE    par STABLE [51]\netape 53 : OMEGA.INCL(SEP(OMEGA, PNM, a, b))    par ZF_INFINI_REC [13, 52]\netape 54 : c.SEP(OMEGA, PNM, a, b)    par INCL [53]\netape 55 : c.PNM(a,b)    par SEP [54]\nsortie   : c.PNM(a,b)    par 55\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Soit \\(b\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(c\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(k\\) un élément de \\(\\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(z\\) un élément de \\(\\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\}\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(a \\in \\omega\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Supposons que \\(b \\in \\omega\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Supposons que \\(c \\in \\omega\\)."
+    },
+    {
+     "ligne": 10,
+     "html": "Supposons que \\(a \\neq b\\)."
+    },
+    {
+     "ligne": 11,
+     "html": "(1) \\(\\{\\, y \\in \\{b\\} \\mid y = a \\,\\} = \\varnothing\\), d'après <a class='plien' data-p='NA'>Différence de a : les u tels que u ≠ a</a> (hNA)"
+    },
+    {
+     "ligne": 12,
+     "html": "(2) \\(\\varnothing \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI'>Axiome de l&#x27;infini (Zermelo) : il existe un ensemble ω qui contient ∅</a>"
+    },
+    {
+     "ligne": 13,
+     "html": "(3) \\(\\omega \\times \\omega \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\left(\\varnothing, a\\right) \\in y,\\ \\forall p \\in y,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in y \\,\\}\\), d'après <a class='plien' data-p='REC_CLOS_WITNESS'>Témoin de non-vacuité : ω × ω est une partie de ω × ω close par récurrence</a> (ha)"
+    },
+    {
+     "ligne": 14,
+     "html": "(4) \\(a + \\varnothing = a\\), d'après <a class='plien' data-p='PLUSC_ZERO'>PLUSC(a, ∅) = a</a> (ha, 3)"
+    },
+    {
+     "ligne": 15,
+     "html": "(5) \\(\\omega \\times \\omega \\in \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\left(\\varnothing, b\\right) \\in y,\\ \\forall p \\in y,\\ \\left(S\\left(\\pi_1\\left(p\\right)\\right), S\\left(\\pi_2\\left(p\\right)\\right)\\right) \\in y \\,\\}\\), d'après <a class='plien' data-p='REC_CLOS_WITNESS'>Témoin de non-vacuité : ω × ω est une partie de ω × ω close par récurrence</a> (hb)"
+    },
+    {
+     "ligne": 16,
+     "html": "(6) \\(b + \\varnothing = b\\), d'après <a class='plien' data-p='PLUSC_ZERO'>PLUSC(a, ∅) = a</a> (hb, 5)"
+    },
+    {
+     "ligne": 17,
+     "html": "(7) \\(a = a + \\varnothing\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (4)"
+    },
+    {
+     "ligne": 18,
+     "html": "(8) \\(\\{\\, y \\in \\{b\\} \\mid y = \\left(a + \\varnothing\\right) \\,\\} = \\varnothing\\), en remplaçant dans (1) grâce à (7)"
+    },
+    {
+     "ligne": 19,
+     "html": "(9) \\(b = b + \\varnothing\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (6)"
+    },
+    {
+     "ligne": 20,
+     "html": "(10) \\(\\{\\, y \\in \\{b + \\varnothing, b\\} \\mid y = \\left(a + \\varnothing\\right) \\,\\} = \\varnothing\\), en remplaçant dans (8) grâce à (9)"
+    },
+    {
+     "ligne": 21,
+     "html": "(11) \\(\\{\\, y \\in \\{b + \\varnothing\\} \\mid y = \\left(a + \\varnothing\\right) \\,\\} = \\varnothing\\), en remplaçant dans (10) grâce à (9)"
+    },
+    {
+     "ligne": 22,
+     "html": "(12) \\(a + \\varnothing \\neq b + \\varnothing\\), d'après <a class='plien' data-p='PNM'>PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)</a> (11)"
+    },
+    {
+     "ligne": 23,
+     "html": "(13) \\(\\varnothing \\in \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\)"
+    },
+    {
+     "ligne": 24,
+     "html": "(14) \\(k \\in \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\)"
+    },
+    {
+     "ligne": 25,
+     "html": "(15) \\(k \\in \\omega\\)"
+    },
+    {
+     "ligne": 26,
+     "html": "(16) \\(a + k \\neq b + k\\)"
+    },
+    {
+     "ligne": 27,
+     "html": "(17) \\(\\{\\, y \\in \\{b + k\\} \\mid y = \\left(a + k\\right) \\,\\} = \\varnothing\\), d'après <a class='plien' data-p='PNM'>PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)</a> (16)"
+    },
+    {
+     "ligne": 28,
+     "html": "(18) \\(a + S\\left(k\\right) = S\\left(a + k\\right)\\), d'après <a class='plien' data-p='PLUSC_SUCC'>PLUSC(a, S(k)) = S(PLUSC(a, k))</a> (ha, 15)"
+    },
+    {
+     "ligne": 29,
+     "html": "(19) \\(b + S\\left(k\\right) = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='PLUSC_SUCC'>PLUSC(a, S(k)) = S(PLUSC(a, k))</a> (hb, 15)"
+    },
+    {
+     "ligne": 30,
+     "html": "(20) \\(a + k \\in \\omega\\), d'après <a class='plien' data-p='PLUSC_DANS'>PLUSC(a,b) ∈ ω pour a, b ∈ ω</a> (ha, 15)"
+    },
+    {
+     "ligne": 31,
+     "html": "(21) \\(b + k \\in \\omega\\), d'après <a class='plien' data-p='PLUSC_DANS'>PLUSC(a,b) ∈ ω pour a, b ∈ ω</a> (hb, 15)"
+    },
+    {
+     "ligne": 32,
+     "html": "(22) \\(z \\in \\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\}\\)"
+    },
+    {
+     "ligne": 33,
+     "html": "(23) \\(z \\in \\{S\\left(b + k\\right)\\}\\)"
+    },
+    {
+     "ligne": 34,
+     "html": "(24) \\(z = S\\left(a + k\\right)\\)"
+    },
+    {
+     "ligne": 35,
+     "html": "(25) \\(z = S\\left(a + k\\right)\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (24)"
+    },
+    {
+     "ligne": 36,
+     "html": "(26) \\(S\\left(b + k\\right) \\in \\{S\\left(b + k\\right)\\}\\), d'après <a class='plien' data-p='ZF_PAIRE'>Axiome de la paire (Zermelo) : {a, b} est un ensemble, qui contient a et b</a>"
+    },
+    {
+     "ligne": 37,
+     "html": "(27) \\(S\\left(b + k\\right) = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='LOG_REFL'>Réflexivité de l&#x27;égalité (logique) : x = x</a>"
+    },
+    {
+     "ligne": 38,
+     "html": "(28) \\(S\\left(b + k\\right) = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (27)"
+    },
+    {
+     "ligne": 39,
+     "html": "(29) \\(S\\left(b + k\\right) \\in \\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(b + k\\right) \\,\\}\\)"
+    },
+    {
+     "ligne": 40,
+     "html": "(30) \\(z \\in \\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(b + k\\right) \\,\\}\\), d'après <a class='plien' data-p='ZF_PAIRE_MIN'>Axiome de la paire (suite) : {a, b} est le plus petit ensemble qui contient a et b</a> (23, 29, 29)"
+    },
+    {
+     "ligne": 41,
+     "html": "(31) \\(z = S\\left(b + k\\right)\\)"
+    },
+    {
+     "ligne": 42,
+     "html": "(32) \\(z = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='EGALA'>Singleton : les y tels que y = a</a> (31)"
+    },
+    {
+     "ligne": 43,
+     "html": "(33) \\(S\\left(a + k\\right) = z\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (25)"
+    },
+    {
+     "ligne": 44,
+     "html": "(34) \\(S\\left(a + k\\right) = S\\left(b + k\\right)\\), d'après <a class='plien' data-p='EG_TRANS'>Transitivité de l&#x27;égalité : a = b, b = c ⇒ a = c</a> (33, 32)"
+    },
+    {
+     "ligne": 45,
+     "html": "(35) \\(a + k \\subseteq b + k\\), d'après <a class='plien' data-p='SUCC_INJ_H'>Lemme d&#x27;injectivité de S : S(m) = S(n) ⇒ m ⊆ n</a> (20, 21, 34)"
+    },
+    {
+     "ligne": 46,
+     "html": "(36) \\(S\\left(b + k\\right) = S\\left(a + k\\right)\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (34)"
+    },
+    {
+     "ligne": 47,
+     "html": "(37) \\(b + k \\subseteq a + k\\), d'après <a class='plien' data-p='SUCC_INJ_H'>Lemme d&#x27;injectivité de S : S(m) = S(n) ⇒ m ⊆ n</a> (21, 20, 36)"
+    },
+    {
+     "ligne": 48,
+     "html": "(38) \\(a + k = b + k\\), d'après <a class='plien' data-p='INCL_ANTISYM'>Antisymétrie de l&#x27;inclusion : A ⊆ B, B ⊆ A ⇒ A = B</a> (35, 37)"
+    },
+    {
+     "ligne": 49,
+     "html": "(39) \\(a + k \\neq b + k\\), d'après <a class='plien' data-p='NA'>Différence de a : les u tels que u ≠ a</a> (17)"
+    },
+    {
+     "ligne": 50,
+     "html": "(40) \\(a + k \\in \\varnothing\\), d'après <a class='plien' data-p='NA_CONTR'>NA_CONTR : si u ≠ v et u = v alors u est vide (explosion)</a> (39, 38)"
+    },
+    {
+     "ligne": 51,
+     "html": "(41) \\(z \\in \\varnothing\\), d'après <a class='plien' data-p='ZF_VIDE_MIN'>Axiome de l&#x27;ensemble vide (suite) : ∅ est inclus dans tout ensemble, il n&#x27;a donc aucun élément</a> (40)"
+    },
+    {
+     "ligne": 52,
+     "html": "(42) \\(\\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\} \\subseteq \\varnothing\\), d'après <a class='plien' data-p='INCL'>Inclusion : A ⊆ B (tout élément de A est dans B)</a> (41)"
+    },
+    {
+     "ligne": 53,
+     "html": "(43) \\(\\varnothing \\subseteq \\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\}\\), d'après <a class='plien' data-p='INCL_VIDE'>Minimalité du vide : ∅ ⊆ A</a>"
+    },
+    {
+     "ligne": 54,
+     "html": "(44) \\(\\{\\, y \\in \\{S\\left(b + k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\} = \\varnothing\\), d'après <a class='plien' data-p='ZF_EXT'>Axiome d&#x27;extensionnalité (Zermelo) : deux ensembles qui ont les mêmes éléments sont égaux</a> (42, 43)"
+    },
+    {
+     "ligne": 55,
+     "html": "(45) \\(S\\left(b + k\\right) = b + S\\left(k\\right)\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (19)"
+    },
+    {
+     "ligne": 56,
+     "html": "(46) \\(\\{\\, y \\in \\{b + S\\left(k\\right)\\} \\mid y = S\\left(a + k\\right) \\,\\} = \\varnothing\\), en remplaçant dans (44) grâce à (45)"
+    },
+    {
+     "ligne": 57,
+     "html": "(47) \\(S\\left(a + k\\right) = a + S\\left(k\\right)\\), d'après <a class='plien' data-p='EG_SYM'>Symétrie de l&#x27;égalité : si a = b alors b = a</a> (18)"
+    },
+    {
+     "ligne": 58,
+     "html": "(48) \\(\\{\\, y \\in \\{b + S\\left(k\\right)\\} \\mid y = \\left(a + S\\left(k\\right)\\right) \\,\\} = \\varnothing\\), en remplaçant dans (46) grâce à (47)"
+    },
+    {
+     "ligne": 59,
+     "html": "(49) \\(a + S\\left(k\\right) \\neq b + S\\left(k\\right)\\), d'après <a class='plien' data-p='PNM'>PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)</a> (48)"
+    },
+    {
+     "ligne": 60,
+     "html": "(50) \\(S\\left(k\\right) \\in \\omega\\), d'après <a class='plien' data-p='ZF_INFINI_SUCC'>Axiome de l&#x27;infini (suite) : ω contient le successeur de chacun de ses éléments</a> (15)"
+    },
+    {
+     "ligne": 61,
+     "html": "(51) \\(S\\left(k\\right) \\in \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\)"
+    },
+    {
+     "ligne": 62,
+     "html": "(52) \\(\\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\} \\text{ stable par } S\\), d'après <a class='plien' data-p='STABLE'>Ensemble stable par successeur : le successeur de tout élément de C est dans C</a> (51)"
+    },
+    {
+     "ligne": 63,
+     "html": "(53) \\(\\omega \\subseteq \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\), d'après <a class='plien' data-p='ZF_INFINI_REC'>Axiome de l&#x27;infini (suite) : ω est le plus petit ensemble qui contient ∅ et est stable par successeur (récurrence)</a> (13, 52)"
+    },
+    {
+     "ligne": 64,
+     "html": "(54) \\(c \\in \\{\\, y \\in \\omega \\mid a + y \\neq b + y \\,\\}\\), d'après <a class='plien' data-p='INCL'>Inclusion : A ⊆ B (tout élément de A est dans B)</a> (53)"
+    },
+    {
+     "ligne": 65,
+     "html": "(55) \\(a + c \\neq b + c\\)"
+    },
+    {
+     "ligne": 66,
+     "html": "Donc \\(a + c \\neq b + c\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "ADE",
+    "COUPLE",
+    "DANSX",
+    "EGALA",
+    "EGALC",
+    "EGALCS",
+    "EQINT",
+    "ESCOU",
+    "ESTM",
+    "FONC",
+    "HORS",
+    "INCL",
+    "INTER",
+    "MAJORE",
+    "NA",
+    "NAS",
+    "NAS2",
+    "NASELF",
+    "NB",
+    "PLUSC",
+    "PNM",
+    "PRODUIT",
+    "PROJ1",
+    "PROJ2",
+    "REC_CLOS",
+    "REC_F",
+    "RSF",
+    "RZ",
+    "STABLE",
+    "SUCC",
+    "TRANS",
+    "W"
+   ],
+   "axiomes": [
+    "LOG_REFL",
+    "TIERS_EXCLU",
+    "ZF_EXT",
+    "ZF_INFINI",
+    "ZF_INFINI_REC",
+    "ZF_INFINI_SUCC",
+    "ZF_PAIRE",
+    "ZF_PAIRE_MIN",
+    "ZF_PARTIES_ELIM",
+    "ZF_PARTIES_INTRO",
+    "ZF_REUNION_D",
+    "ZF_REUNION_G",
+    "ZF_REUNION_MIN",
+    "ZF_UNION_INTRO",
+    "ZF_UNION_MIN",
+    "ZF_VIDE_MIN"
    ]
   },
   {
@@ -15116,6 +15168,385 @@
     {
      "ligne": 6,
      "html": "Alors \\(z \\in n\\)."
+    }
+   ]
+  },
+  {
+   "id": "PAA",
+   "titre": "G produit de deux sous-groupes abéliens : il existe A, B abéliens, G = A·B",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    G produit de deux sous-groupes abéliens : il existe A, B abéliens, G = A·B\nvariable G : CYL1\ncontexte loi = LOI(G)\nhyp      h : G.@PAA\nsortie   : SEP(PARTIES(G), PAAA, G).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Supposons que \\(G\\) est « <a class='plien' data-p='PAA'>produit de deux sous-groupes abéliens</a> »."
+    },
+    {
+     "ligne": 5,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{PAAA}\\left(y, G\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#PAA",
+     "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ],
+   "aretes_def": [
+    "g:CYL1#PAA>CYL1"
+   ]
+  },
+  {
+   "id": "PAAA",
+   "titre": "A sous-ensemble de G tel qu'il existe B convenable",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    A sous-ensemble de G tel qu'il existe B convenable\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable A : ZRM1\nhyp      h : A.PAAA(G)\nsortie   : SEP(PARTIES(G), PAAB, A, G).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(A\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Supposons que \\(A\\) est « <a class='plien' data-p='PAAA'>PAAA</a> \\(\\left(G\\right)\\) »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(\\{\\, y \\in \\mathcal{P}\\left(G\\right) \\mid \\operatorname{PAAB}\\left(y, A, G\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "noeud",
+     "id": "CYL1#PAA",
+     "role": "sert à définir"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "PAAB",
+   "titre": "A et B sous-groupes abéliens de G avec G = A·B",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    A et B sous-groupes abéliens de G avec G = A·B\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable A : ZRM1\nvariable B : ZRM1\nhyp      h : A.PAAB(B,G)\nsortie   : EGAL(SEP(A, HORS, G), VIDE)\nsortie   : EGAL(SEP(A, SSGA, A, G), VIDE)\nsortie   : EGAL(SEP(B, HORS, G), VIDE)\nsortie   : EGAL(SEP(B, SSGA, B, G), VIDE)\nsortie   : EGAL(SEP(A, PABL, A, G), VIDE)\nsortie   : EGAL(SEP(B, PABL, B, G), VIDE)\nsortie   : EGAL(G, SEP(G, PAAD, A, B, G))\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(A\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(B\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(A\\) est « <a class='plien' data-p='PAAB'>PAAB</a> \\(\\left(B, G\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in A \\mid y \\notin G \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in A \\mid \\operatorname{SSGA}\\left(y, A, G\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 9,
+     "html": "Alors \\(\\{\\, y \\in B \\mid y \\notin G \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 10,
+     "html": "Alors \\(\\{\\, y \\in B \\mid \\operatorname{SSGA}\\left(y, B, G\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 11,
+     "html": "Alors \\(\\{\\, y \\in A \\mid \\operatorname{PABL}\\left(y, A, G\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 12,
+     "html": "Alors \\(\\{\\, y \\in B \\mid \\operatorname{PABL}\\left(y, B, G\\right) \\,\\} = \\varnothing\\)."
+    },
+    {
+     "ligne": 13,
+     "html": "Alors \\(G = \\{\\, y \\in G \\mid \\operatorname{PAAD}\\left(y, A, B, G\\right) \\,\\}\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "PAAD",
+   "titre": "g élément de G décomposable en a·b avec a dans A et b dans B",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    g élément de G décomposable en a·b avec a dans A et b dans B\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable A : ZRM1\nvariable B : ZRM1\nvariable g : G\nhyp      h : g.PAAD(A,B,G)\nsortie   : SEP(A, PAAE, g, B, G).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(A\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(B\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(g\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(g\\) est « <a class='plien' data-p='PAAD'>PAAD</a> \\(\\left(A, B, G\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in A \\mid \\operatorname{PAAE}\\left(y, g, B, G\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "PAAE",
+   "titre": "a de A tel qu'il existe b dans B avec g = a·b",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    a de A tel qu'il existe b dans B avec g = a·b\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable B : ZRM1\nvariable g : G\nvariable a : G\nhyp      h : a.PAAE(g,B,G)\nsortie   : SEP(B, PAAF, a, g, G).NA(VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(B\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(g\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(a\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(a\\) est « <a class='plien' data-p='PAAE'>PAAE</a> \\(\\left(g, B, G\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(\\{\\, y \\in B \\mid \\operatorname{PAAF}\\left(y, a, g, G\\right) \\,\\} \\neq \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
+    }
+   ]
+  },
+  {
+   "id": "PAAF",
+   "titre": "g = a·b avec b dans B",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    g = a·b avec b dans B\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable g : G\nvariable a : G\nvariable b : G\nhyp      h : b.PAAF(a,g,G)\nsortie   : EGAL(loi(a, b), g)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(g\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(a\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Soit \\(b\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Supposons que \\(b\\) est « <a class='plien' data-p='PAAF'>PAAF</a> \\(\\left(a, g, G\\right)\\) »."
+    },
+    {
+     "ligne": 8,
+     "html": "Alors \\(a \\cdot b = g\\)."
+    }
+   ],
+   "definitions_utilisees": [
+    "APP",
+    "LCI"
+   ]
+  },
+  {
+   "id": "PABL",
+   "titre": "a commute avec tout élément de A",
+   "genre": "definition",
+   "dans": "CYL1",
+   "dans_label": "Groupes",
+   "statut": "redigee",
+   "auteur": "preuve formelle",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    a commute avec tout élément de A\nvariable G : CYL1\ncontexte loi = LOI(G)\nvariable A : ZRM1\nvariable a : G\nhyp      h : a.PABL(A,G)\nsortie   : EGAL(SEP(A, CPLG, a, G), VIDE)\n",
+   "latex": [
+    {
+     "ligne": 2,
+     "html": "Soit \\(G\\) un élément de <a class='nlien' data-n='CYL1'>Groupes</a>."
+    },
+    {
+     "ligne": 3,
+     "html": "Dans \\(G\\), notons \\(\\cdot\\) : <a class='nlien' data-n='MAGM'>Loi de composition de M</a>."
+    },
+    {
+     "ligne": 4,
+     "html": "Soit \\(A\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+    },
+    {
+     "ligne": 5,
+     "html": "Soit \\(a\\) un élément de \\(G\\)."
+    },
+    {
+     "ligne": 6,
+     "html": "Supposons que \\(a\\) est « <a class='plien' data-p='PABL'>PABL</a> \\(\\left(A, G\\right)\\) »."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in A \\mid a \\cdot y \\neq y \\cdot a \\,\\} = \\varnothing\\)."
+    }
+   ],
+   "graphe": [
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
     }
    ]
   },
@@ -18272,6 +18703,11 @@
     {
      "type": "noeud",
      "id": "BR1#INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "CYL1#HOP",
      "role": "sert à définir"
     },
     {
@@ -35408,6 +35844,16 @@
     },
     {
      "type": "noeud",
+     "id": "CYL1#HOP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "CYL1#PAA",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "CYL1#SIM+~COM",
      "role": "sert à définir"
     }
@@ -35798,12 +36244,22 @@
     },
     {
      "type": "noeud",
+     "id": "CYL1#HOP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "CYL1#MBL",
      "role": "sert à définir"
     },
     {
      "type": "noeud",
      "id": "CYL1#NIL+NTR",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "CYL1#PAA",
      "role": "sert à définir"
     },
     {

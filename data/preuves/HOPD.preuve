@@ -1,0 +1,8 @@
+titre    p = (x, y) couple de G×G avec x ≠ y et une même image dans f
+variable G : CYL1
+contexte loi = LOI(G)
+variable f : APP
+variable p : PRODUIT(G, G)
+hyp      h : p.HOPD(f,G)
+sortie   : PROJ1(p).NA(PROJ2(p))
+sortie   : SEP(G, HOPE, p, f, G).NA(VIDE)

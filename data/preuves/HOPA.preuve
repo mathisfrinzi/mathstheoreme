@@ -1,0 +1,8 @@
+titre    f application surjective de G dans G qui n'est pas injective
+variable G : CYL1
+contexte loi = LOI(G)
+variable f : APP
+hyp      h : f.HOPA(G)
+sortie   : f.APP(G, G)
+sortie   : EGAL(SEP(G, HOPB, f, G), VIDE)
+sortie   : SEP(PRODUIT(G, G), HOPD, f, G).NA(VIDE)

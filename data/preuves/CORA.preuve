@@ -1,0 +1,8 @@
+titre    a non nul dont aucun élément de G n'est inverse à droite
+variable G : CYL1
+contexte loi = LOI(G)
+contexte e = NEU(G)
+variable a : G
+hyp      h : a.CORA(G)
+sortie   : EGAL(SEP(PAIRE(e, e), EGALA, a), VIDE)
+sortie   : EGAL(SEP(G, CORB, a, G), VIDE)

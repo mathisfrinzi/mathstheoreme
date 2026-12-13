@@ -1,0 +1,9 @@
+titre    z image commune de x et y dans f
+variable G : CYL1
+contexte loi = LOI(G)
+variable f : APP
+variable p : PRODUIT(G, G)
+variable z : G
+hyp      h : z.HOPE(p,f,G)
+sortie   : COUPLE(PROJ1(p), z).f
+sortie   : COUPLE(PROJ2(p), z).f

@@ -1,0 +1,6 @@
+titre    G est un corps : tout élément non nul est inversible
+variable G : CYL1
+contexte loi = LOI(G)
+contexte e = NEU(G)
+hyp      h : G.@COR
+sortie   : EGAL(SEP(G, CORA, G), VIDE)

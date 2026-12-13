@@ -1,0 +1,8 @@
+titre    a·b différent de l'élément neutre
+variable G : CYL1
+contexte loi = LOI(G)
+contexte e = NEU(G)
+variable a : G
+variable b : G
+hyp      h : b.CORB(a,G)
+sortie   : loi(a, b).NA(e)

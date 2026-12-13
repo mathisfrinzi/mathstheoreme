@@ -1,0 +1,66 @@
+titre    Si a ≠ b alors pour tout c ∈ ω, a+c ≠ b+c (c'est-à-dire c.PNM(a,b))
+variable a : ZRM1
+variable b : ZRM1
+variable c : ZRM1
+variable k : SEP(OMEGA, PNM, a, b)
+variable z : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k)))
+hyp      ha : a.OMEGA
+hyp      hb : b.OMEGA
+hyp      hc : c.OMEGA
+hyp      hNA : a.NA(b)
+etape 1 : EGAL(SEP(PAIRE(b,b), EGALA, a), VIDE)    par NA [hNA]
+etape 2 : VIDE.OMEGA    par ZF_INFINI
+etape 3 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, a)    par REC_CLOS_WITNESS [ha]
+etape 4 : EGAL(PLUSC(a,VIDE), a)    par PLUSC_ZERO [ha, 3]
+etape 5 : PRODUIT(OMEGA,OMEGA).SEP(PARTIES(PRODUIT(OMEGA,OMEGA)), REC_CLOS, b)    par REC_CLOS_WITNESS [hb]
+etape 6 : EGAL(PLUSC(b,VIDE), b)    par PLUSC_ZERO [hb, 5]
+etape 7 : EGAL(a, PLUSC(a,VIDE))    par EG_SYM [4]
+etape 8 : EGAL(SEP(PAIRE(b,b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [7, 1]
+etape 9 : EGAL(b, PLUSC(b,VIDE))    par EG_SYM [6]
+etape 10 : EGAL(SEP(PAIRE(PLUSC(b,VIDE),b), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [9, 8]
+etape 11 : EGAL(SEP(PAIRE(PLUSC(b,VIDE),PLUSC(b,VIDE)), EGALA, PLUSC(a,VIDE)), VIDE)    par SUBST [9, 10]
+etape 12 : VIDE.PNM(a,b)    par PNM [11]
+etape 13 : VIDE.SEP(OMEGA, PNM, a, b)    par SEP [2, 12]
+etape 14 : k.SEP(OMEGA, PNM, a, b)    par TYPE
+etape 15 : k.OMEGA    par SEP [14]
+etape 16 : k.PNM(a,b)    par SEP [14]
+etape 17 : EGAL(SEP(PAIRE(PLUSC(b,k),PLUSC(b,k)), EGALA, PLUSC(a,k)), VIDE)    par PNM [16]
+etape 18 : EGAL(PLUSC(a, SUCC(k)), SUCC(PLUSC(a,k)))    par PLUSC_SUCC [ha, 15]
+etape 19 : EGAL(PLUSC(b, SUCC(k)), SUCC(PLUSC(b,k)))    par PLUSC_SUCC [hb, 15]
+etape 20 : PLUSC(a,k).OMEGA    par PLUSC_DANS [ha, 15]
+etape 21 : PLUSC(b,k).OMEGA    par PLUSC_DANS [hb, 15]
+etape 22 : z.SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k)))    par TYPE
+etape 23 : z.PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k)))    par SEP [22]
+etape 24 : z.EGALA(SUCC(PLUSC(a,k)))    par SEP [22]
+etape 25 : EGAL(z, SUCC(PLUSC(a,k)))    par EGALA [24]
+etape 26 : SUCC(PLUSC(b,k)).PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k)))    par ZF_PAIRE
+etape 27 : EGAL(SUCC(PLUSC(b,k)), SUCC(PLUSC(b,k)))    par LOG_REFL
+etape 28 : SUCC(PLUSC(b,k)).EGALA(SUCC(PLUSC(b,k)))    par EGALA [27]
+etape 29 : SUCC(PLUSC(b,k)).SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(b,k)))    par SEP [26, 28]
+etape 30 : z.SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(b,k)))    par ZF_PAIRE_MIN [23, 29, 29]
+etape 31 : z.EGALA(SUCC(PLUSC(b,k)))    par SEP [30]
+etape 32 : EGAL(z, SUCC(PLUSC(b,k)))    par EGALA [31]
+etape 33 : EGAL(SUCC(PLUSC(a,k)), z)    par EG_SYM [25]
+etape 34 : EGAL(SUCC(PLUSC(a,k)), SUCC(PLUSC(b,k)))    par EG_TRANS [33, 32]
+etape 35 : PLUSC(a,k).INCL(PLUSC(b,k))    par SUCC_INJ_H [20, 21, 34]
+etape 36 : EGAL(SUCC(PLUSC(b,k)), SUCC(PLUSC(a,k)))    par EG_SYM [34]
+etape 37 : PLUSC(b,k).INCL(PLUSC(a,k))    par SUCC_INJ_H [21, 20, 36]
+etape 38 : EGAL(PLUSC(a,k), PLUSC(b,k))    par INCL_ANTISYM [35, 37]
+etape 39 : PLUSC(a,k).NA(PLUSC(b,k))    par NA [17]
+etape 40 : PLUSC(a,k).VIDE    par NA_CONTR [39, 38]
+etape 41 : z.VIDE    par ZF_VIDE_MIN [40]
+etape 42 : SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))).INCL(VIDE)    par INCL [41]
+etape 43 : VIDE.INCL(SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))))    par INCL_VIDE
+etape 44 : EGAL(SEP(PAIRE(SUCC(PLUSC(b,k)),SUCC(PLUSC(b,k))), EGALA, SUCC(PLUSC(a,k))), VIDE)    par ZF_EXT [42, 43]
+etape 45 : EGAL(SUCC(PLUSC(b,k)), PLUSC(b,SUCC(k)))    par EG_SYM [19]
+etape 46 : EGAL(SEP(PAIRE(PLUSC(b,SUCC(k)),PLUSC(b,SUCC(k))), EGALA, SUCC(PLUSC(a,k))), VIDE)    par SUBST [45, 44]
+etape 47 : EGAL(SUCC(PLUSC(a,k)), PLUSC(a,SUCC(k)))    par EG_SYM [18]
+etape 48 : EGAL(SEP(PAIRE(PLUSC(b,SUCC(k)),PLUSC(b,SUCC(k))), EGALA, PLUSC(a,SUCC(k))), VIDE)    par SUBST [47, 46]
+etape 49 : SUCC(k).PNM(a,b)    par PNM [48]
+etape 50 : SUCC(k).OMEGA    par ZF_INFINI_SUCC [15]
+etape 51 : SUCC(k).SEP(OMEGA, PNM, a, b)    par SEP [50, 49]
+etape 52 : SEP(OMEGA, PNM, a, b).STABLE    par STABLE [51]
+etape 53 : OMEGA.INCL(SEP(OMEGA, PNM, a, b))    par ZF_INFINI_REC [13, 52]
+etape 54 : c.SEP(OMEGA, PNM, a, b)    par INCL [53]
+etape 55 : c.PNM(a,b)    par SEP [54]
+sortie   : c.PNM(a,b)    par 55

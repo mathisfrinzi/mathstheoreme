@@ -1,0 +1,6 @@
+titre    A sous-ensemble de G tel qu'il existe B convenable
+variable G : CYL1
+contexte loi = LOI(G)
+variable A : ZRM1
+hyp      h : A.PAAA(G)
+sortie   : SEP(PARTIES(G), PAAB, A, G).NA(VIDE)
