@@ -273,10 +273,10 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\}\\right) \\in \\operatorname{REC_F}\\left(a\\right)",
+   "latex_complet": "\\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right) \\in \\operatorname{REC_F}\\left(a\\right)",
    "appartenances": [
-    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\}\\}\\)",
-    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTM}\\left(y, n, a\\right) \\,\\}\\right) \\in \\operatorname{REC_F}\\left(a\\right)\\)"
+    "\\(\\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\}\\)",
+    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right) \\in \\operatorname{REC_F}\\left(a\\right)\\)"
    ]
   },
   "GFONC": {
@@ -290,10 +290,10 @@
     "a"
    ],
    "formules_latex": [],
-   "latex_complet": "\\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\}\\right) \\in \\operatorname{REC_G}\\left(a\\right)",
+   "latex_complet": "\\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\},\\ \\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right) \\in \\operatorname{REC_G}\\left(a\\right)",
    "appartenances": [
-    "\\(\\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\}\\}\\)",
-    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid \\operatorname{ESTMG}\\left(y, n, a\\right) \\,\\}\\right) \\in \\operatorname{REC_G}\\left(a\\right)\\)"
+    "\\(\\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\}\\)",
+    "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right) \\in \\operatorname{REC_G}\\left(a\\right)\\)"
    ]
   },
   "HORS": {

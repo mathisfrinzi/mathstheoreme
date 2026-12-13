@@ -1,4 +1,4 @@
 titre    PMZG(n) : 0 . n = 0
 variable n : ZRM1
 hyp      h : n.PMZG
-sortie   : EGAL(MULT(VIDE,n), VIDE)
+sortie   : EGAL(MULT(VIDE,n), VIDE) ; latex n.PMZG = 0 \cdot n = 0

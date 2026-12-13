@@ -3,4 +3,4 @@ variable m : ZRM1
 variable n : ZRM1
 variable a : ZRM1
 hyp      h : m.ESTM(n,a)
-sortie   : COUPLE(n,m).REC_F(a)
+sortie   : COUPLE(n,m).REC_F(a) ; latex m.ESTM(n,a) = (n,m) \in f_{a}
