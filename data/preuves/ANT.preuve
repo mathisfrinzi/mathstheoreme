@@ -1,0 +1,4 @@
+titre    Antichaîne : deux membres comparables pour l'inclusion sont égaux
+variable F : S10A
+hyp      h : F.@ANT
+sortie   : EGAL(SEP(PRODUIT(F, F), AUXANT), VIDE) ; latex F.ANT = \forall A, B \in \mathcal{F},\ A \subseteq B \Rightarrow A = B

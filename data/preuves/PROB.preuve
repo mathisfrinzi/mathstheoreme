@@ -1,0 +1,7 @@
+titre    Espace probabilisé : triplet (Omega, tribu A, probabilité P)
+variable p : ZRM1
+variable O : ZRM1
+variable A : ZRM1
+variable P : ZRM1
+hyp      h : p.@PROB
+sortie   : EGAL(p, COUPLE(O, COUPLE(A, P)))

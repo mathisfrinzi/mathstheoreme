@@ -1,0 +1,6 @@
+titre    AUXIV1 : x admet un inverse pour la loi, d'élément neutre e
+variable M : MAGM
+variable x : M
+variable e : M
+hyp      h : x.AUXIV1(e, M)
+sortie   : SEP(M, AUXIV2, x, e, M).NA(VIDE)

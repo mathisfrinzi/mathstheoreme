@@ -1,0 +1,6 @@
+titre    Espace vectoriel sur un corps K : module sur K
+variable K : KOR1
+variable E : ZRM1
+variable Mo : Y08MOD
+hyp      h : E.@EV(K)
+sortie   : EGAL(E, Mo)

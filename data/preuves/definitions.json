@@ -3,6 +3,34 @@
   "description": "Engendré par latex_preuve.py --ecrire à partir des fichiers de définition data/preuves/M.preuve (une hyp « x.M », des sorties sans « par ») : ne pas éditer, ne sert pas au vérificateur."
  },
  "definitions": {
+  "ABG1": {
+   "fichier": "ABG1.preuve",
+   "titre": "Groupe abélien : groupe dont la loi est commutative",
+   "nom": "Groupes abéliens",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "M",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in M \\mid \\operatorname{AUXCP1}\\left(y, M\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXCP1}\\left(y, M\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "ACM": {
+   "fichier": "ACM.preuve",
+   "titre": "Algèbre commutative : la loi est commutative",
+   "nom": "commutative",
+   "verifie": true,
+   "structure": "ALGE",
+   "sujet": "A",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in A \\mid \\operatorname{AUXCP1}\\left(y, A\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in A \\mid \\operatorname{AUXCP1}\\left(y, A\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "ADE": {
    "fichier": "ADE.preuve",
    "titre": "Contenance : u contient a",
@@ -18,6 +46,94 @@
    "appartenances": [
     "\\(a \\in u\\)"
    ]
+  },
+  "ALE1": {
+   "fichier": "ALE1.preuve",
+   "titre": "Variable aléatoire : fonction mesurable sur un espace probabilisé",
+   "nom": "Variables aléatoires réelles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "ALGE": {
+   "fichier": "ALGE.preuve",
+   "titre": "Algèbre sur un corps K : anneau A qui est aussi un K-espace vectoriel",
+   "nom": "Algèbres sur un corps",
+   "verifie": true,
+   "structure": "KOR1",
+   "sujet": "A",
+   "parametres": [
+    "K"
+   ],
+   "formules_latex": [
+    "A = R",
+    "A = E"
+   ],
+   "latex_complet": "\\forall R, E,\\ A = R,\\ A = E",
+   "appartenances": []
+  },
+  "ALIN": {
+   "fichier": "ALIN.preuve",
+   "titre": "Application linéaire : application entre espaces vectoriels",
+   "nom": "Applications linéaires",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "ANE": {
+   "fichier": "ANE.preuve",
+   "titre": "Anneau : ensemble A qui est un groupe abélien (A,+) et un monoïde (A,×)",
+   "nom": "Anneaux",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "A",
+   "parametres": [],
+   "formules_latex": [
+    "A = G",
+    "A = Mo"
+   ],
+   "latex_complet": "\\forall G, Mo,\\ A = G,\\ A = Mo",
+   "appartenances": []
+  },
+  "ANR1": {
+   "fichier": "ANR1.preuve",
+   "titre": "Anneau commutatif unitaire : anneau",
+   "nom": "Anneaux commutatifs",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "A",
+   "parametres": [],
+   "formules_latex": [
+    "A = R"
+   ],
+   "latex_complet": "\\forall R,\\ A = R",
+   "appartenances": []
+  },
+  "ANT": {
+   "fichier": "ANT.preuve",
+   "titre": "Antichaîne : deux membres comparables pour l'inclusion sont égaux",
+   "nom": "antichaîne",
+   "verifie": true,
+   "structure": "S10A",
+   "sujet": "F",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{AUXANT}\\left(y\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{AUXANT}\\left(y\\right) \\,\\} = \\varnothing",
+   "appartenances": []
   },
   "ANT2": {
    "fichier": "ANT2.preuve",
@@ -53,19 +169,47 @@
     "\\(f\\left(x\\right) \\in F\\)"
    ]
   },
+  "ARFN": {
+   "fichier": "ARFN.preuve",
+   "titre": "Fonction arithmétique : suite (fonction de N dans C)",
+   "nom": "Fonctions arithmétiques",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
   "ARG0": {
    "fichier": "ARG0.preuve",
-   "titre": "z d'argument nul : reel strictement positif (partie imaginaire nulle, partie reelle > 0)",
+   "titre": "z d'argument nul : reel strictement positif (z dans POSR x RZ et RSET x RZ)",
    "nom": "d'argument nul (réel strictement positif)",
    "verifie": true,
    "structure": "CMLX",
    "sujet": "z",
    "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, w \\in \\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\mid w = z \\,\\} \\neq \\varnothing,\\ \\{\\, u \\in \\left(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\,\\} \\times \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\mid u = z \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, w \\in \\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\mid w = z \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, u \\in \\left(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\,\\} \\times \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\mid u = z \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "ASO": {
+   "fichier": "ASO.preuve",
+   "titre": "Algèbre associative : la loi est associative",
+   "nom": "associative",
+   "verifie": true,
+   "structure": "ALGE",
+   "sujet": "A",
+   "parametres": [],
    "formules_latex": [
-    "\\pi_2\\left(z\\right) = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}",
-    "\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\pi_1\\left(z\\right)\\right) \\,\\} \\mid u = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\,\\} = \\varnothing"
+    "\\{\\, y \\in A \\mid \\operatorname{AUXASO1}\\left(y, A\\right) \\,\\} = \\varnothing"
    ],
-   "latex_complet": "\\pi_2\\left(z\\right) = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\},\\ \\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\pi_1\\left(z\\right)\\right) \\,\\} \\mid u = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\,\\} = \\varnothing",
+   "latex_complet": "\\{\\, y \\in A \\mid \\operatorname{AUXASO1}\\left(y, A\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "ASSOC3": {
@@ -84,6 +228,526 @@
    ],
    "latex_complet": "\\left(a + b\\right) + c = a + \\left(b + c\\right)",
    "appartenances": []
+  },
+  "AUN": {
+   "fichier": "AUN.preuve",
+   "titre": "Algèbre unitaire : il existe un élément neutre pour la loi",
+   "nom": "unitaire",
+   "verifie": true,
+   "structure": "ALGE",
+   "sujet": "A",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in A \\mid \\operatorname{AUXNEU}\\left(y, A\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in A \\mid \\operatorname{AUXNEU}\\left(y, A\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "AUXALL": {
+   "fichier": "AUXALL.preuve",
+   "titre": "AUXALL : tout y à distance < d de x vérifie |f(x) - f(y)| < e",
+   "nom": "AUXALL",
+   "verifie": true,
+   "structure": "F",
+   "sujet": "d",
+   "parametres": [
+    "x",
+    "f",
+    "e"
+   ],
+   "formules_latex": [
+    "\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXBAD1}\\left(w, x, f, d, e\\right) \\,\\} \\cup \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXBAD2}\\left(w, x, f, d, e\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXBAD1}\\left(w, x, f, d, e\\right) \\,\\} \\cup \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXBAD2}\\left(w, x, f, d, e\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "AUXANT": {
+   "fichier": "AUXANT.preuve",
+   "titre": "Paire strictement incluse : A ⊆ B et A ≠ B",
+   "nom": "AUXANT",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\pi_1\\left(p\\right) \\subseteq \\pi_2\\left(p\\right),\\ \\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)",
+   "appartenances": [
+    "\\(\\pi_1\\left(p\\right) \\subseteq \\pi_2\\left(p\\right)\\)",
+    "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
+   ]
+  },
+  "AUXASO1": {
+   "fichier": "AUXASO1.preuve",
+   "titre": "x·y est associatif à droite : (x·y)·z = x·(y·z) pour tous y, z",
+   "nom": "AUXASO1",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "x",
+   "parametres": [
+    "M"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in M \\mid \\operatorname{AUXASO2}\\left(y, x, M\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXASO2}\\left(y, x, M\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "AUXASO2": {
+   "fichier": "AUXASO2.preuve",
+   "titre": "(x·y)·z = x·(y·z) pour tout z",
+   "nom": "AUXASO2",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "y",
+   "parametres": [
+    "x",
+    "M"
+   ],
+   "formules_latex": [
+    "\\{\\, z \\in M \\mid \\operatorname{AUXASO3}\\left(z, x, y, M\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in M \\mid \\operatorname{AUXASO3}\\left(z, x, y, M\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "AUXASO3": {
+   "fichier": "AUXASO3.preuve",
+   "titre": "Non-associativité en (x, y, z) : (x·y)·z ≠ x·(y·z)",
+   "nom": "AUXASO3",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "z",
+   "parametres": [
+    "x",
+    "y",
+    "M"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\left(x \\cdot y\\right) \\cdot z \\neq x \\cdot \\left(y \\cdot z\\right)",
+   "appartenances": [
+    "\\(\\left(x \\cdot y\\right) \\cdot z \\neq x \\cdot \\left(y \\cdot z\\right)\\)"
+   ]
+  },
+  "AUXBAD1": {
+   "fichier": "AUXBAD1.preuve",
+   "titre": "AUXBAD1 : y proche de x mais f(y) - f(x) >= e (cas f(x) >= f(y))",
+   "nom": "AUXBAD1",
+   "verifie": true,
+   "structure": "F",
+   "sujet": "y",
+   "parametres": [
+    "x",
+    "f",
+    "d",
+    "e"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, x, y, d\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, y, x, d\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXZX}\\left(w, x, y, f, e\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, x, y, d\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, y, x, d\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXZX}\\left(w, x, y, f, e\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "AUXBAD2": {
+   "fichier": "AUXBAD2.preuve",
+   "titre": "AUXBAD2 : y proche de x mais f(x) - f(y) >= e (cas f(y) >= f(x))",
+   "nom": "AUXBAD2",
+   "verifie": true,
+   "structure": "F",
+   "sujet": "y",
+   "parametres": [
+    "x",
+    "f",
+    "d",
+    "e"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, x, y, d\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, y, x, d\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXZNX}\\left(w, x, y, f, e\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, x, y, d\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, y, x, d\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXZNX}\\left(w, x, y, f, e\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "AUXCMP": {
+   "fichier": "AUXCMP.preuve",
+   "titre": "AUXCMP : le complémentaire de o dans X appartient à A",
+   "nom": "AUXCMP",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "o",
+   "parametres": [
+    "X",
+    "A"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in X \\mid y \\notin o \\,\\} \\ni A",
+   "appartenances": [
+    "\\(\\{\\, y \\in X \\mid y \\notin o \\,\\} \\ni A\\)"
+   ]
+  },
+  "AUXCONT": {
+   "fichier": "AUXCONT.preuve",
+   "titre": "AUXCONT : f est continue au point x (epsilon-delta)",
+   "nom": "AUXCONT",
+   "verifie": true,
+   "structure": "F",
+   "sujet": "x",
+   "parametres": [
+    "f"
+   ],
+   "formules_latex": [
+    "\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\,\\} \\mid \\operatorname{AUXEX}\\left(u, x, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\,\\} \\mid \\operatorname{AUXEX}\\left(u, x, f\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "AUXCP1": {
+   "fichier": "AUXCP1.preuve",
+   "titre": "x commute avec tout élément de M : x·y = y·x pour tout y",
+   "nom": "AUXCP1",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "x",
+   "parametres": [
+    "M"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in M \\mid \\operatorname{AUXCP2}\\left(y, x, M\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXCP2}\\left(y, x, M\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "AUXCP2": {
+   "fichier": "AUXCP2.preuve",
+   "titre": "y ne commute pas avec x : x·y ≠ y·x",
+   "nom": "AUXCP2",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "y",
+   "parametres": [
+    "x",
+    "M"
+   ],
+   "formules_latex": [],
+   "latex_complet": "x \\cdot y \\neq y \\cdot x",
+   "appartenances": [
+    "\\(x \\cdot y \\neq y \\cdot x\\)"
+   ]
+  },
+  "AUXCT3": {
+   "fichier": "AUXCT3.preuve",
+   "titre": "Ensemble contenant {1, 2, 3} : T ⊆ A",
+   "nom": "AUXCT3",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "A",
+   "parametres": [
+    "T"
+   ],
+   "formules_latex": [],
+   "latex_complet": "T \\subseteq A",
+   "appartenances": [
+    "\\(T \\subseteq A\\)"
+   ]
+  },
+  "AUXDIST": {
+   "fichier": "AUXDIST.preuve",
+   "titre": "AUXDIST : la distance de x à y est inférieure à d",
+   "nom": "AUXDIST",
+   "verifie": true,
+   "structure": null,
+   "sujet": "x",
+   "parametres": [
+    "y",
+    "d"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, x, y, d\\right) \\,\\} \\neq \\varnothing,\\ \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, y, x, d\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, x, y, d\\right) \\,\\} \\neq \\varnothing\\)",
+    "\\(\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXSUBLT}\\left(w, y, x, d\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "AUXEX": {
+   "fichier": "AUXEX.preuve",
+   "titre": "AUXEX : il existe d > 0 tel que tout y à distance < d de x vérifie |f(x) - f(y)| < e",
+   "nom": "AUXEX",
+   "verifie": true,
+   "structure": "F",
+   "sujet": "e",
+   "parametres": [
+    "x",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\,\\} \\mid \\operatorname{AUXALL}\\left(u, x, f, e\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{RLT}\\left(w, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\,\\} \\mid \\operatorname{AUXALL}\\left(u, x, f, e\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "AUXIMG": {
+   "fichier": "AUXIMG.preuve",
+   "titre": "AUXIMG : y est l'image d'un élément de A par f",
+   "nom": "AUXIMG",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "y",
+   "parametres": [
+    "f",
+    "A"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, z \\in A \\mid \\operatorname{AUXPAIR}\\left(z, y, f\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, z \\in A \\mid \\operatorname{AUXPAIR}\\left(z, y, f\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "AUXINF": {
+   "fichier": "AUXINF.preuve",
+   "titre": "Paire d'ensembles d'intersection vide : A ∩ B = ∅",
+   "nom": "AUXINF",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [],
+   "formules_latex": [
+    "\\pi_1\\left(p\\right) \\cap \\pi_2\\left(p\\right) = \\varnothing"
+   ],
+   "latex_complet": "\\pi_1\\left(p\\right) \\cap \\pi_2\\left(p\\right) = \\varnothing",
+   "appartenances": []
+  },
+  "AUXIV0": {
+   "fichier": "AUXIV0.preuve",
+   "titre": "AUXIV0 : e est neutre et tout élément a un inverse pour e",
+   "nom": "AUXIV0",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "e",
+   "parametres": [
+    "M"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in M \\mid \\operatorname{AUXN2}\\left(y, e, M\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in M \\mid \\operatorname{AUXIV1}\\left(y, e, M\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXN2}\\left(y, e, M\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in M \\mid \\operatorname{AUXIV1}\\left(y, e, M\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "AUXIV1": {
+   "fichier": "AUXIV1.preuve",
+   "titre": "AUXIV1 : x admet un inverse pour la loi, d'élément neutre e",
+   "nom": "AUXIV1",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "x",
+   "parametres": [
+    "e",
+    "M"
+   ],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXIV2}\\left(y, x, e, M\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in M \\mid \\operatorname{AUXIV2}\\left(y, x, e, M\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "AUXIV2": {
+   "fichier": "AUXIV2.preuve",
+   "titre": "AUXIV2 : y est un inverse de x pour la loi, d'élément neutre e",
+   "nom": "AUXIV2",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "y",
+   "parametres": [
+    "x",
+    "e",
+    "M"
+   ],
+   "formules_latex": [
+    "x \\cdot y = e",
+    "y \\cdot x = e"
+   ],
+   "latex_complet": "x \\cdot y = e,\\ y \\cdot x = e",
+   "appartenances": []
+  },
+  "AUXLTT": {
+   "fichier": "AUXLTT.preuve",
+   "titre": "AUXLTT : w est strictement inférieur à d",
+   "nom": "AUXLTT",
+   "verifie": true,
+   "structure": null,
+   "sujet": "w",
+   "parametres": [
+    "d"
+   ],
+   "formules_latex": [],
+   "latex_complet": "d \\in \\mathrm{RLT}\\left(w\\right)",
+   "appartenances": [
+    "\\(d\\) est « RLT \\(\\left(w\\right)\\) »"
+   ]
+  },
+  "AUXN2": {
+   "fichier": "AUXN2.preuve",
+   "titre": "x n'est pas neutre à gauche ni à droite de e : e·x ≠ x et x·e ≠ x",
+   "nom": "AUXN2",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "x",
+   "parametres": [
+    "e",
+    "M"
+   ],
+   "formules_latex": [],
+   "latex_complet": "e \\cdot x \\neq x,\\ x \\cdot e \\neq x",
+   "appartenances": [
+    "\\(e \\cdot x \\neq x\\)",
+    "\\(x \\cdot e \\neq x\\)"
+   ]
+  },
+  "AUXNEU": {
+   "fichier": "AUXNEU.preuve",
+   "titre": "Élément neutre à gauche et à droite : e·x = x et x·e = x pour tout x",
+   "nom": "AUXNEU",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "e",
+   "parametres": [
+    "M"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in M \\mid \\operatorname{AUXN2}\\left(y, e, M\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXN2}\\left(y, e, M\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "AUXOPEN": {
+   "fichier": "AUXOPEN.preuve",
+   "titre": "AUXOPEN : l'image réciproque de l'ouvert O par f est un ouvert de X",
+   "nom": "AUXOPEN",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "O",
+   "parametres": [
+    "f",
+    "D",
+    "TX"
+   ],
+   "formules_latex": [],
+   "latex_complet": "TX \\ni \\{\\, y \\in D \\mid \\operatorname{AUXPRE}\\left(y, f, O\\right) \\,\\}",
+   "appartenances": [
+    "\\(TX \\ni \\{\\, y \\in D \\mid \\operatorname{AUXPRE}\\left(y, f, O\\right) \\,\\}\\)"
+   ]
+  },
+  "AUXPAIR": {
+   "fichier": "AUXPAIR.preuve",
+   "titre": "AUXPAIR : le couple (x, y) appartient à la relation f",
+   "nom": "AUXPAIR",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "y",
+    "f"
+   ],
+   "formules_latex": [],
+   "latex_complet": "f \\ni \\left(x, y\\right)",
+   "appartenances": [
+    "\\(f \\ni \\left(x, y\\right)\\)"
+   ]
+  },
+  "AUXPRE": {
+   "fichier": "AUXPRE.preuve",
+   "titre": "AUXPRE : x est dans l'image réciproque de O par f",
+   "nom": "AUXPRE",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [
+    "f",
+    "O"
+   ],
+   "formules_latex": [],
+   "latex_complet": "O \\ni \\operatorname{EVAL}\\left(f, x\\right)",
+   "appartenances": [
+    "\\(O \\ni \\operatorname{EVAL}\\left(f, x\\right)\\)"
+   ]
+  },
+  "AUXSUBLT": {
+   "fichier": "AUXSUBLT.preuve",
+   "titre": "AUXSUBLT : w = x - y et w < d",
+   "nom": "AUXSUBLT",
+   "verifie": true,
+   "structure": null,
+   "sujet": "w",
+   "parametres": [
+    "x",
+    "y",
+    "d"
+   ],
+   "formules_latex": [],
+   "latex_complet": "x \\in \\mathrm{RADD}\\left(y, w\\right),\\ d \\in \\mathrm{RLT}\\left(w\\right)",
+   "appartenances": [
+    "\\(x\\) est « RADD \\(\\left(y, w\\right)\\) »",
+    "\\(d\\) est « RLT \\(\\left(w\\right)\\) »"
+   ]
+  },
+  "AUXUN": {
+   "fichier": "AUXUN.preuve",
+   "titre": "AUXUN : la réunion des éléments de S est dans T",
+   "nom": "AUXUN",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "S",
+   "parametres": [
+    "T"
+   ],
+   "formules_latex": [],
+   "latex_complet": "T \\ni \\bigcup S",
+   "appartenances": [
+    "\\(T \\ni \\bigcup S\\)"
+   ]
+  },
+  "AUXZNX": {
+   "fichier": "AUXZNX.preuve",
+   "titre": "AUXZNX : z = f(y) - f(x) et z >= e",
+   "nom": "AUXZNX",
+   "verifie": true,
+   "structure": "F",
+   "sujet": "z",
+   "parametres": [
+    "x",
+    "y",
+    "f",
+    "e"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\{z\\} \\mid \\operatorname{AUXLTT}\\left(y, e\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\operatorname{EVAL}\\left(f, y\\right) \\in \\mathrm{RADD}\\left(\\operatorname{EVAL}\\left(f, x\\right), z\\right),\\ \\{\\, y \\in \\{z\\} \\mid \\operatorname{AUXLTT}\\left(y, e\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(\\operatorname{EVAL}\\left(f, y\\right)\\) est « RADD \\(\\left(\\operatorname{EVAL}\\left(f, x\\right), z\\right)\\) »"
+   ]
+  },
+  "AUXZX": {
+   "fichier": "AUXZX.preuve",
+   "titre": "AUXZX : z = f(x) - f(y) et z >= e",
+   "nom": "AUXZX",
+   "verifie": true,
+   "structure": "F",
+   "sujet": "z",
+   "parametres": [
+    "x",
+    "y",
+    "f",
+    "e"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in \\{z\\} \\mid \\operatorname{AUXLTT}\\left(y, e\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\operatorname{EVAL}\\left(f, x\\right) \\in \\mathrm{RADD}\\left(\\operatorname{EVAL}\\left(f, y\\right), z\\right),\\ \\{\\, y \\in \\{z\\} \\mid \\operatorname{AUXLTT}\\left(y, e\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(\\operatorname{EVAL}\\left(f, x\\right)\\) est « RADD \\(\\left(\\operatorname{EVAL}\\left(f, y\\right), z\\right)\\) »"
+   ]
   },
   "BADF": {
    "fichier": "BADF.preuve",
@@ -123,6 +787,20 @@
     "\\(f : E \\to F\\)"
    ]
   },
+  "BR1": {
+   "fichier": "BR1.preuve",
+   "titre": "Suite réelle : suite (application de N dans un ensemble)",
+   "nom": "Suites réelles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
   "CAS": {
    "fichier": "CAS.preuve",
    "titre": "Cas de récurrence sur ω : n est ∅ ou un successeur",
@@ -136,6 +814,20 @@
    "appartenances": [
     "\\(\\{\\varnothing\\} \\cup \\{\\, y \\in \\omega \\mid y = S\\left(\\bigcup y\\right) \\,\\} \\ni n\\)"
    ]
+  },
+  "CCB1": {
+   "fichier": "CCB1.preuve",
+   "titre": "Cardinal : famille d'ensembles (classe d'équivalence)",
+   "nom": "Couples d'ensembles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
   },
   "CENT": {
    "fichier": "CENT.preuve",
@@ -151,6 +843,34 @@
     "\\{\\, y \\in G \\mid x \\cdot y \\neq y \\cdot x \\,\\} = \\varnothing"
    ],
    "latex_complet": "\\{\\, y \\in G \\mid x \\cdot y \\neq y \\cdot x \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "CER": {
+   "fichier": "CER.preuve",
+   "titre": "Cercle du plan : courbe algébrique",
+   "nom": "coercif",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "C",
+   "parametres": [],
+   "formules_latex": [
+    "C = c"
+   ],
+   "latex_complet": "\\forall c,\\ C = c",
+   "appartenances": []
+  },
+  "CMLX": {
+   "fichier": "CMLX.preuve",
+   "titre": "Complexe : couple de deux réels (élément de R x R)",
+   "nom": "Nombres complexes ℂ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, w \\in \\{x\\} \\mid w \\notin \\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\}\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, w \\in \\{x\\} \\mid w \\notin \\left(\\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\}\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "CMPY": {
@@ -171,6 +891,20 @@
     "\\(\\left(\\pi_1\\left(p\\right), y\\right) \\in g\\)",
     "\\(\\left(y, \\pi_2\\left(p\\right)\\right) \\in f\\)"
    ]
+  },
+  "CNOM": {
+   "fichier": "CNOM.preuve",
+   "titre": "Corps de nombres : extension finie de Q, corps",
+   "nom": "Corps de nombres",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
   },
   "COM": {
    "fichier": "COM.preuve",
@@ -400,6 +1134,20 @@
     "\\(x \\cdot y \\neq y \\cdot x\\)"
    ]
   },
+  "CR": {
+   "fichier": "CR.preuve",
+   "titre": "f : R -> R est continue en tout point",
+   "nom": "continue",
+   "verifie": true,
+   "structure": "F",
+   "sujet": "f",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXCONT}\\left(w, f\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{AUXCONT}\\left(w, f\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "CRP": {
    "fichier": "CRP.preuve",
    "titre": "n carré parfait : il existe k dans N avec n = k²",
@@ -465,6 +1213,34 @@
    ],
    "latex_complet": "\\{\\, y \\in E \\mid (y, c) \\in f \\,\\} = \\varnothing",
    "appartenances": []
+  },
+  "CT3": {
+   "fichier": "CT3.preuve",
+   "titre": "Famille dont chaque membre contient {1, 2, 3}",
+   "nom": "dont chaque membre contient {1, 2, 3}",
+   "verifie": true,
+   "structure": "S10A",
+   "sujet": "F",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in F \\mid \\operatorname{AUXCT3}\\left(y, \\{\\{1, 2\\}, 3\\}\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in F \\mid \\operatorname{AUXCT3}\\left(y, \\{\\{1, 2\\}, 3\\}\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "CYL1": {
+   "fichier": "CYL1.preuve",
+   "titre": "Groupe : monoïde dont tout élément a un inverse",
+   "nom": "Groupes",
+   "verifie": true,
+   "structure": "MONO",
+   "sujet": "M",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXIV0}\\left(y, M\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in M \\mid \\operatorname{AUXIV0}\\left(y, M\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
   },
   "DANSX": {
    "fichier": "DANSX.preuve",
@@ -592,7 +1368,7 @@
   },
   "DVP": {
    "fichier": "DVP.preuve",
-   "titre": "l divise n : il existe k dans Z avec n = l·k",
+   "titre": "l divise n : il existe k dans Z avec n = l.k",
    "nom": "divisible par",
    "verifie": true,
    "structure": "ZENT",
@@ -641,6 +1417,20 @@
    ],
    "latex_complet": "\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZMULA}\\left(y, l, k, z\\right) \\,\\} = \\varnothing,\\ z = n",
    "appartenances": []
+  },
+  "ECM": {
+   "fichier": "ECM.preuve",
+   "titre": "Famille à élément commun : l'intersection de tous les membres est non vide",
+   "nom": "à élément commun",
+   "verifie": true,
+   "structure": "S10A",
+   "sujet": "F",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\bigcap F \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\bigcap F \\neq \\varnothing\\)"
+   ]
   },
   "EGALA": {
    "fichier": "EGALA.preuve",
@@ -739,6 +1529,20 @@
    "latex_complet": "\\bigcup p = \\bigcap p",
    "appartenances": []
   },
+  "ERG1": {
+   "fichier": "ERG1.preuve",
+   "titre": "Transformation ergodique : fonction (préservant une mesure)",
+   "nom": "Flots mesurés",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
   "ESCOU": {
    "fichier": "ESCOU.preuve",
    "titre": "Couple d'un élément de A et d'un élément de B",
@@ -793,6 +1597,50 @@
     "\\(\\left(n, m\\right) \\in g_{a}\\)"
    ]
   },
+  "EV": {
+   "fichier": "EV.preuve",
+   "titre": "Espace vectoriel sur un corps K : module sur K",
+   "nom": "Espaces vectoriels",
+   "verifie": true,
+   "structure": "KOR1",
+   "sujet": "E",
+   "parametres": [
+    "K"
+   ],
+   "formules_latex": [
+    "E = Mo"
+   ],
+   "latex_complet": "\\forall Mo,\\ E = Mo",
+   "appartenances": []
+  },
+  "EVN": {
+   "fichier": "EVN.preuve",
+   "titre": "Espace vectoriel normé : espace vectoriel",
+   "nom": "Espaces vectoriels normés",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "EVT": {
+   "fichier": "EVT.preuve",
+   "titre": "Événement : partie (élément d'une tribu)",
+   "nom": "Événements",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "EXD:2": {
    "fichier": "EXD=2.preuve",
    "titre": "Groupe d'exposant 2",
@@ -805,6 +1653,48 @@
     "x \\cdot x = e"
    ],
    "latex_complet": "\\forall x,\\ x \\cdot x = e",
+   "appartenances": []
+  },
+  "EXTA": {
+   "fichier": "EXTA.preuve",
+   "titre": "Extension de corps : corps",
+   "nom": "Extensions algébriques",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "F": {
+   "fichier": "F.preuve",
+   "titre": "Fonction : f est une application",
+   "nom": "Fonctions réelles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [],
+   "formules_latex": [
+    "f = a"
+   ],
+   "latex_complet": "\\forall a,\\ f = a",
+   "appartenances": []
+  },
+  "F1RA": {
+   "fichier": "F1RA.preuve",
+   "titre": "Formule de l'arithmétique du premier ordre : proposition",
+   "nom": "Formules du premier ordre du langage de l'arithmétique",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
    "appartenances": []
   },
   "FFI": {
@@ -909,6 +1799,34 @@
     "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
    ]
   },
+  "FMET": {
+   "fichier": "FMET.preuve",
+   "titre": "Fonction entre espaces métriques : f est une fonction continue (topologique)",
+   "nom": "Fonctions entre espaces métriques",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [],
+   "formules_latex": [
+    "f = g"
+   ],
+   "latex_complet": "\\forall g,\\ f = g",
+   "appartenances": []
+  },
+  "FNC": {
+   "fichier": "FNC.preuve",
+   "titre": "Fonction numérique : fonction",
+   "nom": "Fonctions complexes",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [],
+   "formules_latex": [
+    "f = g"
+   ],
+   "latex_complet": "\\forall g,\\ f = g",
+   "appartenances": []
+  },
   "FONC": {
    "fichier": "FONC.preuve",
    "titre": "FONC(n,a) : la fibre M_n = {m | (n,m) ∈ f_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ f_a",
@@ -925,6 +1843,34 @@
     "\\(\\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\}\\)",
     "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in f_{a} \\,\\}\\right) \\in f_{a}\\)"
    ]
+  },
+  "FTOP": {
+   "fichier": "FTOP.preuve",
+   "titre": "Fonction continue entre espaces topologiques : f est une fonction",
+   "nom": "Fonctions entre espaces topologiques",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [],
+   "formules_latex": [
+    "f = g"
+   ],
+   "latex_complet": "\\forall g,\\ f = g",
+   "appartenances": []
+  },
+  "FVEC": {
+   "fichier": "FVEC.preuve",
+   "titre": "Fonction vectorielle : f est une fonction",
+   "nom": "Fonctions vectorielles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "f",
+   "parametres": [],
+   "formules_latex": [
+    "f = g"
+   ],
+   "latex_complet": "\\forall g,\\ f = g",
+   "appartenances": []
   },
   "FX1": {
    "fichier": "FX1.preuve",
@@ -947,6 +1893,20 @@
     "\\(\\{\\, y \\in E \\mid \\left(y, y\\right) \\in f \\,\\} \\neq \\varnothing\\)"
    ]
   },
+  "GFN1": {
+   "fichier": "GFN1.preuve",
+   "titre": "Groupe fini : groupe",
+   "nom": "Groupes finis",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "G = g"
+   ],
+   "latex_complet": "\\forall g,\\ G = g",
+   "appartenances": []
+  },
   "GFONC": {
    "fichier": "GFONC.preuve",
    "titre": "GFONC(n,a) : la fibre M_n = {m | (n,m) ∈ g_a} est incluse dans {⋃M_n} et (n, ⋃M_n) ∈ g_a",
@@ -963,6 +1923,47 @@
     "\\(\\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\} \\subseteq \\{\\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\}\\)",
     "\\(\\left(n, \\bigcup \\{\\, y \\in \\omega \\mid (n,y) \\in g_{a} \\,\\}\\right) \\in g_{a}\\)"
    ]
+  },
+  "GRAP": {
+   "fichier": "GRAP.preuve",
+   "titre": "Graphe : couple (ensemble des sommets E, relation d'arêtes r)",
+   "nom": "Graphes",
+   "verifie": false,
+   "structure": "ZRM1",
+   "sujet": "g",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "",
+   "appartenances": []
+  },
+  "GTOP": {
+   "fichier": "GTOP.preuve",
+   "titre": "Groupe topologique : groupe qui est aussi un espace topologique",
+   "nom": "Groupes topologiques",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "G",
+   "parametres": [],
+   "formules_latex": [
+    "G = A",
+    "G = T"
+   ],
+   "latex_complet": "\\forall A, T,\\ G = A,\\ G = T",
+   "appartenances": []
+  },
+  "GTR": {
+   "fichier": "GTR.preuve",
+   "titre": "Triangle du plan : triplet de sommets (A, B, C)",
+   "nom": "Triangles du plan",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "T",
+   "parametres": [],
+   "formules_latex": [
+    "T = \\left(A, \\left(B, C\\right)\\right)"
+   ],
+   "latex_complet": "\\forall A, B, C,\\ T = \\left(A, \\left(B, C\\right)\\right)",
+   "appartenances": []
   },
   "HOP": {
    "fichier": "HOP.preuve",
@@ -1067,6 +2068,20 @@
    "latex_complet": "\\{\\, y \\in A \\mid y = x \\,\\} = \\varnothing",
    "appartenances": []
   },
+  "IDEA": {
+   "fichier": "IDEA.preuve",
+   "titre": "Idéal d'un anneau : sous-module (du module ambiant)",
+   "nom": "Idéaux",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
   "IDP": {
    "fichier": "IDP.preuve",
    "titre": "Application idempotente",
@@ -1127,17 +2142,17 @@
   },
   "IMG": {
    "fichier": "IMG.preuve",
-   "titre": "z imaginaire pur : sa partie reelle est nulle",
+   "titre": "z imaginaire pur : sa partie reelle est nulle (z dans RZ x RSET)",
    "nom": "imaginaire pur (partie réelle nulle)",
    "verifie": true,
    "structure": "CMLX",
    "sujet": "z",
    "parametres": [],
-   "formules_latex": [
-    "\\pi_1\\left(z\\right) = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}"
-   ],
-   "latex_complet": "\\pi_1\\left(z\\right) = \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}",
-   "appartenances": []
+   "formules_latex": [],
+   "latex_complet": "\\{\\, w \\in \\left(\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\}\\right) \\mid w = z \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, w \\in \\left(\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\times \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\}\\right) \\mid w = z \\,\\} \\neq \\varnothing\\)"
+   ]
   },
   "IMGN": {
    "fichier": "IMGN.preuve",
@@ -1218,6 +2233,20 @@
    "appartenances": [
     "\\(z \\in B\\)"
    ]
+  },
+  "INF": {
+   "fichier": "INF.preuve",
+   "titre": "Famille intersectante : deux membres quelconques ont une intersection non vide",
+   "nom": "intersectante",
+   "verifie": true,
+   "structure": "S10A",
+   "sujet": "F",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{AUXINF}\\left(y\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\left(F \\times F\\right) \\mid \\operatorname{AUXINF}\\left(y\\right) \\,\\} = \\varnothing",
+   "appartenances": []
   },
   "INJ": {
    "fichier": "INJ.preuve",
@@ -1400,6 +2429,62 @@
     "\\(f : E \\to F\\)"
    ]
   },
+  "IWA1": {
+   "fichier": "IWA1.preuve",
+   "titre": "Algèbre de Lie : algèbre de Lie",
+   "nom": "Algèbres de Lie de dimension finie (caractéristique nulle)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "KOR1": {
+   "fichier": "KOR1.preuve",
+   "titre": "Corps : anneau (commutatif) dont tout élément non nul est inversible",
+   "nom": "Corps (anneaux où l'on divise)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "A",
+   "parametres": [],
+   "formules_latex": [
+    "A = R"
+   ],
+   "latex_complet": "\\forall R,\\ A = R",
+   "appartenances": []
+  },
+  "L1": {
+   "fichier": "L1.preuve",
+   "titre": "Matrice carrée complexe : matrice",
+   "nom": "Matrices carrées complexes (toutes tailles)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "M",
+   "parametres": [],
+   "formules_latex": [
+    "M = m"
+   ],
+   "latex_complet": "\\forall m,\\ M = m",
+   "appartenances": []
+  },
+  "LANG": {
+   "fichier": "LANG.preuve",
+   "titre": "Langage formel : ensemble de mots (partie de Sigma*)",
+   "nom": "Langages",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "LCI": {
    "fichier": "LCI.preuve",
    "titre": "Loi de composition interne",
@@ -1414,6 +2499,48 @@
    "latex_complet": "",
    "appartenances": [
     "\\(f : X \\times X \\to X\\)"
+   ]
+  },
+  "LIEG": {
+   "fichier": "LIEG.preuve",
+   "titre": "Algèbre de Lie : algèbre avec crochet antisymétrique et identité de Jacobi",
+   "nom": "Algèbres de Lie",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "L",
+   "parametres": [],
+   "formules_latex": [
+    "L = A"
+   ],
+   "latex_complet": "\\forall A,\\ L = A",
+   "appartenances": []
+  },
+  "LN1": {
+   "fichier": "LN1.preuve",
+   "titre": "Opérateur linéaire (continu) : application linéaire",
+   "nom": "Applications linéaires continues",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "MAGM": {
+   "fichier": "MAGM.preuve",
+   "titre": "Magma : ensemble M muni d'une loi de composition interne",
+   "nom": "Magmas",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "M",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\cdot : M \\times M \\to M",
+   "appartenances": [
+    "\\(\\cdot : M \\times M \\to M\\)"
    ]
   },
   "MAJORE": {
@@ -1431,6 +2558,34 @@
    "appartenances": [
     "\\(y \\subseteq C\\)"
    ]
+  },
+  "MAT": {
+   "fichier": "MAT.preuve",
+   "titre": "Matrice : application (tableau de valeurs)",
+   "nom": "Matrices à coefficients réels",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "m",
+   "parametres": [],
+   "formules_latex": [
+    "m = a"
+   ],
+   "latex_complet": "\\forall a,\\ m = a",
+   "appartenances": []
+  },
+  "MATR": {
+   "fichier": "MATR.preuve",
+   "titre": "Matrice : matrice",
+   "nom": "Matroïdes",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
   },
   "MBL": {
    "fichier": "MBL.preuve",
@@ -1516,6 +2671,62 @@
     "\\(\\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right) \\cdot \\left(\\left(\\left(c \\cdot d\\right) \\cdot c^{-1}\\right) \\cdot d^{-1}\\right) \\neq \\left(\\left(\\left(c \\cdot d\\right) \\cdot c^{-1}\\right) \\cdot d^{-1}\\right) \\cdot \\left(\\left(\\left(a \\cdot b\\right) \\cdot a^{-1}\\right) \\cdot b^{-1}\\right)\\)"
    ]
   },
+  "MEL": {
+   "fichier": "MEL.preuve",
+   "titre": "Fonction mesurable : fonction",
+   "nom": "Fonctions Lebesgue-mesurables",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "MESU": {
+   "fichier": "MESU.preuve",
+   "titre": "Espace mesuré : triplet (X, tribu A, mesure mu)",
+   "nom": "Espaces mesurés",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "m",
+   "parametres": [],
+   "formules_latex": [
+    "m = \\left(X, \\left(A, mu\\right)\\right)"
+   ],
+   "latex_complet": "\\forall X, A, mu,\\ m = \\left(X, \\left(A, mu\\right)\\right)",
+   "appartenances": []
+  },
+  "METR": {
+   "fichier": "METR.preuve",
+   "titre": "Espace métrique : couple (ensemble E, distance d)",
+   "nom": "Espaces métriques",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "m",
+   "parametres": [],
+   "formules_latex": [
+    "m = \\left(E, d\\right)"
+   ],
+   "latex_complet": "\\forall E, d,\\ m = \\left(E, d\\right)",
+   "appartenances": []
+  },
+  "MONO": {
+   "fichier": "MONO.preuve",
+   "titre": "Monoïde : semigroupe avec un élément neutre",
+   "nom": "Monoïdes",
+   "verifie": true,
+   "structure": "SGRP",
+   "sujet": "M",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXNEU}\\left(y, M\\right) \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, y \\in M \\mid \\operatorname{AUXNEU}\\left(y, M\\right) \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
   "MSG": {
    "fichier": "MSG.preuve",
    "titre": "Compatibilité ordre/addition : m ⊆ m + c",
@@ -1531,6 +2742,20 @@
    "appartenances": [
     "\\(m \\subseteq m + c\\)"
    ]
+  },
+  "MSRS": {
+   "fichier": "MSRS.preuve",
+   "titre": "Mesure : fonction (positive, sur une tribu)",
+   "nom": "Mesures",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
   },
   "MXN": {
    "fichier": "MXN.preuve",
@@ -1648,6 +2873,20 @@
    "latex_complet": "\\{\\, y \\in \\{S\\left(n\\right)\\} \\mid y = n \\,\\} = \\varnothing",
    "appartenances": []
   },
+  "NATL": {
+   "fichier": "NATL.preuve",
+   "titre": "Entier naturel : élément de OMEGA",
+   "nom": "Entiers naturels ℕ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in \\{x\\} \\mid y \\notin \\omega \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in \\{x\\} \\mid y \\notin \\omega \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "NB": {
    "fichier": "NB.preuve",
    "titre": "Second élément d'une paire non dégénérée",
@@ -1748,19 +2987,63 @@
     "\\(e \\in s\\)"
    ]
   },
+  "NGM1": {
+   "fichier": "NGM1.preuve",
+   "titre": "Jeu (à n joueurs) : couple (ensemble des joueurs, fonction de gain)",
+   "nom": "Jeux finis non coopératifs (forme normale)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = \\left(a, b\\right)"
+   ],
+   "latex_complet": "\\forall a, b,\\ x = \\left(a, b\\right)",
+   "appartenances": []
+  },
   "NGT": {
    "fichier": "NGT.preuve",
-   "titre": "x < 0 : x est inclus dans la coupure de 0 et distincte",
+   "titre": "x < 0 : x est une coupure incluse dans la coupure de 0 et distincte",
    "nom": "négatif",
    "verifie": true,
    "structure": "REEL",
    "sujet": "x",
    "parametres": [],
-   "formules_latex": [
-    "\\{\\, w \\in x \\mid w \\notin \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\,\\} = \\varnothing",
-    "\\{\\, w \\in \\{\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\} \\mid w = x \\,\\} = \\varnothing"
+   "formules_latex": [],
+   "latex_complet": "\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{NGTA}\\left(w, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\,\\} \\mid u = x \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{NGTA}\\left(w, \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\right) \\,\\} \\mid u = x \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "NGTA": {
+   "fichier": "NGTA.preuve",
+   "titre": "c < r : c inclus dans r et c != r (c, r des coupures)",
+   "nom": "NGTA",
+   "verifie": true,
+   "structure": null,
+   "sujet": "c",
+   "parametres": [
+    "r"
    ],
-   "latex_complet": "\\{\\, w \\in x \\mid w \\notin \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\,\\} = \\varnothing,\\ \\{\\, w \\in \\{\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\} \\mid w = x \\,\\} = \\varnothing",
+   "formules_latex": [
+    "\\{\\, y \\in c \\mid y \\notin r \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\{r\\} \\mid y = c \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in c \\mid y \\notin r \\,\\} = \\varnothing,\\ \\{\\, y \\in \\{r\\} \\mid y = c \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "NK1": {
+   "fichier": "NK1.preuve",
+   "titre": "Nœud (knot) : fonction (plongement du cercle dans l'espace)",
+   "nom": "Nœuds",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
    "appartenances": []
   },
   "NNL": {
@@ -1856,6 +3139,20 @@
    "latex_complet": "\\{\\, y \\in \\{e\\} \\mid y = G \\,\\} = \\varnothing",
    "appartenances": []
   },
+  "NTR1": {
+   "fichier": "NTR1.preuve",
+   "titre": "Courbe algébrique plane : polynôme (lieu des zéros)",
+   "nom": "Courbes algébriques planes irréductibles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "C",
+   "parametres": [],
+   "formules_latex": [
+    "C = P"
+   ],
+   "latex_complet": "\\forall P,\\ C = P",
+   "appartenances": []
+  },
   "NVD": {
    "fichier": "NVD.preuve",
    "titre": "Ensemble non vide",
@@ -1868,6 +3165,32 @@
     "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing"
    ],
    "latex_complet": "\\{\\, y \\in \\{\\varnothing\\} \\mid y = E \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "OKS": {
+   "fichier": "OKS.preuve",
+   "titre": "Ordre d'un corps de nombres : anneau (sous-anneau)",
+   "nom": "Anneaux d'entiers de corps de nombres",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "ORDR": {
+   "fichier": "ORDR.preuve",
+   "titre": "Ensemble ordonné : couple (ensemble E, relation d'ordre r)",
+   "nom": "Ordres",
+   "verifie": false,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "",
    "appartenances": []
   },
   "ORDRE": {
@@ -2057,6 +3380,20 @@
    "latex_complet": "\\left(a + b\\right) + n = a + \\left(b + n\\right)",
    "appartenances": []
   },
+  "PCAU": {
+   "fichier": "PCAU.preuve",
+   "titre": "Problème de Cauchy (EDO) : équation, fonction",
+   "nom": "Problèmes de Cauchy",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
   "PCOMM": {
    "fichier": "PCOMM.preuve",
    "titre": "PCOMM(a,n) : a + n = n + a",
@@ -2104,6 +3441,20 @@
     "a \\times \\left(b + n\\right) = \\left(a \\times b\\right) + \\left(a \\times n\\right)"
    ],
    "latex_complet": "a \\times \\left(b + n\\right) = \\left(a \\times b\\right) + \\left(a \\times n\\right)",
+   "appartenances": []
+  },
+  "PDR": {
+   "fichier": "PDR.preuve",
+   "titre": "Partie d'un ensemble (mesurable) : partie",
+   "nom": "Parties de ℝ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "PLUSCOMM": {
@@ -2215,6 +3566,20 @@
    "latex_complet": "\\varnothing \\times n = \\varnothing",
    "appartenances": []
   },
+  "PNAT": {
+   "fichier": "PNAT.preuve",
+   "titre": "Partie de N (récursivement énumérable) : partie de OMEGA",
+   "nom": "Parties de ℕ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\omega \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\omega \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "PNM": {
    "fichier": "PNM.preuve",
    "titre": "PNM(a,b,c) : PLUSC(a,c) ≠ PLUSC(b,c)",
@@ -2271,6 +3636,20 @@
    "appartenances": [
     "\\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)"
    ]
+  },
+  "POLY": {
+   "fichier": "POLY.preuve",
+   "titre": "Polygone : liste finie de sommets (suite finie de points)",
+   "nom": "Polygones",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [],
+   "formules_latex": [
+    "p = s"
+   ],
+   "latex_complet": "\\forall s,\\ p = s",
+   "appartenances": []
   },
   "PP2": {
    "fichier": "PP2.preuve",
@@ -2358,6 +3737,48 @@
     "\\{\\, y \\in \\omega \\mid \\operatorname{PREB}\\left(y, p\\right) \\,\\} = \\varnothing"
    ],
    "latex_complet": "\\{\\, y \\in 2 \\mid y \\notin p \\,\\} = \\varnothing,\\ \\{\\, y \\in \\omega \\mid \\operatorname{PREB}\\left(y, p\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "PROB": {
+   "fichier": "PROB.preuve",
+   "titre": "Espace probabilisé : triplet (Omega, tribu A, probabilité P)",
+   "nom": "Espaces probabilistes",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "p",
+   "parametres": [],
+   "formules_latex": [
+    "p = \\left(O, \\left(A, P\\right)\\right)"
+   ],
+   "latex_complet": "\\forall O, A, P,\\ p = \\left(O, \\left(A, P\\right)\\right)",
+   "appartenances": []
+  },
+  "PROP": {
+   "fichier": "PROP.preuve",
+   "titre": "Proposition logique : formule (mot bien formé)",
+   "nom": "Formules propositionnelles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "PRX1": {
+   "fichier": "PRX1.preuve",
+   "titre": "Polynôme (réel) : fonction polynomiale",
+   "nom": "Polynômes réels",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "P",
+   "parametres": [],
+   "formules_latex": [
+    "P = f"
+   ],
+   "latex_complet": "\\forall f,\\ P = f",
    "appartenances": []
   },
   "PSG": {
@@ -3207,6 +4628,20 @@
     "\\(\\left(S\\left(\\pi_1\\left(p\\right)\\right), \\left(\\pi_2\\left(p\\right) + a\\right)\\right) \\in R\\)"
    ]
   },
+  "REEL": {
+   "fichier": "REEL.preuve",
+   "titre": "Réel : élément de R (coupure de Dedekind de Q)",
+   "nom": "Nombres réels ℝ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, w \\in \\{x\\} \\mid w \\notin \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, w \\in \\{x\\} \\mid w \\notin \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "REL": {
    "fichier": "REL.preuve",
    "titre": "Graphe de représentation d'une relation de E dans F : f ⊆ E × F",
@@ -3324,6 +4759,438 @@
    "latex_complet": "\\{\\, w \\in \\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\} \\mid w \\notin x \\,\\} = \\varnothing,\\ \\{\\, w \\in \\{\\{\\, t \\in \\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\} \\mid \\operatorname{QLT}\\left(t, \\{\\, z \\in \\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QEQ}\\left(z, \\left(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(\\varnothing, \\varnothing\\right)\\right) \\,\\}, \\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQ}\\left(y, \\left(1, \\varnothing\\right)\\right) \\,\\}\\right)\\right) \\,\\}\\right) \\,\\}\\} \\mid w = x \\,\\} = \\varnothing",
    "appartenances": []
   },
+  "S00A": {
+   "fichier": "S00A.preuve",
+   "titre": "Fonction périodique : fonction",
+   "nom": "Fonctions de ℝ dans un ensemble",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00B": {
+   "fichier": "S00B.preuve",
+   "titre": "Fonction de Schwartz : fonction",
+   "nom": "Fonctions de ℝ dans ℂ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00C": {
+   "fichier": "S00C.preuve",
+   "titre": "Solution de l'équation des ondes : fonction",
+   "nom": "Fonctions de ℝ² dans ℝ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00D": {
+   "fichier": "S00D.preuve",
+   "titre": "Fonction convexe : fonction",
+   "nom": "Fonctions de ℝⁿ dans ℝ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00E": {
+   "fichier": "S00E.preuve",
+   "titre": "Fonction atteignant son extremum : fonction",
+   "nom": "Applications à valeurs dans un ensemble ordonné",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00F": {
+   "fichier": "S00F.preuve",
+   "titre": "Fonction positive : fonction",
+   "nom": "Applications à valeurs réelles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00G": {
+   "fichier": "S00G.preuve",
+   "titre": "Suite convergente : suite",
+   "nom": "Suites à valeurs dans un espace topologique",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00H": {
+   "fichier": "S00H.preuve",
+   "titre": "Suite de Cauchy : suite",
+   "nom": "Suites à valeurs dans un espace métrique",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00I": {
+   "fichier": "S00I.preuve",
+   "titre": "Fonction ou suite bornée : fonction",
+   "nom": "Applications à valeurs dans un espace métrique",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00J": {
+   "fichier": "S00J.preuve",
+   "titre": "Fonction monotone : fonction",
+   "nom": "Applications entre ensembles ordonnés",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00K": {
+   "fichier": "S00K.preuve",
+   "titre": "Fonction nulle ou holomorphe : fonction",
+   "nom": "Applications à valeurs complexes",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S00M": {
+   "fichier": "S00M.preuve",
+   "titre": "Suite sommable ou tendant vers 0 : suite",
+   "nom": "Suites complexes",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S03A": {
+   "fichier": "S03A.preuve",
+   "titre": "Module : module sur un anneau",
+   "nom": "Modules sur un anneau intègre",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S03P": {
+   "fichier": "S03P.preuve",
+   "titre": "Partie algébrique affine (Zariski) : partie",
+   "nom": "Parties de ℂⁿ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "S04A": {
+   "fichier": "S04A.preuve",
+   "titre": "Fonction tendant vers 0 à l'infini : fonction",
+   "nom": "Fonctions de ℝⁿ dans ℂ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S04C": {
+   "fichier": "S04C.preuve",
+   "titre": "Fonction admettant une limite en +∞ : fonction",
+   "nom": "Fonctions de [1, +∞[ dans ℝ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S05C": {
+   "fichier": "S05C.preuve",
+   "titre": "Fonction de L^p : fonction",
+   "nom": "Fonctions mesurables à valeurs réelles sur un espace mesuré",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S05D": {
+   "fichier": "S05D.preuve",
+   "titre": "Fonction uniformément intégrable : fonction",
+   "nom": "Suites de variables aléatoires réelles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S05E": {
+   "fichier": "S05E.preuve",
+   "titre": "Couple de variables aléatoires : couple de variables aléatoires",
+   "nom": "Couples de variables aléatoires réelles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = \\left(a, b\\right)"
+   ],
+   "latex_complet": "\\forall a, b,\\ x = \\left(a, b\\right)",
+   "appartenances": []
+  },
+  "S06A": {
+   "fichier": "S06A.preuve",
+   "titre": "Opérateur de Hilbert-Schmidt ou à trace : opérateur linéaire",
+   "nom": "Opérateurs linéaires continus entre espaces de Hilbert",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S06B": {
+   "fichier": "S06B.preuve",
+   "titre": "Opérateur autoadjoint, normal ou unitaire : opérateur linéaire",
+   "nom": "Opérateurs bornés d'un espace de Hilbert",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S06C": {
+   "fichier": "S06C.preuve",
+   "titre": "Endomorphisme (nilpotent, identité moins compact) : opérateur linéaire",
+   "nom": "Endomorphismes continus d'un espace de Banach",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S08C": {
+   "fichier": "S08C.preuve",
+   "titre": "Fonction de classe C^k : fonction",
+   "nom": "Fonctions d'un ouvert de ℝⁿ dans ℝ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S09F": {
+   "fichier": "S09F.preuve",
+   "titre": "Forme différentielle : fonction",
+   "nom": "1-formes différentielles lisses sur une variété",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S10A": {
+   "fichier": "S10A.preuve",
+   "titre": "Famille d'ensembles : famille de parties",
+   "nom": "Familles de parties de [n]",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "S10B": {
+   "fichier": "S10B.preuve",
+   "titre": "Jeu à somme nulle (Nash) : jeu",
+   "nom": "Jeux finis à deux joueurs (forme normale)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S11B": {
+   "fichier": "S11B.preuve",
+   "titre": "Transformation du plan (homographie) : fonction",
+   "nom": "Applications de ℙ¹(ℂ) dans lui-même",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S11C": {
+   "fichier": "S11C.preuve",
+   "titre": "Triangle remarquable (angle droit, alignés) : triangle",
+   "nom": "Triplets de points du plan",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "S11E": {
+   "fichier": "S11E.preuve",
+   "titre": "Couple de triangles semblables : couple de triangles",
+   "nom": "Couples de triangles du plan",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = \\left(a, b\\right)"
+   ],
+   "latex_complet": "\\forall a, b,\\ x = \\left(a, b\\right)",
+   "appartenances": []
+  },
+  "S11F": {
+   "fichier": "S11F.preuve",
+   "titre": "Famille indexée d'ensembles : famille de parties",
+   "nom": "Familles d'ensembles",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "S11G": {
+   "fichier": "S11G.preuve",
+   "titre": "Relation bien fondée : couple (ensemble E, relation r)",
+   "nom": "Relations binaires sur un ensemble",
+   "verifie": false,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [],
+   "latex_complet": "",
+   "appartenances": []
+  },
   "SEC": {
    "fichier": "SEC.preuve",
    "titre": "Application admettant une section",
@@ -3361,6 +5228,20 @@
    "appartenances": [
     "\\(g : F \\to E\\)"
    ]
+  },
+  "SERI": {
+   "fichier": "SERI.preuve",
+   "titre": "Série : suite (somme des termes)",
+   "nom": "Séries",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "s",
+   "parametres": [],
+   "formules_latex": [
+    "s = u"
+   ],
+   "latex_complet": "\\forall u,\\ s = u",
+   "appartenances": []
   },
   "SGL": {
    "fichier": "SGL.preuve",
@@ -3406,6 +5287,20 @@
     "\\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} = \\varnothing"
    ],
    "latex_complet": "\\{\\, y \\in H \\mid y \\notin G \\,\\} = \\varnothing,\\ \\{\\, y \\in H \\mid \\operatorname{SSGA}\\left(y, H, G\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in G \\mid \\operatorname{NRMA}\\left(y, H, G\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "SGRP": {
+   "fichier": "SGRP.preuve",
+   "titre": "Semigroupe : magma dont la loi est associative",
+   "nom": "Semigroupes (demi-groupes)",
+   "verifie": true,
+   "structure": "MAGM",
+   "sujet": "M",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in M \\mid \\operatorname{AUXASO1}\\left(y, M\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in M \\mid \\operatorname{AUXASO1}\\left(y, M\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "SIM": {
@@ -3660,9 +5555,23 @@
    "latex_complet": "S\\left(\\bigcup x\\right) = x",
    "appartenances": []
   },
+  "SUIT": {
+   "fichier": "SUIT.preuve",
+   "titre": "Suite : application de N dans un ensemble (fonction)",
+   "nom": "Suites",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "s",
+   "parametres": [],
+   "formules_latex": [
+    "s = a"
+   ],
+   "latex_complet": "\\forall a,\\ s = a",
+   "appartenances": []
+  },
   "SUP": {
    "fichier": "SUP.preuve",
-   "titre": "x >= k : la coupure de k est incluse dans x",
+   "titre": "x >= k : x est une coupure contenant la coupure de k",
    "nom": "supérieur ou égal à",
    "verifie": true,
    "structure": "REEL",
@@ -3670,10 +5579,26 @@
    "parametres": [
     "k"
    ],
-   "formules_latex": [
-    "\\{\\, y \\in k \\mid y \\notin x \\,\\} = \\varnothing"
+   "formules_latex": [],
+   "latex_complet": "\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{SUPB}\\left(w, k\\right) \\,\\} \\mid u = x \\,\\} \\neq \\varnothing",
+   "appartenances": [
+    "\\(\\{\\, u \\in \\{\\, w \\in \\{\\, t \\in \\mathcal{P}\\left(\\{\\, z \\in \\mathcal{P}\\left(\\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\times \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\}\\right) \\mid \\operatorname{QCL}\\left(z\\right) \\,\\}\\right) \\mid \\operatorname{RCUT}\\left(t\\right) \\,\\} \\mid \\operatorname{SUPB}\\left(w, k\\right) \\,\\} \\mid u = x \\,\\} \\neq \\varnothing\\)"
+   ]
+  },
+  "SUPB": {
+   "fichier": "SUPB.preuve",
+   "titre": "k inclus dans c (c, k des coupures)",
+   "nom": "SUPB",
+   "verifie": true,
+   "structure": null,
+   "sujet": "c",
+   "parametres": [
+    "k"
    ],
-   "latex_complet": "\\{\\, y \\in k \\mid y \\notin x \\,\\} = \\varnothing",
+   "formules_latex": [
+    "\\{\\, y \\in k \\mid y \\notin c \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in k \\mid y \\notin c \\,\\} = \\varnothing",
    "appartenances": []
   },
   "SUR": {
@@ -3712,6 +5637,40 @@
    ],
    "latex_complet": "\\{\\, z \\in E \\mid (z, y) \\in f \\,\\} = \\varnothing",
    "appartenances": []
+  },
+  "TIPD": {
+   "fichier": "TIPD.preuve",
+   "titre": "Problème de décision : langage (ensemble d'instances)",
+   "nom": "Problèmes de décision",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "TOPO": {
+   "fichier": "TOPO.preuve",
+   "titre": "Espace topologique : ensemble E avec une topologie T (ensemble d'ouverts)",
+   "nom": "Espaces topologiques",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "E",
+   "parametres": [
+    "T"
+   ],
+   "formules_latex": [
+    "\\{\\, y \\in T \\mid y \\notin \\mathcal{P}\\left(E\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in \\mathcal{P}\\left(T\\right) \\mid \\operatorname{AUXUN}\\left(y, T\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in T \\mid y \\notin \\mathcal{P}\\left(E\\right) \\,\\} = \\varnothing,\\ T \\ni E,\\ T \\ni \\varnothing,\\ \\{\\, y \\in \\mathcal{P}\\left(T\\right) \\mid \\operatorname{AUXUN}\\left(y, T\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(T \\ni E\\)",
+    "\\(T \\ni \\varnothing\\)"
+   ]
   },
   "TOT2": {
    "fichier": "TOT2.preuve",
@@ -3793,6 +5752,26 @@
    "latex_complet": "\\{\\, y \\in 1 \\mid y \\notin m \\,\\} = \\varnothing,\\ n + n = m \\times \\left(m + 1\\right)",
    "appartenances": []
   },
+  "TRIB": {
+   "fichier": "TRIB.preuve",
+   "titre": "Tribu (sigma-algèbre) sur un ensemble X",
+   "nom": "Tribus",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "t",
+   "parametres": [],
+   "formules_latex": [
+    "t = \\left(X, A\\right)",
+    "\\{\\, y \\in A \\mid y \\notin \\mathcal{P}\\left(X\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in A \\mid \\operatorname{AUXCMP}\\left(y, X, A\\right) \\,\\} = \\varnothing",
+    "\\{\\, y \\in A \\mid \\operatorname{AUXUN}\\left(y, A\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\forall X, A,\\ t = \\left(X, A\\right),\\ \\{\\, y \\in A \\mid y \\notin \\mathcal{P}\\left(X\\right) \\,\\} = \\varnothing,\\ X \\ni A,\\ \\varnothing \\ni A,\\ \\{\\, y \\in A \\mid \\operatorname{AUXCMP}\\left(y, X, A\\right) \\,\\} = \\varnothing,\\ \\{\\, y \\in A \\mid \\operatorname{AUXUN}\\left(y, A\\right) \\,\\} = \\varnothing",
+   "appartenances": [
+    "\\(X \\ni A\\)",
+    "\\(\\varnothing \\ni A\\)"
+   ]
+  },
   "UVQ": {
    "fichier": "UVQ.preuve",
    "titre": "Graphe de relation bien défini (univoque) : deux couples de f de même image ont même source",
@@ -3808,6 +5787,34 @@
     "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\pi_2\\left(\\pi_1\\left(y\\right)\\right) = \\pi_2\\left(\\pi_2\\left(y\\right)\\right),\\ \\pi_1\\left(\\pi_1\\left(y\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(y\\right)\\right) \\,\\} = \\varnothing"
    ],
    "latex_complet": "\\{\\, y \\in \\left(f \\times f\\right) \\mid \\pi_2\\left(\\pi_1\\left(y\\right)\\right) = \\pi_2\\left(\\pi_2\\left(y\\right)\\right),\\ \\pi_1\\left(\\pi_1\\left(y\\right)\\right) \\neq \\pi_1\\left(\\pi_2\\left(y\\right)\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "VARLIS": {
+   "fichier": "VARLIS.preuve",
+   "titre": "Variété lisse (différentielle) : variété topologique",
+   "nom": "Variétés lisses",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "VARTOP": {
+   "fichier": "VARTOP.preuve",
+   "titre": "Variété topologique : espace topologique",
+   "nom": "Variétés topologiques",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
    "appartenances": []
   },
   "W": {
@@ -3829,6 +5836,300 @@
    "appartenances": [
     "\\(x \\in \\{\\, y \\in \\bigcup p \\mid y \\in \\bigcap p \\,\\}\\)"
    ]
+  },
+  "X3": {
+   "fichier": "X3.preuve",
+   "titre": "Polynôme complexe : polynôme réel",
+   "nom": "Polynômes complexes",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "P",
+   "parametres": [],
+   "formules_latex": [
+    "P = p"
+   ],
+   "latex_complet": "\\forall p,\\ P = p",
+   "appartenances": []
+  },
+  "Y02REP": {
+   "fichier": "Y02REP.preuve",
+   "titre": "Représentation (d'un groupe) : fonction (homomorphisme)",
+   "nom": "Représentations complexes de dimension finie de groupes finis",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y08MOD": {
+   "fichier": "Y08MOD.preuve",
+   "titre": "Module : ensemble M qui est un groupe abélien (module sur un anneau)",
+   "nom": "Modules (sur un anneau)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "M",
+   "parametres": [],
+   "formules_latex": [
+    "M = G"
+   ],
+   "latex_complet": "\\forall G,\\ M = G",
+   "appartenances": []
+  },
+  "Y09CAT": {
+   "fichier": "Y09CAT.preuve",
+   "titre": "Catégorie : couple (ensemble des objets, ensemble des morphismes)",
+   "nom": "Catégories",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = \\left(a, b\\right)"
+   ],
+   "latex_complet": "\\forall a, b,\\ x = \\left(a, b\\right)",
+   "appartenances": []
+  },
+  "Y09CPXC": {
+   "fichier": "Y09CPXC.preuve",
+   "titre": "Complexe de chaînes : suite (d'objets et morphismes)",
+   "nom": "Complexes de chaînes de modules",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y09SEC": {
+   "fichier": "Y09SEC.preuve",
+   "titre": "Suite exacte (courte) : suite",
+   "nom": "Suites exactes courtes de modules",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y15FB": {
+   "fichier": "Y15FB.preuve",
+   "titre": "Forme bilinéaire : fonction (bilinéaire)",
+   "nom": "Espaces vectoriels munis d'une forme bilinéaire",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y29F01": {
+   "fichier": "Y29F01.preuve",
+   "titre": "Fonction Riemann-intégrable : fonction",
+   "nom": "Fonctions de [0,1] dans ℝ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y32EB": {
+   "fichier": "Y32EB.preuve",
+   "titre": "Spectre d'un opérateur : partie (ensemble de scalaires)",
+   "nom": "Endomorphismes continus d'un espace de Banach complexe",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "Y33DIST": {
+   "fichier": "Y33DIST.preuve",
+   "titre": "Distribution : fonction (forme linéaire sur les fonctions test)",
+   "nom": "Distributions sur ℝ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y34PI": {
+   "fichier": "Y34PI.preuve",
+   "titre": "Fonction périodique à série de Fourier : fonction",
+   "nom": "Fonctions 2π-périodiques intégrables sur une période",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y36CV1": {
+   "fichier": "Y36CV1.preuve",
+   "titre": "Espace (métrique) complet : espace métrique",
+   "nom": "Champs de vecteurs de classe C¹ sur ℝⁿ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y40C": {
+   "fichier": "Y40C.preuve",
+   "titre": "Forme quadratique : fonction",
+   "nom": "Coniques de ℙ²(ℂ)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y40FN": {
+   "fichier": "Y40FN.preuve",
+   "titre": "Fonction récursive (N -> N) : fonction arithmétique",
+   "nom": "Fonctions de ℕ dans ℕ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y40PP": {
+   "fichier": "Y40PP.preuve",
+   "titre": "Plan projectif (désarguésien, pappien) : espace topologique",
+   "nom": "Plans projectifs",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y41G1": {
+   "fichier": "Y41G1.preuve",
+   "titre": "Variété riemannienne : variété lisse",
+   "nom": "Variétés riemanniennes",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y42DN": {
+   "fichier": "Y42DN.preuve",
+   "titre": "Distribution tempérée (de Schwartz) : distribution",
+   "nom": "Distributions sur ℝⁿ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y43CLF": {
+   "fichier": "Y43CLF.preuve",
+   "titre": "Code linéaire : partie (de F_q^n)",
+   "nom": "Codes linéaires sur un corps fini",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
+  },
+  "Y44D1": {
+   "fichier": "Y44D1.preuve",
+   "titre": "Action d'un groupe : fonction (G x X -> X)",
+   "nom": "Applications continues du cercle ℝ/ℤ dans lui-même",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y44R2": {
+   "fichier": "Y44R2.preuve",
+   "titre": "Représentation irréductible : représentation",
+   "nom": "Représentations complexes continues de dimension finie de groupes compacts",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
+  },
+  "Y45GA": {
+   "fichier": "Y45GA.preuve",
+   "titre": "Partie d'un espace topologique (ouverte, fermée) : partie",
+   "nom": "Parties de l'espace de Baire ℕ^ℕ (ensembles gagnants de Gale–Stewart)",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, y \\in x \\mid y \\notin \\mathcal{P}\\left(\\omega\\right) \\,\\} = \\varnothing",
+   "appartenances": []
   },
   "ZADD": {
    "fichier": "ZADD.preuve",
@@ -3903,6 +6204,20 @@
     "\\(\\{\\, y \\in \\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZEQA}\\left(y, C\\right) \\,\\} \\neq \\varnothing\\)"
    ]
   },
+  "ZENT": {
+   "fichier": "ZENT.preuve",
+   "titre": "Entier relatif : classe de ZEQ sur omega x omega",
+   "nom": "Entiers relatifs ℤ",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "\\{\\, z \\in \\{x\\} \\mid z \\notin \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\{\\, z \\in \\{x\\} \\mid z \\notin \\{\\, y \\in \\mathcal{P}\\left(\\omega \\times \\omega\\right) \\mid \\operatorname{ZCL}\\left(y\\right) \\,\\} \\,\\} = \\varnothing",
+   "appartenances": []
+  },
   "ZEQ": {
    "fichier": "ZEQ.preuve",
    "titre": "Relation d'équivalence de Z sur omega×omega : (a,b) ~ (c,d) ssi a+d = b+c",
@@ -3948,6 +6263,20 @@
    "appartenances": [
     "\\(\\{\\, y \\in x \\mid \\operatorname{ZPOS}\\left(y\\right) \\,\\} \\neq \\varnothing\\)"
    ]
+  },
+  "ZGL1": {
+   "fichier": "ZGL1.preuve",
+   "titre": "Polygone simple (convexe, à deux oreilles) : polygone",
+   "nom": "Polygones simples du plan",
+   "verifie": true,
+   "structure": "ZRM1",
+   "sujet": "x",
+   "parametres": [],
+   "formules_latex": [
+    "x = p"
+   ],
+   "latex_complet": "\\forall p,\\ x = p",
+   "appartenances": []
   },
   "ZLE": {
    "fichier": "ZLE.preuve",

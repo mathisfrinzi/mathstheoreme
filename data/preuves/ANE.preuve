@@ -1,0 +1,7 @@
+titre    Anneau : ensemble A qui est un groupe abélien (A,+) et un monoïde (A,×)
+variable A : ZRM1
+variable G : ABG1
+variable Mo : MONO
+hyp      h : A.@ANE
+sortie   : EGAL(A, G)
+sortie   : EGAL(A, Mo)

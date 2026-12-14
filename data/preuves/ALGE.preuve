@@ -1,0 +1,8 @@
+titre    Algèbre sur un corps K : anneau A qui est aussi un K-espace vectoriel
+variable K : KOR1
+variable A : ZRM1
+variable R : ANE
+variable E : EV
+hyp      h : A.@ALGE(K)
+sortie   : EGAL(A, R)
+sortie   : EGAL(A, E)

@@ -1,0 +1,5 @@
+titre    Forme différentielle : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S09F
+sortie   : EGAL(x, p)

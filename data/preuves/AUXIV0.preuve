@@ -1,0 +1,6 @@
+titre    AUXIV0 : e est neutre et tout élément a un inverse pour e
+variable M : MAGM
+variable e : M
+hyp      h : e.AUXIV0(M)
+sortie   : EGAL(SEP(M, AUXN2, e, M), VIDE)
+sortie   : EGAL(SEP(M, AUXIV1, e, M), VIDE)

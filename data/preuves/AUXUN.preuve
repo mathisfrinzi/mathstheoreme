@@ -1,0 +1,5 @@
+titre    AUXUN : la réunion des éléments de S est dans T
+variable S : ZRM1
+variable T : ZRM1
+hyp      h : S.AUXUN(T)
+sortie   : T.ADE(UNION(S))

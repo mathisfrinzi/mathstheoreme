@@ -1,0 +1,5 @@
+titre    Suite exacte (courte) : suite
+variable x : ZRM1
+variable p : SUIT
+hyp      h : x.@Y09SEC
+sortie   : EGAL(x, p)

@@ -1,0 +1,4 @@
+titre    Langage formel : ensemble de mots (partie de Sigma*)
+variable x : ZRM1
+hyp      h : x.@LANG
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

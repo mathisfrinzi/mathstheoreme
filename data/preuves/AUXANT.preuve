@@ -1,0 +1,7 @@
+titre    Paire strictement incluse : A ⊆ B et A ≠ B
+variable A : ZRM1
+variable B : ZRM1
+variable p : PRODUIT(A, B)
+hyp      h : p.AUXANT
+sortie   : PROJ1(p).INCL(PROJ2(p))
+sortie   : PROJ1(p).NA(PROJ2(p))

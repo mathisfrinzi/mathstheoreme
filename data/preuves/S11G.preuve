@@ -1,0 +1,6 @@
+titre    Relation bien fondée : couple (ensemble E, relation r)
+variable x : ZRM1
+variable a : ZRM1
+variable b : REL
+hyp      h : x.@S11G
+sortie   : EGAL(x, COUPLE(a, b))

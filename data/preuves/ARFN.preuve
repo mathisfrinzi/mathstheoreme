@@ -1,0 +1,5 @@
+titre    Fonction arithmétique : suite (fonction de N dans C)
+variable x : ZRM1
+variable p : SUIT
+hyp      h : x.@ARFN
+sortie   : EGAL(x, p)

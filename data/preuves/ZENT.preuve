@@ -1,0 +1,4 @@
+titre    Entier relatif : classe de ZEQ sur omega x omega
+variable x : ZRM1
+hyp      h : x.@ZENT
+sortie   : EGAL(SEP(PAIRE(x, x), HORS, SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL)), VIDE)

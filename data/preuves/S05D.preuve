@@ -1,0 +1,5 @@
+titre    Fonction uniformément intégrable : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S05D
+sortie   : EGAL(x, p)

@@ -1,0 +1,6 @@
+titre    Catégorie : couple (ensemble des objets, ensemble des morphismes)
+variable x : ZRM1
+variable a : ZRM1
+variable b : ZRM1
+hyp      h : x.@Y09CAT
+sortie   : EGAL(x, COUPLE(a, b))

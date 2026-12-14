@@ -1,0 +1,7 @@
+titre    Groupe topologique : groupe qui est aussi un espace topologique
+variable G : ZRM1
+variable A : ABG1
+variable T : TOPO
+hyp      h : G.@GTOP
+sortie   : EGAL(G, A)
+sortie   : EGAL(G, T)

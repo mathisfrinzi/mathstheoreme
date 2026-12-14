@@ -1,0 +1,5 @@
+titre    Module : module sur un anneau
+variable x : ZRM1
+variable p : Y08MOD
+hyp      h : x.@S03A
+sortie   : EGAL(x, p)

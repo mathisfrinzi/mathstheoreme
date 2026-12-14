@@ -1,0 +1,5 @@
+titre    Application linéaire : application entre espaces vectoriels
+variable x : ZRM1
+variable p : APP
+hyp      h : x.@ALIN
+sortie   : EGAL(x, p)

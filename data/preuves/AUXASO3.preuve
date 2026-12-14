@@ -1,0 +1,8 @@
+titre    Non-associativité en (x, y, z) : (x·y)·z ≠ x·(y·z)
+variable M : MAGM
+contexte loi = LOI(M)
+variable x : M
+variable y : M
+variable z : M
+hyp      h : z.AUXASO3(x, y, M)
+sortie   : loi(loi(x, y), z).NA(loi(x, loi(y, z)))

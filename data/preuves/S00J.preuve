@@ -1,0 +1,5 @@
+titre    Fonction monotone : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S00J
+sortie   : EGAL(x, p)

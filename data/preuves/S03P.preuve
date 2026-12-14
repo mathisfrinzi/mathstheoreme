@@ -1,0 +1,4 @@
+titre    Partie algébrique affine (Zariski) : partie
+variable x : ZRM1
+hyp      h : x.@S03P
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

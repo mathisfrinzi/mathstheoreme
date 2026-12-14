@@ -1,0 +1,5 @@
+titre    Groupe : monoïde dont tout élément a un inverse
+variable M : MONO
+contexte loi = LOI(M)
+hyp      h : M.@CYL1
+sortie   : SEP(M, AUXIV0, M).NA(VIDE)

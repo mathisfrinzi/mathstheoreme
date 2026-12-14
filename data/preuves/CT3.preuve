@@ -1,0 +1,4 @@
+titre    Famille dont chaque membre contient {1, 2, 3}
+variable F : S10A
+hyp      h : F.@CT3
+sortie   : EGAL(SEP(F, AUXCT3, PAIRE(PAIRE(SUCC(VIDE), SUCC(SUCC(VIDE))), SUCC(SUCC(SUCC(VIDE))))), VIDE) ; latex F.CT3 = \forall A \in \mathcal{F},\ \{1,2,3\} \subseteq A

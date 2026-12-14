@@ -1,0 +1,5 @@
+titre    Polynôme (réel) : fonction polynomiale
+variable P : ZRM1
+variable f : F
+hyp      h : P.@PRX1
+sortie   : EGAL(P, f)

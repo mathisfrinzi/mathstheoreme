@@ -1,0 +1,5 @@
+titre    Corps : anneau (commutatif) dont tout élément non nul est inversible
+variable A : ZRM1
+variable R : ANE
+hyp      h : A.@KOR1
+sortie   : EGAL(A, R)

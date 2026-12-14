@@ -1,0 +1,4 @@
+titre    Partie de N (récursivement énumérable) : partie de OMEGA
+variable x : ZRM1
+hyp      h : x.@PNAT
+sortie   : EGAL(SEP(x, HORS, OMEGA), VIDE)

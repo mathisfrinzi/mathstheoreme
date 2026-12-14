@@ -1,0 +1,5 @@
+titre    Fonction de L^p : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S05C
+sortie   : EGAL(x, p)

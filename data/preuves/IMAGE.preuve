@@ -1,0 +1,5 @@
+titre    Image d'une partie A par une fonction f
+variable f : ZRM1
+variable A : ZRM1
+hyp      h : IMAGE(f, A).ZRM1
+sortie   : EGAL(IMAGE(f, A), SEP(UNION(UNION(f)), AUXIMG, f, A))

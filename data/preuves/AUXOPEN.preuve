@@ -1,0 +1,7 @@
+titre    AUXOPEN : l'image réciproque de l'ouvert O par f est un ouvert de X
+variable O : ZRM1
+variable f : FTOP
+variable D : ZRM1
+variable TX : ZRM1
+hyp      h : O.AUXOPEN(f, D, TX)
+sortie   : TX.ADE(SEP(D, AUXPRE, f, O))

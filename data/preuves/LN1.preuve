@@ -1,0 +1,5 @@
+titre    Opérateur linéaire (continu) : application linéaire
+variable x : ZRM1
+variable p : ALIN
+hyp      h : x.@LN1
+sortie   : EGAL(x, p)

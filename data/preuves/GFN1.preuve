@@ -1,0 +1,5 @@
+titre    Groupe fini : groupe
+variable G : ZRM1
+variable g : CYL1
+hyp      h : G.@GFN1
+sortie   : EGAL(G, g)

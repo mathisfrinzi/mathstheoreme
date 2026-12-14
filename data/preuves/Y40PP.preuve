@@ -1,0 +1,5 @@
+titre    Plan projectif (désarguésien, pappien) : espace topologique
+variable x : ZRM1
+variable p : TOPO
+hyp      h : x.@Y40PP
+sortie   : EGAL(x, p)

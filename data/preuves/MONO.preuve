@@ -1,0 +1,4 @@
+titre    Monoïde : semigroupe avec un élément neutre
+variable M : SGRP
+hyp      h : M.@MONO
+sortie   : SEP(M, AUXNEU, M).NA(VIDE)

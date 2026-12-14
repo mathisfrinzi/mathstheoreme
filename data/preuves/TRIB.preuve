@@ -1,0 +1,11 @@
+titre    Tribu (sigma-algèbre) sur un ensemble X
+variable t : ZRM1
+variable X : ZRM1
+variable A : ZRM1
+hyp      h : t.@TRIB
+sortie   : EGAL(t, COUPLE(X, A))
+sortie   : EGAL(SEP(A, HORS, PARTIES(X)), VIDE)
+sortie   : X.ADE(A)
+sortie   : VIDE.ADE(A)
+sortie   : EGAL(SEP(A, AUXCMP, X, A), VIDE)
+sortie   : EGAL(SEP(A, AUXUN, A), VIDE)

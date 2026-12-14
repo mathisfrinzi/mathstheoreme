@@ -1,0 +1,6 @@
+titre    x commute avec tout élément de M : x·y = y·x pour tout y
+variable M : MAGM
+contexte loi = LOI(M)
+variable x : M
+hyp      h : x.AUXCP1(M)
+sortie   : EGAL(SEP(M, AUXCP2, x, M), VIDE)

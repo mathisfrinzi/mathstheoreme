@@ -1,0 +1,4 @@
+titre    Groupe abélien : groupe dont la loi est commutative
+variable M : MAGM
+hyp      h : M.@ABG1
+sortie   : EGAL(SEP(M, AUXCP1, M), VIDE)

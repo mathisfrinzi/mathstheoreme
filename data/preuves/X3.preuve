@@ -1,0 +1,5 @@
+titre    Polynôme complexe : polynôme réel
+variable P : ZRM1
+variable p : PRX1
+hyp      h : P.@X3
+sortie   : EGAL(P, p)

@@ -1,0 +1,5 @@
+titre    Courbe algébrique plane : polynôme (lieu des zéros)
+variable C : ZRM1
+variable P : PRX1
+hyp      h : C.@NTR1
+sortie   : EGAL(C, P)

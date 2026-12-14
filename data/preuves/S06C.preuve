@@ -1,0 +1,5 @@
+titre    Endomorphisme (nilpotent, identité moins compact) : opérateur linéaire
+variable x : ZRM1
+variable p : LN1
+hyp      h : x.@S06C
+sortie   : EGAL(x, p)

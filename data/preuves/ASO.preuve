@@ -1,0 +1,4 @@
+titre    Algèbre associative : la loi est associative
+variable A : ALGE
+hyp      h : A.@ASO
+sortie   : EGAL(SEP(A, AUXASO1, A), VIDE) ; latex A.ASO = \forall x, y, z,\ (xy)z = x(yz)

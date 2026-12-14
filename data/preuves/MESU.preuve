@@ -1,0 +1,7 @@
+titre    Espace mesuré : triplet (X, tribu A, mesure mu)
+variable m : ZRM1
+variable X : ZRM1
+variable A : ZRM1
+variable mu : ZRM1
+hyp      h : m.@MESU
+sortie   : EGAL(m, COUPLE(X, COUPLE(A, mu)))

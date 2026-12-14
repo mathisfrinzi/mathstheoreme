@@ -1,0 +1,6 @@
+titre    Couple de variables aléatoires : couple de variables aléatoires
+variable x : ZRM1
+variable a : ALE1
+variable b : ALE1
+hyp      h : x.@S05E
+sortie   : EGAL(x, COUPLE(a, b))

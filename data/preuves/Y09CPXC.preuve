@@ -1,0 +1,5 @@
+titre    Complexe de chaînes : suite (d'objets et morphismes)
+variable x : ZRM1
+variable p : SUIT
+hyp      h : x.@Y09CPXC
+sortie   : EGAL(x, p)

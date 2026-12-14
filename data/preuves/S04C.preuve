@@ -1,0 +1,5 @@
+titre    Fonction admettant une limite en +∞ : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S04C
+sortie   : EGAL(x, p)

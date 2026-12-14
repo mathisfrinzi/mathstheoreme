@@ -1,0 +1,6 @@
+titre    AUXCMP : le complémentaire de o dans X appartient à A
+variable o : ZRM1
+variable X : ZRM1
+variable A : ZRM1
+hyp      h : o.AUXCMP(X, A)
+sortie   : SEP(X, HORS, o).ADE(A)

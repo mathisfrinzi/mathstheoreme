@@ -1,0 +1,4 @@
+titre    Algèbre commutative : la loi est commutative
+variable A : ALGE
+hyp      h : A.@ACM
+sortie   : EGAL(SEP(A, AUXCP1, A), VIDE) ; latex A.ACM = \forall x, y,\ xy = yx

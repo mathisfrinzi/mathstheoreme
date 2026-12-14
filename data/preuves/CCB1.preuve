@@ -1,0 +1,4 @@
+titre    Cardinal : famille d'ensembles (classe d'équivalence)
+variable x : ZRM1
+hyp      h : x.@CCB1
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

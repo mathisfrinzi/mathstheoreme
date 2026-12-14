@@ -1,0 +1,6 @@
+titre    AUXIMG : y est l'image d'un élément de A par f
+variable y : ZRM1
+variable f : ZRM1
+variable A : ZRM1
+hyp      h : y.AUXIMG(f, A)
+sortie   : SEP(A, AUXPAIR, y, f).NA(VIDE)

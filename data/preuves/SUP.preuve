@@ -1,5 +1,5 @@
-titre    x >= k : la coupure de k est incluse dans x
+titre    x >= k : x est une coupure contenant la coupure de k
 variable x : REEL
-variable k : REEL
+variable k : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
 hyp      h : x.@SUP(k)
-sortie   : EGAL(SEP(k, HORS, x), VIDE)
+sortie   : SEP(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), SUPB, k), EGALA, x).NA(VIDE)

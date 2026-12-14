@@ -1,0 +1,5 @@
+titre    Variété lisse (différentielle) : variété topologique
+variable x : ZRM1
+variable p : VARTOP
+hyp      h : x.@VARLIS
+sortie   : EGAL(x, p)

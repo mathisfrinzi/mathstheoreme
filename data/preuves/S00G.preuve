@@ -1,0 +1,5 @@
+titre    Suite convergente : suite
+variable x : ZRM1
+variable p : SUIT
+hyp      h : x.@S00G
+sortie   : EGAL(x, p)

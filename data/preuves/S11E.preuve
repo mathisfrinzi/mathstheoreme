@@ -1,0 +1,6 @@
+titre    Couple de triangles semblables : couple de triangles
+variable x : ZRM1
+variable a : GTR
+variable b : GTR
+hyp      h : x.@S11E
+sortie   : EGAL(x, COUPLE(a, b))

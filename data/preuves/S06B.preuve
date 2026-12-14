@@ -1,0 +1,5 @@
+titre    Opérateur autoadjoint, normal ou unitaire : opérateur linéaire
+variable x : ZRM1
+variable p : LN1
+hyp      h : x.@S06B
+sortie   : EGAL(x, p)

@@ -1,0 +1,5 @@
+titre    Nœud (knot) : fonction (plongement du cercle dans l'espace)
+variable x : ZRM1
+variable p : F
+hyp      h : x.@NK1
+sortie   : EGAL(x, p)

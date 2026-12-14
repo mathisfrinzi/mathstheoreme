@@ -1,0 +1,5 @@
+titre    Problème de Cauchy (EDO) : équation, fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@PCAU
+sortie   : EGAL(x, p)

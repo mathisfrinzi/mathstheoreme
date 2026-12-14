@@ -1,0 +1,5 @@
+titre    Série : suite (somme des termes)
+variable s : ZRM1
+variable u : SUIT
+hyp      h : s.@SERI
+sortie   : EGAL(s, u)

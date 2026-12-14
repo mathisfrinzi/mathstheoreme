@@ -1,0 +1,5 @@
+titre    Variable aléatoire : fonction mesurable sur un espace probabilisé
+variable x : ZRM1
+variable p : F
+hyp      h : x.@ALE1
+sortie   : EGAL(x, p)

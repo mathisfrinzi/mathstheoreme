@@ -1,0 +1,4 @@
+titre    Famille intersectante : deux membres quelconques ont une intersection non vide
+variable F : S10A
+hyp      h : F.@INF
+sortie   : EGAL(SEP(PRODUIT(F, F), AUXINF), VIDE) ; latex F.INF = \forall A, B \in \mathcal{F},\ A \cap B \neq \varnothing

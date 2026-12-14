@@ -1,0 +1,5 @@
+titre    Variété riemannienne : variété lisse
+variable x : ZRM1
+variable p : VARLIS
+hyp      h : x.@Y41G1
+sortie   : EGAL(x, p)

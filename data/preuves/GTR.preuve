@@ -1,0 +1,7 @@
+titre    Triangle du plan : triplet de sommets (A, B, C)
+variable T : ZRM1
+variable A : ZRM1
+variable B : ZRM1
+variable C : ZRM1
+hyp      h : T.@GTR
+sortie   : EGAL(T, COUPLE(A, COUPLE(B, C)))

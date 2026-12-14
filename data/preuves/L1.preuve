@@ -1,0 +1,5 @@
+titre    Matrice carrée complexe : matrice
+variable M : ZRM1
+variable m : MAT
+hyp      h : M.@L1
+sortie   : EGAL(M, m)

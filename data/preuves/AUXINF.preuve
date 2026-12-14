@@ -1,0 +1,6 @@
+titre    Paire d'ensembles d'intersection vide : A ∩ B = ∅
+variable A : ZRM1
+variable B : ZRM1
+variable p : PRODUIT(A, B)
+hyp      h : p.AUXINF
+sortie   : EGAL(INTER(PAIRE(PROJ1(p), PROJ2(p))), VIDE)

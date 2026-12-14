@@ -1,0 +1,5 @@
+titre    Représentation irréductible : représentation
+variable x : ZRM1
+variable p : Y02REP
+hyp      h : x.@Y44R2
+sortie   : EGAL(x, p)

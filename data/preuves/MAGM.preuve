@@ -1,0 +1,5 @@
+titre    Magma : ensemble M muni d'une loi de composition interne
+variable M : MAGM
+contexte loi = LOI(M)
+hyp      h : M.@MAGM
+sortie   : loi.APP(M*M, M) ; latex M.MAGM = (M, \cdot)

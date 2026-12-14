@@ -1,0 +1,6 @@
+titre    c < r : c inclus dans r et c != r (c, r des coupures)
+variable c : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable r : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+hyp      h : c.NGTA(r)
+sortie   : EGAL(SEP(c, HORS, r), VIDE)
+sortie   : EGAL(SEP(PAIRE(r, r), EGALA, c), VIDE)

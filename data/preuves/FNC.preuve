@@ -1,0 +1,5 @@
+titre    Fonction numérique : fonction
+variable f : ZRM1
+variable g : F
+hyp      h : f.@FNC
+sortie   : EGAL(f, g)

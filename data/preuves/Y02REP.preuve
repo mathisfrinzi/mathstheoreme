@@ -1,0 +1,5 @@
+titre    Représentation (d'un groupe) : fonction (homomorphisme)
+variable x : ZRM1
+variable p : F
+hyp      h : x.@Y02REP
+sortie   : EGAL(x, p)

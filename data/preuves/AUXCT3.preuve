@@ -1,0 +1,5 @@
+titre    Ensemble contenant {1, 2, 3} : T ⊆ A
+variable A : ZRM1
+variable T : ZRM1
+hyp      h : A.AUXCT3(T)
+sortie   : T.INCL(A)

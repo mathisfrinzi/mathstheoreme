@@ -1,0 +1,5 @@
+titre    Opérateur de Hilbert-Schmidt ou à trace : opérateur linéaire
+variable x : ZRM1
+variable p : LN1
+hyp      h : x.@S06A
+sortie   : EGAL(x, p)

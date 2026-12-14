@@ -1,0 +1,4 @@
+titre    Semigroupe : magma dont la loi est associative
+variable M : MAGM
+hyp      h : M.@SGRP
+sortie   : EGAL(SEP(M, AUXASO1, M), VIDE)

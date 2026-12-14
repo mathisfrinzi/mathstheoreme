@@ -1,0 +1,5 @@
+titre    Matrice : application (tableau de valeurs)
+variable m : ZRM1
+variable a : APP
+hyp      h : m.@MAT
+sortie   : EGAL(m, a)

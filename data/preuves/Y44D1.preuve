@@ -1,0 +1,5 @@
+titre    Action d'un groupe : fonction (G x X -> X)
+variable x : ZRM1
+variable p : F
+hyp      h : x.@Y44D1
+sortie   : EGAL(x, p)

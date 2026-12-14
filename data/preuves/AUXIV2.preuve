@@ -1,0 +1,9 @@
+titre    AUXIV2 : y est un inverse de x pour la loi, d'élément neutre e
+variable M : MAGM
+contexte loi = LOI(M)
+variable y : M
+variable x : M
+variable e : M
+hyp      h : y.AUXIV2(x, e, M)
+sortie   : EGAL(loi(x, y), e)
+sortie   : EGAL(loi(y, x), e)

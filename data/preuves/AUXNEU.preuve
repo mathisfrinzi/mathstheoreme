@@ -1,0 +1,6 @@
+titre    Élément neutre à gauche et à droite : e·x = x et x·e = x pour tout x
+variable M : MAGM
+contexte loi = LOI(M)
+variable e : M
+hyp      h : e.AUXNEU(M)
+sortie   : EGAL(SEP(M, AUXN2, e, M), VIDE)

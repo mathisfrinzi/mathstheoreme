@@ -1,0 +1,5 @@
+titre    Fonction : f est une application
+variable f : ZRM1
+variable a : APP
+hyp      h : f.@F
+sortie   : EGAL(f, a)

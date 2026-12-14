@@ -1,0 +1,4 @@
+titre    Famille indexée d'ensembles : famille de parties
+variable x : ZRM1
+hyp      h : x.@S11F
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

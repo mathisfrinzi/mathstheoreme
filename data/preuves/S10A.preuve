@@ -1,0 +1,4 @@
+titre    Famille d'ensembles : famille de parties
+variable x : ZRM1
+hyp      h : x.@S10A
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

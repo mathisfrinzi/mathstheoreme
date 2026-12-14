@@ -1,0 +1,5 @@
+titre    Fonction ou suite bornée : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S00I
+sortie   : EGAL(x, p)

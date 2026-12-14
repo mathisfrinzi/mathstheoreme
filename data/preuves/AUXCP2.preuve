@@ -1,0 +1,7 @@
+titre    y ne commute pas avec x : x·y ≠ y·x
+variable M : MAGM
+contexte loi = LOI(M)
+variable x : M
+variable y : M
+hyp      h : y.AUXCP2(x, M)
+sortie   : loi(x, y).NA(loi(y, x))

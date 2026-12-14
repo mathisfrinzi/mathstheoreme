@@ -1,0 +1,5 @@
+titre    Polygone : liste finie de sommets (suite finie de points)
+variable p : ZRM1
+variable s : SUIT
+hyp      h : p.@POLY
+sortie   : EGAL(p, s)

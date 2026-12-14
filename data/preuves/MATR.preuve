@@ -1,0 +1,5 @@
+titre    Matrice : matrice
+variable x : ZRM1
+variable p : MAT
+hyp      h : x.@MATR
+sortie   : EGAL(x, p)

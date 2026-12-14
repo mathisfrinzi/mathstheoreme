@@ -1,0 +1,5 @@
+titre    Fonction tendant vers 0 à l'infini : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S04A
+sortie   : EGAL(x, p)

@@ -1,0 +1,6 @@
+titre    Graphe : couple (ensemble des sommets E, relation d'arêtes r)
+variable g : ZRM1
+variable E : ZRM1
+variable r : REL
+hyp      h : g.@GRAP
+sortie   : EGAL(g, COUPLE(E, r))

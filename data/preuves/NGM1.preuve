@@ -1,0 +1,6 @@
+titre    Jeu (à n joueurs) : couple (ensemble des joueurs, fonction de gain)
+variable x : ZRM1
+variable a : ZRM1
+variable b : F
+hyp      h : x.@NGM1
+sortie   : EGAL(x, COUPLE(a, b))

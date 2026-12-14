@@ -1,0 +1,5 @@
+titre    Suite réelle : suite (application de N dans un ensemble)
+variable x : ZRM1
+variable p : SUIT
+hyp      h : x.@BR1
+sortie   : EGAL(x, p)

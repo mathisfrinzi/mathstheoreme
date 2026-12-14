@@ -1,0 +1,5 @@
+titre    Anneau commutatif unitaire : anneau
+variable A : ZRM1
+variable R : ANE
+hyp      h : A.@ANR1
+sortie   : EGAL(A, R)

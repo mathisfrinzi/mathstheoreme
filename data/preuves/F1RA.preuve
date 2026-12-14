@@ -1,0 +1,5 @@
+titre    Formule de l'arithmétique du premier ordre : proposition
+variable x : ZRM1
+variable p : PROP
+hyp      h : x.@F1RA
+sortie   : EGAL(x, p)

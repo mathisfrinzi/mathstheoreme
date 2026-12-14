@@ -1,0 +1,6 @@
+titre    Espace métrique : couple (ensemble E, distance d)
+variable m : ZRM1
+variable E : ZRM1
+variable d : F
+hyp      h : m.@METR
+sortie   : EGAL(m, COUPLE(E, d))

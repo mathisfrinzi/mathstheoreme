@@ -1,0 +1,6 @@
+titre    x·y est associatif à droite : (x·y)·z = x·(y·z) pour tous y, z
+variable M : MAGM
+contexte loi = LOI(M)
+variable x : M
+hyp      h : x.AUXASO1(M)
+sortie   : EGAL(SEP(M, AUXASO2, x, M), VIDE)

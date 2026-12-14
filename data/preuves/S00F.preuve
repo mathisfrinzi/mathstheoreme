@@ -1,0 +1,5 @@
+titre    Fonction positive : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S00F
+sortie   : EGAL(x, p)

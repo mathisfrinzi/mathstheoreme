@@ -1,0 +1,4 @@
+titre    Réel : élément de R (coupure de Dedekind de Q)
+variable x : ZRM1
+hyp      h : x.@REEL
+sortie   : EGAL(SEP(PAIRE(x, x), HORS, SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), VIDE)

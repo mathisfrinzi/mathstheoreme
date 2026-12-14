@@ -1,0 +1,5 @@
+titre    Fonction continue entre espaces topologiques : f est une fonction
+variable f : ZRM1
+variable g : F
+hyp      h : f.@FTOP
+sortie   : EGAL(f, g)

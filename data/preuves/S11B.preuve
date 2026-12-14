@@ -1,0 +1,5 @@
+titre    Transformation du plan (homographie) : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S11B
+sortie   : EGAL(x, p)

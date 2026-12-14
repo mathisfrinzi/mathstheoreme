@@ -1,0 +1,5 @@
+titre    Espace vectoriel normé : espace vectoriel
+variable x : ZRM1
+variable p : EV
+hyp      h : x.@EVN
+sortie   : EGAL(x, p)

@@ -1,0 +1,5 @@
+titre    Distribution tempérée (de Schwartz) : distribution
+variable x : ZRM1
+variable p : Y33DIST
+hyp      h : x.@Y42DN
+sortie   : EGAL(x, p)

@@ -1,0 +1,5 @@
+titre    Suite de Cauchy : suite
+variable x : ZRM1
+variable p : SUIT
+hyp      h : x.@S00H
+sortie   : EGAL(x, p)

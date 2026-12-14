@@ -1,0 +1,4 @@
+titre    Spectre d'un opérateur : partie (ensemble de scalaires)
+variable x : ZRM1
+hyp      h : x.@Y32EB
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

@@ -1,0 +1,8 @@
+titre    x n'est pas neutre à gauche ni à droite de e : e·x ≠ x et x·e ≠ x
+variable M : MAGM
+contexte loi = LOI(M)
+variable x : M
+variable e : M
+hyp      h : x.AUXN2(e, M)
+sortie   : loi(e, x).NA(x)
+sortie   : loi(x, e).NA(x)

@@ -1,0 +1,5 @@
+titre    Cercle du plan : courbe algébrique
+variable C : ZRM1
+variable c : NTR1
+hyp      h : C.@CER
+sortie   : EGAL(C, c)

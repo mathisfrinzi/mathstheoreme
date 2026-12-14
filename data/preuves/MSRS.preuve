@@ -1,0 +1,5 @@
+titre    Mesure : fonction (positive, sur une tribu)
+variable x : ZRM1
+variable p : F
+hyp      h : x.@MSRS
+sortie   : EGAL(x, p)

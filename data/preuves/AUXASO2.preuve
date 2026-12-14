@@ -1,0 +1,7 @@
+titre    (x·y)·z = x·(y·z) pour tout z
+variable M : MAGM
+contexte loi = LOI(M)
+variable x : M
+variable y : M
+hyp      h : y.AUXASO2(x, M)
+sortie   : EGAL(SEP(M, AUXASO3, x, y, M), VIDE)

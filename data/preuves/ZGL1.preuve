@@ -1,0 +1,5 @@
+titre    Polygone simple (convexe, à deux oreilles) : polygone
+variable x : ZRM1
+variable p : POLY
+hyp      h : x.@ZGL1
+sortie   : EGAL(x, p)

@@ -1,0 +1,4 @@
+titre    Code linéaire : partie (de F_q^n)
+variable x : ZRM1
+hyp      h : x.@Y43CLF
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

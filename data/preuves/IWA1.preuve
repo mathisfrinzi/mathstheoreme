@@ -1,0 +1,5 @@
+titre    Algèbre de Lie : algèbre de Lie
+variable x : ZRM1
+variable p : LIEG
+hyp      h : x.@IWA1
+sortie   : EGAL(x, p)

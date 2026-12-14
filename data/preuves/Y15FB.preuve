@@ -1,0 +1,5 @@
+titre    Forme bilinéaire : fonction (bilinéaire)
+variable x : ZRM1
+variable p : F
+hyp      h : x.@Y15FB
+sortie   : EGAL(x, p)

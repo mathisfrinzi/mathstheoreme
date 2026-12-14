@@ -1,0 +1,5 @@
+titre    Problème de décision : langage (ensemble d'instances)
+variable x : ZRM1
+variable p : LANG
+hyp      h : x.@TIPD
+sortie   : EGAL(x, p)

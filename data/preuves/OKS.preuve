@@ -1,0 +1,5 @@
+titre    Ordre d'un corps de nombres : anneau (sous-anneau)
+variable x : ZRM1
+variable p : ANR1
+hyp      h : x.@OKS
+sortie   : EGAL(x, p)

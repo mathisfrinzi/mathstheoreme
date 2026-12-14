@@ -1,0 +1,5 @@
+titre    Algèbre de Lie : algèbre avec crochet antisymétrique et identité de Jacobi
+variable L : ZRM1
+variable A : ALGE
+hyp      h : L.@LIEG
+sortie   : EGAL(L, A)

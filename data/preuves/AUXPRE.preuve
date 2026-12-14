@@ -1,0 +1,6 @@
+titre    AUXPRE : x est dans l'image réciproque de O par f
+variable x : ZRM1
+variable f : FTOP
+variable O : ZRM1
+hyp      h : x.AUXPRE(f, O)
+sortie   : O.ADE(EVAL(f, x))

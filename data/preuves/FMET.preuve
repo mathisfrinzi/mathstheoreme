@@ -1,0 +1,5 @@
+titre    Fonction entre espaces métriques : f est une fonction continue (topologique)
+variable f : ZRM1
+variable g : FTOP
+hyp      h : f.@FMET
+sortie   : EGAL(f, g)

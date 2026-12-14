@@ -1,0 +1,5 @@
+titre    Variété topologique : espace topologique
+variable x : ZRM1
+variable p : TOPO
+hyp      h : x.@VARTOP
+sortie   : EGAL(x, p)

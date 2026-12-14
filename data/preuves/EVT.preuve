@@ -1,0 +1,4 @@
+titre    Événement : partie (élément d'une tribu)
+variable x : ZRM1
+hyp      h : x.@EVT
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

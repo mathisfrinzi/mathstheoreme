@@ -1,0 +1,5 @@
+titre    Évaluation de f en x : f(x)
+variable f : ZRM1
+variable x : ZRM1
+hyp      h : EVAL(f, x).ZRM1
+sortie   : EGAL(EVAL(f, x), UNION(IMAGE(f, PAIRE(x, x))))

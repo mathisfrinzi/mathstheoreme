@@ -1,0 +1,5 @@
+titre    Module : ensemble M qui est un groupe abélien (module sur un anneau)
+variable M : ZRM1
+variable G : ABG1
+hyp      h : M.@Y08MOD
+sortie   : EGAL(M, G)

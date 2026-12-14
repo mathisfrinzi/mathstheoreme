@@ -1,0 +1,4 @@
+titre    Famille à élément commun : l'intersection de tous les membres est non vide
+variable F : S10A
+hyp      h : F.@ECM
+sortie   : INTER(F).NA(VIDE) ; latex F.ECM = \bigcap_{A \in \mathcal{F}} A \neq \varnothing

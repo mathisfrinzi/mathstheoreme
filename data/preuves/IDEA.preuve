@@ -1,0 +1,5 @@
+titre    Idéal d'un anneau : sous-module (du module ambiant)
+variable x : ZRM1
+variable p : Y08MOD
+hyp      h : x.@IDEA
+sortie   : EGAL(x, p)

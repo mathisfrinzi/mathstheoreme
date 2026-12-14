@@ -1,0 +1,5 @@
+titre    Triangle remarquable (angle droit, alignés) : triangle
+variable x : ZRM1
+variable p : GTR
+hyp      h : x.@S11C
+sortie   : EGAL(x, p)

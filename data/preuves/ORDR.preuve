@@ -1,0 +1,6 @@
+titre    Ensemble ordonné : couple (ensemble E, relation d'ordre r)
+variable x : ZRM1
+variable a : ZRM1
+variable b : REL
+hyp      h : x.@ORDR
+sortie   : EGAL(x, COUPLE(a, b))

@@ -1,0 +1,5 @@
+titre    Suite sommable ou tendant vers 0 : suite
+variable x : ZRM1
+variable p : SUIT
+hyp      h : x.@S00M
+sortie   : EGAL(x, p)

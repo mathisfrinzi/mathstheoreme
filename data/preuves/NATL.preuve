@@ -1,0 +1,4 @@
+titre    Entier naturel : élément de OMEGA
+variable x : ZRM1
+hyp      h : x.@NATL
+sortie   : EGAL(SEP(PAIRE(x, x), HORS, OMEGA), VIDE)

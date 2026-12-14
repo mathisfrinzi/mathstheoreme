@@ -1,0 +1,5 @@
+titre    Solution de l'équation des ondes : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S00C
+sortie   : EGAL(x, p)

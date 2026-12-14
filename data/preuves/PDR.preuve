@@ -1,0 +1,4 @@
+titre    Partie d'un ensemble (mesurable) : partie
+variable x : ZRM1
+hyp      h : x.@PDR
+sortie   : EGAL(SEP(x, HORS, PARTIES(OMEGA)), VIDE)

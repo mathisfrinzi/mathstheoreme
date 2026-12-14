@@ -1,0 +1,5 @@
+titre    Suite : application de N dans un ensemble (fonction)
+variable s : ZRM1
+variable a : APP
+hyp      h : s.@SUIT
+sortie   : EGAL(s, a)

@@ -1,0 +1,5 @@
+titre    Fonction de Schwartz : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S00B
+sortie   : EGAL(x, p)

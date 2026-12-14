@@ -1,0 +1,5 @@
+titre    Fonction de classe C^k : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@S08C
+sortie   : EGAL(x, p)

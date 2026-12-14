@@ -1,0 +1,5 @@
+titre    Forme quadratique : fonction
+variable x : ZRM1
+variable p : F
+hyp      h : x.@Y40C
+sortie   : EGAL(x, p)

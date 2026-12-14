@@ -1,0 +1,4 @@
+titre    Algèbre unitaire : il existe un élément neutre pour la loi
+variable A : ALGE
+hyp      h : A.@AUN
+sortie   : SEP(A, AUXNEU, A).NA(VIDE) ; latex A.AUN = \exists 1,\ \forall x,\ 1x = x1 = x

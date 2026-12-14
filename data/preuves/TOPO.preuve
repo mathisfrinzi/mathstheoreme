@@ -1,0 +1,8 @@
+titre    Espace topologique : ensemble E avec une topologie T (ensemble d'ouverts)
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@TOPO(T)
+sortie   : EGAL(SEP(T, HORS, PARTIES(E)), VIDE)
+sortie   : T.ADE(E)
+sortie   : T.ADE(VIDE)
+sortie   : EGAL(SEP(PARTIES(T), AUXUN, T), VIDE)

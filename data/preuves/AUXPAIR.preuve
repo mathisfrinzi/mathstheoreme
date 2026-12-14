@@ -1,0 +1,6 @@
+titre    AUXPAIR : le couple (x, y) appartient à la relation f
+variable x : ZRM1
+variable y : ZRM1
+variable f : ZRM1
+hyp      h : x.AUXPAIR(y, f)
+sortie   : f.ADE(COUPLE(x, y))

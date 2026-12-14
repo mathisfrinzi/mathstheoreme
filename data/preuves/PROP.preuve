@@ -1,0 +1,5 @@
+titre    Proposition logique : formule (mot bien formé)
+variable x : ZRM1
+variable p : LANG
+hyp      h : x.@PROP
+sortie   : EGAL(x, p)

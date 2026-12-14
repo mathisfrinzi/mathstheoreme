@@ -1,0 +1,5 @@
+titre    Espace (métrique) complet : espace métrique
+variable x : ZRM1
+variable p : METR
+hyp      h : x.@Y36CV1
+sortie   : EGAL(x, p)
