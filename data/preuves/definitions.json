@@ -1926,14 +1926,17 @@
   },
   "GRAP": {
    "fichier": "GRAP.preuve",
-   "titre": "Graphe : couple (ensemble des sommets E, relation d'arêtes r)",
+   "titre": "Graphe : couple (ensemble des sommets E, relation d'arêtes r incluse dans E x E)",
    "nom": "Graphes",
-   "verifie": false,
+   "verifie": true,
    "structure": "ZRM1",
    "sujet": "g",
    "parametres": [],
-   "formules_latex": [],
-   "latex_complet": "",
+   "formules_latex": [
+    "g = \\left(E, r\\right)",
+    "\\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\forall E, r,\\ g = \\left(E, r\\right),\\ \\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "GTOP": {
@@ -3183,14 +3186,17 @@
   },
   "ORDR": {
    "fichier": "ORDR.preuve",
-   "titre": "Ensemble ordonné : couple (ensemble E, relation d'ordre r)",
+   "titre": "Ensemble ordonné : couple (ensemble E, relation d'ordre r incluse dans E x E)",
    "nom": "Ordres",
-   "verifie": false,
+   "verifie": true,
    "structure": "ZRM1",
    "sujet": "x",
    "parametres": [],
-   "formules_latex": [],
-   "latex_complet": "",
+   "formules_latex": [
+    "x = \\left(E, r\\right)",
+    "\\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\forall E, r,\\ x = \\left(E, r\\right),\\ \\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "ORDRE": {
@@ -5181,14 +5187,17 @@
   },
   "S11G": {
    "fichier": "S11G.preuve",
-   "titre": "Relation bien fondée : couple (ensemble E, relation r)",
+   "titre": "Relation bien fondée : couple (ensemble E, relation r incluse dans E x E)",
    "nom": "Relations binaires sur un ensemble",
-   "verifie": false,
+   "verifie": true,
    "structure": "ZRM1",
    "sujet": "x",
    "parametres": [],
-   "formules_latex": [],
-   "latex_complet": "",
+   "formules_latex": [
+    "x = \\left(E, r\\right)",
+    "\\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing"
+   ],
+   "latex_complet": "\\forall E, r,\\ x = \\left(E, r\\right),\\ \\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing",
    "appartenances": []
   },
   "SEC": {

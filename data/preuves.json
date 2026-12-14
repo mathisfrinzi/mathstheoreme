@@ -59,9 +59,6 @@
    "aretes_def": [
     "e11662",
     "g:ABG1>CYL1"
-   ],
-   "a_valider": [
-    "ABG1"
    ]
   },
   {
@@ -289,9 +286,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ACM"
    ]
   },
   {
@@ -375,9 +369,6 @@
    "aretes_def": [
     "e148005",
     "e951"
-   ],
-   "a_valider": [
-    "ALE1"
    ]
   },
   {
@@ -430,9 +421,6 @@
    ],
    "aretes_def": [
     "e488"
-   ],
-   "a_valider": [
-    "ALGE"
    ]
   },
   {
@@ -473,9 +461,6 @@
    ],
    "aretes_def": [
     "e603"
-   ],
-   "a_valider": [
-    "ALIN"
    ]
   },
   {
@@ -521,9 +506,6 @@
      "id": "ANE",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "ANE"
    ]
   },
   {
@@ -565,9 +547,6 @@
    "aretes_def": [
     "e446",
     "g:ANR1>ANE#RCM"
-   ],
-   "a_valider": [
-    "ANR1"
    ]
   },
   {
@@ -606,9 +585,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ANT"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -872,9 +848,6 @@
    ],
    "aretes_def": [
     "e1738"
-   ],
-   "a_valider": [
-    "ARFN"
    ]
   },
   {
@@ -933,9 +906,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "ARG0"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "PRODUIT",
@@ -978,9 +948,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ASO"
    ]
   },
   {
@@ -1065,9 +1032,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUN"
    ]
   },
   {
@@ -1134,9 +1098,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "AUXALL"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -1177,9 +1138,6 @@
      "ligne": 7,
      "html": "Alors \\(\\pi_1\\left(p\\right) \\neq \\pi_2\\left(p\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "AUXANT"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -1236,9 +1194,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXASO1"
    ]
   },
   {
@@ -1289,9 +1244,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXASO2"
    ]
   },
   {
@@ -1334,9 +1286,6 @@
      "ligne": 8,
      "html": "Alors \\(\\left(x \\cdot y\\right) \\cdot z \\neq x \\cdot \\left(y \\cdot z\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "AUXASO3"
    ],
    "definitions_utilisees": [
     "APP",
@@ -1419,9 +1368,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "AUXBAD1"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -1502,9 +1448,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "AUXBAD2"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -1548,9 +1491,6 @@
      "id": "TRIB",
      "role": "sert à définir"
     }
-   ],
-   "a_valider": [
-    "AUXCMP"
    ]
   },
   {
@@ -1614,9 +1554,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "AUXCONT"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "PRODUIT",
@@ -1672,9 +1609,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXCP1"
    ]
   },
   {
@@ -1714,9 +1648,6 @@
      "html": "Alors \\(x \\cdot y \\neq y \\cdot x\\)."
     }
    ],
-   "a_valider": [
-    "AUXCP2"
-   ],
    "definitions_utilisees": [
     "APP",
     "LCI"
@@ -1750,9 +1681,6 @@
      "ligne": 5,
      "html": "Alors \\(T \\subseteq A\\)."
     }
-   ],
-   "a_valider": [
-    "AUXCT3"
    ]
   },
   {
@@ -1819,9 +1747,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "AUXDIST"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -1886,9 +1811,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "AUXEX"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "PRODUIT",
@@ -1939,9 +1861,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXIMG"
    ]
   },
   {
@@ -1988,9 +1907,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXINF"
    ],
    "definitions_utilisees": [
     "INTER",
@@ -2047,9 +1963,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXIV0"
    ]
   },
   {
@@ -2096,9 +2009,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXIV1"
    ]
   },
   {
@@ -2146,9 +2056,6 @@
      "html": "Alors \\(y \\cdot x = e\\)."
     }
    ],
-   "a_valider": [
-    "AUXIV2"
-   ],
    "definitions_utilisees": [
     "APP",
     "LCI"
@@ -2182,9 +2089,6 @@
      "ligne": 5,
      "html": "Alors \\(d\\) est « <a class='plien' data-p='RLT'>RLT</a> \\(\\left(w\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "AUXLTT"
    ]
   },
   {
@@ -2227,9 +2131,6 @@
      "ligne": 8,
      "html": "Alors \\(x \\cdot e \\neq x\\)."
     }
-   ],
-   "a_valider": [
-    "AUXN2"
    ],
    "definitions_utilisees": [
     "APP",
@@ -2285,9 +2186,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXNEU"
    ]
   },
   {
@@ -2326,9 +2224,6 @@
      "ligne": 7,
      "html": "Alors \\(TX \\ni \\{\\, y \\in D \\mid \\operatorname{AUXPRE}\\left(y, f, O\\right) \\,\\}\\)."
     }
-   ],
-   "a_valider": [
-    "AUXOPEN"
    ]
   },
   {
@@ -2363,9 +2258,6 @@
      "ligne": 6,
      "html": "Alors \\(f \\ni \\left(x, y\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "AUXPAIR"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -2403,11 +2295,6 @@
      "ligne": 6,
      "html": "Alors \\(O \\ni \\operatorname{EVAL}\\left(f, x\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "AUXPRE",
-    "EVAL",
-    "IMAGE"
    ],
    "definitions_utilisees": [
     "EVAL",
@@ -2454,9 +2341,6 @@
      "ligne": 8,
      "html": "Alors \\(d\\) est « <a class='plien' data-p='RLT'>RLT</a> \\(\\left(w\\right)\\) »."
     }
-   ],
-   "a_valider": [
-    "AUXSUBLT"
    ]
   },
   {
@@ -2499,9 +2383,6 @@
      "id": "TRIB",
      "role": "sert à définir"
     }
-   ],
-   "a_valider": [
-    "AUXUN"
    ]
   },
   {
@@ -2560,11 +2441,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXZNX",
-    "EVAL",
-    "IMAGE"
    ],
    "definitions_utilisees": [
     "EVAL",
@@ -2627,11 +2503,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "AUXZX",
-    "EVAL",
-    "IMAGE"
    ],
    "definitions_utilisees": [
     "EVAL",
@@ -2801,9 +2672,6 @@
     "e131018",
     "e131020",
     "e131021"
-   ],
-   "a_valider": [
-    "BR1"
    ]
   },
   {
@@ -2915,9 +2783,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "CCB1"
    ]
   },
   {
@@ -3010,9 +2875,6 @@
    "aretes_def": [
     "e421",
     "g:S06B#CER>S06B"
-   ],
-   "a_valider": [
-    "CER"
    ]
   },
   {
@@ -3071,9 +2933,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "CMLX"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -3165,9 +3024,6 @@
    ],
    "aretes_def": [
     "e2147"
-   ],
-   "a_valider": [
-    "CNOM"
    ]
   },
   {
@@ -3860,6 +3716,11 @@
     },
     {
      "type": "noeud",
+     "id": "GRAP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "GTR",
      "role": "sert à définir"
     },
@@ -3876,6 +3737,11 @@
     {
      "type": "noeud",
      "id": "NGM1",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ORDR",
      "role": "sert à définir"
     },
     {
@@ -3906,6 +3772,11 @@
     {
      "type": "noeud",
      "id": "S11E",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S11G",
      "role": "sert à définir"
     },
     {
@@ -4497,9 +4368,6 @@
     "g:F#CR+INJ>P014D",
     "g:F#CR+INJ>Y28MD"
    ],
-   "a_valider": [
-    "CR"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -4776,9 +4644,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "CT3"
-   ],
    "definitions_utilisees": [
     "SUCC"
    ]
@@ -4833,9 +4698,6 @@
     "e170009",
     "e2364",
     "e2365"
-   ],
-   "a_valider": [
-    "CYL1"
    ]
   },
   {
@@ -5459,9 +5321,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "DVP"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -5638,9 +5497,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "ECM"
    ],
    "definitions_utilisees": [
     "INTER"
@@ -6830,9 +6686,6 @@
    ],
    "aretes_def": [
     "e889"
-   ],
-   "a_valider": [
-    "ERG1"
    ]
   },
   {
@@ -7002,9 +6855,6 @@
      "id": "EV",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "EV"
    ]
   },
   {
@@ -7035,10 +6885,6 @@
      "ligne": 5,
      "html": "Posons : \\(\\operatorname{EVAL}\\left(f, x\\right) = \\bigcup \\operatorname{IMAGE}\\left(f, \\{x\\}\\right)\\)."
     }
-   ],
-   "a_valider": [
-    "EVAL",
-    "IMAGE"
    ],
    "definitions_utilisees": [
     "IMAGE"
@@ -7082,9 +6928,6 @@
    ],
    "aretes_def": [
     "e433"
-   ],
-   "a_valider": [
-    "EVN"
    ]
   },
   {
@@ -7143,9 +6986,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "EVT"
    ]
   },
   {
@@ -7549,9 +7389,6 @@
    ],
    "aretes_def": [
     "e2163"
-   ],
-   "a_valider": [
-    "EXTA"
    ]
   },
   {
@@ -7596,9 +7433,6 @@
     "e131017",
     "e30193",
     "e606"
-   ],
-   "a_valider": [
-    "F"
    ]
   },
   {
@@ -7639,9 +7473,6 @@
    ],
    "aretes_def": [
     "e30277"
-   ],
-   "a_valider": [
-    "F1RA"
    ]
   },
   {
@@ -8021,9 +7852,6 @@
    "aretes_def": [
     "e131015",
     "e599"
-   ],
-   "a_valider": [
-    "FMET"
    ]
   },
   {
@@ -8065,9 +7893,6 @@
    "aretes_def": [
     "e131016",
     "e601"
-   ],
-   "a_valider": [
-    "FNC"
    ]
   },
   {
@@ -8165,9 +7990,6 @@
    ],
    "aretes_def": [
     "e598"
-   ],
-   "a_valider": [
-    "FTOP"
    ]
   },
   {
@@ -8208,9 +8030,6 @@
    ],
    "aretes_def": [
     "e600"
-   ],
-   "a_valider": [
-    "FVEC"
    ]
   },
   {
@@ -8313,9 +8132,6 @@
    "aretes_def": [
     "g:GFN1>CYL1",
     "g:GFN1>P028A"
-   ],
-   "a_valider": [
-    "GFN1"
    ]
   },
   {
@@ -8377,18 +8193,15 @@
   },
   {
    "id": "GRAP",
-   "titre": "Graphe : couple (ensemble des sommets E, relation d'arêtes r)",
+   "titre": "Graphe : couple (ensemble des sommets E, relation d'arêtes r incluse dans E x E)",
    "genre": "definition",
    "dans": "ZRM1",
    "dans_label": "Ensembles",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": false,
-   "erreurs": [
-    "GRAP.preuve ligne 4 : « REL » n'est ni un nœud du graphe ni une variable déclarée",
-    "GRAP.preuve ligne 6 : « r » n'est ni une variable déclarée, ni un alias déclaré"
-   ],
-   "source": "titre    Graphe : couple (ensemble des sommets E, relation d'arêtes r)\nvariable g : ZRM1\nvariable E : ZRM1\nvariable r : REL\nhyp      h : g.@GRAP\nsortie   : EGAL(g, COUPLE(E, r))\n",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Graphe : couple (ensemble des sommets E, relation d'arêtes r incluse dans E x E)\nvariable g : ZRM1\nvariable E : ZRM1\nvariable r : ZRM1\nhyp      h : g.@GRAP\nsortie   : EGAL(g, COUPLE(E, r))\nsortie   : EGAL(SEP(PAIRE(r, r), HORS, PARTIES(PRODUIT(E, E))), VIDE)\n",
    "latex": [
     {
      "ligne": 2,
@@ -8400,11 +8213,19 @@
     },
     {
      "ligne": 4,
-     "html": "Soit \\(r\\) un élément de \\(REL\\)."
+     "html": "Soit \\(r\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
     },
     {
      "ligne": 5,
      "html": "Supposons que \\(g\\) est « <a class='plien' data-p='GRAP'>Graphes</a> »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(g = \\left(E, r\\right)\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -8412,13 +8233,24 @@
      "type": "noeud",
      "id": "GRAP",
      "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
     }
    ],
    "aretes_def": [
     "e499"
    ],
-   "a_valider": [
-    "GRAP"
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT"
    ]
   },
   {
@@ -9064,9 +8896,6 @@
    "aretes_def": [
     "e2089",
     "e2090"
-   ],
-   "a_valider": [
-    "GTOP"
    ]
   },
   {
@@ -9116,9 +8945,6 @@
    "aretes_def": [
     "e414",
     "g:GTR>S11C"
-   ],
-   "a_valider": [
-    "GTR"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -9447,12 +9273,22 @@
     },
     {
      "type": "noeud",
+     "id": "GRAP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "LANG",
      "role": "sert à définir"
     },
     {
      "type": "noeud",
      "id": "NATL",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ORDR",
      "role": "sert à définir"
     },
     {
@@ -9493,6 +9329,11 @@
     {
      "type": "noeud",
      "id": "S11F",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S11G",
      "role": "sert à définir"
     },
     {
@@ -9648,9 +9489,6 @@
    ],
    "aretes_def": [
     "e1741"
-   ],
-   "a_valider": [
-    "IDEA"
    ]
   },
   {
@@ -9888,9 +9726,6 @@
      "ligne": 5,
      "html": "Posons : \\(\\operatorname{IMAGE}\\left(f, A\\right) = \\{\\, y \\in \\bigcup \\bigcup f \\mid \\operatorname{AUXIMG}\\left(y, f, A\\right) \\,\\}\\)."
     }
-   ],
-   "a_valider": [
-    "IMAGE"
    ]
   },
   {
@@ -9944,9 +9779,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "IMG"
    ],
    "definitions_utilisees": [
     "COUPLE",
@@ -10555,9 +10387,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "INF"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -11725,9 +11554,6 @@
    ],
    "aretes_def": [
     "e152001"
-   ],
-   "a_valider": [
-    "IWA1"
    ]
   },
   {
@@ -11770,9 +11596,6 @@
     "e11916",
     "e12601",
     "g:KOR1>ANE#RCM"
-   ],
-   "a_valider": [
-    "KOR1"
    ]
   },
   {
@@ -11813,9 +11636,6 @@
    ],
    "aretes_def": [
     "e630"
-   ],
-   "a_valider": [
-    "L1"
    ]
   },
   {
@@ -11877,9 +11697,6 @@
    ],
    "aretes_def": [
     "e584"
-   ],
-   "a_valider": [
-    "LANG"
    ]
   },
   {
@@ -11960,9 +11777,6 @@
    ],
    "aretes_def": [
     "e604"
-   ],
-   "a_valider": [
-    "LIEG"
    ]
   },
   {
@@ -12004,9 +11818,6 @@
    "aretes_def": [
     "e627",
     "e628"
-   ],
-   "a_valider": [
-    "LN1"
    ]
   },
   {
@@ -12069,9 +11880,6 @@
    ],
    "aretes_def": [
     "e2355"
-   ],
-   "a_valider": [
-    "MAGM"
    ]
   },
   {
@@ -12146,9 +11954,6 @@
    ],
    "aretes_def": [
     "e631"
-   ],
-   "a_valider": [
-    "MAT"
    ]
   },
   {
@@ -12189,9 +11994,6 @@
    ],
    "aretes_def": [
     "e1987"
-   ],
-   "a_valider": [
-    "MATR"
    ]
   },
   {
@@ -12494,9 +12296,6 @@
    "aretes_def": [
     "e148002",
     "e791"
-   ],
-   "a_valider": [
-    "MEL"
    ]
   },
   {
@@ -12546,9 +12345,6 @@
    "aretes_def": [
     "e438"
    ],
-   "a_valider": [
-    "MESU"
-   ],
    "definitions_utilisees": [
     "COUPLE"
    ]
@@ -12592,9 +12388,6 @@
      "id": "METR",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "METR"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -12645,9 +12438,6 @@
    "aretes_def": [
     "e2359",
     "e2360"
-   ],
-   "a_valider": [
-    "MONO"
    ]
   },
   {
@@ -12907,9 +12697,6 @@
    ],
    "aretes_def": [
     "e1743"
-   ],
-   "a_valider": [
-    "MSRS"
    ]
   },
   {
@@ -15595,9 +15382,6 @@
    ],
    "aretes_def": [
     "e389"
-   ],
-   "a_valider": [
-    "NATL"
    ]
   },
   {
@@ -19813,9 +19597,6 @@
      "role": "définit"
     }
    ],
-   "a_valider": [
-    "NGM1"
-   ],
    "definitions_utilisees": [
     "COUPLE"
    ]
@@ -19872,9 +19653,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "NGT"
-   ],
    "definitions_utilisees": [
     "COUPLE",
     "PRODUIT",
@@ -19925,9 +19703,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "NGTA"
    ]
   },
   {
@@ -19968,9 +19743,6 @@
    ],
    "aretes_def": [
     "e869"
-   ],
-   "a_valider": [
-    "NK1"
    ]
   },
   {
@@ -20432,9 +20204,6 @@
      "id": "NTR1",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "NTR1"
    ]
   },
   {
@@ -20519,9 +20288,6 @@
      "id": "OKS",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "OKS"
    ]
   },
   {
@@ -20646,18 +20412,15 @@
   },
   {
    "id": "ORDR",
-   "titre": "Ensemble ordonné : couple (ensemble E, relation d'ordre r)",
+   "titre": "Ensemble ordonné : couple (ensemble E, relation d'ordre r incluse dans E x E)",
    "genre": "definition",
    "dans": "ZRM1",
    "dans_label": "Ensembles",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": false,
-   "erreurs": [
-    "ORDR.preuve ligne 4 : « REL » n'est ni un nœud du graphe ni une variable déclarée",
-    "ORDR.preuve ligne 6 : « b » n'est ni une variable déclarée, ni un alias déclaré"
-   ],
-   "source": "titre    Ensemble ordonné : couple (ensemble E, relation d'ordre r)\nvariable x : ZRM1\nvariable a : ZRM1\nvariable b : REL\nhyp      h : x.@ORDR\nsortie   : EGAL(x, COUPLE(a, b))\n",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Ensemble ordonné : couple (ensemble E, relation d'ordre r incluse dans E x E)\nvariable x : ZRM1\nvariable E : ZRM1\nvariable r : ZRM1\nhyp      h : x.@ORDR\nsortie   : EGAL(x, COUPLE(E, r))\nsortie   : EGAL(SEP(PAIRE(r, r), HORS, PARTIES(PRODUIT(E, E))), VIDE)\n",
    "latex": [
     {
      "ligne": 2,
@@ -20665,15 +20428,23 @@
     },
     {
      "ligne": 3,
-     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
     },
     {
      "ligne": 4,
-     "html": "Soit \\(b\\) un élément de \\(REL\\)."
+     "html": "Soit \\(r\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
     },
     {
      "ligne": 5,
      "html": "Supposons que \\(x\\) est « <a class='plien' data-p='ORDR'>Ordres</a> »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(x = \\left(E, r\\right)\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -20681,13 +20452,24 @@
      "type": "noeud",
      "id": "ORDR",
      "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
     }
    ],
    "aretes_def": [
     "e502"
    ],
-   "a_valider": [
-    "ORDR"
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT"
    ]
   },
   {
@@ -22077,9 +21859,6 @@
    ],
    "aretes_def": [
     "e605"
-   ],
-   "a_valider": [
-    "PCAU"
    ]
   },
   {
@@ -22245,9 +22024,6 @@
    ],
    "aretes_def": [
     "e14093"
-   ],
-   "a_valider": [
-    "PDR"
    ]
   },
   {
@@ -24215,9 +23991,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "PNAT"
    ]
   },
   {
@@ -24423,9 +24196,6 @@
    ],
    "aretes_def": [
     "e420"
-   ],
-   "a_valider": [
-    "POLY"
    ]
   },
   {
@@ -24767,9 +24537,6 @@
      "role": "définit"
     }
    ],
-   "a_valider": [
-    "PROB"
-   ],
    "definitions_utilisees": [
     "COUPLE"
    ]
@@ -24876,7 +24643,17 @@
     },
     {
      "type": "noeud",
+     "id": "GRAP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "INJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ORDR",
      "role": "sert à définir"
     },
     {
@@ -24907,6 +24684,11 @@
     {
      "type": "noeud",
      "id": "S06B#BIJ",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S11G",
      "role": "sert à définir"
     },
     {
@@ -25511,9 +25293,6 @@
    ],
    "aretes_def": [
     "e30273"
-   ],
-   "a_valider": [
-    "PROP"
    ]
   },
   {
@@ -25551,9 +25330,6 @@
      "id": "PRX1",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "PRX1"
    ]
   },
   {
@@ -37440,9 +37216,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "REEL"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -38522,9 +38295,6 @@
    ],
    "aretes_def": [
     "e131001"
-   ],
-   "a_valider": [
-    "S00A"
    ]
   },
   {
@@ -38568,9 +38338,6 @@
     "e131004",
     "e131005",
     "e146002"
-   ],
-   "a_valider": [
-    "S00B"
    ]
   },
   {
@@ -38611,9 +38378,6 @@
    ],
    "aretes_def": [
     "e131007"
-   ],
-   "a_valider": [
-    "S00C"
    ]
   },
   {
@@ -38657,9 +38421,6 @@
     "e131009",
     "e146003",
     "e154003"
-   ],
-   "a_valider": [
-    "S00D"
    ]
   },
   {
@@ -38700,9 +38461,6 @@
    ],
    "aretes_def": [
     "e131013"
-   ],
-   "a_valider": [
-    "S00E"
    ]
   },
   {
@@ -38744,9 +38502,6 @@
    "aretes_def": [
     "e131010",
     "e131011"
-   ],
-   "a_valider": [
-    "S00F"
    ]
   },
   {
@@ -38787,9 +38542,6 @@
    ],
    "aretes_def": [
     "e131027"
-   ],
-   "a_valider": [
-    "S00G"
    ]
   },
   {
@@ -38831,9 +38583,6 @@
    "aretes_def": [
     "e131025",
     "e131026"
-   ],
-   "a_valider": [
-    "S00H"
    ]
   },
   {
@@ -38874,9 +38623,6 @@
    ],
    "aretes_def": [
     "e131014"
-   ],
-   "a_valider": [
-    "S00I"
    ]
   },
   {
@@ -38917,9 +38663,6 @@
    ],
    "aretes_def": [
     "e131019"
-   ],
-   "a_valider": [
-    "S00J"
    ]
   },
   {
@@ -38960,9 +38703,6 @@
    ],
    "aretes_def": [
     "e131012"
-   ],
-   "a_valider": [
-    "S00K"
    ]
   },
   {
@@ -39005,9 +38745,6 @@
     "e131022",
     "e131023",
     "e131024"
-   ],
-   "a_valider": [
-    "S00M"
    ]
   },
   {
@@ -39048,9 +38785,6 @@
    ],
    "aretes_def": [
     "e144002"
-   ],
-   "a_valider": [
-    "S03A"
    ]
   },
   {
@@ -39112,9 +38846,6 @@
    ],
    "aretes_def": [
     "e144001"
-   ],
-   "a_valider": [
-    "S03P"
    ]
   },
   {
@@ -39156,9 +38887,6 @@
    "aretes_def": [
     "e146001",
     "e146004"
-   ],
-   "a_valider": [
-    "S04A"
    ]
   },
   {
@@ -39201,9 +38929,6 @@
     "e146009",
     "e146010",
     "e146011"
-   ],
-   "a_valider": [
-    "S04C"
    ]
   },
   {
@@ -39244,9 +38969,6 @@
    ],
    "aretes_def": [
     "e148001"
-   ],
-   "a_valider": [
-    "S05C"
    ]
   },
   {
@@ -39287,9 +39009,6 @@
    ],
    "aretes_def": [
     "e148006"
-   ],
-   "a_valider": [
-    "S05D"
    ]
   },
   {
@@ -39335,9 +39054,6 @@
    "aretes_def": [
     "e148008"
    ],
-   "a_valider": [
-    "S05E"
-   ],
    "definitions_utilisees": [
     "COUPLE"
    ]
@@ -39380,9 +39096,6 @@
    ],
    "aretes_def": [
     "e150001"
-   ],
-   "a_valider": [
-    "S06A"
    ]
   },
   {
@@ -39424,9 +39137,6 @@
    "aretes_def": [
     "e150002",
     "e150003"
-   ],
-   "a_valider": [
-    "S06B"
    ]
   },
   {
@@ -39467,9 +39177,6 @@
    ],
    "aretes_def": [
     "e150004"
-   ],
-   "a_valider": [
-    "S06C"
    ]
   },
   {
@@ -39511,9 +39218,6 @@
    "aretes_def": [
     "e154004",
     "e154005"
-   ],
-   "a_valider": [
-    "S08C"
    ]
   },
   {
@@ -39554,9 +39258,6 @@
    ],
    "aretes_def": [
     "e156003"
-   ],
-   "a_valider": [
-    "S09F"
    ]
   },
   {
@@ -39618,9 +39319,6 @@
    ],
    "aretes_def": [
     "e158001"
-   ],
-   "a_valider": [
-    "S10A"
    ]
   },
   {
@@ -39661,9 +39359,6 @@
    ],
    "aretes_def": [
     "e158002"
-   ],
-   "a_valider": [
-    "S10B"
    ]
   },
   {
@@ -39704,9 +39399,6 @@
    ],
    "aretes_def": [
     "e160001"
-   ],
-   "a_valider": [
-    "S11B"
    ]
   },
   {
@@ -39747,9 +39439,6 @@
    ],
    "aretes_def": [
     "e160002"
-   ],
-   "a_valider": [
-    "S11C"
    ]
   },
   {
@@ -39794,9 +39483,6 @@
    ],
    "aretes_def": [
     "e160003"
-   ],
-   "a_valider": [
-    "S11E"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -39861,25 +39547,19 @@
    ],
    "aretes_def": [
     "e160004"
-   ],
-   "a_valider": [
-    "S11F"
    ]
   },
   {
    "id": "S11G",
-   "titre": "Relation bien fondée : couple (ensemble E, relation r)",
+   "titre": "Relation bien fondée : couple (ensemble E, relation r incluse dans E x E)",
    "genre": "definition",
    "dans": "ZRM1",
    "dans_label": "Ensembles",
    "statut": "redigee",
    "auteur": "preuve formelle",
-   "verifiee": false,
-   "erreurs": [
-    "S11G.preuve ligne 4 : « REL » n'est ni un nœud du graphe ni une variable déclarée",
-    "S11G.preuve ligne 6 : « b » n'est ni une variable déclarée, ni un alias déclaré"
-   ],
-   "source": "titre    Relation bien fondée : couple (ensemble E, relation r)\nvariable x : ZRM1\nvariable a : ZRM1\nvariable b : REL\nhyp      h : x.@S11G\nsortie   : EGAL(x, COUPLE(a, b))\n",
+   "verifiee": true,
+   "erreurs": [],
+   "source": "titre    Relation bien fondée : couple (ensemble E, relation r incluse dans E x E)\nvariable x : ZRM1\nvariable E : ZRM1\nvariable r : ZRM1\nhyp      h : x.@S11G\nsortie   : EGAL(x, COUPLE(E, r))\nsortie   : EGAL(SEP(PAIRE(r, r), HORS, PARTIES(PRODUIT(E, E))), VIDE)\n",
    "latex": [
     {
      "ligne": 2,
@@ -39887,15 +39567,23 @@
     },
     {
      "ligne": 3,
-     "html": "Soit \\(a\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
+     "html": "Soit \\(E\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
     },
     {
      "ligne": 4,
-     "html": "Soit \\(b\\) un élément de \\(REL\\)."
+     "html": "Soit \\(r\\) un élément de <a class='nlien' data-n='ZRM1'>Ensembles</a>."
     },
     {
      "ligne": 5,
      "html": "Supposons que \\(x\\) est « <a class='plien' data-p='S11G'>Relations binaires sur un ensemble</a> »."
+    },
+    {
+     "ligne": 6,
+     "html": "Alors \\(x = \\left(E, r\\right)\\)."
+    },
+    {
+     "ligne": 7,
+     "html": "Alors \\(\\{\\, y \\in \\{r\\} \\mid y \\notin \\mathcal{P}\\left(E \\times E\\right) \\,\\} = \\varnothing\\)."
     }
    ],
    "graphe": [
@@ -39903,13 +39591,24 @@
      "type": "noeud",
      "id": "S11G",
      "role": "définit"
+    },
+    {
+     "type": "exemple",
+     "id": "X10_ENS_VIDE",
+     "role": "énonce"
+    },
+    {
+     "type": "noeud",
+     "id": "AXV1",
+     "role": "énonce"
     }
    ],
    "aretes_def": [
     "e160005"
    ],
-   "a_valider": [
-    "S11G"
+   "definitions_utilisees": [
+    "COUPLE",
+    "PRODUIT"
    ]
   },
   {
@@ -40623,9 +40322,6 @@
    ],
    "aretes_def": [
     "e653"
-   ],
-   "a_valider": [
-    "SERI"
    ]
   },
   {
@@ -40822,9 +40518,6 @@
    ],
    "aretes_def": [
     "e2356"
-   ],
-   "a_valider": [
-    "SGRP"
    ]
   },
   {
@@ -42445,9 +42138,6 @@
    ],
    "aretes_def": [
     "e652"
-   ],
-   "a_valider": [
-    "SUIT"
    ]
   },
   {
@@ -42506,9 +42196,6 @@
      "role": "énonce"
     }
    ],
-   "a_valider": [
-    "SUP"
-   ],
    "definitions_utilisees": [
     "PRODUIT"
    ]
@@ -42553,9 +42240,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "SUPB"
    ]
   },
   {
@@ -42906,9 +42590,6 @@
    ],
    "aretes_def": [
     "e30262"
-   ],
-   "a_valider": [
-    "TIPD"
    ]
   },
   {
@@ -42971,9 +42652,6 @@
    ],
    "aretes_def": [
     "e484"
-   ],
-   "a_valider": [
-    "TOPO"
    ]
   },
   {
@@ -43287,9 +42965,6 @@
    ],
    "aretes_def": [
     "e587"
-   ],
-   "a_valider": [
-    "TRIB"
    ],
    "definitions_utilisees": [
     "COUPLE"
@@ -44255,9 +43930,6 @@
      "id": "VARLIS",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "VARLIS"
    ]
   },
   {
@@ -44298,9 +43970,6 @@
    ],
    "aretes_def": [
     "e2206"
-   ],
-   "a_valider": [
-    "VARTOP"
    ]
   },
   {
@@ -44395,9 +44064,6 @@
    ],
    "aretes_def": [
     "g:X3>FNC"
-   ],
-   "a_valider": [
-    "X3"
    ]
   },
   {
@@ -44438,9 +44104,6 @@
    ],
    "aretes_def": [
     "e10467"
-   ],
-   "a_valider": [
-    "Y02REP"
    ]
   },
   {
@@ -44481,9 +44144,6 @@
    ],
    "aretes_def": [
     "e30250"
-   ],
-   "a_valider": [
-    "Y08MOD"
    ]
   },
   {
@@ -44529,9 +44189,6 @@
    "aretes_def": [
     "e30248"
    ],
-   "a_valider": [
-    "Y09CAT"
-   ],
    "definitions_utilisees": [
     "COUPLE"
    ]
@@ -44574,9 +44231,6 @@
    ],
    "aretes_def": [
     "e30249"
-   ],
-   "a_valider": [
-    "Y09CPXC"
    ]
   },
   {
@@ -44614,9 +44268,6 @@
      "id": "Y09SEC",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "Y09SEC"
    ]
   },
   {
@@ -44657,9 +44308,6 @@
    ],
    "aretes_def": [
     "e13000"
-   ],
-   "a_valider": [
-    "Y15FB"
    ]
   },
   {
@@ -44703,9 +44351,6 @@
     "e146007",
     "e146008",
     "e15860"
-   ],
-   "a_valider": [
-    "Y29F01"
    ]
   },
   {
@@ -44768,9 +44413,6 @@
    "aretes_def": [
     "e150005",
     "e16401"
-   ],
-   "a_valider": [
-    "Y32EB"
    ]
   },
   {
@@ -44812,9 +44454,6 @@
    "aretes_def": [
     "e150009",
     "e30251"
-   ],
-   "a_valider": [
-    "Y33DIST"
    ]
   },
   {
@@ -44855,9 +44494,6 @@
    ],
    "aretes_def": [
     "e150008"
-   ],
-   "a_valider": [
-    "Y34PI"
    ]
   },
   {
@@ -44898,9 +44534,6 @@
    ],
    "aretes_def": [
     "e17276"
-   ],
-   "a_valider": [
-    "Y36CV1"
    ]
   },
   {
@@ -44938,9 +44571,6 @@
      "id": "Y40C",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "Y40C"
    ]
   },
   {
@@ -44981,9 +44611,6 @@
    ],
    "aretes_def": [
     "e18010"
-   ],
-   "a_valider": [
-    "Y40FN"
    ]
   },
   {
@@ -45021,9 +44648,6 @@
      "id": "Y40PP",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "Y40PP"
    ]
   },
   {
@@ -45064,9 +44688,6 @@
    ],
    "aretes_def": [
     "e18200"
-   ],
-   "a_valider": [
-    "Y41G1"
    ]
   },
   {
@@ -45107,9 +44728,6 @@
    ],
    "aretes_def": [
     "e18413"
-   ],
-   "a_valider": [
-    "Y42DN"
    ]
   },
   {
@@ -45168,9 +44786,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "Y43CLF"
    ]
   },
   {
@@ -45211,9 +44826,6 @@
    ],
    "aretes_def": [
     "e18823"
-   ],
-   "a_valider": [
-    "Y44D1"
    ]
   },
   {
@@ -45251,9 +44863,6 @@
      "id": "Y44R2",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "Y44R2"
    ]
   },
   {
@@ -45312,9 +44921,6 @@
      "id": "AXV1",
      "role": "énonce"
     }
-   ],
-   "a_valider": [
-    "Y45GA"
    ]
   },
   {
@@ -45681,9 +45287,6 @@
    ],
    "aretes_def": [
     "e390"
-   ],
-   "a_valider": [
-    "ZENT"
    ],
    "definitions_utilisees": [
     "PRODUIT"
@@ -46158,7 +45761,17 @@
     },
     {
      "type": "noeud",
+     "id": "GRAP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "NATL",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ORDR",
      "role": "sert à définir"
     },
     {
@@ -46174,6 +45787,11 @@
     {
      "type": "noeud",
      "id": "REEL#RPSP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S11G",
      "role": "sert à définir"
     },
     {
@@ -46298,7 +45916,17 @@
     },
     {
      "type": "noeud",
+     "id": "GRAP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "LANG",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ORDR",
      "role": "sert à définir"
     },
     {
@@ -46344,6 +45972,11 @@
     {
      "type": "noeud",
      "id": "S11F",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S11G",
      "role": "sert à définir"
     },
     {
@@ -46848,6 +46481,11 @@
     },
     {
      "type": "noeud",
+     "id": "GRAP",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
      "id": "INJ",
      "role": "sert à définir"
     },
@@ -46864,6 +46502,11 @@
     {
      "type": "noeud",
      "id": "NATL",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "ORDR",
      "role": "sert à définir"
     },
     {
@@ -46939,6 +46582,11 @@
     {
      "type": "noeud",
      "id": "S11F",
+     "role": "sert à définir"
+    },
+    {
+     "type": "noeud",
+     "id": "S11G",
      "role": "sert à définir"
     },
     {
@@ -47123,9 +46771,6 @@
      "id": "ZGL1",
      "role": "définit"
     }
-   ],
-   "a_valider": [
-    "ZGL1"
    ]
   },
   {

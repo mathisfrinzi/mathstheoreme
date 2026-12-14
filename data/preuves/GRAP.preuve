@@ -1,6 +1,7 @@
-titre    Graphe : couple (ensemble des sommets E, relation d'arêtes r)
+titre    Graphe : couple (ensemble des sommets E, relation d'arêtes r incluse dans E x E)
 variable g : ZRM1
 variable E : ZRM1
-variable r : REL
+variable r : ZRM1
 hyp      h : g.@GRAP
 sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PAIRE(r, r), HORS, PARTIES(PRODUIT(E, E))), VIDE)
