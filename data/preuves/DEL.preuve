@@ -1,0 +1,8 @@
+titre    DEL : degre minimum au moins k
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : g.@DEL
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXDEL, E, r), VIDE)

@@ -1,0 +1,5 @@
+titre    BA1 : classe de Baire 1
+variable f : F
+variable g : F
+hyp      h : f.@BA1
+sortie   : g.AUXBA1(f)

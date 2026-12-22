@@ -1,0 +1,9 @@
+titre    AUXBADRGL1 : F ferme, x hors de F, sans separation
+variable x : ZRM1
+variable F : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : x.AUXBADRGL1(F, E, T)
+sortie   : EGAL(SEP(PAIRE(x, x), HORS, F), VIDE)
+sortie   : SEP(E, HORS, F).ADE(T)
+sortie   : EGAL(SEP(T, AUXBADRGL2, F, x, T), VIDE)

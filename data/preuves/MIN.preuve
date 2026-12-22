@@ -1,0 +1,4 @@
+titre    MIN : f atteint son minimum global
+variable f : S00E
+hyp      h : f.@MIN
+sortie   : SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXMIN, f).NA(VIDE)

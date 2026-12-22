@@ -1,0 +1,6 @@
+titre    AUXMSYM : symetrique : M^T = M
+variable N : L1
+variable M : L1
+hyp      h : N.AUXMSYM(M)
+sortie   : EGAL(SEP(PAIRE(N, N), AUXNEQ, VIDE), PAIRE(N, N))
+

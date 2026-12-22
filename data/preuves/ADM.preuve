@@ -1,0 +1,5 @@
+titre    ADM : admet une primitive
+variable f : F
+variable g : F
+hyp      h : f.@ADM
+sortie   : g.AUXADM(f)

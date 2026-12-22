@@ -1,0 +1,6 @@
+titre    AUXMRGP : rang pair
+variable i : OMEGA
+variable M : L1
+hyp      h : i.AUXMRGP(M)
+sortie   : EGAL(SEP(PAIRE(i, i), AUXNEQ, VIDE), PAIRE(i, i))
+

@@ -1,0 +1,4 @@
+titre    EPO : exponentielle polynomiale en t
+variable M : L1
+hyp      h : M.@EPO
+sortie   : SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXEPO, M).NA(VIDE)

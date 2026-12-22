@@ -1,0 +1,6 @@
+titre    AUXBADCNXA : il existe V ouvert formant une separation avec U
+variable U : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : U.AUXBADCNXA(E, T)
+sortie   : SEP(T, AUXBADCNXB, U, E).NA(VIDE)

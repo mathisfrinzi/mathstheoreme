@@ -1,0 +1,5 @@
+titre    AUXDFZ : il existe N tel que pour tout n > N, |u_{n+1} - u_n| < e
+variable e : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable u : BR1
+hyp      h : e.AUXDFZ(u)
+sortie   : SEP(OMEGA, AUXDFZN, u, e).NA(VIDE)

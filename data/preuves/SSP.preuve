@@ -1,0 +1,7 @@
+titre    SSP : sans pont : aucune arete nest un pont
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@SSP
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(r, AUXSSP, E, r), VIDE)

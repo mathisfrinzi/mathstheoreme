@@ -1,0 +1,5 @@
+titre    AUXNLE : N < n (N appartient à n)
+variable n : OMEGA
+variable N : OMEGA
+hyp      h : n.AUXNLE(N)
+sortie   : N.ADE(n)

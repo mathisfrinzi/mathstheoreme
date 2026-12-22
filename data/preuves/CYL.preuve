@@ -1,0 +1,8 @@
+titre    CYL : contenant un cycle de longueur au moins k
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : g.@CYL
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(r), AUXCYL, E, r, k).NA(VIDE)

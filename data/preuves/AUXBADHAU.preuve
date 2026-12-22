@@ -1,0 +1,6 @@
+titre    AUXBADHAU : pour tout y != x, separation ouverte
+variable x : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : x.AUXBADHAU(E, T)
+sortie   : EGAL(SEP(E, AUXBADHAU2, x, T), VIDE)

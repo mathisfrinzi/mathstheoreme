@@ -1,0 +1,5 @@
+titre    AUXMPSPI : pour tout j, m_ij > 0
+variable i : OMEGA
+variable m : MAT
+hyp      h : i.AUXMPSPI(m)
+sortie   : EGAL(SEP(OMEGA, AUXMPSPJ, i, m), VIDE)

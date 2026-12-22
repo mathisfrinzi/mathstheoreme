@@ -1,0 +1,7 @@
+titre    AUXNADJ : u non adjacent a v : (u,v) hors de r
+variable u : ZRM1
+variable v : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXNADJ(v, r)
+sortie   : COUPLE(u, v).HORS(r)
+

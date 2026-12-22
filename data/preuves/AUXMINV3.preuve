@@ -1,0 +1,8 @@
+titre    AUXMINV3 : m_ij != 0
+variable j : OMEGA
+variable M : L1
+variable N : L1
+variable i : OMEGA
+hyp      h : j.AUXMINV3(M, N, i)
+sortie   : EGAL(SEP(PAIRE(EVAL(M, COUPLE(i, j)), EVAL(M, COUPLE(i, j))), EGALA, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)))), VIDE)
+

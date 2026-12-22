@@ -1,0 +1,4 @@
+titre    MNTL : indice de nilpotence maximal
+variable M : L1
+hyp      h : M.@MNTL
+sortie   : EGAL(SEP(OMEGA, AUXMNTL, M), VIDE)

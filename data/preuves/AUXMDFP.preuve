@@ -1,0 +1,6 @@
+titre    AUXMDFP : definie positive
+variable N : L1
+variable M : L1
+hyp      h : N.AUXMDFP(M)
+sortie   : EGAL(SEP(PAIRE(N, N), AUXNEQ, VIDE), PAIRE(N, N))
+

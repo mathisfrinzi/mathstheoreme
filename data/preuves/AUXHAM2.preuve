@@ -1,0 +1,7 @@
+titre    AUXHAM2 : u touche une arete du cycle
+variable u : ZRM1
+variable p : ZRM1
+variable E : ZRM1
+hyp      h : u.AUXHAM2(p, E)
+sortie   : SEP(p, AUXTOUCH, u, E).NA(VIDE)
+

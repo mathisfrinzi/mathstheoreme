@@ -1,0 +1,5 @@
+titre    RGL : espace regulier
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@RGL
+sortie   : EGAL(SEP(PARTIES(E), AUXBADRGL0, E, T), VIDE)

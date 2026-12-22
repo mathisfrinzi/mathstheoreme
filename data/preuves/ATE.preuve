@@ -1,0 +1,7 @@
+titre    ATE : alpha1 + tau1 <= n^2/4
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@ATE
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXATE, E, r).NA(VIDE)

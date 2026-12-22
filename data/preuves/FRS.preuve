@@ -1,0 +1,8 @@
+titre    FRS : contenant un sous-groupe libre non abelien
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@FRS
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXFRS, G, M).NA(VIDE)

@@ -1,0 +1,6 @@
+titre    AUXMDPS : determinant strictement positif
+variable i : OMEGA
+variable M : L1
+hyp      h : i.AUXMDPS(M)
+sortie   : EGAL(SEP(PAIRE(i, i), AUXNEQ, VIDE), PAIRE(i, i))
+

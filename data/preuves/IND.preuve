@@ -1,0 +1,7 @@
+titre    IND : ordre inductif (toute chaine non vide a un majorant)
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@IND
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : EGAL(SEP(PARTIES(E), AUXBADIND, E, r), VIDE)

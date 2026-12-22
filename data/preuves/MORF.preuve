@@ -1,0 +1,5 @@
+titre    MORF : d'ordre fini : M^m = I
+variable M : L1
+variable m : OMEGA
+hyp      h : M.@MORF
+sortie   : SEP(OMEGA, AUXMORF, M).NA(VIDE)

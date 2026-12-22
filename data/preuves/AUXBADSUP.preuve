@@ -1,0 +1,6 @@
+titre    AUXBADSUP : S n a pas de borne superieure dans E
+variable S : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : S.AUXBADSUP(E, r)
+sortie   : EGAL(SEP(E, AUXNOSUP, S, E, r), VIDE)

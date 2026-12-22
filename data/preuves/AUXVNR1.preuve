@@ -1,0 +1,5 @@
+titre    AUXVNR1 : aucun x ne verifie axa = a
+variable a : MONO
+variable Mo : MONO
+hyp      h : a.AUXVNR1(Mo)
+sortie   : EGAL(SEP(Mo, AUXVNR2, a, Mo), VIDE)

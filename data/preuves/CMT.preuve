@@ -1,0 +1,5 @@
+titre    CMT : completement metrisable
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@CMT
+sortie   : EGAL(SEP(T, AUXCMT, E, T), VIDE)

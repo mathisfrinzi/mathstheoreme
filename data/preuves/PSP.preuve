@@ -1,0 +1,4 @@
+titre    PSP : f est strictement positive sur R
+variable f : S00F
+hyp      h : f.@PSP
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXPOS0, f), VIDE)

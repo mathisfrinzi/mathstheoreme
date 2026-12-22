@@ -1,0 +1,7 @@
+titre    COI : cycle impair : isomorphe a C_{2k+1}
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@COI
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(r), AUXCOI, E, r).NA(VIDE)

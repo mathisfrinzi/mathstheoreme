@@ -1,0 +1,7 @@
+titre    AUXHOM2 : u a distance au plus 2 du chemin
+variable u : ZRM1
+variable p : ZRM1
+variable E : ZRM1
+hyp      h : u.AUXHOM2(p, E)
+sortie   : SEP(p, AUXTOUCH, u, E).NA(VIDE)
+

@@ -1,0 +1,5 @@
+titre    RC1 : reciproque de classe C1
+variable f : F
+variable g : F
+hyp      h : f.@RC1
+sortie   : g.AUXRC1(f)

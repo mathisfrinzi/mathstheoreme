@@ -1,0 +1,7 @@
+titre    AUXEXF : exposant n
+variable n : OMEGA
+variable G : CYL1
+variable M : MONO
+hyp      h : n.AUXEXF(G, M)
+sortie   : EGAL(SEP(PAIRE(n, n), AUXNEQ, VIDE), PAIRE(n, n))
+

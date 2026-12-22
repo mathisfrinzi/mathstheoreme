@@ -1,0 +1,8 @@
+titre    TOR : de torsion
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@TOR
+sortie   : EGAL(G, M)
+sortie   : EGAL(SEP(G, AUXTOR, G, M, e0), VIDE)

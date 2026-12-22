@@ -1,0 +1,7 @@
+titre    OR2 : d'Ore : deg u + deg v >= n pour toute paire non adjacente
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@OR2
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXOR21, E, r), VIDE)

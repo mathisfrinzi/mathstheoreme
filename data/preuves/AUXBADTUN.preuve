@@ -1,0 +1,6 @@
+titre    AUXBADTUN : E \ {x} pas ouvert
+variable x : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : x.AUXBADTUN(E, T)
+sortie   : EGAL(SEP(PAIRE(SEP(E, HORS, PAIRE(x, x)), SEP(E, HORS, PAIRE(x, x))), HORS, T), VIDE)

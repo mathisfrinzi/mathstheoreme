@@ -1,0 +1,4 @@
+titre    MMET : matrice de Metzler (coefficients hors diagonale >= 0)
+variable m : MAT
+hyp      h : m.@MMET
+sortie   : EGAL(SEP(OMEGA, AUXMMETI, m), VIDE)

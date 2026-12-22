@@ -1,0 +1,4 @@
+titre    MSPI : spectre imaginaire pur
+variable M : L1
+hyp      h : M.@MSPI
+sortie   : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), AUXMSPI, M).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    AUXSTO : x = e0 ou sans torsion
+variable x : ZRM1
+variable G : ZRM1
+variable M : MONO
+variable e0 : ZRM1
+hyp      h : x.AUXSTO(G, M, e0)
+sortie   : REUNION(SEP(PAIRE(x, x), EGALA, e0), SEP(PAIRE(x, x), AUXNEQ, VIDE)).NA(VIDE)
+

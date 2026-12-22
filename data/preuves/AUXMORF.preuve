@@ -1,0 +1,6 @@
+titre    AUXMORF : m tel que M^m = I
+variable m : OMEGA
+variable M : L1
+hyp      h : m.AUXMORF(M)
+sortie   : EGAL(SEP(PAIRE(m, m), AUXNEQ, VIDE), PAIRE(m, m))
+

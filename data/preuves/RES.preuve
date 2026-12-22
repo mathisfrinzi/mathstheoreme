@@ -1,0 +1,8 @@
+titre    RES : resoluble
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@RES
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXRES, G, M).NA(VIDE)

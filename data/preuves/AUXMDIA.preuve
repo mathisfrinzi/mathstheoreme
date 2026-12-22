@@ -1,0 +1,6 @@
+titre    AUXMDIA : matrice de passage P
+variable N : L1
+variable M : L1
+hyp      h : N.AUXMDIA(M)
+sortie   : EGAL(SEP(OMEGA, AUXMDIA2, M, N), VIDE)
+

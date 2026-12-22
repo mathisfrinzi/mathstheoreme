@@ -1,0 +1,4 @@
+titre    DEC : derivable sauf denombrable
+variable f : F
+hyp      h : f.@DEC
+sortie   : SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXDEC, f).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    DNL : sous-groupe derive nilpotent
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@DNL
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXDNL, G, M).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    HIG : plongeable dans presentation finie
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@HIG
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXHIG, G, M).NA(VIDE)

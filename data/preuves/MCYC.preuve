@@ -1,0 +1,5 @@
+titre    MCYC : cyclique : pi_M = chi_M
+variable M : L1
+variable N : L1
+hyp      h : M.@MCYC
+sortie   : N.AUXMCYC(M)

@@ -1,0 +1,7 @@
+titre    AUXSKU : sous-graphe propre
+variable H : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : H.AUXSKU(E, r)
+sortie   : EGAL(SEP(PAIRE(H, H), HORS, PARTIES(E)), VIDE)
+

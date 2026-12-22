@@ -1,0 +1,6 @@
+titre    AUXTRP : poly. trig.
+variable g : F
+variable f : F
+hyp      h : g.AUXTRP(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

@@ -1,0 +1,4 @@
+titre    LCH : localement lipschitzienne
+variable f : F
+hyp      h : f.@LCH
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXLCH1, f), VIDE)

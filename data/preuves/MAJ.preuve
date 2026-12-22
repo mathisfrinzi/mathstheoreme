@@ -1,0 +1,4 @@
+titre    MAJ : f est majorée
+variable f : S00E
+hyp      h : f.@MAJ
+sortie   : SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXMAJ, f).NA(VIDE)

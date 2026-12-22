@@ -1,0 +1,5 @@
+titre    MHDN : hermitienne definie negative
+variable M : L1
+variable N : L1
+hyp      h : M.@MHDN
+sortie   : N.AUXMHDN(M)

@@ -1,0 +1,5 @@
+titre    HSP : homeomorphe a une sphere
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@HSP
+sortie   : EGAL(SEP(T, AUXHSP, E, T), VIDE)

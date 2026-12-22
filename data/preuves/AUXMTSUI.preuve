@@ -1,0 +1,5 @@
+titre    AUXMTSUI : pour tout j < i, M_ij = 0
+variable i : OMEGA
+variable M : L1
+hyp      h : i.AUXMTSUI(M)
+sortie   : EGAL(SEP(OMEGA, AUXMTSUJ, i, M), VIDE)

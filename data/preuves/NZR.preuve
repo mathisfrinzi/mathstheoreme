@@ -1,0 +1,4 @@
+titre    NZR : f est sans zéro sur R
+variable f : S00K
+hyp      h : f.@NZR
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXNE0, f), VIDE)

@@ -1,0 +1,7 @@
+titre    AUXDMH : partie de sommets
+variable A : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : A.AUXDMH(E, r)
+sortie   : EGAL(SEP(A, AUXDMH2, E, r), VIDE)
+

@@ -1,0 +1,4 @@
+titre    DIR : derivees directionnelles
+variable f : S00D
+hyp      h : f.@DIR
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXDIR, f), VIDE)

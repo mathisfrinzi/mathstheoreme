@@ -1,0 +1,4 @@
+titre    MTIM : taille impaire
+variable M : L1
+hyp      h : M.@MTIM
+sortie   : EGAL(SEP(OMEGA, AUXMTIM, M), VIDE)

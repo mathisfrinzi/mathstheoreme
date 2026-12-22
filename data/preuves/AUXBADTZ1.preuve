@@ -1,0 +1,6 @@
+titre    AUXBADTZ1 : u_n >= e
+variable n : OMEGA
+variable u : S00M
+variable e : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+hyp      h : n.AUXBADTZ1(u, e)
+sortie   : EGAL(SEP(PAIRE(EVAL(u, n), EVAL(u, n)), AUXLTT, e), VIDE)

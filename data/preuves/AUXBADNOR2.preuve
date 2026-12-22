@@ -1,0 +1,10 @@
+titre    AUXBADNOR2 : G ferme disjoint de F sans separation
+variable G : ZRM1
+variable F : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : G.AUXBADNOR2(F, E, T)
+sortie   : SEP(E, HORS, F).ADE(T)
+sortie   : SEP(E, HORS, G).ADE(T)
+sortie   : EGAL(SEP(F, HORS, G), VIDE)
+sortie   : EGAL(SEP(T, AUXBADNOR3, F, G, T), VIDE)

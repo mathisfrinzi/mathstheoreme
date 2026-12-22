@@ -1,0 +1,7 @@
+titre    AUXCPF2 : u couvert par le couplage
+variable u : ZRM1
+variable p : ZRM1
+variable E : ZRM1
+hyp      h : u.AUXCPF2(p, E)
+sortie   : SEP(p, AUXTOUCH, u, E).NA(VIDE)
+

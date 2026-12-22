@@ -1,0 +1,5 @@
+titre    TZP : prolongement de Tietze
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@TZP
+sortie   : EGAL(SEP(T, AUXTZP, E, T), VIDE)

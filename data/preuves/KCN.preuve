@@ -1,0 +1,8 @@
+titre    KCN : k-connexe : suppression de moins de k sommets ne deconnecte pas
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : g.@KCN
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXKCN, E, r, k).NA(VIDE)

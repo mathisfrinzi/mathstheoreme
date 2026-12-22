@@ -1,0 +1,7 @@
+titre    DNS : l'ordre est dense
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@DNS
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXBADDNS, E, r), VIDE)

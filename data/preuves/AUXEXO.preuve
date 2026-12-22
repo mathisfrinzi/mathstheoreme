@@ -1,0 +1,7 @@
+titre    AUXEXO : sous-ensemble
+variable A : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : A.AUXEXO(E, r)
+sortie   : EGAL(SEP(PAIRE(A, A), HORS, PARTIES(E)), VIDE)
+

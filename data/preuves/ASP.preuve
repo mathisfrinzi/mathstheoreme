@@ -1,0 +1,5 @@
+titre    ASP : aspherique
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@ASP
+sortie   : EGAL(SEP(T, AUXASP, E, T), VIDE)

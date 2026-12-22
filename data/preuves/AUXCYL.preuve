@@ -1,0 +1,8 @@
+titre    AUXCYL : cycle de longueur au moins k
+variable p : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : p.AUXCYL(E, r, k)
+sortie   : EGAL(SEP(PAIRE(p, p), AUXNEQ, VIDE), PAIRE(p, p))
+

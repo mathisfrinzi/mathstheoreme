@@ -1,0 +1,7 @@
+titre    PLA : planaire : se plonge dans R^2 sans aretes croisees
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@PLA
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXPLA, E, r).NA(VIDE)

@@ -1,0 +1,6 @@
+titre    AUXPRM : primitive G
+variable g : F
+variable f : F
+hyp      h : g.AUXPRM(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

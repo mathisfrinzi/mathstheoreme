@@ -1,0 +1,5 @@
+titre    CNX : espace connexe
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@CNX
+sortie   : EGAL(SEP(T, AUXBADCNXA, E, T), VIDE)

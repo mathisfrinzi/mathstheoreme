@@ -1,0 +1,11 @@
+titre    RED : reduit
+variable A : ZRM1
+variable G : ABG1
+variable Mo : MONO
+contexte loi = LOI(Mo)
+contexte e0 = NEU(G)
+contexte e1 = NEU(Mo)
+hyp      h : A.@RED
+sortie   : EGAL(A, G)
+sortie   : EGAL(A, Mo)
+sortie   : EGAL(SEP(PARTIES(A), AUXRED, A, G, Mo), VIDE)

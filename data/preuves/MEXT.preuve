@@ -1,0 +1,5 @@
+titre    MEXT : exponentielle d une matrice de trace nulle
+variable M : L1
+variable N : L1
+hyp      h : M.@MEXT
+sortie   : N.AUXMEXT(M)

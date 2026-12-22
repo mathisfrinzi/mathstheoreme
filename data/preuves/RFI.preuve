@@ -1,0 +1,8 @@
+titre    RFI : residuellement fini
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@RFI
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXRFI, G, M).NA(VIDE)

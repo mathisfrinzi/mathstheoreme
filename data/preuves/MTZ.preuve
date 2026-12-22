@@ -1,0 +1,5 @@
+titre    MTZ : metrisable
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@MTZ
+sortie   : EGAL(SEP(T, AUXMTZ, E, T), VIDE)

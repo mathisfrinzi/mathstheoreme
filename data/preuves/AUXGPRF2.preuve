@@ -1,0 +1,7 @@
+titre    AUXGPRF2 : sous-graphe induit parfait
+variable H : ZRM1
+variable u : ZRM1
+variable E : ZRM1
+hyp      h : H.AUXGPRF2(u, E)
+sortie   : EGAL(SEP(PAIRE(H, H), HORS, PARTIES(E)), VIDE)
+

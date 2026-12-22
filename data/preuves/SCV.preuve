@@ -1,0 +1,4 @@
+titre    SCV : strictement convexe
+variable f : S00D
+hyp      h : f.@SCV
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXSCV1, f), VIDE)

@@ -1,0 +1,7 @@
+titre    AUXGIN : famille d intervalles non vide
+variable f : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : f.AUXGIN(E, r)
+sortie   : EGAL(SEP(PAIRE(f, f), AUXNEQ, VIDE), PAIRE(f, f))
+

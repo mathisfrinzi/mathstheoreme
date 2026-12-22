@@ -1,0 +1,6 @@
+titre    AUXRC1 : reciproque
+variable g : F
+variable f : F
+hyp      h : g.AUXRC1(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

@@ -1,0 +1,8 @@
+titre    AUXOR22 : u et v non adjacents ou somme des degres grande
+variable v : ZRM1
+variable u : ZRM1
+variable r : ZRM1
+variable E : ZRM1
+hyp      h : v.AUXOR22(u, r, E)
+sortie   : REUNION(SEP(PAIRE(COUPLE(u, v), COUPLE(u, v)), HORS, r), SEP(E, AUXADJ, u, r)).NA(VIDE)
+

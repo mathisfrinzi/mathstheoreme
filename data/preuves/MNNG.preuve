@@ -1,0 +1,4 @@
+titre    MNNG : matrice a coefficients positifs ou nuls
+variable m : MAT
+hyp      h : m.@MNNG
+sortie   : EGAL(SEP(OMEGA, AUXMNNGI, m), VIDE)

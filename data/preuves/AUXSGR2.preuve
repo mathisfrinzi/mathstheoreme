@@ -1,0 +1,8 @@
+titre    AUXSGR2 : u,v,w pas configuration griffe
+variable v : ZRM1
+variable u : ZRM1
+variable r : ZRM1
+variable E : ZRM1
+hyp      h : v.AUXSGR2(u, r, E)
+sortie   : EGAL(SEP(E, AUXSGR3, u, v, r), VIDE)
+

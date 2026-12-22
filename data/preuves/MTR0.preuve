@@ -1,0 +1,4 @@
+titre    MTR0 : trace nulle
+variable M : L1
+hyp      h : M.@MTR0
+sortie   : EGAL(SEP(OMEGA, AUXMTR0, M), VIDE)

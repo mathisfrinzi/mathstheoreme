@@ -1,0 +1,5 @@
+titre    C2P : de classe C2
+variable f : F
+variable g : F
+hyp      h : f.@C2P
+sortie   : g.AUXC2P(f)

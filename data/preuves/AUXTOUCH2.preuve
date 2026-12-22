@@ -1,0 +1,7 @@
+titre    AUXTOUCH2 : e = (u,v) ou e = (v,u)
+variable v : ZRM1
+variable e : ZRM1
+variable u : ZRM1
+hyp      h : v.AUXTOUCH2(e, u)
+sortie   : REUNION(SEP(PAIRE(e, e), EGALA, COUPLE(u, v)), SEP(PAIRE(e, e), EGALA, COUPLE(v, u))).NA(VIDE)
+

@@ -1,0 +1,4 @@
+titre    DN0 : dont une derivee est nulle
+variable f : F
+hyp      h : f.@DN0
+sortie   : SEP(OMEGA, AUXDN0, f).NA(VIDE)

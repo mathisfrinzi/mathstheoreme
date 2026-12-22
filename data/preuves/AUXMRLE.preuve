@@ -1,0 +1,6 @@
+titre    AUXMRLE : rayon spectral <= 1
+variable l : SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)
+variable M : L1
+hyp      h : l.AUXMRLE(M)
+sortie   : EGAL(SEP(PAIRE(l, l), AUXNEQ, VIDE), PAIRE(l, l))
+

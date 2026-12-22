@@ -1,0 +1,7 @@
+titre    AUXSK4 : subdivision de K4 non vide
+variable p : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : p.AUXSK4(E, r)
+sortie   : EGAL(SEP(PAIRE(p, p), AUXNEQ, VIDE), PAIRE(p, p))
+

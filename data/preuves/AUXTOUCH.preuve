@@ -1,0 +1,7 @@
+titre    AUXTOUCH : l'arete e touche le sommet u
+variable e : ZRM1
+variable u : ZRM1
+variable E : ZRM1
+hyp      h : e.AUXTOUCH(u, E)
+sortie   : SEP(E, AUXTOUCH2, e, u).NA(VIDE)
+

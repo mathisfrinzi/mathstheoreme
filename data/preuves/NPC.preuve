@@ -1,0 +1,7 @@
+titre    NPC : au moins (n-2)^2/4 couplages parfaits
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@NPC
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(r), AUXNPC, E, r).NA(VIDE)

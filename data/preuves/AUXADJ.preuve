@@ -1,0 +1,7 @@
+titre    AUXADJ : u adjacent a v : (u,v) dans r
+variable u : ZRM1
+variable v : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXADJ(v, r)
+sortie   : r.ADE(COUPLE(u, v))
+

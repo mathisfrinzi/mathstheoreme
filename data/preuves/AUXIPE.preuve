@@ -1,0 +1,6 @@
+titre    AUXIPE : couple de periodes (T, T')
+variable p : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable f : F
+hyp      h : p.AUXIPE(f)
+sortie   : EGAL(SEP(PAIRE(p, p), AUXNEQ, VIDE), PAIRE(p, p))
+

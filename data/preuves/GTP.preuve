@@ -1,0 +1,5 @@
+titre    GTP : polynome trigonometrique generalise
+variable f : F
+variable g : F
+hyp      h : f.@GTP
+sortie   : g.AUXGTP(f)

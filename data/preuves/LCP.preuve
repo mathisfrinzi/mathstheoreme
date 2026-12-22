@@ -1,0 +1,5 @@
+titre    LCP : localement compact
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@LCP
+sortie   : EGAL(SEP(T, AUXLCP, E, T), VIDE)

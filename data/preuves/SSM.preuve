@@ -1,0 +1,4 @@
+titre    SSM : vp imaginaires pures semi-simples
+variable M : L1
+hyp      h : M.@SSM
+sortie   : SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXSSM, M).NA(VIDE)

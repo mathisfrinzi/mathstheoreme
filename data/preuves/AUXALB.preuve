@@ -1,0 +1,7 @@
+titre    AUXALB : libre abelien
+variable H : ZRM1
+variable G : CYL1
+variable M : MONO
+hyp      h : H.AUXALB(G, M)
+sortie   : EGAL(SEP(PAIRE(H, H), HORS, PARTIES(G)), VIDE)
+

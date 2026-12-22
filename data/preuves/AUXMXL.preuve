@@ -1,0 +1,6 @@
+titre    AUXMXL : m est élément maximal
+variable m : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : m.AUXMXL(E, r)
+sortie   : EGAL(SEP(E, AUXBADMXL, m, r), VIDE)

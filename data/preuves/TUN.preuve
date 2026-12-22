@@ -1,0 +1,5 @@
+titre    TUN : espace T1 (points fermes)
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@TUN
+sortie   : EGAL(SEP(E, AUXBADTUN, E, T), VIDE)

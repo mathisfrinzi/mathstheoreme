@@ -1,0 +1,4 @@
+titre    MNO : f est minorée
+variable f : S00E
+hyp      h : f.@MNO
+sortie   : SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXMNO, f).NA(VIDE)

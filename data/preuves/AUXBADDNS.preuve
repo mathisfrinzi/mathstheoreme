@@ -1,0 +1,6 @@
+titre    AUXBADDNS : il existe y > x sans z entre x et y
+variable x : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : x.AUXBADDNS(E, r)
+sortie   : SEP(E, AUXDNSXY, x, E, r).NA(VIDE)

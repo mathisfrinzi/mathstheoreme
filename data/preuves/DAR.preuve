@@ -1,0 +1,4 @@
+titre    DAR : de Darboux : f(I) intervalle
+variable f : F
+hyp      h : f.@DAR
+sortie   : SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXDAR, f).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    AUXBADIND : C chaine non vide sans majorant dans E
+variable C : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : C.AUXBADIND(E, r)
+sortie   : EGAL(SEP(PAIRE(C, C), AUXNEQ, VIDE), PAIRE(C, C))
+sortie   : EGAL(SEP(C, AUXTOT, C, r), VIDE)
+sortie   : EGAL(SEP(E, AUXNOMAJ2, C, r), VIDE)

@@ -1,0 +1,9 @@
+titre    AUXBADMINMAJ : c < b et c majorant de S
+variable c : ZRM1
+variable b : ZRM1
+variable S : ZRM1
+variable r : ZRM1
+hyp      h : c.AUXBADMINMAJ(b, S, r)
+sortie   : r.ADE(COUPLE(c, b))
+sortie   : EGAL(SEP(PAIRE(c, c), EGALA, b), VIDE)
+sortie   : EGAL(SEP(S, AUXBADMAJORD, c, r), VIDE)

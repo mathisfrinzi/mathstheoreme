@@ -1,0 +1,5 @@
+titre    NPI : espace sans point isole
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@NPI
+sortie   : EGAL(SEP(E, AUXBADNPI, T), VIDE)

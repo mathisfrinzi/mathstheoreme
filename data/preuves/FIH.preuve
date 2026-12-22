@@ -1,0 +1,7 @@
+titre    FIH : foret induite d au moins la moitie des sommets
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@FIH
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXFIH, E, r).NA(VIDE)

@@ -1,0 +1,6 @@
+titre    AUXDEC : ensemble denombrable
+variable A : ZRM1
+variable f : F
+hyp      h : A.AUXDEC(f)
+sortie   : EGAL(SEP(PAIRE(A, A), HORS, PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT))), VIDE)
+

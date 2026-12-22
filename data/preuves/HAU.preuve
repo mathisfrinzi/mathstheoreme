@@ -1,0 +1,5 @@
+titre    HAU : espace separe (Hausdorff)
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@HAU
+sortie   : EGAL(SEP(E, AUXBADHAU, E, T), VIDE)

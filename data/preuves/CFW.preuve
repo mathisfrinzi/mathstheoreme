@@ -1,0 +1,8 @@
+titre    CFW : probleme du mot hors contexte
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@CFW
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXCFW, G, M).NA(VIDE)

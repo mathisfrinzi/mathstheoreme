@@ -1,0 +1,5 @@
+titre    CTB : contractile
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@CTB
+sortie   : EGAL(SEP(T, AUXCTB, E, T), VIDE)

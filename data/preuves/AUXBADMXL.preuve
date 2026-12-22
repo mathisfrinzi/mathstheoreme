@@ -1,0 +1,7 @@
+titre    AUXBADMXL : m <= x et m != x
+variable x : ZRM1
+variable m : ZRM1
+variable r : ZRM1
+hyp      h : x.AUXBADMXL(m, r)
+sortie   : r.ADE(COUPLE(m, x))
+sortie   : EGAL(SEP(PAIRE(m, m), EGALA, x), VIDE)

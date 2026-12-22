@@ -1,0 +1,9 @@
+titre    AUXBADCNXB : U,V ouverts disjoints non vides de reunion E
+variable V : ZRM1
+variable U : ZRM1
+variable E : ZRM1
+hyp      h : V.AUXBADCNXB(U, E)
+sortie   : EGAL(SEP(PAIRE(U, U), AUXNEQ, VIDE), PAIRE(U, U))
+sortie   : EGAL(SEP(PAIRE(V, V), AUXNEQ, VIDE), PAIRE(V, V))
+sortie   : EGAL(SEP(U, HORS, V), VIDE)
+sortie   : EGAL(REUNION(U, V), E)

@@ -1,0 +1,6 @@
+titre    AUXNSPP : non(y < x)
+variable y : ZRM1
+variable x : ZRM1
+variable r : ZRM1
+hyp      h : y.AUXNSPP(x, r)
+sortie   : EGAL(SEP(PAIRE(COUPLE(y, x), COUPLE(y, x)), HORS, r), VIDE)

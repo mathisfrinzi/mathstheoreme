@@ -1,0 +1,5 @@
+titre    PRM : admettant une primitive
+variable f : F
+variable g : F
+hyp      h : f.@PRM
+sortie   : g.AUXPRM(f)

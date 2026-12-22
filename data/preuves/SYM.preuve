@@ -1,0 +1,4 @@
+titre    SYM : derivee symetrique finie
+variable f : F
+hyp      h : f.@SYM
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXSYM, f), VIDE)

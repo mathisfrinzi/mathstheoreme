@@ -1,0 +1,7 @@
+titre    AUXDGP2 : deux aretes distinctes incidentes a u
+variable q : ZRM1
+variable u : ZRM1
+variable E : ZRM1
+hyp      h : q.AUXDGP2(u, E)
+sortie   : EGAL(SEP(PAIRE(q, q), AUXNEQ, VIDE), PAIRE(q, q))
+

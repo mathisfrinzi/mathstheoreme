@@ -1,0 +1,7 @@
+titre    SMX : stable maximal rencontrant toute omega-clique
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@SMX
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXSMX, E, r).NA(VIDE)

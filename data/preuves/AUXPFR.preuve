@@ -1,0 +1,7 @@
+titre    AUXPFR : projection fermee
+variable U : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : U.AUXPFR(E, T)
+sortie   : EGAL(SEP(PAIRE(U, U), HORS, T), VIDE)
+

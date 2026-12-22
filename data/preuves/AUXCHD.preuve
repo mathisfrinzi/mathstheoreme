@@ -1,0 +1,8 @@
+titre    AUXCHD : coloration propre non vide
+variable c : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : c.AUXCHD(E, r)
+sortie   : EGAL(SEP(PAIRE(c, c), AUXNEQ, VIDE), PAIRE(c, c))
+sortie   : EGAL(SEP(E, AUXCHD2, c, E, r), VIDE)
+

@@ -1,0 +1,5 @@
+titre    TRP : polynome trigonometrique
+variable f : F
+variable g : F
+hyp      h : f.@TRP
+sortie   : g.AUXTRP(f)

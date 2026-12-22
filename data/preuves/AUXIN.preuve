@@ -1,0 +1,6 @@
+titre    AUXIN : e appartient a p
+variable e : ZRM1
+variable p : ZRM1
+hyp      h : e.AUXIN(p)
+sortie   : EGAL(SEP(PAIRE(e, e), HORS, p), VIDE)
+

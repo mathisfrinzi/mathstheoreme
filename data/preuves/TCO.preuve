@@ -1,0 +1,8 @@
+titre    TCO : ordre complet (toute partie a une borne sup et une borne inf)
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@TCO
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : EGAL(SEP(PARTIES(E), AUXBADSUP, E, r), VIDE)
+sortie   : EGAL(SEP(PARTIES(E), AUXBADINF, E, r), VIDE)

@@ -1,0 +1,7 @@
+titre    AUXDGP : degre de u pair : les aretes incidentes se couplent
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXDGP(E, r)
+sortie   : SEP(PARTIES(SEP(r, AUXTOUCH, u, E)), AUXDGP2, u, E).NA(VIDE)
+

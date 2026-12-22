@@ -1,0 +1,8 @@
+titre    AUXRGG : degre de u constant
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : u.AUXRGG(E, r, k)
+sortie   : EGAL(SEP(PAIRE(u, u), EGALA, u), PAIRE(u, u))
+

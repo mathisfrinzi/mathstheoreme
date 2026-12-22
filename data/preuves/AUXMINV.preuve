@@ -1,0 +1,6 @@
+titre    AUXMINV : matrice inverse candidate
+variable N : L1
+variable M : L1
+hyp      h : N.AUXMINV(M)
+sortie   : EGAL(SEP(OMEGA, AUXMINV2, M, N), VIDE)
+

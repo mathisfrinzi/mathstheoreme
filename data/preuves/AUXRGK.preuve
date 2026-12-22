@@ -1,0 +1,7 @@
+titre    AUXRGK : degre de u egal a k
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXRGK(E, r)
+sortie   : EGAL(SEP(PAIRE(u, u), EGALA, u), PAIRE(u, u))
+

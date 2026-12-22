@@ -1,0 +1,8 @@
+titre    STO : sans torsion
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@STO
+sortie   : EGAL(G, M)
+sortie   : EGAL(SEP(G, AUXSTO, G, M, e0), VIDE)

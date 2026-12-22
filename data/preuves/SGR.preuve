@@ -1,0 +1,7 @@
+titre    SGR : sans griffe : pas de K1,3 induit
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@SGR
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXSGR1, E, r), VIDE)

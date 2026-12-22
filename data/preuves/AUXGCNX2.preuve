@@ -1,0 +1,8 @@
+titre    AUXGCNX2 : v = u ou v adjacent a u
+variable v : ZRM1
+variable u : ZRM1
+variable r : ZRM1
+variable E : ZRM1
+hyp      h : v.AUXGCNX2(u, r, E)
+sortie   : REUNION(SEP(PAIRE(v, v), EGALA, u), SEP(PAIRE(COUPLE(u, v), COUPLE(u, v)), AUXIN, r)).NA(VIDE)
+

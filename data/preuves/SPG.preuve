@@ -1,0 +1,7 @@
+titre    SPG : l'ordre est sans plus grand élément
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@SPG
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXBADSPG, E, r), VIDE)

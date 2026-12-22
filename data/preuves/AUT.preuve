@@ -1,0 +1,8 @@
+titre    AUT : automatique
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@AUT
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXAUT, G, M).NA(VIDE)

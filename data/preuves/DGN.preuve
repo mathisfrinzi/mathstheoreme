@@ -1,0 +1,8 @@
+titre    DGN : k-degenere : tout sous-graphe a un sommet de degre <= k
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : g.@DGN
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PARTIES(E), AUXDGN, E, r, k), VIDE)

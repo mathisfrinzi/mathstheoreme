@@ -1,0 +1,7 @@
+titre    AUXGIU : famille d intervalles unitaires non vide
+variable f : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : f.AUXGIU(E, r)
+sortie   : EGAL(SEP(PAIRE(f, f), AUXNEQ, VIDE), PAIRE(f, f))
+

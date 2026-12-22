@@ -1,0 +1,9 @@
+titre    AUXPRA2 : a,b non nuls et aAb = 0
+variable Mo : MONO
+variable a : Mo
+variable b : Mo
+variable e0 : ZRM1
+hyp      h : b.AUXPRA2(a, Mo, e0)
+sortie   : EGAL(SEP(PAIRE(a, a), EGALA, e0), VIDE)
+sortie   : EGAL(SEP(PAIRE(b, b), EGALA, e0), VIDE)
+sortie   : EGAL(SEP(Mo, AUXPRA3, a, b, Mo, e0), VIDE)

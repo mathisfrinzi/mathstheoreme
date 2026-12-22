@@ -1,0 +1,6 @@
+titre    AUXBADRGL0 : F ferme sans point exterieur separe
+variable F : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : F.AUXBADRGL0(E, T)
+sortie   : EGAL(SEP(E, AUXBADRGL1, F, E, T), VIDE)

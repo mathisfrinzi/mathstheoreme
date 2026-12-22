@@ -1,0 +1,7 @@
+titre    AUXNOMIN : b n est pas borne inferieure de S
+variable b : ZRM1
+variable S : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : b.AUXNOMIN(S, E, r)
+sortie   : REUNION(SEP(S, AUXBADMINORD, b, r), SEP(E, AUXBADMINF, b, S, r)).NA(VIDE)

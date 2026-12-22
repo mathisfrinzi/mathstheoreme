@@ -1,0 +1,7 @@
+titre    AUXGPRF : condition de perfection sur les sous-graphes
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXGPRF(E, r)
+sortie   : EGAL(SEP(PARTIES(E), AUXGPRF2, u, E), VIDE)
+

@@ -1,0 +1,7 @@
+titre    AUXBADHAU6 : il existe V ouvert
+variable U : ZRM1
+variable x : ZRM1
+variable y : ZRM1
+variable T : ZRM1
+hyp      h : U.AUXBADHAU6(x, y, T)
+sortie   : SEP(T, AUXBADHAU3, U, x, T).NA(VIDE)

@@ -1,0 +1,7 @@
+titre    GRC : admet un etiquetage gracieux
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@GRC
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(PRODUIT(E, OMEGA)), AUXGRC, E, r).NA(VIDE)

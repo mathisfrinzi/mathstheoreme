@@ -1,0 +1,7 @@
+titre    SMN : sans mineur K5 ni K3,3
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@SMN
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PARTIES(r), AUXSMN, E, r), VIDE)

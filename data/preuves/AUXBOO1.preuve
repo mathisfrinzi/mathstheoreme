@@ -1,0 +1,6 @@
+titre    AUXBOO1 : x^2 != x
+variable Mo : MONO
+variable x : Mo
+contexte loi = LOI(Mo)
+hyp      h : x.AUXBOO1(Mo)
+sortie   : loi(x, x).NA(x)

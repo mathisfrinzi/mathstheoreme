@@ -1,0 +1,5 @@
+titre    LCX : localement connexe
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@LCX
+sortie   : EGAL(SEP(T, AUXLCX, E, T), VIDE)

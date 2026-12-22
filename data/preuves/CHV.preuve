@@ -1,0 +1,7 @@
+titre    CHV : a suite de degres de Chvatal
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@CHV
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXCHV, E, r).NA(VIDE)

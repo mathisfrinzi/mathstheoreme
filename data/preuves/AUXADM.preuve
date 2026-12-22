@@ -1,0 +1,6 @@
+titre    AUXADM : primitive F
+variable g : F
+variable f : F
+hyp      h : g.AUXADM(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

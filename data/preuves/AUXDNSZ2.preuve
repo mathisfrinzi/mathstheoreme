@@ -1,0 +1,7 @@
+titre    AUXDNSZ2 : non(z < y)
+variable z : ZRM1
+variable x : ZRM1
+variable y : ZRM1
+variable r : ZRM1
+hyp      h : z.AUXDNSZ2(x, y, r)
+sortie   : EGAL(SEP(PAIRE(COUPLE(z, y), COUPLE(z, y)), HORS, r), VIDE)

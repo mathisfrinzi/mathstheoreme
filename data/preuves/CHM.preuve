@@ -1,0 +1,7 @@
+titre    CHM : il existe une chaine maximale
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@CHM
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXCHM, E, r).NA(VIDE)

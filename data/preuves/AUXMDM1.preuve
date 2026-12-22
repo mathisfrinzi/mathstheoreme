@@ -1,0 +1,6 @@
+titre    AUXMDM1 : determinant de module 1
+variable i : OMEGA
+variable M : L1
+hyp      h : i.AUXMDM1(M)
+sortie   : EGAL(SEP(PAIRE(i, i), AUXNEQ, VIDE), PAIRE(i, i))
+

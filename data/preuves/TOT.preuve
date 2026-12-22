@@ -1,0 +1,7 @@
+titre    TOT : l'ordre est total
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@TOT
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXTOT, E, r), VIDE)

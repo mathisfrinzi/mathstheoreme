@@ -1,0 +1,10 @@
+titre    AUXINT2 : a != 0, b != 0 et a*b = 0
+variable Mo : MONO
+variable a : Mo
+variable b : Mo
+variable e0 : ZRM1
+contexte loi = LOI(Mo)
+hyp      h : b.AUXINT2(a, Mo, e0)
+sortie   : EGAL(SEP(PAIRE(a, a), EGALA, e0), VIDE)
+sortie   : EGAL(SEP(PAIRE(b, b), EGALA, e0), VIDE)
+sortie   : EGAL(loi(a, b), e0)

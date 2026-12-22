@@ -1,0 +1,4 @@
+titre    SLG : croissance au plus affine
+variable f : F
+hyp      h : f.@SLG
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXSLG, f), VIDE)

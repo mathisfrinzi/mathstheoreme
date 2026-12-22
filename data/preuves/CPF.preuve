@@ -1,0 +1,7 @@
+titre    CPF : a couplage parfait
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@CPF
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(r), AUXCPF, E, r).NA(VIDE)

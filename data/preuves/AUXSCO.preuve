@@ -1,0 +1,7 @@
+titre    AUXSCO : orientation fortement connexe non vide
+variable o : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.AUXSCO(E, r)
+sortie   : EGAL(SEP(PAIRE(o, o), AUXNEQ, VIDE), PAIRE(o, o))
+

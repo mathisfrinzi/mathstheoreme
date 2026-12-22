@@ -1,0 +1,6 @@
+titre    AUXMVM : valeur moyenne
+variable g : F
+variable f : F
+hyp      h : g.AUXMVM(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

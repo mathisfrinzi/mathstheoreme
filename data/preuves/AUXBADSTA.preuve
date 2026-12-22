@@ -1,0 +1,6 @@
+titre    AUXBADSTA : u_n != u_N
+variable n : OMEGA
+variable N : OMEGA
+variable u : SUIT
+hyp      h : n.AUXBADSTA(N, u)
+sortie   : EGAL(SEP(PAIRE(EVAL(u, n), EVAL(u, n)), EGALA, EVAL(u, N)), VIDE)

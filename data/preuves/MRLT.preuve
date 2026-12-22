@@ -1,0 +1,4 @@
+titre    MRLT : rayon spectral < 1
+variable M : L1
+hyp      h : M.@MRLT
+sortie   : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), AUXMRLT, M).NA(VIDE)

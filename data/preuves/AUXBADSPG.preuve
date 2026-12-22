@@ -1,0 +1,6 @@
+titre    AUXBADSPG : aucun y de E n'est strictement au-dessus de x
+variable x : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : x.AUXBADSPG(E, r)
+sortie   : EGAL(SEP(E, AUXNSPG, x, r), VIDE)

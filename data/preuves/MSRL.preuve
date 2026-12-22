@@ -1,0 +1,4 @@
+titre    MSRL : partie reelle negative ou nulle
+variable M : L1
+hyp      h : M.@MSRL
+sortie   : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), AUXMSRL, M).NA(VIDE)

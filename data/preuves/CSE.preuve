@@ -1,0 +1,8 @@
+titre    CSE : croissance sous-exponentielle
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@CSE
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXCSE, G, M).NA(VIDE)

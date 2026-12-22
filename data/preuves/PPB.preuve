@@ -1,0 +1,5 @@
+titre    PPB : presque periodique de Bohr
+variable f : F
+variable g : F
+hyp      h : f.@PPB
+sortie   : g.AUXPPB(f)

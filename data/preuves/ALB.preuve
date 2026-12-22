@@ -1,0 +1,8 @@
+titre    ALB : libre abelien
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@ALB
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXALB, G, M).NA(VIDE)

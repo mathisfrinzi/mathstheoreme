@@ -1,0 +1,9 @@
+titre    AUXBADNOR4 : U,V ouverts disjoints avec F dans U et G dans V
+variable V : ZRM1
+variable U : ZRM1
+variable F : ZRM1
+variable G : ZRM1
+hyp      h : V.AUXBADNOR4(U, F, G)
+sortie   : EGAL(SEP(F, HORS, U), VIDE)
+sortie   : EGAL(SEP(G, HORS, V), VIDE)
+sortie   : EGAL(SEP(U, HORS, V), VIDE)

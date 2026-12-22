@@ -1,0 +1,6 @@
+titre    AUXMNIL : k tel que M^k = 0
+variable k : OMEGA
+variable M : L1
+hyp      h : k.AUXMNIL(M)
+sortie   : EGAL(SEP(PAIRE(k, k), AUXNEQ, VIDE), PAIRE(k, k))
+

@@ -1,0 +1,6 @@
+titre    AUXEDT : exponentielle de determinant 1 pour tout t
+variable s : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable M : L1
+hyp      h : s.AUXEDT(M)
+sortie   : EGAL(SEP(PAIRE(s, s), AUXNEQ, VIDE), PAIRE(s, s))
+

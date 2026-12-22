@@ -1,0 +1,5 @@
+titre    MCPG : matrice compagnon
+variable M : L1
+variable N : L1
+hyp      h : M.@MCPG
+sortie   : N.AUXMCPG(M)

@@ -1,0 +1,7 @@
+titre    AUXDVB : x divisible
+variable x : ZRM1
+variable G : ZRM1
+variable M : MONO
+hyp      h : x.AUXDVB(G, M)
+sortie   : EGAL(SEP(PAIRE(x, x), AUXNEQ, VIDE), PAIRE(x, x))
+

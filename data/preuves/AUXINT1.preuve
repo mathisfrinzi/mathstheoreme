@@ -1,0 +1,7 @@
+titre    AUXINT1 : a != 0 et b non nul avec a*b = 0
+variable a : MONO
+variable Mo : MONO
+variable e0 : ZRM1
+hyp      h : a.AUXINT1(Mo, e0)
+sortie   : EGAL(SEP(PAIRE(a, a), EGALA, e0), VIDE)
+sortie   : EGAL(SEP(Mo, AUXINT2, a, Mo, e0), VIDE)

@@ -1,0 +1,6 @@
+titre    AUXNSPG : non(x < y)
+variable y : ZRM1
+variable x : ZRM1
+variable r : ZRM1
+hyp      h : y.AUXNSPG(x, r)
+sortie   : EGAL(SEP(PAIRE(COUPLE(x, y), COUPLE(x, y)), HORS, r), VIDE)

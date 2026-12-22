@@ -1,0 +1,7 @@
+titre    AUXSMX : stable non vide
+variable S : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : S.AUXSMX(E, r)
+sortie   : EGAL(SEP(PAIRE(S, S), AUXNEQ, VIDE), PAIRE(S, S))
+

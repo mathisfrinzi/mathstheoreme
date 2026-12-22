@@ -1,0 +1,6 @@
+titre    AUXREG : segment [a,b]
+variable A : ZRM1
+variable f : F
+hyp      h : A.AUXREG(f)
+sortie   : EGAL(SEP(PAIRE(A, A), AUXNEQ, VIDE), PAIRE(A, A))
+

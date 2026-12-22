@@ -1,0 +1,5 @@
+titre    AUXSTAN : pour tout n > N, u_n = u_N
+variable N : OMEGA
+variable u : SUIT
+hyp      h : N.AUXSTAN(u)
+sortie   : EGAL(SEP(SEP(OMEGA, AUXNLE, N), AUXBADSTA, N, u), VIDE)

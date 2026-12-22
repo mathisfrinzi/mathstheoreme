@@ -1,0 +1,8 @@
+titre    NCN : sous-groupes propres strictement inferieurs
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@NCN
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXNCN, G, M).NA(VIDE)

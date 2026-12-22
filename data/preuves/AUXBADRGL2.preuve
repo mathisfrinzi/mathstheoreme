@@ -1,0 +1,7 @@
+titre    AUXBADRGL2 : il existe V ouvert disjoint de U contenant F
+variable U : ZRM1
+variable F : ZRM1
+variable x : ZRM1
+variable T : ZRM1
+hyp      h : U.AUXBADRGL2(F, x, T)
+sortie   : SEP(T, AUXBADRGL3, U, F, x).NA(VIDE)

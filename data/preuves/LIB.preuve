@@ -1,0 +1,8 @@
+titre    LIB : libre
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@LIB
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXLIB, G, M).NA(VIDE)

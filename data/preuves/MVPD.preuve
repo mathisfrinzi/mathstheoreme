@@ -1,0 +1,4 @@
+titre    MVPD : valeurs propres deux a deux distinctes
+variable M : L1
+hyp      h : M.@MVPD
+sortie   : EGAL(SEP(PARTIES(OMEGA), AUXMVPD, M), VIDE)

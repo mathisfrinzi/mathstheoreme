@@ -1,0 +1,7 @@
+titre    AUXNOSUP : b n est pas borne superieure de S
+variable b : ZRM1
+variable S : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : b.AUXNOSUP(S, E, r)
+sortie   : REUNION(SEP(S, AUXBADMAJORD, b, r), SEP(E, AUXBADMINMAJ, b, S, r)).NA(VIDE)

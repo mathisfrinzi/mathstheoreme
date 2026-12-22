@@ -1,0 +1,6 @@
+titre    AUXBADMAJORD : non (x <= b)
+variable x : ZRM1
+variable b : ZRM1
+variable r : ZRM1
+hyp      h : x.AUXBADMAJORD(b, r)
+sortie   : EGAL(SEP(PAIRE(COUPLE(x, b), COUPLE(x, b)), HORS, r), VIDE)

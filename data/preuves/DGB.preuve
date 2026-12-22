@@ -1,0 +1,8 @@
+titre    DGB : degre borne par M
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+variable M : OMEGA
+hyp      h : g.@DGB
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXDGB, E, r, M), VIDE)

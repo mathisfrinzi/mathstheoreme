@@ -1,0 +1,8 @@
+titre    ARG : fini a au moins 3n/2 aretes
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@ARG
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PAIRE(r, r), HORS, PARTIES(PRODUIT(E, E))), VIDE)
+sortie   : EGAL(SEP(PAIRE(E, E), AUXNEQ, VIDE), PAIRE(E, E))

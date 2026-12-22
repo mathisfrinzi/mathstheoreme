@@ -1,0 +1,7 @@
+titre    DAT : fini de degre min > 2n/5
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@DAT
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(E, AUXDAT, E, r).NA(VIDE)

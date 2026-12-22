@@ -1,0 +1,11 @@
+titre    PUI : puissances de lui-meme
+variable A : ZRM1
+variable G : ABG1
+variable Mo : MONO
+contexte loi = LOI(Mo)
+contexte e0 = NEU(G)
+contexte e1 = NEU(Mo)
+hyp      h : A.@PUI
+sortie   : EGAL(A, G)
+sortie   : EGAL(A, Mo)
+sortie   : EGAL(SEP(PARTIES(A), AUXPUI, A, G, Mo), VIDE)

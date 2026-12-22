@@ -1,0 +1,6 @@
+titre    AUXINR : segment [a,b]
+variable A : ZRM1
+variable f : F
+hyp      h : A.AUXINR(f)
+sortie   : EGAL(SEP(PAIRE(A, A), AUXNEQ, VIDE), PAIRE(A, A))
+

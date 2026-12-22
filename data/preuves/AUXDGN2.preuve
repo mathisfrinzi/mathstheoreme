@@ -1,0 +1,8 @@
+titre    AUXDGN2 : sommet de degre <= k
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : u.AUXDGN2(E, r, k)
+sortie   : EGAL(SEP(PAIRE(u, u), EGALA, u), PAIRE(u, u))
+

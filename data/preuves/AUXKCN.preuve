@@ -1,0 +1,8 @@
+titre    AUXKCN : partie de sommets
+variable A : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : A.AUXKCN(E, r, k)
+sortie   : EGAL(SEP(PAIRE(A, A), HORS, PARTIES(E)), VIDE)
+

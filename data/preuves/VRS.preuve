@@ -1,0 +1,8 @@
+titre    VRS : virtuellement resoluble
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@VRS
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXVRS, G, M).NA(VIDE)

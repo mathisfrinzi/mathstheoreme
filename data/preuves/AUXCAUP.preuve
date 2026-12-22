@@ -1,0 +1,7 @@
+titre    AUXCAUP : pour tout q > N, |u_p - u_q| < e
+variable p : OMEGA
+variable u : S00H
+variable e : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable N : OMEGA
+hyp      h : p.AUXCAUP(u, e, N)
+sortie   : EGAL(SEP(SEP(OMEGA, AUXNLE, N), AUXBADCAU, p, u, e), VIDE)

@@ -1,0 +1,7 @@
+titre    EUL : eulerien : circuit passant une fois par chaque arete
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@EUL
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(r), AUXEUL, E, r).NA(VIDE)

@@ -1,0 +1,7 @@
+titre    AUXCPA : connexe par arcs
+variable U : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : U.AUXCPA(E, T)
+sortie   : EGAL(SEP(PAIRE(U, U), HORS, T), VIDE)
+

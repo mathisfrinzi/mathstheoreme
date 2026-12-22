@@ -1,0 +1,4 @@
+titre    MZMA : Z-matrice (coefficients hors diagonale <= 0)
+variable m : MAT
+hyp      h : m.@MZMA
+sortie   : EGAL(SEP(OMEGA, AUXMZMAI, m), VIDE)

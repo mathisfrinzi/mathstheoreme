@@ -1,0 +1,5 @@
+titre    MHER : hermitienne : M* = M
+variable M : L1
+variable N : L1
+hyp      h : M.@MHER
+sortie   : N.AUXMHER(M)

@@ -1,0 +1,5 @@
+titre    ULT : limite uniforme de poly. trig. gen.
+variable f : F
+variable g : F
+hyp      h : f.@ULT
+sortie   : g.AUXULT(f)

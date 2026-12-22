@@ -1,0 +1,8 @@
+titre    AUXDNSXY : x < y et aucun z entre x et y
+variable y : ZRM1
+variable x : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : y.AUXDNSXY(x, E, r)
+sortie   : r.ADE(COUPLE(x, y))
+sortie   : EGAL(REUNION(SEP(E, AUXDNSZ1, x, y, r), SEP(E, AUXDNSZ2, x, y, r)), VIDE)

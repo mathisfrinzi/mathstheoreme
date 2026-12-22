@@ -1,0 +1,5 @@
+titre    MASH : antihermitienne : M* = -M
+variable M : L1
+variable N : L1
+hyp      h : M.@MASH
+sortie   : N.AUXMASH(M)

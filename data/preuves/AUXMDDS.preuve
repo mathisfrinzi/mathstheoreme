@@ -1,0 +1,6 @@
+titre    AUXMDDS : ligne i dominante
+variable i : OMEGA
+variable M : L1
+hyp      h : i.AUXMDDS(M)
+sortie   : EGAL(SEP(OMEGA, AUXMDDS2, M, i), VIDE)
+

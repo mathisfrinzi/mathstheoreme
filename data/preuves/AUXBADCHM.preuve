@@ -1,0 +1,7 @@
+titre    AUXBADCHM : x hors de C incomparable a un element de C
+variable x : ZRM1
+variable C : ZRM1
+variable r : ZRM1
+hyp      h : x.AUXBADCHM(C, r)
+sortie   : EGAL(SEP(PAIRE(x, x), HORS, C), VIDE)
+sortie   : SEP(C, AUXBADTOT, x, r).NA(VIDE)

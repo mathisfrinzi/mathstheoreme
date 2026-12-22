@@ -1,0 +1,7 @@
+titre    SPP : l'ordre est sans plus petit élément
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@SPP
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXBADSPP, E, r), VIDE)

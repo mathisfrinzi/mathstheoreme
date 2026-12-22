@@ -1,0 +1,5 @@
+titre    DER : derivable, derivee quelconque
+variable f : F
+variable g : F
+hyp      h : f.@DER
+sortie   : g.AUXDER(f)

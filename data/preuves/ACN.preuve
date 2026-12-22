@@ -1,0 +1,4 @@
+titre    ACN : absolument continue sur tout segment
+variable f : F
+hyp      h : f.@ACN
+sortie   : EGAL(SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXACN, f), VIDE)

@@ -1,0 +1,11 @@
+titre    UFI : groupe des unites fini
+variable A : ZRM1
+variable G : ABG1
+variable Mo : MONO
+contexte loi = LOI(Mo)
+contexte e0 = NEU(G)
+contexte e1 = NEU(Mo)
+hyp      h : A.@UFI
+sortie   : EGAL(A, G)
+sortie   : EGAL(A, Mo)
+sortie   : EGAL(SEP(PAIRE(Mo, Mo), AUXNEQ, VIDE), PAIRE(Mo, Mo))

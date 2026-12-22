@@ -1,0 +1,7 @@
+titre    AUXCPF : couplage couvrant tous les sommets
+variable p : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : p.AUXCPF(E, r)
+sortie   : EGAL(SEP(E, AUXCPF2, p, E), VIDE)
+

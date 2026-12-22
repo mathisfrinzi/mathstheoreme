@@ -1,0 +1,4 @@
+titre    SCR : f est strictement croissante
+variable f : S00J
+hyp      h : f.@SCR
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXSCR, f), VIDE)

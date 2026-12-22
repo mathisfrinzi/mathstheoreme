@@ -1,0 +1,5 @@
+titre    NOR : espace normal
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@NOR
+sortie   : EGAL(SEP(PARTIES(E), AUXBADNOR1, E, T), VIDE)

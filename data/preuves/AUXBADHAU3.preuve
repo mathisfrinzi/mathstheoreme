@@ -1,0 +1,7 @@
+titre    AUXBADHAU3 : il existe y2 dans V
+variable V : ZRM1
+variable U : ZRM1
+variable x : ZRM1
+variable T : ZRM1
+hyp      h : V.AUXBADHAU3(U, x, T)
+sortie   : SEP(T, AUXBADHAU4, U, V, x).NA(VIDE)

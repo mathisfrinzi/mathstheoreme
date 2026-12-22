@@ -1,0 +1,10 @@
+titre    AUXARC : ordre archimedien
+variable I : ZRM1
+variable A : ZRM1
+variable G : ABG1
+variable Mo : MONO
+variable e0 : ZRM1
+variable e1 : ZRM1
+hyp      h : I.AUXARC(A, G, Mo)
+sortie   : EGAL(SEP(PAIRE(I, I), HORS, PARTIES(A)), VIDE)
+

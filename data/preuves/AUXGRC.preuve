@@ -1,0 +1,7 @@
+titre    AUXGRC : etiquetage non vide
+variable l : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : l.AUXGRC(E, r)
+sortie   : EGAL(SEP(PAIRE(l, l), AUXNEQ, VIDE), PAIRE(l, l))
+

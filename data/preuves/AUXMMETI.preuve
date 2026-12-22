@@ -1,0 +1,5 @@
+titre    AUXMMETI : pour tout j != i, m_ij >= 0
+variable i : OMEGA
+variable m : MAT
+hyp      h : i.AUXMMETI(m)
+sortie   : EGAL(SEP(OMEGA, AUXMMETJ, i, m), VIDE)

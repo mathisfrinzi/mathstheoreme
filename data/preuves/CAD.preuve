@@ -1,0 +1,7 @@
+titre    CAD : indice chromatique au plus Delta
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@CAD
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(PRODUIT(E, OMEGA)), AUXCAD, E, r).NA(VIDE)

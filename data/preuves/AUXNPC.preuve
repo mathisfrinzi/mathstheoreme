@@ -1,0 +1,7 @@
+titre    AUXNPC : couplage parfait non vide
+variable p : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : p.AUXNPC(E, r)
+sortie   : EGAL(SEP(PAIRE(p, p), AUXNEQ, VIDE), PAIRE(p, p))
+

@@ -1,0 +1,6 @@
+titre    AUXMNNGJ : il existe v = m_ij < 0
+variable j : OMEGA
+variable i : OMEGA
+variable m : MAT
+hyp      h : j.AUXMNNGJ(i, m)
+sortie   : SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXMNNGV, i, j, m).NA(VIDE)

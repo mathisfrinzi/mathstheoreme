@@ -1,0 +1,6 @@
+titre    AUXGTP : poly. trig. gen.
+variable g : F
+variable f : F
+hyp      h : g.AUXGTP(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

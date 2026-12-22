@@ -1,0 +1,5 @@
+titre    ORC : orbite de translations relativement compacte
+variable f : F
+variable g : F
+hyp      h : f.@ORC
+sortie   : g.AUXORC(f)

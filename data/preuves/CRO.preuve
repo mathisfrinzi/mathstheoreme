@@ -1,0 +1,4 @@
+titre    CRO : f est croissante au sens large sur R
+variable f : F
+hyp      h : f.@CRO
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXCRO, f), VIDE)

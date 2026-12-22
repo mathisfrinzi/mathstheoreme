@@ -1,0 +1,5 @@
+titre    BRL : borelienne
+variable f : F
+variable g : F
+hyp      h : f.@BRL
+sortie   : g.AUXBRL(f)

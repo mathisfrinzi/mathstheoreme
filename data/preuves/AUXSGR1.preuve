@@ -1,0 +1,7 @@
+titre    AUXSGR1 : pour tout v : pas de griffe centree en u avec v
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXSGR1(E, r)
+sortie   : EGAL(SEP(E, AUXSGR2, u, r, E), VIDE)
+

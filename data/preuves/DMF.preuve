@@ -1,0 +1,7 @@
+titre    DMF : degre maximum fini
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@DMF
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXDMF, E, r), VIDE)

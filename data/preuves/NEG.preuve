@@ -1,0 +1,4 @@
+titre    NEG : f est négative sur R
+variable f : F
+hyp      h : f.@NEG
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXNEG, f), VIDE)

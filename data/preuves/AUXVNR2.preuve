@@ -1,0 +1,7 @@
+titre    AUXVNR2 : a*x*a != a
+variable Mo : MONO
+variable x : Mo
+variable a : Mo
+contexte loi = LOI(Mo)
+hyp      h : x.AUXVNR2(a, Mo)
+sortie   : loi(a, loi(x, a)).NA(a)

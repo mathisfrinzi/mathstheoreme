@@ -1,0 +1,8 @@
+titre    SYC : Sylow cycliques
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@SYC
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXSYC, G, M).NA(VIDE)

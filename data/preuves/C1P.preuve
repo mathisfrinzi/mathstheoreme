@@ -1,0 +1,5 @@
+titre    C1P : de classe C1
+variable f : F
+variable g : F
+hyp      h : f.@C1P
+sortie   : g.AUXC1P(f)

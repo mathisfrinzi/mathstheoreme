@@ -1,0 +1,4 @@
+titre    MDPM : determinant +-1
+variable M : L1
+hyp      h : M.@MDPM
+sortie   : EGAL(SEP(OMEGA, AUXMDPM, M), VIDE)

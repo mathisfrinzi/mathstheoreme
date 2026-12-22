@@ -1,0 +1,5 @@
+titre    LND : de Lindelof
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@LND
+sortie   : EGAL(SEP(T, AUXLND, E, T), VIDE)

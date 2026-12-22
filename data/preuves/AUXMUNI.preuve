@@ -1,0 +1,6 @@
+titre    AUXMUNI : unitaire : M* M = I
+variable N : L1
+variable M : L1
+hyp      h : N.AUXMUNI(M)
+sortie   : EGAL(SEP(PAIRE(N, N), AUXNEQ, VIDE), PAIRE(N, N))
+

@@ -1,0 +1,9 @@
+titre    AUXBADHAU4 : U,V ouverts disjoints avec x dans U et y2 dans V
+variable y2 : ZRM1
+variable U : ZRM1
+variable V : ZRM1
+variable x : ZRM1
+hyp      h : y2.AUXBADHAU4(U, V, x)
+sortie   : U.ADE(x)
+sortie   : V.ADE(y2)
+sortie   : EGAL(SEP(U, HORS, V), VIDE)

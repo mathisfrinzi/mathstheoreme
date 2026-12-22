@@ -1,0 +1,6 @@
+titre    AUXULT : suite P_n
+variable g : F
+variable f : F
+hyp      h : g.AUXULT(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

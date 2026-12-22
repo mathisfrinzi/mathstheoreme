@@ -1,0 +1,4 @@
+titre    MSRP : partie reelle strictement positive
+variable M : L1
+hyp      h : M.@MSRP
+sortie   : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), AUXMSRP, M).NA(VIDE)

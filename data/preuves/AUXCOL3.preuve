@@ -1,0 +1,7 @@
+titre    AUXCOL3 : v adjacent a u de meme couleur que u
+variable v : ZRM1
+variable c : ZRM1
+variable u : ZRM1
+hyp      h : v.AUXCOL3(c, u)
+sortie   : EGAL(SEP(PAIRE(c, c), EGALA, COUPLE(u, v)), VIDE)
+

@@ -1,0 +1,4 @@
+titre    MDT1 : determinant 1
+variable M : L1
+hyp      h : M.@MDT1
+sortie   : EGAL(SEP(OMEGA, AUXMDT1, M), VIDE)

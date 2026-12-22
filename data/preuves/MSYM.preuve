@@ -1,0 +1,5 @@
+titre    MSYM : symetrique : M^T = M
+variable M : L1
+variable N : L1
+hyp      h : M.@MSYM
+sortie   : N.AUXMSYM(M)

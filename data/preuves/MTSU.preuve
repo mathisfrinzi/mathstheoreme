@@ -1,0 +1,4 @@
+titre    MTSU : matrice triangulaire superieure
+variable M : L1
+hyp      h : M.@MTSU
+sortie   : EGAL(SEP(OMEGA, AUXMTSUI, M), VIDE)

@@ -1,0 +1,5 @@
+titre    MNIL : nilpotente : M^k = 0
+variable M : L1
+variable k : OMEGA
+hyp      h : M.@MNIL
+sortie   : SEP(OMEGA, AUXMNIL, M).NA(VIDE)

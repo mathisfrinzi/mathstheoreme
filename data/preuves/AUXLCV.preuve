@@ -1,0 +1,6 @@
+titre    AUXLCV : log-convexe
+variable x : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable f : S00D
+hyp      h : x.AUXLCV(f)
+sortie   : EGAL(SEP(PAIRE(x, x), AUXNEQ, VIDE), PAIRE(x, x))
+

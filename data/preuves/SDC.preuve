@@ -1,0 +1,4 @@
+titre    SDC : f est strictement décroissante
+variable f : S00J
+hyp      h : f.@SDC
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXSDC, f), VIDE)

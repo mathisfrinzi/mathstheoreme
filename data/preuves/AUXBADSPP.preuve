@@ -1,0 +1,6 @@
+titre    AUXBADSPP : aucun y de E n'est strictement sous x
+variable x : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : x.AUXBADSPP(E, r)
+sortie   : EGAL(SEP(E, AUXNSPP, x, r), VIDE)

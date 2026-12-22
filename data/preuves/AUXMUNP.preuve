@@ -1,0 +1,6 @@
+titre    AUXMUNP : unipotente : M - I nilpotente
+variable N : L1
+variable M : L1
+hyp      h : N.AUXMUNP(M)
+sortie   : EGAL(SEP(PAIRE(N, N), AUXNEQ, VIDE), PAIRE(N, N))
+

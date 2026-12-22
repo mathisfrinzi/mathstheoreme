@@ -1,0 +1,6 @@
+titre    AUXTZEN : pour tout n > N, |u_n| < e
+variable N : OMEGA
+variable u : S00M
+variable e : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+hyp      h : N.AUXTZEN(u, e)
+sortie   : EGAL(REUNION(SEP(SEP(OMEGA, AUXNLE, N), AUXBADTZ1, u, e), SEP(SEP(OMEGA, AUXNLE, N), AUXBADTZ2, u, e)), VIDE)

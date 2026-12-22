@@ -1,0 +1,4 @@
+titre    MEB : exponentielle bornee sur R+
+variable M : L1
+hyp      h : M.@MEB
+sortie   : SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXMEB, M).NA(VIDE)

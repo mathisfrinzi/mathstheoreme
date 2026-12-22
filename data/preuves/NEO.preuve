@@ -1,0 +1,7 @@
+titre    NEO : le support de l'ordre est non vide
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@NEO
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : E.NA(VIDE)

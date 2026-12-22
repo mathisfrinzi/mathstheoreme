@@ -1,0 +1,7 @@
+titre    AUXGCNX1 : pour tout v : v = u ou v adjacent a u
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXGCNX1(E, r)
+sortie   : EGAL(SEP(E, AUXGCNX2, u, r, E), VIDE)
+

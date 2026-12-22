@@ -1,0 +1,6 @@
+titre    AUXC1P : derivee continue
+variable g : F
+variable f : F
+hyp      h : g.AUXC1P(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

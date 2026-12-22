@@ -1,0 +1,5 @@
+titre    DSC : espace discret
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@DSC
+sortie   : EGAL(T, PARTIES(E))

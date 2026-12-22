@@ -1,0 +1,6 @@
+titre    AUXBADNOR1 : F ferme tel que tout G ferme disjoint est non separe
+variable F : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : F.AUXBADNOR1(E, T)
+sortie   : EGAL(SEP(PARTIES(E), AUXBADNOR2, F, E, T), VIDE)

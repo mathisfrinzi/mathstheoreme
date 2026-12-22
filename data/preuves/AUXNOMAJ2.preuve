@@ -1,0 +1,6 @@
+titre    AUXNOMAJ2 : b n est pas majorant de C
+variable b : ZRM1
+variable C : ZRM1
+variable r : ZRM1
+hyp      h : b.AUXNOMAJ2(C, r)
+sortie   : SEP(C, AUXBADMAJORD, b, r).NA(VIDE)

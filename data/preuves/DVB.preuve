@@ -1,0 +1,8 @@
+titre    DVB : divisible
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@DVB
+sortie   : EGAL(G, M)
+sortie   : EGAL(SEP(G, AUXDVB, G, M), VIDE)

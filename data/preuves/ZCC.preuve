@@ -1,0 +1,8 @@
+titre    ZCC : centre cyclique
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@ZCC
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXZCC, G, M).NA(VIDE)

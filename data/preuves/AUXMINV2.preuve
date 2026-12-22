@@ -1,0 +1,7 @@
+titre    AUXMINV2 : ligne i avec pivot non nul
+variable i : OMEGA
+variable M : L1
+variable N : L1
+hyp      h : i.AUXMINV2(M, N)
+sortie   : SEP(OMEGA, AUXMINV3, M, N, i).NA(VIDE)
+

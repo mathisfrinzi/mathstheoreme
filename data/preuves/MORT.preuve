@@ -1,0 +1,5 @@
+titre    MORT : orthogonale : M^T M = I
+variable M : L1
+variable N : L1
+hyp      h : M.@MORT
+sortie   : N.AUXMORT(M)

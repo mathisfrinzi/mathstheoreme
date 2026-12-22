@@ -1,0 +1,8 @@
+titre    AUXSTR2 : u,v,w non deux a deux adjacents
+variable v : ZRM1
+variable u : ZRM1
+variable r : ZRM1
+variable E : ZRM1
+hyp      h : v.AUXSTR2(u, r, E)
+sortie   : EGAL(SEP(E, AUXSTR3, u, v, r), VIDE)
+

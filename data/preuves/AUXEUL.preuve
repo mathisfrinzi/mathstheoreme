@@ -1,0 +1,8 @@
+titre    AUXEUL : cycle couvrant r
+variable p : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : p.AUXEUL(E, r)
+sortie   : EGAL(SEP(PAIRE(p, p), AUXNEQ, VIDE), PAIRE(p, p))
+sortie   : EGAL(SEP(PAIRE(r, r), HORS, PARTIES(p)), VIDE)
+

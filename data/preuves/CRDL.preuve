@@ -1,0 +1,7 @@
+titre    CRDL : cordal : tout cycle de longueur >= 4 a une corde
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@CRDL
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PARTIES(r), AUXCRDL, E, r), VIDE)

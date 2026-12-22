@@ -1,0 +1,8 @@
+titre    AUXDGN : sous-graphe avec sommet de petit degre
+variable A : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : A.AUXDGN(E, r, k)
+sortie   : SEP(A, AUXDGN2, E, r, k).NA(VIDE)
+

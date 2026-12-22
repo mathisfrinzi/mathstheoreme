@@ -1,0 +1,5 @@
+titre    LYP : admet une solution de Lyapunov
+variable M : L1
+variable N : L1
+hyp      h : M.@LYP
+sortie   : N.AUXLYP(M)

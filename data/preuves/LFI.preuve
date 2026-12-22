@@ -1,0 +1,8 @@
+titre    LFI : localement fini
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@LFI
+sortie   : EGAL(G, M)
+sortie   : EGAL(SEP(PARTIES(G), AUXLFI, G, M), VIDE)

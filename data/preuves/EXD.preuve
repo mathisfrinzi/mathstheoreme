@@ -1,0 +1,8 @@
+titre    EXD : d'exposant divisant n
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@EXD
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXEXD, G, M).NA(VIDE)

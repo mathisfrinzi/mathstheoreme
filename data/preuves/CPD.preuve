@@ -1,0 +1,7 @@
+titre    CPD : cycle de longueur puissance de 2
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@CPD
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(r), AUXCPD, E, r).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    AUXADV1 : x != 0 sans inverse
+variable x : MONO
+variable Mo : MONO
+variable e0 : ZRM1
+variable e1 : ZRM1
+hyp      h : x.AUXADV1(Mo, e0, e1)
+sortie   : EGAL(SEP(PAIRE(x, x), EGALA, e0), VIDE)
+sortie   : EGAL(SEP(Mo, AUXADV2, x, Mo, e1), VIDE)

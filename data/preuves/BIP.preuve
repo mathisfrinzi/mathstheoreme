@@ -1,0 +1,7 @@
+titre    BIP : biparti : S = A union B sans arete interne
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@BIP
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXBIP, E, r).NA(VIDE)

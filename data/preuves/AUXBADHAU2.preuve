@@ -1,0 +1,7 @@
+titre    AUXBADHAU2 : x != y sans ouverts disjoints separant
+variable y : ZRM1
+variable x : ZRM1
+variable T : ZRM1
+hyp      h : y.AUXBADHAU2(x, T)
+sortie   : EGAL(SEP(PAIRE(x, x), EGALA, y), VIDE)
+sortie   : SEP(T, AUXBADHAU6, x, y, T).NA(VIDE)

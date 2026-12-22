@@ -1,0 +1,4 @@
+titre    MDPS : determinant strictement positif
+variable M : L1
+hyp      h : M.@MDPS
+sortie   : EGAL(SEP(OMEGA, AUXMDPS, M), VIDE)

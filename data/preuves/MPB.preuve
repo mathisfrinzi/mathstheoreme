@@ -1,0 +1,4 @@
+titre    MPB : puissances bornees
+variable M : L1
+hyp      h : M.@MPB
+sortie   : SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXMPB, M).NA(VIDE)

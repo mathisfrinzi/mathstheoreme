@@ -1,0 +1,7 @@
+titre    MXL : l'ordre admet un élément maximal
+variable o : ORDR
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : o.@MXL
+sortie   : EGAL(o, COUPLE(E, r))
+sortie   : SEP(E, AUXMXL, E, r).NA(VIDE)

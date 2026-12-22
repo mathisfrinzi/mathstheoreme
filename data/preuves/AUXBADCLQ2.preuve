@@ -1,0 +1,7 @@
+titre    AUXBADCLQ2 : u != v et non adjacents
+variable v : ZRM1
+variable u : ZRM1
+variable r : ZRM1
+hyp      h : v.AUXBADCLQ2(u, r)
+sortie   : EGAL(SEP(PAIRE(u, u), EGALA, v), VIDE)
+sortie   : EGAL(SEP(PAIRE(COUPLE(u, v), COUPLE(u, v)), HORS, r), VIDE)

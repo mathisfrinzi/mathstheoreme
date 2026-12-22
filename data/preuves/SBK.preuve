@@ -1,0 +1,7 @@
+titre    SBK : sans configuration de Beineke
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@SBK
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PARTIES(E), AUXSBK, E, r), VIDE)

@@ -1,0 +1,7 @@
+titre    SKU : sans subdivision de K5 ni K3,3
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@SKU
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PARTIES(E), AUXSKU, E, r), VIDE)

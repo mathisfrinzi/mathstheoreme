@@ -1,0 +1,4 @@
+titre    MSTS : matrice strictement triangulaire superieure
+variable M : L1
+hyp      h : M.@MSTS
+sortie   : EGAL(SEP(OMEGA, AUXMSTSI, M), VIDE)

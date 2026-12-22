@@ -1,0 +1,7 @@
+titre    AUXCHM : C est une chaine maximale de E
+variable C : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : C.AUXCHM(E, r)
+sortie   : EGAL(SEP(C, AUXTOT, C, r), VIDE)
+sortie   : EGAL(SEP(SEP(E, HORS, C), AUXBADCHM, C, r), VIDE)

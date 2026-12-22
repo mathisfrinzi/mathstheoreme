@@ -1,0 +1,4 @@
+titre    SI2 : spectre dans 2 i pi Z
+variable M : L1
+hyp      h : M.@SI2
+sortie   : SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXSI2, M).NA(VIDE)

@@ -1,0 +1,7 @@
+titre    AUXNIL : suite centrale descendante
+variable H : ZRM1
+variable G : CYL1
+variable M : MONO
+hyp      h : H.AUXNIL(G, M)
+sortie   : EGAL(SEP(PAIRE(H, H), HORS, PARTIES(G)), VIDE)
+

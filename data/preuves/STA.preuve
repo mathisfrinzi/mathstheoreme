@@ -1,0 +1,4 @@
+titre    STA : la suite u est stationnaire
+variable u : SUIT
+hyp      h : u.@STA
+sortie   : SEP(OMEGA, AUXSTAN, u).NA(VIDE)

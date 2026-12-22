@@ -1,0 +1,8 @@
+titre    AUXSGR3 : w non adjacent a u et v simultanement
+variable w : ZRM1
+variable u : ZRM1
+variable v : ZRM1
+variable r : ZRM1
+hyp      h : w.AUXSGR3(u, v, r)
+sortie   : REUNION(SEP(PAIRE(COUPLE(u, w), COUPLE(u, w)), HORS, r), SEP(PAIRE(COUPLE(v, w), COUPLE(v, w)), HORS, r)).NA(VIDE)
+

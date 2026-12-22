@@ -1,0 +1,8 @@
+titre    ORG : d'ordre au moins k
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : g.@ORG
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PAIRE(E, E), AUXNEQ, VIDE), PAIRE(E, E))

@@ -1,0 +1,6 @@
+titre    AUXOPA : partie non vide
+variable A : ZRM1
+variable E : ZRM1
+hyp      h : A.AUXOPA(E)
+sortie   : EGAL(SEP(PAIRE(A, A), AUXNEQ, VIDE), PAIRE(A, A))
+

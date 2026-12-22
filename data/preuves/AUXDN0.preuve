@@ -1,0 +1,6 @@
+titre    AUXDN0 : ordre n de la derivee nulle
+variable n : OMEGA
+variable f : F
+hyp      h : n.AUXDN0(f)
+sortie   : EGAL(SEP(PAIRE(n, n), AUXNEQ, VIDE), PAIRE(n, n))
+

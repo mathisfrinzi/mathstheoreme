@@ -1,0 +1,8 @@
+titre    TRE : arbre : connexe et sans cycle
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@TRE
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXGCNX1, E, r), VIDE)
+sortie   : EGAL(SEP(PARTIES(r), AUXCYC, E, r), VIDE)

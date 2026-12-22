@@ -1,0 +1,5 @@
+titre    MUNI : unitaire : M* M = I
+variable M : L1
+variable N : L1
+hyp      h : M.@MUNI
+sortie   : N.AUXMUNI(M)

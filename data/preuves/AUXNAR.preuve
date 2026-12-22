@@ -1,0 +1,5 @@
+titre    AUXNAR : u est nulle pour tout n > N
+variable N : OMEGA
+variable u : S00M
+hyp      h : N.AUXNAR(u)
+sortie   : EGAL(SEP(SEP(OMEGA, AUXNLE, N), AUXBADNAR, u), VIDE)

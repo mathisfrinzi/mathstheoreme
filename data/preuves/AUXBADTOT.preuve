@@ -1,0 +1,7 @@
+titre    AUXBADTOT : x et y non comparables
+variable y : ZRM1
+variable x : ZRM1
+variable r : ZRM1
+hyp      h : y.AUXBADTOT(x, r)
+sortie   : EGAL(SEP(PAIRE(COUPLE(x, y), COUPLE(x, y)), HORS, r), VIDE)
+sortie   : EGAL(SEP(PAIRE(COUPLE(y, x), COUPLE(y, x)), HORS, r), VIDE)

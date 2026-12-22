@@ -1,0 +1,7 @@
+titre    AUXAB1 : bases denombrables de voisinages
+variable U : ZRM1
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : U.AUXAB1(E, T)
+sortie   : EGAL(SEP(PAIRE(U, U), HORS, T), VIDE)
+

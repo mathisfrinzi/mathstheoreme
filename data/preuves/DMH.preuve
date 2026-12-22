@@ -1,0 +1,7 @@
+titre    DMH : fini de degre min au moins la moitie de l ordre
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@DMH
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXDMH, E, r).NA(VIDE)

@@ -1,0 +1,4 @@
+titre    MRGP : rang pair
+variable M : L1
+hyp      h : M.@MRGP
+sortie   : EGAL(SEP(OMEGA, AUXMRGP, M), VIDE)

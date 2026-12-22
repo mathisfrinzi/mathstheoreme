@@ -1,0 +1,8 @@
+titre    TYF : de type fini
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@TYF
+sortie   : EGAL(G, M)
+sortie   : EGAL(SEP(PAIRE(G, G), AUXNEQ, VIDE), PAIRE(G, G))

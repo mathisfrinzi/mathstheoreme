@@ -1,0 +1,8 @@
+titre    AUXCOL2 : sommets adjacents de couleurs differentes
+variable u : ZRM1
+variable c : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXCOL2(c, E, r)
+sortie   : EGAL(SEP(SEP(E, AUXADJ, u, r), AUXCOL3, c, u), VIDE)
+

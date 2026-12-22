@@ -1,0 +1,8 @@
+titre    AUXHAM : cycle couvrant tous les sommets
+variable p : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : p.AUXHAM(E, r)
+sortie   : EGAL(SEP(PAIRE(p, p), AUXNEQ, VIDE), PAIRE(p, p))
+sortie   : EGAL(SEP(E, AUXHAM2, p, E), VIDE)
+

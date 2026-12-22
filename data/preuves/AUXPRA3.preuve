@@ -1,0 +1,9 @@
+titre    AUXPRA3 : a*x*b = 0
+variable Mo : MONO
+variable x : Mo
+variable a : Mo
+variable b : Mo
+variable e0 : ZRM1
+contexte loi = LOI(Mo)
+hyp      h : x.AUXPRA3(a, b, Mo, e0)
+sortie   : EGAL(loi(a, loi(x, b)), e0)

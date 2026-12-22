@@ -1,0 +1,4 @@
+titre    DRV : derivable
+variable f : S00D
+hyp      h : f.@DRV
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXDRV, f), VIDE)

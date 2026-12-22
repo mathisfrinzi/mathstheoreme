@@ -1,0 +1,4 @@
+titre    CVG : la suite u est convergente
+variable u : S00G
+hyp      h : u.@CVG
+sortie   : SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXCVGL, u).NA(VIDE)

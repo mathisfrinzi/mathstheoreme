@@ -1,0 +1,7 @@
+titre    OPA : fini d ordre pair
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@OPA
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(E), AUXOPA, E).NA(VIDE)

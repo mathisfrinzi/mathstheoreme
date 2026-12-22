@@ -1,0 +1,4 @@
+titre    FCV : fortement convexe
+variable f : S00D
+hyp      h : f.@FCV
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXFCV, f), VIDE)

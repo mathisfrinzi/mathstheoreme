@@ -1,0 +1,8 @@
+titre    AIN : injectif comme Z-module
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@AIN
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXAIN, G, M).NA(VIDE)

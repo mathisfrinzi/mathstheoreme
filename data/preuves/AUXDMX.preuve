@@ -1,0 +1,8 @@
+titre    AUXDMX : sommet d au moins une arete incidente
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : u.AUXDMX(E, r, k)
+sortie   : SEP(r, AUXTOUCH, u, E).NA(VIDE)
+

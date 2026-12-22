@@ -1,0 +1,5 @@
+titre    MINV : inversible : det M != 0
+variable M : L1
+variable N : L1
+hyp      h : M.@MINV
+sortie   : N.AUXMINV(M)

@@ -1,0 +1,7 @@
+titre    CPG : graphe complet (tous les sommets deux a deux adjacents)
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@CPG
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXBADCLQ, E, r), VIDE)

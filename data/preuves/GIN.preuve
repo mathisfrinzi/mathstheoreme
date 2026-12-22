@@ -1,0 +1,7 @@
+titre    GIN : graphe d'intervalles
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@GIN
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(PRODUIT(E, E)), AUXGIN, E, r).NA(VIDE)

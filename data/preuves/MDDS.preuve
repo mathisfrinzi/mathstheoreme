@@ -1,0 +1,4 @@
+titre    MDDS : diagonale strictement dominante
+variable M : L1
+hyp      h : M.@MDDS
+sortie   : EGAL(SEP(OMEGA, AUXMDDS, M), VIDE)

@@ -1,0 +1,4 @@
+titre    AU1 : au plus un minimiseur global
+variable f : F
+hyp      h : f.@AU1
+sortie   : EGAL(SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXAU11, f), VIDE)

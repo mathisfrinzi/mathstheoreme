@@ -1,0 +1,7 @@
+titre    HAM : hamiltonien : cycle passant une fois par chaque sommet
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@HAM
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(r), AUXHAM, E, r).NA(VIDE)

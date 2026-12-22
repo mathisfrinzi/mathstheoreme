@@ -1,0 +1,7 @@
+titre    CLQ : graphe complet (deux sommets distincts quelconques sont adjacents)
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@CLQ
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXBADCLQ, E, r), VIDE)

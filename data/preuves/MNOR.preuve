@@ -1,0 +1,5 @@
+titre    MNOR : normale : M M* = M* M
+variable M : L1
+variable N : L1
+hyp      h : M.@MNOR
+sortie   : N.AUXMNOR(M)

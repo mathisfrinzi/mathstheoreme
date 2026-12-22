@@ -1,0 +1,7 @@
+titre    AUXDMH2 : u a un voisin
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXDMH2(E, r)
+sortie   : SEP(E, AUXADJ, u, r).NA(VIDE)
+

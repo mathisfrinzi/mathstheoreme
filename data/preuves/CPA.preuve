@@ -1,0 +1,5 @@
+titre    CPA : connexe par arcs
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@CPA
+sortie   : EGAL(SEP(T, AUXCPA, E, T), VIDE)

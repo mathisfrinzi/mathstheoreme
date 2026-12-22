@@ -1,0 +1,4 @@
+titre    MDM1 : determinant de module 1
+variable M : L1
+hyp      h : M.@MDM1
+sortie   : EGAL(SEP(OMEGA, AUXMDM1, M), VIDE)

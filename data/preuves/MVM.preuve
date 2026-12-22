@@ -1,0 +1,5 @@
+titre    MVM : admettant une valeur moyenne
+variable f : F
+variable g : F
+hyp      h : f.@MVM
+sortie   : g.AUXMVM(f)

@@ -1,0 +1,6 @@
+titre    AUXMSDP : semi-definie positive
+variable N : L1
+variable M : L1
+hyp      h : N.AUXMSDP(M)
+sortie   : EGAL(SEP(PAIRE(N, N), AUXNEQ, VIDE), PAIRE(N, N))
+

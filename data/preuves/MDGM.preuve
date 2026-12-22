@@ -1,0 +1,4 @@
+titre    MDGM : matrice diagonale
+variable M : L1
+hyp      h : M.@MDGM
+sortie   : EGAL(SEP(OMEGA, AUXMDGMI, M), VIDE)

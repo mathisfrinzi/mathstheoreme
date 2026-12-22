@@ -1,0 +1,7 @@
+titre    AUXBIP : A sans arete interne
+variable A : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : A.AUXBIP(E, r)
+sortie   : EGAL(SEP(A, AUXBIP2, A, r), VIDE)
+

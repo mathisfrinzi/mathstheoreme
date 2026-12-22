@@ -1,0 +1,5 @@
+titre    AB2 : base denombrable
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@AB2
+sortie   : EGAL(SEP(T, AUXAB2, E, T), VIDE)

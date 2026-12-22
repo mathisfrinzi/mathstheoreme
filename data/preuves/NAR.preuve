@@ -1,0 +1,4 @@
+titre    NAR : u est nulle à partir d'un rang
+variable u : S00M
+hyp      h : u.@NAR
+sortie   : SEP(OMEGA, AUXNAR, u).NA(VIDE)

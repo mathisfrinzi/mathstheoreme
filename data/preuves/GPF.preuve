@@ -1,0 +1,8 @@
+titre    GPF : parfait
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@GPF
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXGPF, G, M).NA(VIDE)

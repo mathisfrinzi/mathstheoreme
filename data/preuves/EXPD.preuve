@@ -1,0 +1,5 @@
+titre    EXPD : exponentielle diagonalisable
+variable M : L1
+variable N : L1
+hyp      h : M.@EXPD
+sortie   : N.AUXEXPD(M)

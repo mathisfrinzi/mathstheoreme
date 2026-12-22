@@ -1,0 +1,9 @@
+titre    AUXBADRGL3 : U,V ouverts disjoints, x dans U, F dans V
+variable V : ZRM1
+variable U : ZRM1
+variable F : ZRM1
+variable x : ZRM1
+hyp      h : V.AUXBADRGL3(U, F, x)
+sortie   : U.ADE(x)
+sortie   : EGAL(SEP(F, HORS, V), VIDE)
+sortie   : EGAL(SEP(U, HORS, V), VIDE)

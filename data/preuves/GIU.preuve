@@ -1,0 +1,7 @@
+titre    GIU : graphe d'intervalles unitaires
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@GIU
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(PARTIES(PRODUIT(E, E)), AUXGIU, E, r).NA(VIDE)

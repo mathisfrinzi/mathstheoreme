@@ -1,0 +1,4 @@
+titre    LFP : f admet une limite finie en +infini
+variable f : S04C
+hyp      h : f.@LFP
+sortie   : SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXLIML, f).NA(VIDE)

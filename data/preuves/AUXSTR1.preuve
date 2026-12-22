@@ -1,0 +1,7 @@
+titre    AUXSTR1 : pour tout v : pas de triangle avec u
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXSTR1(E, r)
+sortie   : EGAL(SEP(E, AUXSTR2, u, r, E), VIDE)
+

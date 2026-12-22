@@ -1,0 +1,4 @@
+titre    MSR1 : rayon spectral 1 avec 1 valeur propre
+variable M : L1
+hyp      h : M.@MSR1
+sortie   : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), AUXMSR1, M).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    OPR : d'ordre pair
+variable G : MONO
+variable M : MONO
+contexte loi = LOI(M)
+contexte e0 = NEU(M)
+hyp      h : G.@OPR
+sortie   : EGAL(G, M)
+sortie   : SEP(PARTIES(G), AUXOPR, G, M).NA(VIDE)

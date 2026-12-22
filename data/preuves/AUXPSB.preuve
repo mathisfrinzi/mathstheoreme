@@ -1,0 +1,7 @@
+titre    AUXPSB : partie non vide
+variable A : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : A.AUXPSB(E, r)
+sortie   : EGAL(SEP(PAIRE(A, A), AUXNEQ, VIDE), PAIRE(A, A))
+

@@ -1,0 +1,4 @@
+titre    DPP : derivable presque partout
+variable f : F
+hyp      h : f.@DPP
+sortie   : SEP(PARTIES(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)), AUXDPP, f).NA(VIDE)

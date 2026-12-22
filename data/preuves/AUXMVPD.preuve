@@ -1,0 +1,6 @@
+titre    AUXMVPD : partie de OMEGA
+variable A : ZRM1
+variable M : L1
+hyp      h : A.AUXMVPD(M)
+sortie   : EGAL(SEP(PAIRE(A, A), HORS, PARTIES(OMEGA)), VIDE)
+

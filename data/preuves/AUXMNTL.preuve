@@ -1,0 +1,6 @@
+titre    AUXMNTL : indice
+variable i : OMEGA
+variable M : L1
+hyp      h : i.AUXMNTL(M)
+sortie   : EGAL(SEP(PAIRE(i, i), AUXNEQ, VIDE), PAIRE(i, i))
+

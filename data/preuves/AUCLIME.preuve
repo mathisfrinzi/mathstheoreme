@@ -1,0 +1,6 @@
+titre    AUCLIME : il existe N tel que pour tout n > N, |u_n - l| < e
+variable e : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable l : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable u : S00G
+hyp      h : e.AUCLIME(l, u)
+sortie   : SEP(OMEGA, AUCLIMN, l, u, e).NA(VIDE)

@@ -1,0 +1,8 @@
+titre    DMX : degre maximum au moins k
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : g.@DMX
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : SEP(E, AUXDMX, E, r, k).NA(VIDE)

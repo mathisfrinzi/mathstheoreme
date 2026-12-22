@@ -1,0 +1,5 @@
+titre    AB1 : bases denombrables de voisinages
+variable E : ZRM1
+variable T : ZRM1
+hyp      h : E.@AB1
+sortie   : EGAL(SEP(T, AUXAB1, E, T), VIDE)

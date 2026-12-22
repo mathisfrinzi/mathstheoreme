@@ -1,0 +1,8 @@
+titre    AUXCHD2 : voisins de u de couleurs differentes de u
+variable u : ZRM1
+variable c : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXCHD2(c, E, r)
+sortie   : EGAL(SEP(SEP(E, AUXADJ, u, r), AUXCOL3, c, u), VIDE)
+

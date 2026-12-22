@@ -1,0 +1,7 @@
+titre    AUXBADNOR3 : il existe V ouvert disjoint de U, G dans V
+variable U : ZRM1
+variable F : ZRM1
+variable G : ZRM1
+variable T : ZRM1
+hyp      h : U.AUXBADNOR3(F, G, T)
+sortie   : SEP(T, AUXBADNOR4, U, F, G).NA(VIDE)

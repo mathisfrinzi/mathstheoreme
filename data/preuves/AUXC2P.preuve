@@ -1,0 +1,6 @@
+titre    AUXC2P : derivee seconde
+variable g : F
+variable f : F
+hyp      h : g.AUXC2P(f)
+sortie   : EGAL(SEP(PAIRE(g, g), AUXNEQ, VIDE), PAIRE(g, g))
+

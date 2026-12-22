@@ -1,0 +1,5 @@
+titre    AUXNEQ : a != b
+variable a : ZRM1
+variable b : ZRM1
+hyp      h : a.AUXNEQ(b)
+sortie   : EGAL(SEP(PAIRE(a, a), EGALA, b), VIDE)

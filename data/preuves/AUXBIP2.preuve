@@ -1,0 +1,7 @@
+titre    AUXBIP2 : aucun voisin de v dans A
+variable v : ZRM1
+variable A : ZRM1
+variable r : ZRM1
+hyp      h : v.AUXBIP2(A, r)
+sortie   : EGAL(SEP(A, AUXADJ, v, r), VIDE)
+

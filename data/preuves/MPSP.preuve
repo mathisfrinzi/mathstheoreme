@@ -1,0 +1,4 @@
+titre    MPSP : matrice a coefficients strictement positifs
+variable m : MAT
+hyp      h : m.@MPSP
+sortie   : EGAL(SEP(OMEGA, AUXMPSPI, m), VIDE)

@@ -1,0 +1,4 @@
+titre    MAX : f atteint son maximum global
+variable f : S00E
+hyp      h : f.@MAX
+sortie   : SEP(SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT), AUXMAX, f).NA(VIDE)

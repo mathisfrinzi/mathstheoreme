@@ -1,0 +1,4 @@
+titre    SPN : le spectre est non vide (s != VIDE)
+variable s : Y32EB
+hyp      h : s.@SPN
+sortie   : EGAL(SEP(PAIRE(s, s), AUXNEQ, VIDE), PAIRE(s, s))

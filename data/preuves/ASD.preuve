@@ -1,0 +1,12 @@
+titre    ASD : algebre sans diviseurs de zero
+variable A : ZRM1
+variable R : ANE
+variable Mo : MONO
+variable G : ABG1
+contexte loi = LOI(Mo)
+contexte e0 = NEU(G)
+hyp      h : A.@ASD
+sortie   : EGAL(A, R)
+sortie   : EGAL(A, Mo)
+sortie   : EGAL(A, G)
+sortie   : EGAL(SEP(Mo, AUXINT1, Mo, e0), VIDE)

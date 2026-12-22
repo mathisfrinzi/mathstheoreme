@@ -1,0 +1,7 @@
+titre    AUXDMF : degre de u fini
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXDMF(E, r)
+sortie   : EGAL(SEP(PAIRE(u, u), EGALA, u), PAIRE(u, u))
+

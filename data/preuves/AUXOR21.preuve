@@ -1,0 +1,7 @@
+titre    AUXOR21 : pour tout v non adjacent a u : deg u + deg v >= n
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXOR21(E, r)
+sortie   : EGAL(SEP(E, AUXOR22, u, r, E), VIDE)
+

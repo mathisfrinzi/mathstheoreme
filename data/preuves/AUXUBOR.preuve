@@ -1,0 +1,6 @@
+titre    AUXUBOR : M >= 0 borne |u|
+variable M : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable u : SUIT
+hyp      h : M.AUXUBOR(u)
+sortie   : EGAL(SEP(OMEGA, AUXBADUB1, M, u), VIDE)
+sortie   : EGAL(SEP(OMEGA, AUXBADUB2, M, u), VIDE)

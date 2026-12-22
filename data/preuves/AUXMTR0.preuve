@@ -1,0 +1,6 @@
+titre    AUXMTR0 : trace nulle
+variable i : OMEGA
+variable M : L1
+hyp      h : i.AUXMTR0(M)
+sortie   : EGAL(SEP(PAIRE(i, i), AUXNEQ, VIDE), PAIRE(i, i))
+

@@ -1,0 +1,7 @@
+titre    AUXFIH : foret non vide
+variable T : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : T.AUXFIH(E, r)
+sortie   : EGAL(SEP(PAIRE(T, T), AUXNEQ, VIDE), PAIRE(T, T))
+

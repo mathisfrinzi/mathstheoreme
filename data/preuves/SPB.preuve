@@ -1,0 +1,7 @@
+titre    SPB : de Berge : ni trou ni antitrou impair
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : g.@SPB
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(PARTIES(r), AUXSPB, E, r), VIDE)

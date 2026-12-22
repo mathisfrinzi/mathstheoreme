@@ -1,0 +1,7 @@
+titre    AUXMDDS2 : j = i ou m_ij = 0
+variable j : OMEGA
+variable M : L1
+variable i : OMEGA
+hyp      h : j.AUXMDDS2(M, i)
+sortie   : REUNION(SEP(PAIRE(j, j), EGALA, i), SEP(PAIRE(EVAL(M, COUPLE(i, j)), EVAL(M, COUPLE(i, j))), EGALA, COUPLE(SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE)), SEP(PRODUIT(OMEGA, OMEGA), ZEQ, COUPLE(VIDE, VIDE))))).NA(VIDE)
+

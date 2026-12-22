@@ -1,0 +1,6 @@
+titre    AUXDNX : x : une derivee nulle en x
+variable x : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), RCUT)
+variable f : F
+hyp      h : x.AUXDNX(f)
+sortie   : EGAL(SEP(PAIRE(x, x), AUXNEQ, VIDE), PAIRE(x, x))
+

@@ -1,0 +1,8 @@
+titre    RGG : regulier : tous les sommets de meme degre k
+variable g : GRAP
+variable E : ZRM1
+variable r : ZRM1
+variable k : OMEGA
+hyp      h : g.@RGG
+sortie   : EGAL(g, COUPLE(E, r))
+sortie   : EGAL(SEP(E, AUXRGG, E, r, k), VIDE)

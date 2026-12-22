@@ -1,0 +1,7 @@
+titre    AUXDEL : u a au moins une arete incidente
+variable u : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : u.AUXDEL(E, r)
+sortie   : SEP(r, AUXTOUCH, u, E).NA(VIDE)
+

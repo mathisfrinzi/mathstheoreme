@@ -1,0 +1,5 @@
+titre    AUXBADNPI : {x} est ouvert
+variable x : ZRM1
+variable T : ZRM1
+hyp      h : x.AUXBADNPI(T)
+sortie   : PAIRE(x, x).ADE(T)

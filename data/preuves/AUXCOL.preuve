@@ -1,0 +1,8 @@
+titre    AUXCOL : coloration propre non vide
+variable c : ZRM1
+variable E : ZRM1
+variable r : ZRM1
+hyp      h : c.AUXCOL(E, r)
+sortie   : EGAL(SEP(PAIRE(c, c), AUXNEQ, VIDE), PAIRE(c, c))
+sortie   : EGAL(SEP(E, AUXCOL2, c, E, r), VIDE)
+

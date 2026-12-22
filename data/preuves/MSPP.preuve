@@ -1,0 +1,4 @@
+titre    MSPP : spectre positif ou nul
+variable M : L1
+hyp      h : M.@MSPP
+sortie   : SEP(PARTIES(SEP(PARTIES(PRODUIT(SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL), SEP(PARTIES(PRODUIT(OMEGA, OMEGA)), ZCL))), QCL)), AUXMSPP, M).NA(VIDE)

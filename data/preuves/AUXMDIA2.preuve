@@ -1,0 +1,7 @@
+titre    AUXMDIA2 : ligne i
+variable i : OMEGA
+variable M : L1
+variable N : L1
+hyp      h : i.AUXMDIA2(M, N)
+sortie   : EGAL(SEP(OMEGA, AUXMDIA3, M, N, i), VIDE)
+
